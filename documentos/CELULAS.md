@@ -1,4 +1,4 @@
-# Inventário de células — alpha.4
+# Inventário de células — alpha.5
 
 Core_testado significa função isolada, não homologação de UI.
 
@@ -72,6 +72,7 @@ Core_testado significa função isolada, não homologação de UI.
 | E03-C08 | conversão AST | planejado | Demonstrar conversão AST com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C09 | bloco de código livre | planejado | Demonstrar bloco de código livre com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C10 | exportação JavaScript de DAG | core_testado | Comparar saída do código gerado com executor; não converter JS arbitrário. |
+| E03-C11 | importação de arquivo fonte para edição | experimental | Leitura de cópia autorizada com confirmação de substituição; E2E pendente. |
 
 ## 4. Interfaces
 
@@ -130,11 +131,13 @@ Core_testado significa função isolada, não homologação de UI.
 | E08-C01 | inventário de pasta | experimental | Demonstrar inventário de pasta com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C02 | detecção de linguagem | planejado | Demonstrar detecção de linguagem com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C03 | análise AST | planejado | Demonstrar análise AST com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
-| E08-C04 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C04 | dependências | experimental | Inspeção estática de package.json; sem resolução de versões ou auditoria. |
 | E08-C05 | recursos binários autorizados | planejado | Demonstrar recursos binários autorizados com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C06 | observação de comportamento | planejado | Demonstrar observação de comportamento com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C07 | migração | planejado | Demonstrar migração com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C08 | classificação de arquivos por extensão | core_testado | Contabilizar linguagens e categorias sem ler nem executar arquivos. |
+| E08-C09 | inventário de manifesto Node | core_testado | Extrair nomes de dependências e scripts, sem comandos/URLs ou execução. |
+| E08-C10 | índice heurístico de declarações JS/TS/Python | core_testado | Identificar declarações de linha nos casos suportados; não AST. |
 
 ## 9. Componentes
 
@@ -142,12 +145,14 @@ Core_testado significa função isolada, não homologação de UI.
 |---|---|---|---|
 | E09-C01 | criar célula | experimental | Demonstrar criar célula com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C02 | editar propriedades | experimental | Demonstrar editar propriedades com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
-| E09-C03 | biblioteca versionada | planejado | Demonstrar biblioteca versionada com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C03 | biblioteca versionada | core_testado | Snapshots de DAG e células, versões imutáveis por API, roundtrip, sem código textual. |
 | E09-C04 | contratos | planejado | Demonstrar contratos com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C05 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
-| E09-C06 | reuso | planejado | Demonstrar reuso com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C06 | reuso | core_testado | Inserção independente com remapeamento de IDs, preservação do projeto e testes de saídas. |
 | E09-C07 | publicação | planejado | Demonstrar publicação com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C08 | mesclagem sem duplicar células | core_testado | Preservar células manuais e rejeitar regiões com IoU maior que 0,75. |
+| E09-C09 | inserção de componente sem colisões | core_testado | Remapear nós, arestas e layout; manter limites e dados de destino. |
+| E09-C10 | persistência voluntária de biblioteca | experimental | Guardar, restaurar, exportar e excluir localmente; sem criptografia, E2E pendente. |
 
 ## 10. Aplicações
 

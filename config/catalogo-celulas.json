@@ -350,6 +350,12 @@
         "name": "exportação JavaScript de DAG",
         "status": "core_testado",
         "acceptance": "Comparar saída do código gerado com executor; não converter JS arbitrário."
+      },
+      {
+        "id": "E03-C11",
+        "name": "importação de arquivo fonte para edição",
+        "status": "experimental",
+        "acceptance": "Leitura de cópia autorizada com confirmação de substituição; E2E pendente."
       }
     ]
   },
@@ -582,8 +588,8 @@
       {
         "id": "E08-C04",
         "name": "dependências",
-        "status": "planejado",
-        "acceptance": "Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa."
+        "status": "experimental",
+        "acceptance": "Inspeção estática de package.json; sem resolução de versões ou auditoria."
       },
       {
         "id": "E08-C05",
@@ -608,6 +614,18 @@
         "name": "classificação de arquivos por extensão",
         "status": "core_testado",
         "acceptance": "Contabilizar linguagens e categorias sem ler nem executar arquivos."
+      },
+      {
+        "id": "E08-C09",
+        "name": "inventário de manifesto Node",
+        "status": "core_testado",
+        "acceptance": "Extrair nomes de dependências e scripts, sem comandos/URLs ou execução."
+      },
+      {
+        "id": "E08-C10",
+        "name": "índice heurístico de declarações JS/TS/Python",
+        "status": "core_testado",
+        "acceptance": "Identificar declarações de linha nos casos suportados; não AST."
       }
     ]
   },
@@ -630,8 +648,8 @@
       {
         "id": "E09-C03",
         "name": "biblioteca versionada",
-        "status": "planejado",
-        "acceptance": "Demonstrar biblioteca versionada com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes."
+        "status": "core_testado",
+        "acceptance": "Snapshots de DAG e células, versões imutáveis por API, roundtrip, sem código textual."
       },
       {
         "id": "E09-C04",
@@ -648,8 +666,8 @@
       {
         "id": "E09-C06",
         "name": "reuso",
-        "status": "planejado",
-        "acceptance": "Demonstrar reuso com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes."
+        "status": "core_testado",
+        "acceptance": "Inserção independente com remapeamento de IDs, preservação do projeto e testes de saídas."
       },
       {
         "id": "E09-C07",
@@ -662,6 +680,18 @@
         "name": "mesclagem sem duplicar células",
         "status": "core_testado",
         "acceptance": "Preservar células manuais e rejeitar regiões com IoU maior que 0,75."
+      },
+      {
+        "id": "E09-C09",
+        "name": "inserção de componente sem colisões",
+        "status": "core_testado",
+        "acceptance": "Remapear nós, arestas e layout; manter limites e dados de destino."
+      },
+      {
+        "id": "E09-C10",
+        "name": "persistência voluntária de biblioteca",
+        "status": "experimental",
+        "acceptance": "Guardar, restaurar, exportar e excluir localmente; sem criptografia, E2E pendente."
       }
     ]
   },

@@ -1,0 +1,739 @@
+{
+  "base": "8a9f9c752c4bd5f820caaf49da2105166af8d5e0",
+  "environment": "V8 isolado, testes de funções; arquivos e manifestos sintéticos, sem execução Electron",
+  "initialFixtureIssue": "Dois testes de declarações usaram barra+n literal em vez de quebras de linha; fixtures corrigidas e bateria completa reexecutada.",
+  "regression": {
+    "count": 1676,
+    "failed": 0
+  },
+  "newTests": [
+    {
+      "name": "snapshot não copia código",
+      "ok": true
+    },
+    {
+      "name": "versionamento preserva primeira versão",
+      "ok": true
+    },
+    {
+      "name": "roundtrip",
+      "ok": true
+    },
+    {
+      "name": "inserção preserva código do destino",
+      "ok": true
+    },
+    {
+      "name": "inserção sem colisão",
+      "ok": true
+    },
+    {
+      "name": "inserção preserva original",
+      "ok": true
+    },
+    {
+      "name": "versão inexistente",
+      "ok": true
+    },
+    {
+      "name": "remoção",
+      "ok": true
+    },
+    {
+      "name": "componente inválido",
+      "ok": true
+    },
+    {
+      "name": "grafo incompleto",
+      "ok": true
+    },
+    {
+      "name": "ID inválido",
+      "ok": true
+    },
+    {
+      "name": "versões fora de ordem",
+      "ok": true
+    },
+    {
+      "name": "limite de versões",
+      "ok": true
+    },
+    {
+      "name": "componente só visual",
+      "ok": true
+    },
+    {
+      "name": "manifesto",
+      "ok": true
+    },
+    {
+      "name": "versões dependências não exportadas",
+      "ok": true
+    },
+    {
+      "name": "path traversal",
+      "ok": true
+    },
+    {
+      "name": "manifesto malformado",
+      "ok": true
+    },
+    {
+      "name": "lista inválida",
+      "ok": true
+    },
+    {
+      "name": "JS outline",
+      "ok": true
+    },
+    {
+      "name": "Python outline",
+      "ok": true
+    },
+    {
+      "name": "arquivo não suportado",
+      "ok": true
+    },
+    {
+      "name": "reuso-0",
+      "ok": true
+    },
+    {
+      "name": "reuso-1",
+      "ok": true
+    },
+    {
+      "name": "reuso-2",
+      "ok": true
+    },
+    {
+      "name": "reuso-3",
+      "ok": true
+    },
+    {
+      "name": "reuso-4",
+      "ok": true
+    },
+    {
+      "name": "reuso-5",
+      "ok": true
+    },
+    {
+      "name": "reuso-6",
+      "ok": true
+    },
+    {
+      "name": "reuso-7",
+      "ok": true
+    },
+    {
+      "name": "reuso-8",
+      "ok": true
+    },
+    {
+      "name": "reuso-9",
+      "ok": true
+    },
+    {
+      "name": "reuso-10",
+      "ok": true
+    },
+    {
+      "name": "reuso-11",
+      "ok": true
+    },
+    {
+      "name": "reuso-12",
+      "ok": true
+    },
+    {
+      "name": "reuso-13",
+      "ok": true
+    },
+    {
+      "name": "reuso-14",
+      "ok": true
+    },
+    {
+      "name": "reuso-15",
+      "ok": true
+    },
+    {
+      "name": "reuso-16",
+      "ok": true
+    },
+    {
+      "name": "reuso-17",
+      "ok": true
+    },
+    {
+      "name": "reuso-18",
+      "ok": true
+    },
+    {
+      "name": "reuso-19",
+      "ok": true
+    },
+    {
+      "name": "reuso-20",
+      "ok": true
+    },
+    {
+      "name": "reuso-21",
+      "ok": true
+    },
+    {
+      "name": "reuso-22",
+      "ok": true
+    },
+    {
+      "name": "reuso-23",
+      "ok": true
+    },
+    {
+      "name": "reuso-24",
+      "ok": true
+    },
+    {
+      "name": "reuso-25",
+      "ok": true
+    },
+    {
+      "name": "reuso-26",
+      "ok": true
+    },
+    {
+      "name": "reuso-27",
+      "ok": true
+    },
+    {
+      "name": "reuso-28",
+      "ok": true
+    },
+    {
+      "name": "reuso-29",
+      "ok": true
+    },
+    {
+      "name": "reuso-30",
+      "ok": true
+    },
+    {
+      "name": "reuso-31",
+      "ok": true
+    },
+    {
+      "name": "reuso-32",
+      "ok": true
+    },
+    {
+      "name": "reuso-33",
+      "ok": true
+    },
+    {
+      "name": "reuso-34",
+      "ok": true
+    },
+    {
+      "name": "reuso-35",
+      "ok": true
+    },
+    {
+      "name": "reuso-36",
+      "ok": true
+    },
+    {
+      "name": "reuso-37",
+      "ok": true
+    },
+    {
+      "name": "reuso-38",
+      "ok": true
+    },
+    {
+      "name": "reuso-39",
+      "ok": true
+    },
+    {
+      "name": "reuso-40",
+      "ok": true
+    },
+    {
+      "name": "reuso-41",
+      "ok": true
+    },
+    {
+      "name": "reuso-42",
+      "ok": true
+    },
+    {
+      "name": "reuso-43",
+      "ok": true
+    },
+    {
+      "name": "reuso-44",
+      "ok": true
+    },
+    {
+      "name": "reuso-45",
+      "ok": true
+    },
+    {
+      "name": "reuso-46",
+      "ok": true
+    },
+    {
+      "name": "reuso-47",
+      "ok": true
+    },
+    {
+      "name": "reuso-48",
+      "ok": true
+    },
+    {
+      "name": "reuso-49",
+      "ok": true
+    },
+    {
+      "name": "reuso-50",
+      "ok": true
+    },
+    {
+      "name": "reuso-51",
+      "ok": true
+    },
+    {
+      "name": "reuso-52",
+      "ok": true
+    },
+    {
+      "name": "reuso-53",
+      "ok": true
+    },
+    {
+      "name": "reuso-54",
+      "ok": true
+    },
+    {
+      "name": "reuso-55",
+      "ok": true
+    },
+    {
+      "name": "reuso-56",
+      "ok": true
+    },
+    {
+      "name": "reuso-57",
+      "ok": true
+    },
+    {
+      "name": "reuso-58",
+      "ok": true
+    },
+    {
+      "name": "reuso-59",
+      "ok": true
+    },
+    {
+      "name": "reuso-60",
+      "ok": true
+    },
+    {
+      "name": "reuso-61",
+      "ok": true
+    },
+    {
+      "name": "reuso-62",
+      "ok": true
+    },
+    {
+      "name": "reuso-63",
+      "ok": true
+    },
+    {
+      "name": "reuso-64",
+      "ok": true
+    },
+    {
+      "name": "reuso-65",
+      "ok": true
+    },
+    {
+      "name": "reuso-66",
+      "ok": true
+    },
+    {
+      "name": "reuso-67",
+      "ok": true
+    },
+    {
+      "name": "reuso-68",
+      "ok": true
+    },
+    {
+      "name": "reuso-69",
+      "ok": true
+    },
+    {
+      "name": "reuso-70",
+      "ok": true
+    },
+    {
+      "name": "reuso-71",
+      "ok": true
+    },
+    {
+      "name": "reuso-72",
+      "ok": true
+    },
+    {
+      "name": "reuso-73",
+      "ok": true
+    },
+    {
+      "name": "reuso-74",
+      "ok": true
+    },
+    {
+      "name": "reuso-75",
+      "ok": true
+    },
+    {
+      "name": "reuso-76",
+      "ok": true
+    },
+    {
+      "name": "reuso-77",
+      "ok": true
+    },
+    {
+      "name": "reuso-78",
+      "ok": true
+    },
+    {
+      "name": "reuso-79",
+      "ok": true
+    },
+    {
+      "name": "reuso-80",
+      "ok": true
+    },
+    {
+      "name": "reuso-81",
+      "ok": true
+    },
+    {
+      "name": "reuso-82",
+      "ok": true
+    },
+    {
+      "name": "reuso-83",
+      "ok": true
+    },
+    {
+      "name": "reuso-84",
+      "ok": true
+    },
+    {
+      "name": "reuso-85",
+      "ok": true
+    },
+    {
+      "name": "reuso-86",
+      "ok": true
+    },
+    {
+      "name": "reuso-87",
+      "ok": true
+    },
+    {
+      "name": "reuso-88",
+      "ok": true
+    },
+    {
+      "name": "reuso-89",
+      "ok": true
+    },
+    {
+      "name": "reuso-90",
+      "ok": true
+    },
+    {
+      "name": "reuso-91",
+      "ok": true
+    },
+    {
+      "name": "reuso-92",
+      "ok": true
+    },
+    {
+      "name": "reuso-93",
+      "ok": true
+    },
+    {
+      "name": "reuso-94",
+      "ok": true
+    },
+    {
+      "name": "reuso-95",
+      "ok": true
+    },
+    {
+      "name": "reuso-96",
+      "ok": true
+    },
+    {
+      "name": "reuso-97",
+      "ok": true
+    },
+    {
+      "name": "reuso-98",
+      "ok": true
+    },
+    {
+      "name": "reuso-99",
+      "ok": true
+    },
+    {
+      "name": "reuso-100",
+      "ok": true
+    },
+    {
+      "name": "reuso-101",
+      "ok": true
+    },
+    {
+      "name": "reuso-102",
+      "ok": true
+    },
+    {
+      "name": "reuso-103",
+      "ok": true
+    },
+    {
+      "name": "reuso-104",
+      "ok": true
+    },
+    {
+      "name": "reuso-105",
+      "ok": true
+    },
+    {
+      "name": "reuso-106",
+      "ok": true
+    },
+    {
+      "name": "reuso-107",
+      "ok": true
+    },
+    {
+      "name": "reuso-108",
+      "ok": true
+    },
+    {
+      "name": "reuso-109",
+      "ok": true
+    },
+    {
+      "name": "reuso-110",
+      "ok": true
+    },
+    {
+      "name": "reuso-111",
+      "ok": true
+    },
+    {
+      "name": "reuso-112",
+      "ok": true
+    },
+    {
+      "name": "reuso-113",
+      "ok": true
+    },
+    {
+      "name": "reuso-114",
+      "ok": true
+    },
+    {
+      "name": "reuso-115",
+      "ok": true
+    },
+    {
+      "name": "reuso-116",
+      "ok": true
+    },
+    {
+      "name": "reuso-117",
+      "ok": true
+    },
+    {
+      "name": "reuso-118",
+      "ok": true
+    },
+    {
+      "name": "reuso-119",
+      "ok": true
+    },
+    {
+      "name": "reuso-120",
+      "ok": true
+    },
+    {
+      "name": "reuso-121",
+      "ok": true
+    },
+    {
+      "name": "reuso-122",
+      "ok": true
+    },
+    {
+      "name": "reuso-123",
+      "ok": true
+    },
+    {
+      "name": "reuso-124",
+      "ok": true
+    },
+    {
+      "name": "reuso-125",
+      "ok": true
+    },
+    {
+      "name": "reuso-126",
+      "ok": true
+    },
+    {
+      "name": "reuso-127",
+      "ok": true
+    },
+    {
+      "name": "reuso-128",
+      "ok": true
+    },
+    {
+      "name": "reuso-129",
+      "ok": true
+    },
+    {
+      "name": "reuso-130",
+      "ok": true
+    },
+    {
+      "name": "reuso-131",
+      "ok": true
+    },
+    {
+      "name": "reuso-132",
+      "ok": true
+    },
+    {
+      "name": "reuso-133",
+      "ok": true
+    },
+    {
+      "name": "reuso-134",
+      "ok": true
+    },
+    {
+      "name": "reuso-135",
+      "ok": true
+    },
+    {
+      "name": "reuso-136",
+      "ok": true
+    },
+    {
+      "name": "reuso-137",
+      "ok": true
+    },
+    {
+      "name": "reuso-138",
+      "ok": true
+    },
+    {
+      "name": "reuso-139",
+      "ok": true
+    },
+    {
+      "name": "reuso-140",
+      "ok": true
+    },
+    {
+      "name": "reuso-141",
+      "ok": true
+    },
+    {
+      "name": "reuso-142",
+      "ok": true
+    },
+    {
+      "name": "reuso-143",
+      "ok": true
+    },
+    {
+      "name": "reuso-144",
+      "ok": true
+    },
+    {
+      "name": "reuso-145",
+      "ok": true
+    },
+    {
+      "name": "reuso-146",
+      "ok": true
+    },
+    {
+      "name": "reuso-147",
+      "ok": true
+    },
+    {
+      "name": "reuso-148",
+      "ok": true
+    },
+    {
+      "name": "reuso-149",
+      "ok": true
+    },
+    {
+      "name": "reuso-150",
+      "ok": true
+    },
+    {
+      "name": "reuso-151",
+      "ok": true
+    },
+    {
+      "name": "reuso-152",
+      "ok": true
+    },
+    {
+      "name": "reuso-153",
+      "ok": true
+    },
+    {
+      "name": "reuso-154",
+      "ok": true
+    },
+    {
+      "name": "reuso-155",
+      "ok": true
+    },
+    {
+      "name": "reuso-156",
+      "ok": true
+    },
+    {
+      "name": "reuso-157",
+      "ok": true
+    },
+    {
+      "name": "reuso-158",
+      "ok": true
+    },
+    {
+      "name": "reuso-159",
+      "ok": true
+    }
+  ]
+}

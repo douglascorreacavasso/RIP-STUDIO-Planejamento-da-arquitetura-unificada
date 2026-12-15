@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4-alpha.5 — 15/12/2026
+- Biblioteca de componentes versionados, inserção sem colisão, análise estática de manifesto e índice textual de fonte.
+- 1858 testes em V8, 182 novos. UI e instaladores pendentes.
+
+
 ## 0.1.3-alpha.4 — 15/12/2026
 - Agenda local explícita, eventos, snapshots, varredura experimental e memória de topologias.
 - 1676 testes em V8, 262 novos. UI e instaladores pendentes.

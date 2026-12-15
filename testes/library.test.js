@@ -1,0 +1,30 @@
+function runLibrary(C,L,S){
+ const rows=[];const test=(name,fn)=>{try{if(!fn())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};
+ const make=(a=2,b=3)=>({schema:"rip-project/1",graph:{nodes:[{id:"a",kind:"constant",value:a},{id:"b",kind:"constant",value:b},{id:"f",kind:"add"},{id:"o",kind:"output"}],edges:[{from:"a",to:"f",port:"a"},{from:"b",to:"f",port:"b"},{from:"f",to:"o",port:"a"}]},cells:[{x:10,y:10,w:20,h:20,text:"Célula",color:"#123456"}],code:"não copiar código",layout:{a:{x:10,y:20}}});
+ const p=make(),base=L.save(L.empty(),"sum","Soma",p);
+ test("snapshot não copia código",()=>!JSON.stringify(base).includes("não copiar código"));
+ test("versionamento preserva primeira versão",()=>{const s=L.save(base,"sum","Soma 2",make(8,3));return s.items[0].versions.length===2&&C.execute(s.items[0].versions[0].payload.graph).outputs[0].value===5&&C.execute(s.items[0].versions[1].payload.graph).outputs[0].value===11&&base.items[0].versions.length===1;});
+ test("roundtrip",()=>JSON.stringify(L.restore(JSON.parse(JSON.stringify(base))))===JSON.stringify(base));
+ test("inserção preserva código do destino",()=>L.insert(base,"sum",1,p).code===p.code);
+ test("inserção sem colisão",()=>{const x=L.insert(base,"sum",1,p);return new Set(x.graph.nodes.map(n=>n.id)).size===8&&C.execute(x.graph).outputs.map(n=>n.value).join()==="5,5"&&x.cells.length===2;});
+ test("inserção preserva original",()=>{const before=JSON.stringify(p);L.insert(base,"sum",1,p);return before===JSON.stringify(p);});
+ test("versão inexistente",()=>reject(()=>L.insert(base,"sum",9,p)));
+ test("remoção",()=>L.remove(base,"sum").items.length===0&&base.items.length===1);
+ test("componente inválido",()=>reject(()=>L.save(L.empty(),"x","x",{...p,graph:{nodes:[],edges:[]},cells:[]})));
+ test("grafo incompleto",()=>reject(()=>L.save(L.empty(),"x","x",{...p,graph:{...p.graph,edges:[]}})));
+ test("ID inválido",()=>reject(()=>L.save(base,"../x","x",p)));
+ test("versões fora de ordem",()=>{const s=JSON.parse(JSON.stringify(base));s.items[0].versions[0].version=2;return reject(()=>L.restore(s));});
+ test("limite de versões",()=>{let s=base;for(let i=1;i<10;i++)s=L.save(s,"sum","v"+i,p);return reject(()=>L.save(s,"sum","v11",p));});
+ test("componente só visual",()=>{const s=L.save(L.empty(),"ui","UI",{...p,graph:{nodes:[],edges:[]}});return L.insert(s,"ui",1,p).cells.length===2;});
+ test("manifesto",()=>{const r=S.inspectManifest(JSON.stringify({name:"rip-studio",version:"1.0.0",main:"src/main.cjs",dependencies:{electron:"^39"},scripts:{start:"secret command"}}));return r.name==="rip-studio"&&r.dependencies.dependencies[0]==="electron"&&r.scriptNames[0]==="start"&&!JSON.stringify(r).includes("secret command");});
+ test("versões dependências não exportadas",()=>!JSON.stringify(S.inspectManifest('{"dependencies":{"a":"https://secret.invalid/token"}}')).includes("secret"));
+ test("path traversal",()=>S.inspectManifest('{"main":"../secret"}').main===null);
+ test("manifesto malformado",()=>reject(()=>S.inspectManifest("{")));
+ test("lista inválida",()=>reject(()=>S.inspectManifest('{"scripts":[]}')));
+ test("JS outline",()=>{const r=S.outline(["export async function hello(){}","class World {}",""].join("\n"),"js");return r.declarations[0].name==="hello"&&r.declarations[1].name==="World"&&r.declarations[1].line===2;});
+ test("Python outline",()=>S.outline(["class Model:","    async def run(self):","        pass"].join("\n"),"py").declarations[1].name==="run");
+ test("arquivo não suportado",()=>reject(()=>S.outline("data","exe")));
+ for(let i=0;i<160;i++)test("reuso-"+i,()=>{const s=L.save(L.empty(),"x","X",make(i,-i*2)),x=L.insert(s,"x",1,make(1,2));return C.execute(x.graph).outputs.map(v=>v.value).join()==="3,"+(-i);});
+ return rows;
+}
+const results=runLibrary(require("../src/core/core.js"),require("../src/core/library.js"),require("../src/core/source.js"));const failed=results.filter(x=>!x.ok);console.log(JSON.stringify({total:results.length,failed},null,2));if(failed.length)process.exitCode=1;
