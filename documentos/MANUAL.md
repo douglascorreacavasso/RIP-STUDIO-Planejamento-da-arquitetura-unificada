@@ -16,3 +16,6 @@ No editor Fluxo, adicione nós, mova pelo título, selecione Saída e depois a p
 
 ## Alpha.3
 Fluxo: Executar sob demanda ignora ramos não selecionados por choose e nós sem saída; Comparar modos mostra resultados e nós pulados. Exportar JS ainda usa modo integral. Imagem: importe captura de fundo uniforme, clique Detectar regiões e confirme as propostas; revise geometria e texto manualmente. Pasta: veja contagens de linguagem/categoria (estimativas por extensão). Grafo de evidências: construir sobre fluxo válido e exportar JSON local; hipótese de equivalência não generaliza. Não houve teste de interface real.
+
+## Alpha.4
+Agenda e eventos: crie fluxo válido, abra Agenda, escolha ID, tipo, modo e intervalo/atraso; cadastre cópia. Ative agenda para ticks por segundo enquanto o aplicativo está aberto; pause, execute vencidas ou dispare eventos manuais. Fila não inicia automaticamente ao abrir. Guardar localmente é opcional e salva constantes em claro, portanto não inclua segredos. Restaurar pausa a agenda. Histórico guarda status e contagens, não valores. Aprendizado experimental: abra o painel, investigue fluxo, consulte contagens, salve ou exporte memória, restaure ou apague quando necessário. O motor não modifica o fluxo original nem prova equivalência geral.

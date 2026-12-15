@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3-alpha.4 — 15/12/2026
+- Agenda local explícita, eventos, snapshots, varredura experimental e memória de topologias.
+- 1676 testes em V8, 262 novos. UI e instaladores pendentes.
+
+
 ## 0.1.2-alpha.3 — 15/12/2026
 - Modo sob demanda e comparação de modos, detecção RGBA, mesclagem de células, inventário categorizado, grafo de evidências.
 - 1414 testes no V8 (342 novos); imagens sintéticas, sem E2E.

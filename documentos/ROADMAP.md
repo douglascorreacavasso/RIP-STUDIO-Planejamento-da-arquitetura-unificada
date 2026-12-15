@@ -23,3 +23,6 @@ A1 parcial: editor DOM/SVG e layout; faltam E2E, recuperação automática, tipo
 
 ## Alpha.3
 A2 parcial: execução preguiçosa de seleção, ainda faltam eventos, filas, conectores, tipos estruturados. A4 parcial: regiões sintéticas e classificação local; faltam OCR, fotos reais, AST e reconstrução. A6 parcial: subgrafo tipado e hipótese comparativa; faltam banco, varredura global, agentes, aprendizado. Preservar os quatro pilares e os 56 cursos catalogados.
+
+## Alpha.4
+A2 parcial: agendamento local e eventos manuais, falta cron/webhook/API, credenciais, filas com workers e efeitos externos idempotentes. A6 parcial: memória experimental por topologia, perturbações e varredura; faltam grafo global persistente integrado, agentes, modelos e aprendizado neural. E2E e instaladores continuam bloqueados.

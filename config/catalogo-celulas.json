@@ -30,8 +30,8 @@
       {
         "id": "E01-C05",
         "name": "fila",
-        "status": "planejado",
-        "acceptance": "Demonstrar fila com entrada válida, erro controlado e evidência reproduzível no estúdio Automação."
+        "status": "experimental",
+        "acceptance": "Fila local serializável de tarefas puras, restaurada mediante ação explícita; timer e armazenamento exigem E2E."
       },
       {
         "id": "E01-C06",
@@ -98,6 +98,24 @@
         "name": "ramificação sob demanda",
         "status": "core_testado",
         "acceptance": "Executar somente dependências das saídas e ramo escolhido; validar todos os vínculos."
+      },
+      {
+        "id": "E01-C17",
+        "name": "agendamento por intervalo e execução única",
+        "status": "core_testado",
+        "acceptance": "Relógio injetado, orçamento e retomada sem cascata de períodos perdidos."
+      },
+      {
+        "id": "E01-C18",
+        "name": "evento manual local",
+        "status": "core_testado",
+        "acceptance": "Disparar tarefa habilitada explicitamente, sem serviço externo."
+      },
+      {
+        "id": "E01-C19",
+        "name": "persistência opcional da fila",
+        "status": "experimental",
+        "acceptance": "Guardar e restaurar snapshots locais com consentimento; sem criptografia ou E2E."
       }
     ]
   },
@@ -872,6 +890,24 @@
         "name": "grafo de evidências por fluxo",
         "status": "core_testado",
         "acceptance": "Entidades tipadas, relações íntegras, proveniência e hipótese restrita à entrada."
+      },
+      {
+        "id": "E13-C11",
+        "name": "memória de evidências por topologia",
+        "status": "core_testado",
+        "acceptance": "Serializar topologias indexadas e contagens, sem constantes; validar importação."
+      },
+      {
+        "id": "E13-C12",
+        "name": "varredura de divergências e inconclusões",
+        "status": "core_testado",
+        "acceptance": "Consolidar resultados e distinguir ausência de divergência de prova geral."
+      },
+      {
+        "id": "E13-C13",
+        "name": "persistência local de conhecimento",
+        "status": "experimental",
+        "acceptance": "Salvar/restaurar voluntariamente e apagar memória; E2E pendente."
       }
     ]
   },
@@ -1094,6 +1130,12 @@
         "name": "comparação integral versus sob demanda",
         "status": "core_testado",
         "acceptance": "Comparar saídas por ID, distinguir erro e inconclusão."
+      },
+      {
+        "id": "E17-C10",
+        "name": "geração de cenários por perturbação",
+        "status": "core_testado",
+        "acceptance": "Variações limitadas de uma constante, comparação sem mutação."
       }
     ]
   },

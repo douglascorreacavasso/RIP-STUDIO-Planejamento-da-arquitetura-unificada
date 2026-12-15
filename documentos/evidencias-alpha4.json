@@ -1,0 +1,1059 @@
+{
+  "base": "1b95594d54d7332ff5e96fd6e28f28ef3617f7cd",
+  "environment": "V8 isolado; relógio injetado, sem temporizador real Electron",
+  "regression": {
+    "count": 1414,
+    "failed": 0
+  },
+  "newTests": [
+    {
+      "name": "antes do horário",
+      "ok": true
+    },
+    {
+      "name": "execução única",
+      "ok": true
+    },
+    {
+      "name": "intervalos perdidos não disparam em cascata",
+      "ok": true
+    },
+    {
+      "name": "evento manual",
+      "ok": true
+    },
+    {
+      "name": "evento errado",
+      "ok": true
+    },
+    {
+      "name": "pausa",
+      "ok": true
+    },
+    {
+      "name": "remoção",
+      "ok": true
+    },
+    {
+      "name": "restauração preserva execução",
+      "ok": true
+    },
+    {
+      "name": "limite por rodada",
+      "ok": true
+    },
+    {
+      "name": "ID duplicado",
+      "ok": true
+    },
+    {
+      "name": "intervalo inválido",
+      "ok": true
+    },
+    {
+      "name": "relógio inválido",
+      "ok": true
+    },
+    {
+      "name": "histórico limitado",
+      "ok": true
+    },
+    {
+      "name": "fila conserva snapshot",
+      "ok": true
+    },
+    {
+      "name": "topologia não guarda valores",
+      "ok": true
+    },
+    {
+      "name": "topologia invariável à ordem",
+      "ok": true
+    },
+    {
+      "name": "investigação não muta",
+      "ok": true
+    },
+    {
+      "name": "memória roundtrip",
+      "ok": true
+    },
+    {
+      "name": "memória agrupa experiências",
+      "ok": true
+    },
+    {
+      "name": "memória rejeita falsificação estrutural",
+      "ok": true
+    },
+    {
+      "name": "memória rejeita contagens inválidas",
+      "ok": true
+    },
+    {
+      "name": "ramo inválido observado como inconclusivo",
+      "ok": true
+    },
+    {
+      "name": "agenda-0",
+      "ok": true
+    },
+    {
+      "name": "agenda-1",
+      "ok": true
+    },
+    {
+      "name": "agenda-2",
+      "ok": true
+    },
+    {
+      "name": "agenda-3",
+      "ok": true
+    },
+    {
+      "name": "agenda-4",
+      "ok": true
+    },
+    {
+      "name": "agenda-5",
+      "ok": true
+    },
+    {
+      "name": "agenda-6",
+      "ok": true
+    },
+    {
+      "name": "agenda-7",
+      "ok": true
+    },
+    {
+      "name": "agenda-8",
+      "ok": true
+    },
+    {
+      "name": "agenda-9",
+      "ok": true
+    },
+    {
+      "name": "agenda-10",
+      "ok": true
+    },
+    {
+      "name": "agenda-11",
+      "ok": true
+    },
+    {
+      "name": "agenda-12",
+      "ok": true
+    },
+    {
+      "name": "agenda-13",
+      "ok": true
+    },
+    {
+      "name": "agenda-14",
+      "ok": true
+    },
+    {
+      "name": "agenda-15",
+      "ok": true
+    },
+    {
+      "name": "agenda-16",
+      "ok": true
+    },
+    {
+      "name": "agenda-17",
+      "ok": true
+    },
+    {
+      "name": "agenda-18",
+      "ok": true
+    },
+    {
+      "name": "agenda-19",
+      "ok": true
+    },
+    {
+      "name": "agenda-20",
+      "ok": true
+    },
+    {
+      "name": "agenda-21",
+      "ok": true
+    },
+    {
+      "name": "agenda-22",
+      "ok": true
+    },
+    {
+      "name": "agenda-23",
+      "ok": true
+    },
+    {
+      "name": "agenda-24",
+      "ok": true
+    },
+    {
+      "name": "agenda-25",
+      "ok": true
+    },
+    {
+      "name": "agenda-26",
+      "ok": true
+    },
+    {
+      "name": "agenda-27",
+      "ok": true
+    },
+    {
+      "name": "agenda-28",
+      "ok": true
+    },
+    {
+      "name": "agenda-29",
+      "ok": true
+    },
+    {
+      "name": "agenda-30",
+      "ok": true
+    },
+    {
+      "name": "agenda-31",
+      "ok": true
+    },
+    {
+      "name": "agenda-32",
+      "ok": true
+    },
+    {
+      "name": "agenda-33",
+      "ok": true
+    },
+    {
+      "name": "agenda-34",
+      "ok": true
+    },
+    {
+      "name": "agenda-35",
+      "ok": true
+    },
+    {
+      "name": "agenda-36",
+      "ok": true
+    },
+    {
+      "name": "agenda-37",
+      "ok": true
+    },
+    {
+      "name": "agenda-38",
+      "ok": true
+    },
+    {
+      "name": "agenda-39",
+      "ok": true
+    },
+    {
+      "name": "agenda-40",
+      "ok": true
+    },
+    {
+      "name": "agenda-41",
+      "ok": true
+    },
+    {
+      "name": "agenda-42",
+      "ok": true
+    },
+    {
+      "name": "agenda-43",
+      "ok": true
+    },
+    {
+      "name": "agenda-44",
+      "ok": true
+    },
+    {
+      "name": "agenda-45",
+      "ok": true
+    },
+    {
+      "name": "agenda-46",
+      "ok": true
+    },
+    {
+      "name": "agenda-47",
+      "ok": true
+    },
+    {
+      "name": "agenda-48",
+      "ok": true
+    },
+    {
+      "name": "agenda-49",
+      "ok": true
+    },
+    {
+      "name": "agenda-50",
+      "ok": true
+    },
+    {
+      "name": "agenda-51",
+      "ok": true
+    },
+    {
+      "name": "agenda-52",
+      "ok": true
+    },
+    {
+      "name": "agenda-53",
+      "ok": true
+    },
+    {
+      "name": "agenda-54",
+      "ok": true
+    },
+    {
+      "name": "agenda-55",
+      "ok": true
+    },
+    {
+      "name": "agenda-56",
+      "ok": true
+    },
+    {
+      "name": "agenda-57",
+      "ok": true
+    },
+    {
+      "name": "agenda-58",
+      "ok": true
+    },
+    {
+      "name": "agenda-59",
+      "ok": true
+    },
+    {
+      "name": "agenda-60",
+      "ok": true
+    },
+    {
+      "name": "agenda-61",
+      "ok": true
+    },
+    {
+      "name": "agenda-62",
+      "ok": true
+    },
+    {
+      "name": "agenda-63",
+      "ok": true
+    },
+    {
+      "name": "agenda-64",
+      "ok": true
+    },
+    {
+      "name": "agenda-65",
+      "ok": true
+    },
+    {
+      "name": "agenda-66",
+      "ok": true
+    },
+    {
+      "name": "agenda-67",
+      "ok": true
+    },
+    {
+      "name": "agenda-68",
+      "ok": true
+    },
+    {
+      "name": "agenda-69",
+      "ok": true
+    },
+    {
+      "name": "agenda-70",
+      "ok": true
+    },
+    {
+      "name": "agenda-71",
+      "ok": true
+    },
+    {
+      "name": "agenda-72",
+      "ok": true
+    },
+    {
+      "name": "agenda-73",
+      "ok": true
+    },
+    {
+      "name": "agenda-74",
+      "ok": true
+    },
+    {
+      "name": "agenda-75",
+      "ok": true
+    },
+    {
+      "name": "agenda-76",
+      "ok": true
+    },
+    {
+      "name": "agenda-77",
+      "ok": true
+    },
+    {
+      "name": "agenda-78",
+      "ok": true
+    },
+    {
+      "name": "agenda-79",
+      "ok": true
+    },
+    {
+      "name": "agenda-80",
+      "ok": true
+    },
+    {
+      "name": "agenda-81",
+      "ok": true
+    },
+    {
+      "name": "agenda-82",
+      "ok": true
+    },
+    {
+      "name": "agenda-83",
+      "ok": true
+    },
+    {
+      "name": "agenda-84",
+      "ok": true
+    },
+    {
+      "name": "agenda-85",
+      "ok": true
+    },
+    {
+      "name": "agenda-86",
+      "ok": true
+    },
+    {
+      "name": "agenda-87",
+      "ok": true
+    },
+    {
+      "name": "agenda-88",
+      "ok": true
+    },
+    {
+      "name": "agenda-89",
+      "ok": true
+    },
+    {
+      "name": "agenda-90",
+      "ok": true
+    },
+    {
+      "name": "agenda-91",
+      "ok": true
+    },
+    {
+      "name": "agenda-92",
+      "ok": true
+    },
+    {
+      "name": "agenda-93",
+      "ok": true
+    },
+    {
+      "name": "agenda-94",
+      "ok": true
+    },
+    {
+      "name": "agenda-95",
+      "ok": true
+    },
+    {
+      "name": "agenda-96",
+      "ok": true
+    },
+    {
+      "name": "agenda-97",
+      "ok": true
+    },
+    {
+      "name": "agenda-98",
+      "ok": true
+    },
+    {
+      "name": "agenda-99",
+      "ok": true
+    },
+    {
+      "name": "agenda-100",
+      "ok": true
+    },
+    {
+      "name": "agenda-101",
+      "ok": true
+    },
+    {
+      "name": "agenda-102",
+      "ok": true
+    },
+    {
+      "name": "agenda-103",
+      "ok": true
+    },
+    {
+      "name": "agenda-104",
+      "ok": true
+    },
+    {
+      "name": "agenda-105",
+      "ok": true
+    },
+    {
+      "name": "agenda-106",
+      "ok": true
+    },
+    {
+      "name": "agenda-107",
+      "ok": true
+    },
+    {
+      "name": "agenda-108",
+      "ok": true
+    },
+    {
+      "name": "agenda-109",
+      "ok": true
+    },
+    {
+      "name": "agenda-110",
+      "ok": true
+    },
+    {
+      "name": "agenda-111",
+      "ok": true
+    },
+    {
+      "name": "agenda-112",
+      "ok": true
+    },
+    {
+      "name": "agenda-113",
+      "ok": true
+    },
+    {
+      "name": "agenda-114",
+      "ok": true
+    },
+    {
+      "name": "agenda-115",
+      "ok": true
+    },
+    {
+      "name": "agenda-116",
+      "ok": true
+    },
+    {
+      "name": "agenda-117",
+      "ok": true
+    },
+    {
+      "name": "agenda-118",
+      "ok": true
+    },
+    {
+      "name": "agenda-119",
+      "ok": true
+    },
+    {
+      "name": "agenda-120",
+      "ok": true
+    },
+    {
+      "name": "agenda-121",
+      "ok": true
+    },
+    {
+      "name": "agenda-122",
+      "ok": true
+    },
+    {
+      "name": "agenda-123",
+      "ok": true
+    },
+    {
+      "name": "agenda-124",
+      "ok": true
+    },
+    {
+      "name": "agenda-125",
+      "ok": true
+    },
+    {
+      "name": "agenda-126",
+      "ok": true
+    },
+    {
+      "name": "agenda-127",
+      "ok": true
+    },
+    {
+      "name": "agenda-128",
+      "ok": true
+    },
+    {
+      "name": "agenda-129",
+      "ok": true
+    },
+    {
+      "name": "agenda-130",
+      "ok": true
+    },
+    {
+      "name": "agenda-131",
+      "ok": true
+    },
+    {
+      "name": "agenda-132",
+      "ok": true
+    },
+    {
+      "name": "agenda-133",
+      "ok": true
+    },
+    {
+      "name": "agenda-134",
+      "ok": true
+    },
+    {
+      "name": "agenda-135",
+      "ok": true
+    },
+    {
+      "name": "agenda-136",
+      "ok": true
+    },
+    {
+      "name": "agenda-137",
+      "ok": true
+    },
+    {
+      "name": "agenda-138",
+      "ok": true
+    },
+    {
+      "name": "agenda-139",
+      "ok": true
+    },
+    {
+      "name": "agenda-140",
+      "ok": true
+    },
+    {
+      "name": "agenda-141",
+      "ok": true
+    },
+    {
+      "name": "agenda-142",
+      "ok": true
+    },
+    {
+      "name": "agenda-143",
+      "ok": true
+    },
+    {
+      "name": "agenda-144",
+      "ok": true
+    },
+    {
+      "name": "agenda-145",
+      "ok": true
+    },
+    {
+      "name": "agenda-146",
+      "ok": true
+    },
+    {
+      "name": "agenda-147",
+      "ok": true
+    },
+    {
+      "name": "agenda-148",
+      "ok": true
+    },
+    {
+      "name": "agenda-149",
+      "ok": true
+    },
+    {
+      "name": "agenda-150",
+      "ok": true
+    },
+    {
+      "name": "agenda-151",
+      "ok": true
+    },
+    {
+      "name": "agenda-152",
+      "ok": true
+    },
+    {
+      "name": "agenda-153",
+      "ok": true
+    },
+    {
+      "name": "agenda-154",
+      "ok": true
+    },
+    {
+      "name": "agenda-155",
+      "ok": true
+    },
+    {
+      "name": "agenda-156",
+      "ok": true
+    },
+    {
+      "name": "agenda-157",
+      "ok": true
+    },
+    {
+      "name": "agenda-158",
+      "ok": true
+    },
+    {
+      "name": "agenda-159",
+      "ok": true
+    },
+    {
+      "name": "agenda-160",
+      "ok": true
+    },
+    {
+      "name": "agenda-161",
+      "ok": true
+    },
+    {
+      "name": "agenda-162",
+      "ok": true
+    },
+    {
+      "name": "agenda-163",
+      "ok": true
+    },
+    {
+      "name": "agenda-164",
+      "ok": true
+    },
+    {
+      "name": "agenda-165",
+      "ok": true
+    },
+    {
+      "name": "agenda-166",
+      "ok": true
+    },
+    {
+      "name": "agenda-167",
+      "ok": true
+    },
+    {
+      "name": "agenda-168",
+      "ok": true
+    },
+    {
+      "name": "agenda-169",
+      "ok": true
+    },
+    {
+      "name": "agenda-170",
+      "ok": true
+    },
+    {
+      "name": "agenda-171",
+      "ok": true
+    },
+    {
+      "name": "agenda-172",
+      "ok": true
+    },
+    {
+      "name": "agenda-173",
+      "ok": true
+    },
+    {
+      "name": "agenda-174",
+      "ok": true
+    },
+    {
+      "name": "agenda-175",
+      "ok": true
+    },
+    {
+      "name": "agenda-176",
+      "ok": true
+    },
+    {
+      "name": "agenda-177",
+      "ok": true
+    },
+    {
+      "name": "agenda-178",
+      "ok": true
+    },
+    {
+      "name": "agenda-179",
+      "ok": true
+    },
+    {
+      "name": "agenda-180",
+      "ok": true
+    },
+    {
+      "name": "agenda-181",
+      "ok": true
+    },
+    {
+      "name": "agenda-182",
+      "ok": true
+    },
+    {
+      "name": "agenda-183",
+      "ok": true
+    },
+    {
+      "name": "agenda-184",
+      "ok": true
+    },
+    {
+      "name": "agenda-185",
+      "ok": true
+    },
+    {
+      "name": "agenda-186",
+      "ok": true
+    },
+    {
+      "name": "agenda-187",
+      "ok": true
+    },
+    {
+      "name": "agenda-188",
+      "ok": true
+    },
+    {
+      "name": "agenda-189",
+      "ok": true
+    },
+    {
+      "name": "agenda-190",
+      "ok": true
+    },
+    {
+      "name": "agenda-191",
+      "ok": true
+    },
+    {
+      "name": "agenda-192",
+      "ok": true
+    },
+    {
+      "name": "agenda-193",
+      "ok": true
+    },
+    {
+      "name": "agenda-194",
+      "ok": true
+    },
+    {
+      "name": "agenda-195",
+      "ok": true
+    },
+    {
+      "name": "agenda-196",
+      "ok": true
+    },
+    {
+      "name": "agenda-197",
+      "ok": true
+    },
+    {
+      "name": "agenda-198",
+      "ok": true
+    },
+    {
+      "name": "agenda-199",
+      "ok": true
+    },
+    {
+      "name": "agenda-200",
+      "ok": true
+    },
+    {
+      "name": "agenda-201",
+      "ok": true
+    },
+    {
+      "name": "agenda-202",
+      "ok": true
+    },
+    {
+      "name": "agenda-203",
+      "ok": true
+    },
+    {
+      "name": "agenda-204",
+      "ok": true
+    },
+    {
+      "name": "agenda-205",
+      "ok": true
+    },
+    {
+      "name": "agenda-206",
+      "ok": true
+    },
+    {
+      "name": "agenda-207",
+      "ok": true
+    },
+    {
+      "name": "agenda-208",
+      "ok": true
+    },
+    {
+      "name": "agenda-209",
+      "ok": true
+    },
+    {
+      "name": "agenda-210",
+      "ok": true
+    },
+    {
+      "name": "agenda-211",
+      "ok": true
+    },
+    {
+      "name": "agenda-212",
+      "ok": true
+    },
+    {
+      "name": "agenda-213",
+      "ok": true
+    },
+    {
+      "name": "agenda-214",
+      "ok": true
+    },
+    {
+      "name": "agenda-215",
+      "ok": true
+    },
+    {
+      "name": "agenda-216",
+      "ok": true
+    },
+    {
+      "name": "agenda-217",
+      "ok": true
+    },
+    {
+      "name": "agenda-218",
+      "ok": true
+    },
+    {
+      "name": "agenda-219",
+      "ok": true
+    },
+    {
+      "name": "agenda-220",
+      "ok": true
+    },
+    {
+      "name": "agenda-221",
+      "ok": true
+    },
+    {
+      "name": "agenda-222",
+      "ok": true
+    },
+    {
+      "name": "agenda-223",
+      "ok": true
+    },
+    {
+      "name": "agenda-224",
+      "ok": true
+    },
+    {
+      "name": "agenda-225",
+      "ok": true
+    },
+    {
+      "name": "agenda-226",
+      "ok": true
+    },
+    {
+      "name": "agenda-227",
+      "ok": true
+    },
+    {
+      "name": "agenda-228",
+      "ok": true
+    },
+    {
+      "name": "agenda-229",
+      "ok": true
+    },
+    {
+      "name": "agenda-230",
+      "ok": true
+    },
+    {
+      "name": "agenda-231",
+      "ok": true
+    },
+    {
+      "name": "agenda-232",
+      "ok": true
+    },
+    {
+      "name": "agenda-233",
+      "ok": true
+    },
+    {
+      "name": "agenda-234",
+      "ok": true
+    },
+    {
+      "name": "agenda-235",
+      "ok": true
+    },
+    {
+      "name": "agenda-236",
+      "ok": true
+    },
+    {
+      "name": "agenda-237",
+      "ok": true
+    },
+    {
+      "name": "agenda-238",
+      "ok": true
+    },
+    {
+      "name": "agenda-239",
+      "ok": true
+    }
+  ],
+  "ui": "não executada"
+}

@@ -1,4 +1,4 @@
-# Inventário de células — alpha.3
+# Inventário de células — alpha.4
 
 Core_testado significa função isolada, não homologação de UI.
 
@@ -10,7 +10,7 @@ Core_testado significa função isolada, não homologação de UI.
 | E01-C02 | cron | planejado | Demonstrar cron com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C03 | webhook | planejado | Demonstrar webhook com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C04 | HTTP | planejado | Demonstrar HTTP com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
-| E01-C05 | fila | planejado | Demonstrar fila com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C05 | fila | experimental | Fila local serializável de tarefas puras, restaurada mediante ação explícita; timer e armazenamento exigem E2E. |
 | E01-C06 | espera | planejado | Demonstrar espera com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C07 | ramificação | planejado | Demonstrar ramificação com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C08 | subfluxo | planejado | Demonstrar subfluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
@@ -22,6 +22,9 @@ Core_testado significa função isolada, não homologação de UI.
 | E01-C14 | importação n8n | planejado | Demonstrar importação n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C15 | editor gráfico com nós e conexões | experimental | Arrastar nó e ligar portas; preservar posição após reabrir; E2E pendente. |
 | E01-C16 | ramificação sob demanda | core_testado | Executar somente dependências das saídas e ramo escolhido; validar todos os vínculos. |
+| E01-C17 | agendamento por intervalo e execução única | core_testado | Relógio injetado, orçamento e retomada sem cascata de períodos perdidos. |
+| E01-C18 | evento manual local | core_testado | Disparar tarefa habilitada explicitamente, sem serviço externo. |
+| E01-C19 | persistência opcional da fila | experimental | Guardar e restaurar snapshots locais com consentimento; sem criptografia ou E2E. |
 
 ## 2. Lógica
 
@@ -199,6 +202,9 @@ Core_testado significa função isolada, não homologação de UI.
 | E13-C08 | índice vetorial | planejado | Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C09 | memória local de métricas (opcional) | experimental | Persistir somente totais; apagar; teste UI pendente. |
 | E13-C10 | grafo de evidências por fluxo | core_testado | Entidades tipadas, relações íntegras, proveniência e hipótese restrita à entrada. |
+| E13-C11 | memória de evidências por topologia | core_testado | Serializar topologias indexadas e contagens, sem constantes; validar importação. |
+| E13-C12 | varredura de divergências e inconclusões | core_testado | Consolidar resultados e distinguir ausência de divergência de prova geral. |
+| E13-C13 | persistência local de conhecimento | experimental | Salvar/restaurar voluntariamente e apagar memória; E2E pendente. |
 
 ## 14. Dados
 
@@ -252,6 +258,7 @@ Core_testado significa função isolada, não homologação de UI.
 | E17-C07 | limites de recursos | planejado | Demonstrar limites de recursos com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C08 | comparação de cenários com expectativas | core_testado | Executar sem mutar original e classificar passou/falhou/observado/erro. |
 | E17-C09 | comparação integral versus sob demanda | core_testado | Comparar saídas por ID, distinguir erro e inconclusão. |
+| E17-C10 | geração de cenários por perturbação | core_testado | Variações limitadas de uma constante, comparação sem mutação. |
 
 ## 18. Testes
 
