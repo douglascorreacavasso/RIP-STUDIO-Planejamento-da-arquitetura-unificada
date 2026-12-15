@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.1-alpha.2
+# RIP Studio — 0.1.2-alpha.3
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -30,3 +30,6 @@ Licença do projeto: aguarda decisão do autor; dependências mantêm suas licen
 
 ## Incremento alpha.2
 Editor gráfico experimental com ligações, arraste e layout salvo; 21 tipos escalares; exportação JS de DAG, simulação de cenários e memória opcional de totais. Veja [registro da rodada](documentos/RODADA-ALPHA2.md). Não executa código arbitrário, não há paridade n8n nem build homologado.
+
+## Alpha.3
+Modo sob demanda opcional, comparação de execução, grafo tipado de evidências, detecção de regiões contrastantes, classificação de pasta. Leia [rodada](documentos/RODADA-ALPHA3.md). Sem homologação de UI.

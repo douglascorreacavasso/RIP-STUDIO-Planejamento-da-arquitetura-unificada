@@ -92,6 +92,12 @@
         "name": "editor gráfico com nós e conexões",
         "status": "experimental",
         "acceptance": "Arrastar nó e ligar portas; preservar posição após reabrir; E2E pendente."
+      },
+      {
+        "id": "E01-C16",
+        "name": "ramificação sob demanda",
+        "status": "core_testado",
+        "acceptance": "Executar somente dependências das saídas e ramo escolhido; validar todos os vínculos."
       }
     ]
   },
@@ -408,8 +414,8 @@
       {
         "id": "E05-C03",
         "name": "segmentação automática",
-        "status": "planejado",
-        "acceptance": "Demonstrar segmentação automática com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico."
+        "status": "experimental",
+        "acceptance": "Segmentação por contraste em fundo uniforme; validar fotos reais e condições variadas."
       },
       {
         "id": "E05-C04",
@@ -434,6 +440,12 @@
         "name": "reconstrução funcional",
         "status": "planejado",
         "acceptance": "Demonstrar reconstrução funcional com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico."
+      },
+      {
+        "id": "E05-C08",
+        "name": "detecção de regiões contrastantes RGBA",
+        "status": "core_testado",
+        "acceptance": "Testar geometria em imagens sintéticas de fundo uniforme; não equivale a OCR."
       }
     ]
   },
@@ -572,6 +584,12 @@
         "name": "migração",
         "status": "planejado",
         "acceptance": "Demonstrar migração com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa."
+      },
+      {
+        "id": "E08-C08",
+        "name": "classificação de arquivos por extensão",
+        "status": "core_testado",
+        "acceptance": "Contabilizar linguagens e categorias sem ler nem executar arquivos."
       }
     ]
   },
@@ -620,6 +638,12 @@
         "name": "publicação",
         "status": "planejado",
         "acceptance": "Demonstrar publicação com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes."
+      },
+      {
+        "id": "E09-C08",
+        "name": "mesclagem sem duplicar células",
+        "status": "core_testado",
+        "acceptance": "Preservar células manuais e rejeitar regiões com IoU maior que 0,75."
       }
     ]
   },
@@ -798,14 +822,14 @@
       {
         "id": "E13-C02",
         "name": "relações tipadas",
-        "status": "planejado",
-        "acceptance": "Demonstrar relações tipadas com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+        "status": "experimental",
+        "acceptance": "Subgrafo de evidências implementado; persistência e grafo cognitivo geral pendentes."
       },
       {
         "id": "E13-C03",
         "name": "proveniência",
-        "status": "planejado",
-        "acceptance": "Demonstrar proveniência com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+        "status": "experimental",
+        "acceptance": "Evidência de execução por estratégia; origem e versão global pendentes."
       },
       {
         "id": "E13-C04",
@@ -842,6 +866,12 @@
         "name": "memória local de métricas (opcional)",
         "status": "experimental",
         "acceptance": "Persistir somente totais; apagar; teste UI pendente."
+      },
+      {
+        "id": "E13-C10",
+        "name": "grafo de evidências por fluxo",
+        "status": "core_testado",
+        "acceptance": "Entidades tipadas, relações íntegras, proveniência e hipótese restrita à entrada."
       }
     ]
   },
@@ -896,6 +926,12 @@
         "name": "backup",
         "status": "planejado",
         "acceptance": "Demonstrar backup com entrada válida, erro controlado e evidência reproduzível no estúdio Dados."
+      },
+      {
+        "id": "E14-C09",
+        "name": "inventário de metadados categorizado",
+        "status": "core_testado",
+        "acceptance": "Classificar arquivos autorizados sem ler conteúdo."
       }
     ]
   },
@@ -1052,6 +1088,12 @@
         "name": "comparação de cenários com expectativas",
         "status": "core_testado",
         "acceptance": "Executar sem mutar original e classificar passou/falhou/observado/erro."
+      },
+      {
+        "id": "E17-C09",
+        "name": "comparação integral versus sob demanda",
+        "status": "core_testado",
+        "acceptance": "Comparar saídas por ID, distinguir erro e inconclusão."
       }
     ]
   },
@@ -1112,6 +1154,12 @@
         "name": "regressão determinística com semente",
         "status": "core_testado",
         "acceptance": "Reproduzir 1000 casos matemáticos de seed 42."
+      },
+      {
+        "id": "E18-C10",
+        "name": "fixtures visuais sintéticas",
+        "status": "core_testado",
+        "acceptance": "Reproduzir imagens RGBA e comparar caixas detectadas."
       }
     ]
   },

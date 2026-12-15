@@ -12,3 +12,6 @@ Não houve campanha PTSA de milhares de ciclos, agentes reais, captura visual ou
 
 ## Alpha.2
 Consultar RODADA-ALPHA2.md e evidencias-alpha2.json; esta rodada não substitui os bloqueios de homologação anteriores.
+
+## Alpha.3
+Consultar RODADA-ALPHA3.md e evidencias-alpha3.json. Sem homologação de produção.

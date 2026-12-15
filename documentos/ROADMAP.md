@@ -20,3 +20,6 @@ Não declarar superioridade antes de benchmark reproduzível. Paridade inicial i
 
 ## Progresso alpha.2
 A1 parcial: editor DOM/SVG e layout; faltam E2E, recuperação automática, tipos compostos e acessibilidade auditada. A2 parcial: mais operações escalares, faltam gatilhos, execução persistente e conectores. A3 parcial: exportação JS unidirecional; faltam Monaco/LSP/DAP. A6 parcial: simulações e registro opcional de totais; faltam grafo, agentes e aprendizado. Demais marcos continuam pendentes.
+
+## Alpha.3
+A2 parcial: execução preguiçosa de seleção, ainda faltam eventos, filas, conectores, tipos estruturados. A4 parcial: regiões sintéticas e classificação local; faltam OCR, fotos reais, AST e reconstrução. A6 parcial: subgrafo tipado e hipótese comparativa; faltam banco, varredura global, agentes, aprendizado. Preservar os quatro pilares e os 56 cursos catalogados.

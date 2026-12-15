@@ -13,3 +13,6 @@
 
 ## Alpha.2 — operação nova
 No editor Fluxo, adicione nós, mova pelo título, selecione Saída e depois a porta de destino. Use Lista acessível como alternativa. Exportar JS baixa código independente para executar em ambiente de desenvolvimento autorizado (node fluxo.js como script CommonJS retorna por module.exports; use require para inspecionar). Simulações aceitam [{"inputs":{"a":5},"expected":{"o":15}}] no exemplo 2×3; valores não alteram o projeto. Memória local é opt-in por sessão e guarda totais, com botão apagar. Não habilita captura externa nem treinamento. As instruções anteriores da versão alpha.1 sobre editor de lista permanecem como alternativa.
+
+## Alpha.3
+Fluxo: Executar sob demanda ignora ramos não selecionados por choose e nós sem saída; Comparar modos mostra resultados e nós pulados. Exportar JS ainda usa modo integral. Imagem: importe captura de fundo uniforme, clique Detectar regiões e confirme as propostas; revise geometria e texto manualmente. Pasta: veja contagens de linguagem/categoria (estimativas por extensão). Grafo de evidências: construir sobre fluxo válido e exportar JSON local; hipótese de equivalência não generaliza. Não houve teste de interface real.

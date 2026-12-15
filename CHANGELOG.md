@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2-alpha.3 — 15/12/2026
+- Modo sob demanda e comparação de modos, detecção RGBA, mesclagem de células, inventário categorizado, grafo de evidências.
+- 1414 testes no V8 (342 novos); imagens sintéticas, sem E2E.
+
+
 ## 0.1.1-alpha.2 — 15/12/2026
 - Editor gráfico experimental, layout persistente, 14 novos tipos escalares, exportação JS, cenários e memória opcional.
 - 24 testes anteriores e 1048 novos executados em V8; UI/CI/instaladores ainda não verificados.

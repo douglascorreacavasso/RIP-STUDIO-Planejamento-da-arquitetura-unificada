@@ -1,0 +1,1379 @@
+{
+  "base": "c7c0e97e6cdd513d27facd08fcceb7af975bda63",
+  "environment": "V8 isolado; funções remotas e testes anteriores avaliados diretamente; imagem sintética RGBA, sem OCR ou foto real",
+  "regression": {
+    "count": 1072,
+    "failed": 0
+  },
+  "newTests": [
+    {
+      "name": "ramo não escolhido não executa divisão por zero",
+      "ok": true
+    },
+    {
+      "name": "ramo escolhido falha",
+      "ok": true
+    },
+    {
+      "name": "ramo alternativo válido",
+      "ok": true
+    },
+    {
+      "name": "trace e decisão",
+      "ok": true
+    },
+    {
+      "name": "compatibilidade modo eager",
+      "ok": true
+    },
+    {
+      "name": "comparação equivalente",
+      "ok": true
+    },
+    {
+      "name": "comparação inconclusiva",
+      "ok": true
+    },
+    {
+      "name": "validação estrutural ramo não usado",
+      "ok": true
+    },
+    {
+      "name": "saída ausente",
+      "ok": true
+    },
+    {
+      "name": "condição estrita",
+      "ok": true
+    },
+    {
+      "name": "duas saídas exigem ramo",
+      "ok": true
+    },
+    {
+      "name": "grafo de evidência com proveniência",
+      "ok": true
+    },
+    {
+      "name": "grafo não declara sucesso para erro",
+      "ok": true
+    },
+    {
+      "name": "duas regiões sintéticas",
+      "ok": true
+    },
+    {
+      "name": "imagem vazia",
+      "ok": true
+    },
+    {
+      "name": "ruído pequeno descartado",
+      "ok": true
+    },
+    {
+      "name": "dimensões inválidas",
+      "ok": true
+    },
+    {
+      "name": "cor média",
+      "ok": true
+    },
+    {
+      "name": "mesclagem não duplica célula",
+      "ok": true
+    },
+    {
+      "name": "mesclagem preserva original",
+      "ok": true
+    },
+    {
+      "name": "classifica pasta",
+      "ok": true
+    },
+    {
+      "name": "metadado inválido",
+      "ok": true
+    },
+    {
+      "name": "ramificação-0",
+      "ok": true
+    },
+    {
+      "name": "ramificação-1",
+      "ok": true
+    },
+    {
+      "name": "ramificação-2",
+      "ok": true
+    },
+    {
+      "name": "ramificação-3",
+      "ok": true
+    },
+    {
+      "name": "ramificação-4",
+      "ok": true
+    },
+    {
+      "name": "ramificação-5",
+      "ok": true
+    },
+    {
+      "name": "ramificação-6",
+      "ok": true
+    },
+    {
+      "name": "ramificação-7",
+      "ok": true
+    },
+    {
+      "name": "ramificação-8",
+      "ok": true
+    },
+    {
+      "name": "ramificação-9",
+      "ok": true
+    },
+    {
+      "name": "ramificação-10",
+      "ok": true
+    },
+    {
+      "name": "ramificação-11",
+      "ok": true
+    },
+    {
+      "name": "ramificação-12",
+      "ok": true
+    },
+    {
+      "name": "ramificação-13",
+      "ok": true
+    },
+    {
+      "name": "ramificação-14",
+      "ok": true
+    },
+    {
+      "name": "ramificação-15",
+      "ok": true
+    },
+    {
+      "name": "ramificação-16",
+      "ok": true
+    },
+    {
+      "name": "ramificação-17",
+      "ok": true
+    },
+    {
+      "name": "ramificação-18",
+      "ok": true
+    },
+    {
+      "name": "ramificação-19",
+      "ok": true
+    },
+    {
+      "name": "ramificação-20",
+      "ok": true
+    },
+    {
+      "name": "ramificação-21",
+      "ok": true
+    },
+    {
+      "name": "ramificação-22",
+      "ok": true
+    },
+    {
+      "name": "ramificação-23",
+      "ok": true
+    },
+    {
+      "name": "ramificação-24",
+      "ok": true
+    },
+    {
+      "name": "ramificação-25",
+      "ok": true
+    },
+    {
+      "name": "ramificação-26",
+      "ok": true
+    },
+    {
+      "name": "ramificação-27",
+      "ok": true
+    },
+    {
+      "name": "ramificação-28",
+      "ok": true
+    },
+    {
+      "name": "ramificação-29",
+      "ok": true
+    },
+    {
+      "name": "ramificação-30",
+      "ok": true
+    },
+    {
+      "name": "ramificação-31",
+      "ok": true
+    },
+    {
+      "name": "ramificação-32",
+      "ok": true
+    },
+    {
+      "name": "ramificação-33",
+      "ok": true
+    },
+    {
+      "name": "ramificação-34",
+      "ok": true
+    },
+    {
+      "name": "ramificação-35",
+      "ok": true
+    },
+    {
+      "name": "ramificação-36",
+      "ok": true
+    },
+    {
+      "name": "ramificação-37",
+      "ok": true
+    },
+    {
+      "name": "ramificação-38",
+      "ok": true
+    },
+    {
+      "name": "ramificação-39",
+      "ok": true
+    },
+    {
+      "name": "ramificação-40",
+      "ok": true
+    },
+    {
+      "name": "ramificação-41",
+      "ok": true
+    },
+    {
+      "name": "ramificação-42",
+      "ok": true
+    },
+    {
+      "name": "ramificação-43",
+      "ok": true
+    },
+    {
+      "name": "ramificação-44",
+      "ok": true
+    },
+    {
+      "name": "ramificação-45",
+      "ok": true
+    },
+    {
+      "name": "ramificação-46",
+      "ok": true
+    },
+    {
+      "name": "ramificação-47",
+      "ok": true
+    },
+    {
+      "name": "ramificação-48",
+      "ok": true
+    },
+    {
+      "name": "ramificação-49",
+      "ok": true
+    },
+    {
+      "name": "ramificação-50",
+      "ok": true
+    },
+    {
+      "name": "ramificação-51",
+      "ok": true
+    },
+    {
+      "name": "ramificação-52",
+      "ok": true
+    },
+    {
+      "name": "ramificação-53",
+      "ok": true
+    },
+    {
+      "name": "ramificação-54",
+      "ok": true
+    },
+    {
+      "name": "ramificação-55",
+      "ok": true
+    },
+    {
+      "name": "ramificação-56",
+      "ok": true
+    },
+    {
+      "name": "ramificação-57",
+      "ok": true
+    },
+    {
+      "name": "ramificação-58",
+      "ok": true
+    },
+    {
+      "name": "ramificação-59",
+      "ok": true
+    },
+    {
+      "name": "ramificação-60",
+      "ok": true
+    },
+    {
+      "name": "ramificação-61",
+      "ok": true
+    },
+    {
+      "name": "ramificação-62",
+      "ok": true
+    },
+    {
+      "name": "ramificação-63",
+      "ok": true
+    },
+    {
+      "name": "ramificação-64",
+      "ok": true
+    },
+    {
+      "name": "ramificação-65",
+      "ok": true
+    },
+    {
+      "name": "ramificação-66",
+      "ok": true
+    },
+    {
+      "name": "ramificação-67",
+      "ok": true
+    },
+    {
+      "name": "ramificação-68",
+      "ok": true
+    },
+    {
+      "name": "ramificação-69",
+      "ok": true
+    },
+    {
+      "name": "ramificação-70",
+      "ok": true
+    },
+    {
+      "name": "ramificação-71",
+      "ok": true
+    },
+    {
+      "name": "ramificação-72",
+      "ok": true
+    },
+    {
+      "name": "ramificação-73",
+      "ok": true
+    },
+    {
+      "name": "ramificação-74",
+      "ok": true
+    },
+    {
+      "name": "ramificação-75",
+      "ok": true
+    },
+    {
+      "name": "ramificação-76",
+      "ok": true
+    },
+    {
+      "name": "ramificação-77",
+      "ok": true
+    },
+    {
+      "name": "ramificação-78",
+      "ok": true
+    },
+    {
+      "name": "ramificação-79",
+      "ok": true
+    },
+    {
+      "name": "ramificação-80",
+      "ok": true
+    },
+    {
+      "name": "ramificação-81",
+      "ok": true
+    },
+    {
+      "name": "ramificação-82",
+      "ok": true
+    },
+    {
+      "name": "ramificação-83",
+      "ok": true
+    },
+    {
+      "name": "ramificação-84",
+      "ok": true
+    },
+    {
+      "name": "ramificação-85",
+      "ok": true
+    },
+    {
+      "name": "ramificação-86",
+      "ok": true
+    },
+    {
+      "name": "ramificação-87",
+      "ok": true
+    },
+    {
+      "name": "ramificação-88",
+      "ok": true
+    },
+    {
+      "name": "ramificação-89",
+      "ok": true
+    },
+    {
+      "name": "ramificação-90",
+      "ok": true
+    },
+    {
+      "name": "ramificação-91",
+      "ok": true
+    },
+    {
+      "name": "ramificação-92",
+      "ok": true
+    },
+    {
+      "name": "ramificação-93",
+      "ok": true
+    },
+    {
+      "name": "ramificação-94",
+      "ok": true
+    },
+    {
+      "name": "ramificação-95",
+      "ok": true
+    },
+    {
+      "name": "ramificação-96",
+      "ok": true
+    },
+    {
+      "name": "ramificação-97",
+      "ok": true
+    },
+    {
+      "name": "ramificação-98",
+      "ok": true
+    },
+    {
+      "name": "ramificação-99",
+      "ok": true
+    },
+    {
+      "name": "ramificação-100",
+      "ok": true
+    },
+    {
+      "name": "ramificação-101",
+      "ok": true
+    },
+    {
+      "name": "ramificação-102",
+      "ok": true
+    },
+    {
+      "name": "ramificação-103",
+      "ok": true
+    },
+    {
+      "name": "ramificação-104",
+      "ok": true
+    },
+    {
+      "name": "ramificação-105",
+      "ok": true
+    },
+    {
+      "name": "ramificação-106",
+      "ok": true
+    },
+    {
+      "name": "ramificação-107",
+      "ok": true
+    },
+    {
+      "name": "ramificação-108",
+      "ok": true
+    },
+    {
+      "name": "ramificação-109",
+      "ok": true
+    },
+    {
+      "name": "ramificação-110",
+      "ok": true
+    },
+    {
+      "name": "ramificação-111",
+      "ok": true
+    },
+    {
+      "name": "ramificação-112",
+      "ok": true
+    },
+    {
+      "name": "ramificação-113",
+      "ok": true
+    },
+    {
+      "name": "ramificação-114",
+      "ok": true
+    },
+    {
+      "name": "ramificação-115",
+      "ok": true
+    },
+    {
+      "name": "ramificação-116",
+      "ok": true
+    },
+    {
+      "name": "ramificação-117",
+      "ok": true
+    },
+    {
+      "name": "ramificação-118",
+      "ok": true
+    },
+    {
+      "name": "ramificação-119",
+      "ok": true
+    },
+    {
+      "name": "ramificação-120",
+      "ok": true
+    },
+    {
+      "name": "ramificação-121",
+      "ok": true
+    },
+    {
+      "name": "ramificação-122",
+      "ok": true
+    },
+    {
+      "name": "ramificação-123",
+      "ok": true
+    },
+    {
+      "name": "ramificação-124",
+      "ok": true
+    },
+    {
+      "name": "ramificação-125",
+      "ok": true
+    },
+    {
+      "name": "ramificação-126",
+      "ok": true
+    },
+    {
+      "name": "ramificação-127",
+      "ok": true
+    },
+    {
+      "name": "ramificação-128",
+      "ok": true
+    },
+    {
+      "name": "ramificação-129",
+      "ok": true
+    },
+    {
+      "name": "ramificação-130",
+      "ok": true
+    },
+    {
+      "name": "ramificação-131",
+      "ok": true
+    },
+    {
+      "name": "ramificação-132",
+      "ok": true
+    },
+    {
+      "name": "ramificação-133",
+      "ok": true
+    },
+    {
+      "name": "ramificação-134",
+      "ok": true
+    },
+    {
+      "name": "ramificação-135",
+      "ok": true
+    },
+    {
+      "name": "ramificação-136",
+      "ok": true
+    },
+    {
+      "name": "ramificação-137",
+      "ok": true
+    },
+    {
+      "name": "ramificação-138",
+      "ok": true
+    },
+    {
+      "name": "ramificação-139",
+      "ok": true
+    },
+    {
+      "name": "ramificação-140",
+      "ok": true
+    },
+    {
+      "name": "ramificação-141",
+      "ok": true
+    },
+    {
+      "name": "ramificação-142",
+      "ok": true
+    },
+    {
+      "name": "ramificação-143",
+      "ok": true
+    },
+    {
+      "name": "ramificação-144",
+      "ok": true
+    },
+    {
+      "name": "ramificação-145",
+      "ok": true
+    },
+    {
+      "name": "ramificação-146",
+      "ok": true
+    },
+    {
+      "name": "ramificação-147",
+      "ok": true
+    },
+    {
+      "name": "ramificação-148",
+      "ok": true
+    },
+    {
+      "name": "ramificação-149",
+      "ok": true
+    },
+    {
+      "name": "ramificação-150",
+      "ok": true
+    },
+    {
+      "name": "ramificação-151",
+      "ok": true
+    },
+    {
+      "name": "ramificação-152",
+      "ok": true
+    },
+    {
+      "name": "ramificação-153",
+      "ok": true
+    },
+    {
+      "name": "ramificação-154",
+      "ok": true
+    },
+    {
+      "name": "ramificação-155",
+      "ok": true
+    },
+    {
+      "name": "ramificação-156",
+      "ok": true
+    },
+    {
+      "name": "ramificação-157",
+      "ok": true
+    },
+    {
+      "name": "ramificação-158",
+      "ok": true
+    },
+    {
+      "name": "ramificação-159",
+      "ok": true
+    },
+    {
+      "name": "ramificação-160",
+      "ok": true
+    },
+    {
+      "name": "ramificação-161",
+      "ok": true
+    },
+    {
+      "name": "ramificação-162",
+      "ok": true
+    },
+    {
+      "name": "ramificação-163",
+      "ok": true
+    },
+    {
+      "name": "ramificação-164",
+      "ok": true
+    },
+    {
+      "name": "ramificação-165",
+      "ok": true
+    },
+    {
+      "name": "ramificação-166",
+      "ok": true
+    },
+    {
+      "name": "ramificação-167",
+      "ok": true
+    },
+    {
+      "name": "ramificação-168",
+      "ok": true
+    },
+    {
+      "name": "ramificação-169",
+      "ok": true
+    },
+    {
+      "name": "ramificação-170",
+      "ok": true
+    },
+    {
+      "name": "ramificação-171",
+      "ok": true
+    },
+    {
+      "name": "ramificação-172",
+      "ok": true
+    },
+    {
+      "name": "ramificação-173",
+      "ok": true
+    },
+    {
+      "name": "ramificação-174",
+      "ok": true
+    },
+    {
+      "name": "ramificação-175",
+      "ok": true
+    },
+    {
+      "name": "ramificação-176",
+      "ok": true
+    },
+    {
+      "name": "ramificação-177",
+      "ok": true
+    },
+    {
+      "name": "ramificação-178",
+      "ok": true
+    },
+    {
+      "name": "ramificação-179",
+      "ok": true
+    },
+    {
+      "name": "ramificação-180",
+      "ok": true
+    },
+    {
+      "name": "ramificação-181",
+      "ok": true
+    },
+    {
+      "name": "ramificação-182",
+      "ok": true
+    },
+    {
+      "name": "ramificação-183",
+      "ok": true
+    },
+    {
+      "name": "ramificação-184",
+      "ok": true
+    },
+    {
+      "name": "ramificação-185",
+      "ok": true
+    },
+    {
+      "name": "ramificação-186",
+      "ok": true
+    },
+    {
+      "name": "ramificação-187",
+      "ok": true
+    },
+    {
+      "name": "ramificação-188",
+      "ok": true
+    },
+    {
+      "name": "ramificação-189",
+      "ok": true
+    },
+    {
+      "name": "ramificação-190",
+      "ok": true
+    },
+    {
+      "name": "ramificação-191",
+      "ok": true
+    },
+    {
+      "name": "ramificação-192",
+      "ok": true
+    },
+    {
+      "name": "ramificação-193",
+      "ok": true
+    },
+    {
+      "name": "ramificação-194",
+      "ok": true
+    },
+    {
+      "name": "ramificação-195",
+      "ok": true
+    },
+    {
+      "name": "ramificação-196",
+      "ok": true
+    },
+    {
+      "name": "ramificação-197",
+      "ok": true
+    },
+    {
+      "name": "ramificação-198",
+      "ok": true
+    },
+    {
+      "name": "ramificação-199",
+      "ok": true
+    },
+    {
+      "name": "geometria-0",
+      "ok": true
+    },
+    {
+      "name": "geometria-1",
+      "ok": true
+    },
+    {
+      "name": "geometria-2",
+      "ok": true
+    },
+    {
+      "name": "geometria-3",
+      "ok": true
+    },
+    {
+      "name": "geometria-4",
+      "ok": true
+    },
+    {
+      "name": "geometria-5",
+      "ok": true
+    },
+    {
+      "name": "geometria-6",
+      "ok": true
+    },
+    {
+      "name": "geometria-7",
+      "ok": true
+    },
+    {
+      "name": "geometria-8",
+      "ok": true
+    },
+    {
+      "name": "geometria-9",
+      "ok": true
+    },
+    {
+      "name": "geometria-10",
+      "ok": true
+    },
+    {
+      "name": "geometria-11",
+      "ok": true
+    },
+    {
+      "name": "geometria-12",
+      "ok": true
+    },
+    {
+      "name": "geometria-13",
+      "ok": true
+    },
+    {
+      "name": "geometria-14",
+      "ok": true
+    },
+    {
+      "name": "geometria-15",
+      "ok": true
+    },
+    {
+      "name": "geometria-16",
+      "ok": true
+    },
+    {
+      "name": "geometria-17",
+      "ok": true
+    },
+    {
+      "name": "geometria-18",
+      "ok": true
+    },
+    {
+      "name": "geometria-19",
+      "ok": true
+    },
+    {
+      "name": "geometria-20",
+      "ok": true
+    },
+    {
+      "name": "geometria-21",
+      "ok": true
+    },
+    {
+      "name": "geometria-22",
+      "ok": true
+    },
+    {
+      "name": "geometria-23",
+      "ok": true
+    },
+    {
+      "name": "geometria-24",
+      "ok": true
+    },
+    {
+      "name": "geometria-25",
+      "ok": true
+    },
+    {
+      "name": "geometria-26",
+      "ok": true
+    },
+    {
+      "name": "geometria-27",
+      "ok": true
+    },
+    {
+      "name": "geometria-28",
+      "ok": true
+    },
+    {
+      "name": "geometria-29",
+      "ok": true
+    },
+    {
+      "name": "geometria-30",
+      "ok": true
+    },
+    {
+      "name": "geometria-31",
+      "ok": true
+    },
+    {
+      "name": "geometria-32",
+      "ok": true
+    },
+    {
+      "name": "geometria-33",
+      "ok": true
+    },
+    {
+      "name": "geometria-34",
+      "ok": true
+    },
+    {
+      "name": "geometria-35",
+      "ok": true
+    },
+    {
+      "name": "geometria-36",
+      "ok": true
+    },
+    {
+      "name": "geometria-37",
+      "ok": true
+    },
+    {
+      "name": "geometria-38",
+      "ok": true
+    },
+    {
+      "name": "geometria-39",
+      "ok": true
+    },
+    {
+      "name": "geometria-40",
+      "ok": true
+    },
+    {
+      "name": "geometria-41",
+      "ok": true
+    },
+    {
+      "name": "geometria-42",
+      "ok": true
+    },
+    {
+      "name": "geometria-43",
+      "ok": true
+    },
+    {
+      "name": "geometria-44",
+      "ok": true
+    },
+    {
+      "name": "geometria-45",
+      "ok": true
+    },
+    {
+      "name": "geometria-46",
+      "ok": true
+    },
+    {
+      "name": "geometria-47",
+      "ok": true
+    },
+    {
+      "name": "geometria-48",
+      "ok": true
+    },
+    {
+      "name": "geometria-49",
+      "ok": true
+    },
+    {
+      "name": "geometria-50",
+      "ok": true
+    },
+    {
+      "name": "geometria-51",
+      "ok": true
+    },
+    {
+      "name": "geometria-52",
+      "ok": true
+    },
+    {
+      "name": "geometria-53",
+      "ok": true
+    },
+    {
+      "name": "geometria-54",
+      "ok": true
+    },
+    {
+      "name": "geometria-55",
+      "ok": true
+    },
+    {
+      "name": "geometria-56",
+      "ok": true
+    },
+    {
+      "name": "geometria-57",
+      "ok": true
+    },
+    {
+      "name": "geometria-58",
+      "ok": true
+    },
+    {
+      "name": "geometria-59",
+      "ok": true
+    },
+    {
+      "name": "geometria-60",
+      "ok": true
+    },
+    {
+      "name": "geometria-61",
+      "ok": true
+    },
+    {
+      "name": "geometria-62",
+      "ok": true
+    },
+    {
+      "name": "geometria-63",
+      "ok": true
+    },
+    {
+      "name": "geometria-64",
+      "ok": true
+    },
+    {
+      "name": "geometria-65",
+      "ok": true
+    },
+    {
+      "name": "geometria-66",
+      "ok": true
+    },
+    {
+      "name": "geometria-67",
+      "ok": true
+    },
+    {
+      "name": "geometria-68",
+      "ok": true
+    },
+    {
+      "name": "geometria-69",
+      "ok": true
+    },
+    {
+      "name": "geometria-70",
+      "ok": true
+    },
+    {
+      "name": "geometria-71",
+      "ok": true
+    },
+    {
+      "name": "geometria-72",
+      "ok": true
+    },
+    {
+      "name": "geometria-73",
+      "ok": true
+    },
+    {
+      "name": "geometria-74",
+      "ok": true
+    },
+    {
+      "name": "geometria-75",
+      "ok": true
+    },
+    {
+      "name": "geometria-76",
+      "ok": true
+    },
+    {
+      "name": "geometria-77",
+      "ok": true
+    },
+    {
+      "name": "geometria-78",
+      "ok": true
+    },
+    {
+      "name": "geometria-79",
+      "ok": true
+    },
+    {
+      "name": "geometria-80",
+      "ok": true
+    },
+    {
+      "name": "geometria-81",
+      "ok": true
+    },
+    {
+      "name": "geometria-82",
+      "ok": true
+    },
+    {
+      "name": "geometria-83",
+      "ok": true
+    },
+    {
+      "name": "geometria-84",
+      "ok": true
+    },
+    {
+      "name": "geometria-85",
+      "ok": true
+    },
+    {
+      "name": "geometria-86",
+      "ok": true
+    },
+    {
+      "name": "geometria-87",
+      "ok": true
+    },
+    {
+      "name": "geometria-88",
+      "ok": true
+    },
+    {
+      "name": "geometria-89",
+      "ok": true
+    },
+    {
+      "name": "geometria-90",
+      "ok": true
+    },
+    {
+      "name": "geometria-91",
+      "ok": true
+    },
+    {
+      "name": "geometria-92",
+      "ok": true
+    },
+    {
+      "name": "geometria-93",
+      "ok": true
+    },
+    {
+      "name": "geometria-94",
+      "ok": true
+    },
+    {
+      "name": "geometria-95",
+      "ok": true
+    },
+    {
+      "name": "geometria-96",
+      "ok": true
+    },
+    {
+      "name": "geometria-97",
+      "ok": true
+    },
+    {
+      "name": "geometria-98",
+      "ok": true
+    },
+    {
+      "name": "geometria-99",
+      "ok": true
+    },
+    {
+      "name": "geometria-100",
+      "ok": true
+    },
+    {
+      "name": "geometria-101",
+      "ok": true
+    },
+    {
+      "name": "geometria-102",
+      "ok": true
+    },
+    {
+      "name": "geometria-103",
+      "ok": true
+    },
+    {
+      "name": "geometria-104",
+      "ok": true
+    },
+    {
+      "name": "geometria-105",
+      "ok": true
+    },
+    {
+      "name": "geometria-106",
+      "ok": true
+    },
+    {
+      "name": "geometria-107",
+      "ok": true
+    },
+    {
+      "name": "geometria-108",
+      "ok": true
+    },
+    {
+      "name": "geometria-109",
+      "ok": true
+    },
+    {
+      "name": "geometria-110",
+      "ok": true
+    },
+    {
+      "name": "geometria-111",
+      "ok": true
+    },
+    {
+      "name": "geometria-112",
+      "ok": true
+    },
+    {
+      "name": "geometria-113",
+      "ok": true
+    },
+    {
+      "name": "geometria-114",
+      "ok": true
+    },
+    {
+      "name": "geometria-115",
+      "ok": true
+    },
+    {
+      "name": "geometria-116",
+      "ok": true
+    },
+    {
+      "name": "geometria-117",
+      "ok": true
+    },
+    {
+      "name": "geometria-118",
+      "ok": true
+    },
+    {
+      "name": "geometria-119",
+      "ok": true
+    }
+  ],
+  "ui": "não executada"
+}

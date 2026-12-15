@@ -1,6 +1,6 @@
-# Inventário de células — alpha.2
+# Inventário de células — alpha.3
 
-Estados de funções isoladas não homologam a interface.
+Core_testado significa função isolada, não homologação de UI.
 
 ## 1. Automação
 
@@ -21,6 +21,7 @@ Estados de funções isoladas não homologam a interface.
 | E01-C13 | conectores | planejado | Demonstrar conectores com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C14 | importação n8n | planejado | Demonstrar importação n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C15 | editor gráfico com nós e conexões | experimental | Arrastar nó e ligar portas; preservar posição após reabrir; E2E pendente. |
+| E01-C16 | ramificação sob demanda | core_testado | Executar somente dependências das saídas e ramo escolhido; validar todos os vínculos. |
 
 ## 2. Lógica
 
@@ -89,11 +90,12 @@ Estados de funções isoladas não homologam a interface.
 |---|---|---|---|
 | E05-C01 | importação de imagem | experimental | Demonstrar importação de imagem com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C02 | seleção de região manual | experimental | Demonstrar seleção de região manual com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
-| E05-C03 | segmentação automática | planejado | Demonstrar segmentação automática com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C03 | segmentação automática | experimental | Segmentação por contraste em fundo uniforme; validar fotos reais e condições variadas. |
 | E05-C04 | OCR | planejado | Demonstrar OCR com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C05 | detecção de componentes | planejado | Demonstrar detecção de componentes com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C06 | comparação visual | planejado | Demonstrar comparação visual com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C07 | reconstrução funcional | planejado | Demonstrar reconstrução funcional com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C08 | detecção de regiões contrastantes RGBA | core_testado | Testar geometria em imagens sintéticas de fundo uniforme; não equivale a OCR. |
 
 ## 6. Mimetismo de vídeo
 
@@ -129,6 +131,7 @@ Estados de funções isoladas não homologam a interface.
 | E08-C05 | recursos binários autorizados | planejado | Demonstrar recursos binários autorizados com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C06 | observação de comportamento | planejado | Demonstrar observação de comportamento com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C07 | migração | planejado | Demonstrar migração com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C08 | classificação de arquivos por extensão | core_testado | Contabilizar linguagens e categorias sem ler nem executar arquivos. |
 
 ## 9. Componentes
 
@@ -141,6 +144,7 @@ Estados de funções isoladas não homologam a interface.
 | E09-C05 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C06 | reuso | planejado | Demonstrar reuso com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C07 | publicação | planejado | Demonstrar publicação com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C08 | mesclagem sem duplicar células | core_testado | Preservar células manuais e rejeitar regiões com IoU maior que 0,75. |
 
 ## 10. Aplicações
 
@@ -186,14 +190,15 @@ Estados de funções isoladas não homologam a interface.
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
 | E13-C01 | registro de eventos | experimental | Demonstrar registro de eventos com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
-| E13-C02 | relações tipadas | planejado | Demonstrar relações tipadas com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
-| E13-C03 | proveniência | planejado | Demonstrar proveniência com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C02 | relações tipadas | experimental | Subgrafo de evidências implementado; persistência e grafo cognitivo geral pendentes. |
+| E13-C03 | proveniência | experimental | Evidência de execução por estratégia; origem e versão global pendentes. |
 | E13-C04 | contradições | planejado | Demonstrar contradições com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C05 | grafo cognitivo persistente | planejado | Demonstrar grafo cognitivo persistente com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C06 | autovarredura | planejado | Demonstrar autovarredura com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C07 | confiança | planejado | Demonstrar confiança com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C08 | índice vetorial | planejado | Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C09 | memória local de métricas (opcional) | experimental | Persistir somente totais; apagar; teste UI pendente. |
+| E13-C10 | grafo de evidências por fluxo | core_testado | Entidades tipadas, relações íntegras, proveniência e hipótese restrita à entrada. |
 
 ## 14. Dados
 
@@ -207,6 +212,7 @@ Estados de funções isoladas não homologam a interface.
 | E14-C06 | transformação | planejado | Demonstrar transformação com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C07 | linhagem | planejado | Demonstrar linhagem com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C08 | backup | planejado | Demonstrar backup com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C09 | inventário de metadados categorizado | core_testado | Classificar arquivos autorizados sem ler conteúdo. |
 
 ## 15. Integrações
 
@@ -245,6 +251,7 @@ Estados de funções isoladas não homologam a interface.
 | E17-C06 | comparação de alternativas | planejado | Demonstrar comparação de alternativas com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C07 | limites de recursos | planejado | Demonstrar limites de recursos com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C08 | comparação de cenários com expectativas | core_testado | Executar sem mutar original e classificar passou/falhou/observado/erro. |
+| E17-C09 | comparação integral versus sob demanda | core_testado | Comparar saídas por ID, distinguir erro e inconclusão. |
 
 ## 18. Testes
 
@@ -259,6 +266,7 @@ Estados de funções isoladas não homologam a interface.
 | E18-C07 | segurança | planejado | Demonstrar segurança com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C08 | benchmark n8n | planejado | Demonstrar benchmark n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C09 | regressão determinística com semente | core_testado | Reproduzir 1000 casos matemáticos de seed 42. |
+| E18-C10 | fixtures visuais sintéticas | core_testado | Reproduzir imagens RGBA e comparar caixas detectadas. |
 
 ## 19. Depuração
 
