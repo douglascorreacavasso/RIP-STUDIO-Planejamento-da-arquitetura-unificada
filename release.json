@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0-alpha.1",
+  "channel": "development",
+  "production": false,
+  "verifiedInstallers": [],
+  "platforms": {
+    "windows": "build pendente",
+    "linux": "build pendente",
+    "macos": "build pendente"
+  },
+  "downloads": []
+}

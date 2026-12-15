@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "RIP Studio — Seletor",
+  "version": "0.1.0",
+  "description": "Captura manual de geometria de elemento autorizado; sem credenciais.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_title": "Selecionar elemento RIP"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

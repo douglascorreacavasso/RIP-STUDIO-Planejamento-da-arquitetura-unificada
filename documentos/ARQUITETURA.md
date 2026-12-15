@@ -1,0 +1,56 @@
+# RIP Studio — arquitetura oficial proposta e base alpha
+
+Autor: Douglas Corrêa Cavasso · versão 0.1.0-alpha.1 · 15/12/2026
+
+## 1. Visão e invariantes
+A plataforma funde automação orientada a eventos, lógica visual, engenharia de software, reconstrução autorizada de interfaces e ensino. Os quatro pilares não podem ser removidos: foto/vídeo; pasta/programa/navegador com seletor; construção do zero; academia dos programas do autor com VS Code. A versão anterior é referência separada e não foi modificada. Não confundir observação com acesso ao código oculto.
+
+## 2. Camadas e contratos
+Interface desktop → representação intermediária versionada → motores/serviços → adaptadores externos. A alpha implementa o formato rip-project/1 (graph.nodes, graph.edges, cells, code), nós com id/kind/value, arestas from/to/port, células x/y/w/h em porcentagem, texto e cor. As portas a/b são obrigatórias por tipo de nó, um produtor por porta. Execução DAG topológica determinística; ciclos, tipos errados, resultados não finitos e excesso de nós são rejeitados. O projeto aceita rascunhos incompletos; execução exige todas as entradas. Não há conversão automática bidirecional código↔blocos ainda. O exportador de HTML é estático e escapa texto. Imagens de referência não integram o JSON nesta versão.
+
+## 3. Arquitetura alvo
+Evoluir IR com tipos, AST, eventos, estados, interfaces, credenciais por referência, permissões, versionamento e migrações. Editor Monaco/LSP/DAP, Blockly, editor de grafo, runtime com workers isolados, conectores versionados e execução persistente com retry/checkpoint/idempotência. Fazer avaliação técnica e de licenças antes de incorporar dependências: n8n como referência e integração opcional; Activepieces, Node-RED, React Flow, Blockly, Monaco, Playwright, Temporal, Langflow/Flowise, PyTorch e demais componentes como candidatos, não como integrações instaladas. Comparar com versões fixadas e fixtures equivalentes, não presumir paridade.
+
+## 4. Estúdios e motores
+- E01 Automação: 14 células; consultar inventário individual.
+- E02 Lógica: 13 células; consultar inventário individual.
+- E03 Código: 9 células; consultar inventário individual.
+- E04 Interfaces: 9 células; consultar inventário individual.
+- E05 Mimetismo fotográfico: 7 células; consultar inventário individual.
+- E06 Mimetismo de vídeo: 5 células; consultar inventário individual.
+- E07 Inspeção web: 8 células; consultar inventário individual.
+- E08 Engenharia reversa: 7 células; consultar inventário individual.
+- E09 Componentes: 7 células; consultar inventário individual.
+- E10 Aplicações: 8 células; consultar inventário individual.
+- E11 Inteligências artificiais: 8 células; consultar inventário individual.
+- E12 Redes neurais: 8 células; consultar inventário individual.
+- E13 Grafos: 8 células; consultar inventário individual.
+- E14 Dados: 8 células; consultar inventário individual.
+- E15 Integrações: 9 células; consultar inventário individual.
+- E16 Matemática: 6 células; consultar inventário individual.
+- E17 Simulações: 7 células; consultar inventário individual.
+- E18 Testes: 8 células; consultar inventário individual.
+- E19 Depuração: 6 células; consultar inventário individual.
+- E20 Arquitetura: 6 células; consultar inventário individual.
+- E21 Segurança: 8 células; consultar inventário individual.
+- E22 Otimização: 7 células; consultar inventário individual.
+- E23 Documentação: 6 células; consultar inventário individual.
+- E24 Ensino: 7 células; consultar inventário individual.
+- E25 Distribuição: 9 células; consultar inventário individual.
+
+Motores alvo (24): visual, geométrico, semântico, lógico, matemático, temporal, código, execução, automação, compilação, neural, cognitivo, memória, hipóteses, autoquestionamento, experimental, comparação, validação, reconstrução, pedagógico, integração, segurança, versionamento, otimização. A existência de uma entrada no catálogo não significa que o motor foi implementado. Os estúdios compartilham projeto e núcleo; não criam 25 runtimes independentes.
+
+## 5. Assistente e aprendizado
+Alpha: registro de ações local em memória (desligável), resultado por nó e heurística de nós sem consumidor. Futuro: grafo tipado com entidades, relações, confiança, evidência e versão; memória por projeto; autovarredura, hipóteses concorrentes, sandbox, testes e promoção somente com evidência. Experimentos negativos preservados; aprendizado neural separado de memória procedural. Nenhuma alteração autônoma ou coleta fora do aplicativo sem autorização. Planejar orçamento de GPU/RAM, limites de fila e cancelamento; manter trabalho do usuário prioritário. Integrações HIP, MRC, CIS, OTA, CROTA/OCROTA, VOTRA, NERAEL e outros por adaptadores versionados e testes reais; nenhuma integração alegada nesta alpha.
+
+## 6. Aquisição
+Foto: referência local, marcação manual, células editáveis, exportação visual. Futuro: OCR/segmentação, correção e comparação. Pasta: inventário de metadados com filtro básico, sem execução/cópia; análise fonte e migração por etapas. Navegador: extensão MV3, activeTab, seleção explícita, captura apenas tipo e retângulo/viewport, JSON transferido manualmente. Futuro: estilos sanitizados, múltiplos elementos, árvore, estados observáveis. Nunca capturar segredos, sessões, valores de campos ou lógica de backend indisponível. Respeitar licenças e autorização.
+
+## 7. Ensino
+O catálogo foi extraído do índice oficial de 14/12/2026, 56 entradas. Cada ficha guarda link de repositório e documento. Roteiro comum de estudo com VS Code, sem alegar curso específico validado. Futuro: sincronizar catálogo, obter código por commit, extrair objetivos e instruções reais, preparar sandbox de exercícios, testes e avaliações. Não executar repositório desconhecido por padrão.
+
+## 8. Segurança e persistência
+Renderer com contextIsolation, sandbox, nodeIntegration desativado, CSP e navegação bloqueada; sem backend remoto. Limites de entrada; HTML exportado sem script. Arquivos de projeto exportados manualmente, sem banco persistente. Não há cofre, RBAC, isolamento de código arbitrário, revisão de dependências ou auditoria completa; antes de habilitar execução real, implementar essas barreiras. Extensão requer inspeção em ambiente real e não envia dados a servidor. Filtros de inventário são defesa parcial, não detector de segredos.
+
+## 9. Distribuição e qualidade
+Electron + receita electron-builder; alvo Windows, Linux, macOS. Vitrine raiz separada do app. Sem build, prints, binários ou testes de instalação neste ambiente. Requisitos finais de hardware ainda não medidos. Aplicar Protocolo universal/PTSA; cada recurso passa por testes unitários, integração, E2E, regressão, segurança e evidências. Status core_testado = teste de função isolada, experimental = interface/receita ainda sem homologação, planejado = requisito. Nenhum estado implica homologação do produto.

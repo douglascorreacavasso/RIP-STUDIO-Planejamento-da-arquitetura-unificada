@@ -1,0 +1,326 @@
+# Inventário individual de células
+
+Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade de ferramenta; célula visual = componente editável. Estados não são selo de produção.
+
+## 1. Automação
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E01-C01 | gatilho manual | experimental | Demonstrar gatilho manual com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C02 | cron | planejado | Demonstrar cron com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C03 | webhook | planejado | Demonstrar webhook com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C04 | HTTP | planejado | Demonstrar HTTP com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C05 | fila | planejado | Demonstrar fila com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C06 | espera | planejado | Demonstrar espera com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C07 | ramificação | planejado | Demonstrar ramificação com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C08 | subfluxo | planejado | Demonstrar subfluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C09 | repetição | planejado | Demonstrar repetição com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C10 | merge | planejado | Demonstrar merge com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C11 | tratamento de erros | planejado | Demonstrar tratamento de erros com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C12 | histórico | planejado | Demonstrar histórico com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C13 | conectores | planejado | Demonstrar conectores com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C14 | importação n8n | planejado | Demonstrar importação n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+
+## 2. Lógica
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E02-C01 | constante | core_testado | Demonstrar constante com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C02 | soma | core_testado | Demonstrar soma com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C03 | multiplicação | core_testado | Demonstrar multiplicação com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C04 | concatenação | core_testado | Demonstrar concatenação com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C05 | maiúsculas | core_testado | Demonstrar maiúsculas com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C06 | comparação | core_testado | Demonstrar comparação com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C07 | saída | core_testado | Demonstrar saída com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C08 | variáveis | planejado | Demonstrar variáveis com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C09 | funções | planejado | Demonstrar funções com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C10 | tipos | planejado | Demonstrar tipos com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C11 | classes | planejado | Demonstrar classes com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C12 | laços | planejado | Demonstrar laços com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C13 | exceções | planejado | Demonstrar exceções com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+
+## 3. Código
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E03-C01 | editor textual | experimental | Demonstrar editor textual com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C02 | Monaco | planejado | Demonstrar Monaco com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C03 | LSP | planejado | Demonstrar LSP com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C04 | DAP | planejado | Demonstrar DAP com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C05 | terminal isolado | planejado | Demonstrar terminal isolado com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C06 | Git | planejado | Demonstrar Git com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C07 | refatoração | planejado | Demonstrar refatoração com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C08 | conversão AST | planejado | Demonstrar conversão AST com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C09 | bloco de código livre | planejado | Demonstrar bloco de código livre com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+
+## 4. Interfaces
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E04-C01 | célula manual | experimental | Demonstrar célula manual com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C02 | edição de geometria | experimental | Demonstrar edição de geometria com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C03 | edição de texto | experimental | Demonstrar edição de texto com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C04 | cor | experimental | Demonstrar cor com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C05 | exportar HTML estático | experimental | Demonstrar exportar HTML estático com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C06 | layout responsivo | planejado | Demonstrar layout responsivo com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C07 | eventos | planejado | Demonstrar eventos com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C08 | acessibilidade | planejado | Demonstrar acessibilidade com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+| E04-C09 | componentes | planejado | Demonstrar componentes com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
+
+## 5. Mimetismo fotográfico
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E05-C01 | importação de imagem | experimental | Demonstrar importação de imagem com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C02 | seleção de região manual | experimental | Demonstrar seleção de região manual com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C03 | segmentação automática | planejado | Demonstrar segmentação automática com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C04 | OCR | planejado | Demonstrar OCR com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C05 | detecção de componentes | planejado | Demonstrar detecção de componentes com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C06 | comparação visual | planejado | Demonstrar comparação visual com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C07 | reconstrução funcional | planejado | Demonstrar reconstrução funcional com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+
+## 6. Mimetismo de vídeo
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E06-C01 | importar vídeo | planejado | Demonstrar importar vídeo com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+| E06-C02 | extrair frames | planejado | Demonstrar extrair frames com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+| E06-C03 | rastrear objetos | planejado | Demonstrar rastrear objetos com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+| E06-C04 | inferir transições | planejado | Demonstrar inferir transições com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+| E06-C05 | comparar estados | planejado | Demonstrar comparar estados com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+
+## 7. Inspeção web
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E07-C01 | seletor por cursor | experimental | Demonstrar seletor por cursor com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C02 | captura DOM limitada | experimental | Demonstrar captura DOM limitada com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C03 | importar célula web | experimental | Demonstrar importar célula web com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C04 | seleção múltipla | planejado | Demonstrar seleção múltipla com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C05 | hierarquia | planejado | Demonstrar hierarquia com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C06 | estilos responsivos | planejado | Demonstrar estilos responsivos com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C07 | gravar interações | planejado | Demonstrar gravar interações com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C08 | mapa de navegação | planejado | Demonstrar mapa de navegação com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+
+## 8. Engenharia reversa
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E08-C01 | inventário de pasta | experimental | Demonstrar inventário de pasta com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C02 | detecção de linguagem | planejado | Demonstrar detecção de linguagem com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C03 | análise AST | planejado | Demonstrar análise AST com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C04 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C05 | recursos binários autorizados | planejado | Demonstrar recursos binários autorizados com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C06 | observação de comportamento | planejado | Demonstrar observação de comportamento com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C07 | migração | planejado | Demonstrar migração com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+
+## 9. Componentes
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E09-C01 | criar célula | experimental | Demonstrar criar célula com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C02 | editar propriedades | experimental | Demonstrar editar propriedades com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C03 | biblioteca versionada | planejado | Demonstrar biblioteca versionada com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C04 | contratos | planejado | Demonstrar contratos com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C05 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C06 | reuso | planejado | Demonstrar reuso com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C07 | publicação | planejado | Demonstrar publicação com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+
+## 10. Aplicações
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E10-C01 | projeto local | experimental | Demonstrar projeto local com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C02 | salvar projeto JSON | experimental | Demonstrar salvar projeto JSON com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C03 | carregar projeto JSON | experimental | Demonstrar carregar projeto JSON com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C04 | templates | planejado | Demonstrar templates com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C05 | gerar aplicação web | planejado | Demonstrar gerar aplicação web com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C06 | desktop | planejado | Demonstrar desktop com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C07 | mobile | planejado | Demonstrar mobile com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C08 | migração | planejado | Demonstrar migração com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+
+## 11. Inteligências artificiais
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E11-C01 | modelos locais | planejado | Demonstrar modelos locais com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C02 | modelos externos | planejado | Demonstrar modelos externos com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C03 | agentes | planejado | Demonstrar agentes com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C04 | ferramentas | planejado | Demonstrar ferramentas com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C05 | RAG | planejado | Demonstrar RAG com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C06 | memória | planejado | Demonstrar memória com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C07 | avaliação | planejado | Demonstrar avaliação com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C08 | aprovação humana | planejado | Demonstrar aprovação humana com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+
+## 12. Redes neurais
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E12-C01 | dataset | planejado | Demonstrar dataset com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C02 | arquitetura neural | planejado | Demonstrar arquitetura neural com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C03 | treinamento | planejado | Demonstrar treinamento com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C04 | validação | planejado | Demonstrar validação com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C05 | checkpoint | planejado | Demonstrar checkpoint com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C06 | inferência | planejado | Demonstrar inferência com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C07 | otimização | planejado | Demonstrar otimização com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C08 | rollback | planejado | Demonstrar rollback com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+
+## 13. Grafos
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E13-C01 | registro de eventos | experimental | Demonstrar registro de eventos com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C02 | relações tipadas | planejado | Demonstrar relações tipadas com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C03 | proveniência | planejado | Demonstrar proveniência com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C04 | contradições | planejado | Demonstrar contradições com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C05 | grafo cognitivo persistente | planejado | Demonstrar grafo cognitivo persistente com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C06 | autovarredura | planejado | Demonstrar autovarredura com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C07 | confiança | planejado | Demonstrar confiança com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C08 | índice vetorial | planejado | Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+
+## 14. Dados
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E14-C01 | schema | planejado | Demonstrar schema com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C02 | consultas | planejado | Demonstrar consultas com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C03 | SQLite | planejado | Demonstrar SQLite com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C04 | PostgreSQL | planejado | Demonstrar PostgreSQL com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C05 | importação CSV | planejado | Demonstrar importação CSV com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C06 | transformação | planejado | Demonstrar transformação com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C07 | linhagem | planejado | Demonstrar linhagem com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C08 | backup | planejado | Demonstrar backup com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+
+## 15. Integrações
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E15-C01 | REST | planejado | Demonstrar REST com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C02 | OpenAPI | planejado | Demonstrar OpenAPI com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C03 | MCP | planejado | Demonstrar MCP com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C04 | OAuth | planejado | Demonstrar OAuth com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C05 | credenciais | planejado | Demonstrar credenciais com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C06 | plugins | planejado | Demonstrar plugins com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C07 | MQTT | planejado | Demonstrar MQTT com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C08 | WebSocket | planejado | Demonstrar WebSocket com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C09 | adaptadores ecossistema | planejado | Demonstrar adaptadores ecossistema com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+
+## 16. Matemática
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E16-C01 | expressões | planejado | Demonstrar expressões com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C02 | álgebra | planejado | Demonstrar álgebra com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C03 | estatística | planejado | Demonstrar estatística com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C04 | unidades | planejado | Demonstrar unidades com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C05 | otimização | planejado | Demonstrar otimização com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C06 | validação de fórmulas | planejado | Demonstrar validação de fórmulas com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+
+## 17. Simulações
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E17-C01 | execução pura de fluxo | core_testado | Demonstrar execução pura de fluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C02 | cenários | planejado | Demonstrar cenários com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C03 | sementes | planejado | Demonstrar sementes com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C04 | workers | planejado | Demonstrar workers com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C05 | sandbox | planejado | Demonstrar sandbox com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C06 | comparação de alternativas | planejado | Demonstrar comparação de alternativas com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C07 | limites de recursos | planejado | Demonstrar limites de recursos com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+
+## 18. Testes
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E18-C01 | validação de grafo | core_testado | Demonstrar validação de grafo com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C02 | teste unitário | experimental | Demonstrar teste unitário com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C03 | regressão | planejado | Demonstrar regressão com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C04 | E2E | planejado | Demonstrar E2E com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C05 | visual | planejado | Demonstrar visual com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C06 | carga | planejado | Demonstrar carga com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C07 | segurança | planejado | Demonstrar segurança com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C08 | benchmark n8n | planejado | Demonstrar benchmark n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+
+## 19. Depuração
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E19-C01 | resultado por nó | experimental | Demonstrar resultado por nó com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+| E19-C02 | breakpoints | planejado | Demonstrar breakpoints com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+| E19-C03 | step | planejado | Demonstrar step com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+| E19-C04 | trace | planejado | Demonstrar trace com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+| E19-C05 | replay | planejado | Demonstrar replay com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+| E19-C06 | diagnóstico de falhas | planejado | Demonstrar diagnóstico de falhas com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+
+## 20. Arquitetura
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E20-C01 | representação JSON inicial | experimental | Demonstrar representação JSON inicial com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C02 | contratos de tipos | planejado | Demonstrar contratos de tipos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C03 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C04 | ADR | planejado | Demonstrar ADR com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C05 | mapa de módulos | planejado | Demonstrar mapa de módulos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C06 | migrações | planejado | Demonstrar migrações com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+
+## 21. Segurança
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E21-C01 | isolamento do renderer | experimental | Demonstrar isolamento do renderer com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C02 | seleção autorizada | experimental | Demonstrar seleção autorizada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C03 | limite de entrada | experimental | Demonstrar limite de entrada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C04 | cofre de segredos | planejado | Demonstrar cofre de segredos com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C05 | RBAC | planejado | Demonstrar RBAC com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C06 | auditoria | planejado | Demonstrar auditoria com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C07 | proteção de dados | planejado | Demonstrar proteção de dados com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C08 | sandbox de código | planejado | Demonstrar sandbox de código com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+
+## 22. Otimização
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E22-C01 | sugestão de nó desconectado | experimental | Demonstrar sugestão de nó desconectado com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C02 | perfil CPU | planejado | Demonstrar perfil CPU com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C03 | perfil memória | planejado | Demonstrar perfil memória com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C04 | cache | planejado | Demonstrar cache com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C05 | análise de gargalo | planejado | Demonstrar análise de gargalo com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C06 | benchmark | planejado | Demonstrar benchmark com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C07 | scheduler | planejado | Demonstrar scheduler com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+
+## 23. Documentação
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E23-C01 | manual | experimental | Demonstrar manual com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
+| E23-C02 | catálogo de células | experimental | Demonstrar catálogo de células com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
+| E23-C03 | changelog | experimental | Demonstrar changelog com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
+| E23-C04 | evidências | experimental | Demonstrar evidências com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
+| E23-C05 | documentação automática | planejado | Demonstrar documentação automática com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
+| E23-C06 | diagramas | planejado | Demonstrar diagramas com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
+
+## 24. Ensino
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E24-C01 | catálogo oficial | experimental | Demonstrar catálogo oficial com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+| E24-C02 | roteiro VS Code | experimental | Demonstrar roteiro VS Code com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+| E24-C03 | aulas específicas verificadas | planejado | Demonstrar aulas específicas verificadas com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+| E24-C04 | execução guiada | planejado | Demonstrar execução guiada com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+| E24-C05 | exercícios | planejado | Demonstrar exercícios com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+| E24-C06 | avaliação | planejado | Demonstrar avaliação com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+| E24-C07 | sincronização | planejado | Demonstrar sincronização com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+
+## 25. Distribuição
+
+| ID | Capacidade | Estado | Aceitação |
+|---|---|---|---|
+| E25-C01 | receita Windows | experimental | Demonstrar receita Windows com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C02 | receita Linux | experimental | Demonstrar receita Linux com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C03 | receita macOS | experimental | Demonstrar receita macOS com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C04 | ícone | experimental | Demonstrar ícone com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C05 | vitrine | experimental | Demonstrar vitrine com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C06 | assinatura | planejado | Demonstrar assinatura com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C07 | instalador homologado | planejado | Demonstrar instalador homologado com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C08 | atualização | planejado | Demonstrar atualização com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
+| E25-C09 | rollback | planejado | Demonstrar rollback com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |

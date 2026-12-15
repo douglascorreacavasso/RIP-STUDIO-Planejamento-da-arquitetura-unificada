@@ -1,0 +1,46 @@
+{
+  "name": "RIP Studio",
+  "version": "0.1.0-alpha.1",
+  "author": "Douglas Corrêa Cavasso",
+  "modality": "desktop local",
+  "entry": "src/main.cjs",
+  "pillars": [
+    "image",
+    "folder/browser",
+    "from scratch",
+    "lessons"
+  ],
+  "targets": [
+    "Windows x64",
+    "Linux x64",
+    "macOS arm64/x64"
+  ],
+  "studios": 25,
+  "motors": [
+    "visual",
+    "geométrico",
+    "semântico",
+    "lógico",
+    "matemático",
+    "temporal",
+    "código",
+    "execução",
+    "automação",
+    "compilação",
+    "neural",
+    "cognitivo",
+    "memória",
+    "hipóteses",
+    "autoquestionamento",
+    "experimental",
+    "comparação",
+    "validação",
+    "reconstrução",
+    "pedagógico",
+    "integração",
+    "segurança",
+    "versionamento",
+    "otimização"
+  ],
+  "license": "pendente de decisão do autor"
+}

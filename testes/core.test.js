@@ -1,0 +1,33 @@
+function runTests(C){
+ const rows=[];const test=(name,fn)=>{try{if(fn()!==true)throw Error("resultado inesperado");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:String(e.message)});}};
+ const reject=fn=>{try{fn();return false;}catch{return true;}};
+ const graph=(kind,a,b)=>({nodes:[{id:"a",kind:"constant",value:a},...(C.kinds[kind].includes("b")?[{id:"b",kind:"constant",value:b}]:[]),{id:"f",kind},{id:"o",kind:"output"}],edges:[{from:"a",to:"f",port:"a"},...(C.kinds[kind].includes("b")?[{from:"b",to:"f",port:"b"}]:[]),{from:"f",to:"o",port:"a"}]});
+ const out=g=>C.execute(g).outputs[0].value;
+ test("soma",()=>out(graph("add",2,3))===5);
+ test("multiplicação",()=>out(graph("multiply",-3,4))===-12);
+ test("concatenação",()=>out(graph("concat","RIP"," Studio"))==="RIP Studio");
+ test("maiúsculas",()=>out(graph("upper","ação"))==="AÇÃO");
+ test("igualdade estrita",()=>out(graph("equals",2,"2"))===false);
+ test("tipagem",()=>reject(()=>out(graph("add","2",3))));
+ test("resultado finito",()=>reject(()=>out(graph("multiply",1e308,1e308))));
+ test("ordem topológica",()=>{const g=graph("add",2,3);g.nodes.reverse();return out(g)===5;});
+ test("nó repetido",()=>{const g=graph("add",2,3);g.nodes.push(g.nodes[0]);return reject(()=>C.execute(g));});
+ test("nó inexistente",()=>{const g=graph("add",2,3);g.edges[0].from="x";return reject(()=>C.execute(g));});
+ test("porta ocupada",()=>{const g=graph("add",2,3);g.edges.push(g.edges[0]);return reject(()=>C.execute(g));});
+ test("entrada ausente",()=>{const g=graph("add",2,3);g.edges.pop();return reject(()=>C.execute(g));});
+ test("ciclo",()=>{const g=graph("upper","abc");g.edges[0].from="o";return reject(()=>C.execute(g));});
+ test("operação desconhecida",()=>reject(()=>C.execute({nodes:[{id:"a",kind:"constructor"}],edges:[]})));
+ test("limite",()=>reject(()=>C.execute({nodes:Array(201).fill({id:"a",kind:"constant",value:1}),edges:[]})));
+ test("heurística órfão",()=>{const g=graph("add",2,3);g.nodes.push({id:"unused",kind:"constant",value:0});return C.inspect(g)[0].node==="unused";});
+ const c={x:10,y:10,w:20,h:30,color:"#123456",text:"<script>"};
+ test("célula",()=>C.cell(c).w===20);
+ test("geometria inválida",()=>reject(()=>C.cell({...c,w:100})));
+ test("cor inválida",()=>reject(()=>C.cell({...c,color:"url(x)"})));
+ test("HTML escapado",()=>C.exportHtml([c]).includes("&lt;script&gt;")&&!C.exportHtml([c]).includes("<script>"));
+ test("captura web",()=>C.importCell({schema:"rip-web-cell/1",rect:{x:10,y:10,width:20,height:30},viewport:{width:100,height:100},tag:"button"}).w===20);
+ test("captura fora da tela",()=>reject(()=>C.importCell({schema:"rip-web-cell/1",rect:{x:200,y:10,width:20,height:30},viewport:{width:100,height:100}})));
+ test("projeto roundtrip",()=>{const p={schema:"rip-project/1",graph:graph("add",2,3),cells:[c],code:"hello"};return out(C.project(JSON.parse(JSON.stringify(p))).graph)===5;});
+ test("rascunho incompleto preservado",()=>C.project({schema:"rip-project/1",graph:{nodes:[{id:"o",kind:"output"}],edges:[]},cells:[],code:""}).graph.nodes.length===1);
+ return rows;
+}
+const results=runTests(require("../src/core/core.js"));for(const r of results)console.log((r.ok?"PASS ":"FAIL ")+r.name+(r.error?": "+r.error:""));if(results.some(r=>!r.ok))process.exitCode=1;else console.log(results.length+" testes aprovados");

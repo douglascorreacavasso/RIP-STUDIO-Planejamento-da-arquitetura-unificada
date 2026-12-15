@@ -1,0 +1,29 @@
+# RIP Studio — 0.1.0-alpha.1
+
+**Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
+
+## Executar como desenvolvedor
+
+Pré-requisitos: Node.js compatível com Electron, npm e acesso à internet para instalar dependências. Em pasta de trabalho autorizada:
+
+```sh
+npm install
+npm test
+npm start
+```
+
+Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. Receitas presentes; nenhum instalador foi gerado ou testado nesta rodada. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
+
+## Documentação
+- [Arquitetura detalhada](documentos/ARQUITETURA.md)
+- [Manual](documentos/MANUAL.md)
+- [Catálogo de células](documentos/CELULAS.md)
+- [Roadmap e paridade](documentos/ROADMAP.md)
+- [Evidências](documentos/evidencias-core.json)
+- [Academia: índice dos 56 programas](tutoriais/catalogo.json)
+- [Protocolo universal](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/PROTOCOLO.md) e [PTSA](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/PTSA_PROTOCOLO_V1.0.md).
+
+## English
+Local desktop development alpha. The pure workflow core has isolated JavaScript tests. Electron UI, browser extension, packaging, full automation parity, neural training and detailed program-specific lessons are not yet verified. No production binaries.
+
+Licença do projeto: aguarda decisão do autor; dependências mantêm suas licenças. Não há autorização implícita de reutilização de software de terceiros.

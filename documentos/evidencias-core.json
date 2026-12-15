@@ -1,0 +1,102 @@
+{
+  "version": "0.1.0-alpha.1",
+  "environment": "V8 isolado (funções de núcleo executadas diretamente; Electron e Node CLI não executados)",
+  "tests": [
+    {
+      "name": "soma",
+      "ok": true
+    },
+    {
+      "name": "multiplicação",
+      "ok": true
+    },
+    {
+      "name": "concatenação",
+      "ok": true
+    },
+    {
+      "name": "maiúsculas",
+      "ok": true
+    },
+    {
+      "name": "igualdade estrita",
+      "ok": true
+    },
+    {
+      "name": "tipagem",
+      "ok": true
+    },
+    {
+      "name": "resultado finito",
+      "ok": true
+    },
+    {
+      "name": "ordem topológica",
+      "ok": true
+    },
+    {
+      "name": "nó repetido",
+      "ok": true
+    },
+    {
+      "name": "nó inexistente",
+      "ok": true
+    },
+    {
+      "name": "porta ocupada",
+      "ok": true
+    },
+    {
+      "name": "entrada ausente",
+      "ok": true
+    },
+    {
+      "name": "ciclo",
+      "ok": true
+    },
+    {
+      "name": "operação desconhecida",
+      "ok": true
+    },
+    {
+      "name": "limite",
+      "ok": true
+    },
+    {
+      "name": "heurística órfão",
+      "ok": true
+    },
+    {
+      "name": "célula",
+      "ok": true
+    },
+    {
+      "name": "geometria inválida",
+      "ok": true
+    },
+    {
+      "name": "cor inválida",
+      "ok": true
+    },
+    {
+      "name": "HTML escapado",
+      "ok": true
+    },
+    {
+      "name": "captura web",
+      "ok": true
+    },
+    {
+      "name": "captura fora da tela",
+      "ok": true
+    },
+    {
+      "name": "projeto roundtrip",
+      "ok": true
+    },
+    {
+      "name": "rascunho incompleto preservado",
+      "ok": true
+    }
+  ]
+}
