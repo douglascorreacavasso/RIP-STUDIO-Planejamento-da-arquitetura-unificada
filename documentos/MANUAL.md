@@ -10,3 +10,6 @@
 8. Modo Aula: procure um dos 56 programas, baixe roteiro inicial com links oficiais, siga em cópia de estudo no VS Code. Aulas individuais dependem de auditoria de cada versão.
 9. Salvar/abrir projeto: JSON rip-project/1, preserva grafo, células e texto; imagem não incorporada. Observador é desligável, histórico apenas da sessão. Não existe sincronização remota.
 10. Empacotamento: npm run dist na plataforma apropriada, depois validar instalação, reparo, atualização, remoção, ícone e assinatura. Não distribuir até homologação.
+
+## Alpha.2 — operação nova
+No editor Fluxo, adicione nós, mova pelo título, selecione Saída e depois a porta de destino. Use Lista acessível como alternativa. Exportar JS baixa código independente para executar em ambiente de desenvolvimento autorizado (node fluxo.js como script CommonJS retorna por module.exports; use require para inspecionar). Simulações aceitam [{"inputs":{"a":5},"expected":{"o":15}}] no exemplo 2×3; valores não alteram o projeto. Memória local é opt-in por sessão e guarda totais, com botão apagar. Não habilita captura externa nem treinamento. As instruções anteriores da versão alpha.1 sobre editor de lista permanecem como alternativa.

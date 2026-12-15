@@ -86,6 +86,12 @@
         "name": "importação n8n",
         "status": "planejado",
         "acceptance": "Demonstrar importação n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Automação."
+      },
+      {
+        "id": "E01-C15",
+        "name": "editor gráfico com nós e conexões",
+        "status": "experimental",
+        "acceptance": "Arrastar nó e ligar portas; preservar posição após reabrir; E2E pendente."
       }
     ]
   },
@@ -170,6 +176,90 @@
         "name": "exceções",
         "status": "planejado",
         "acceptance": "Demonstrar exceções com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica."
+      },
+      {
+        "id": "E02-C14",
+        "name": "subtração",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C15",
+        "name": "divisão",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C16",
+        "name": "módulo",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C17",
+        "name": "maior",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C18",
+        "name": "menor",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C19",
+        "name": "AND",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C20",
+        "name": "OR",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C21",
+        "name": "NOT",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C22",
+        "name": "minúsculas",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C23",
+        "name": "trim",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C24",
+        "name": "comprimento Unicode",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C25",
+        "name": "seleção condicional de valor",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C26",
+        "name": "conversão decimal",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
+      },
+      {
+        "id": "E02-C27",
+        "name": "conversão texto",
+        "status": "core_testado",
+        "acceptance": "Execução escalar e teste de resultado, com limites e tipos do núcleo."
       }
     ]
   },
@@ -230,6 +320,12 @@
         "name": "bloco de código livre",
         "status": "planejado",
         "acceptance": "Demonstrar bloco de código livre com entrada válida, erro controlado e evidência reproduzível no estúdio Código."
+      },
+      {
+        "id": "E03-C10",
+        "name": "exportação JavaScript de DAG",
+        "status": "core_testado",
+        "acceptance": "Comparar saída do código gerado com executor; não converter JS arbitrário."
       }
     ]
   },
@@ -740,6 +836,12 @@
         "name": "índice vetorial",
         "status": "planejado",
         "acceptance": "Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+      },
+      {
+        "id": "E13-C09",
+        "name": "memória local de métricas (opcional)",
+        "status": "experimental",
+        "acceptance": "Persistir somente totais; apagar; teste UI pendente."
       }
     ]
   },
@@ -944,6 +1046,12 @@
         "name": "limites de recursos",
         "status": "planejado",
         "acceptance": "Demonstrar limites de recursos com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações."
+      },
+      {
+        "id": "E17-C08",
+        "name": "comparação de cenários com expectativas",
+        "status": "core_testado",
+        "acceptance": "Executar sem mutar original e classificar passou/falhou/observado/erro."
       }
     ]
   },
@@ -998,6 +1106,12 @@
         "name": "benchmark n8n",
         "status": "planejado",
         "acceptance": "Demonstrar benchmark n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Testes."
+      },
+      {
+        "id": "E18-C09",
+        "name": "regressão determinística com semente",
+        "status": "core_testado",
+        "acceptance": "Reproduzir 1000 casos matemáticos de seed 42."
       }
     ]
   },
@@ -1008,8 +1122,8 @@
       {
         "id": "E19-C01",
         "name": "resultado por nó",
-        "status": "experimental",
-        "acceptance": "Demonstrar resultado por nó com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração."
+        "status": "core_testado",
+        "acceptance": "Rastrear resultado no executor; UI pendente."
       },
       {
         "id": "E19-C02",
@@ -1082,6 +1196,12 @@
         "name": "migrações",
         "status": "planejado",
         "acceptance": "Demonstrar migrações com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura."
+      },
+      {
+        "id": "E20-C07",
+        "name": "layout persistente compatível v1",
+        "status": "core_testado",
+        "acceptance": "Roundtrip de posições e descarte de posições inválidas."
       }
     ]
   },

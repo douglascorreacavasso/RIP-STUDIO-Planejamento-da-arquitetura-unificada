@@ -1,6 +1,6 @@
-# Inventário individual de células
+# Inventário de células — alpha.2
 
-Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade de ferramenta; célula visual = componente editável. Estados não são selo de produção.
+Estados de funções isoladas não homologam a interface.
 
 ## 1. Automação
 
@@ -20,6 +20,7 @@ Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade
 | E01-C12 | histórico | planejado | Demonstrar histórico com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C13 | conectores | planejado | Demonstrar conectores com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C14 | importação n8n | planejado | Demonstrar importação n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C15 | editor gráfico com nós e conexões | experimental | Arrastar nó e ligar portas; preservar posição após reabrir; E2E pendente. |
 
 ## 2. Lógica
 
@@ -38,6 +39,20 @@ Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade
 | E02-C11 | classes | planejado | Demonstrar classes com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
 | E02-C12 | laços | planejado | Demonstrar laços com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
 | E02-C13 | exceções | planejado | Demonstrar exceções com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
+| E02-C14 | subtração | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C15 | divisão | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C16 | módulo | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C17 | maior | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C18 | menor | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C19 | AND | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C20 | OR | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C21 | NOT | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C22 | minúsculas | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C23 | trim | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C24 | comprimento Unicode | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C25 | seleção condicional de valor | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C26 | conversão decimal | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
+| E02-C27 | conversão texto | core_testado | Execução escalar e teste de resultado, com limites e tipos do núcleo. |
 
 ## 3. Código
 
@@ -52,6 +67,7 @@ Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade
 | E03-C07 | refatoração | planejado | Demonstrar refatoração com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C08 | conversão AST | planejado | Demonstrar conversão AST com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C09 | bloco de código livre | planejado | Demonstrar bloco de código livre com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C10 | exportação JavaScript de DAG | core_testado | Comparar saída do código gerado com executor; não converter JS arbitrário. |
 
 ## 4. Interfaces
 
@@ -177,6 +193,7 @@ Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade
 | E13-C06 | autovarredura | planejado | Demonstrar autovarredura com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C07 | confiança | planejado | Demonstrar confiança com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C08 | índice vetorial | planejado | Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C09 | memória local de métricas (opcional) | experimental | Persistir somente totais; apagar; teste UI pendente. |
 
 ## 14. Dados
 
@@ -227,6 +244,7 @@ Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade
 | E17-C05 | sandbox | planejado | Demonstrar sandbox com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C06 | comparação de alternativas | planejado | Demonstrar comparação de alternativas com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C07 | limites de recursos | planejado | Demonstrar limites de recursos com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C08 | comparação de cenários com expectativas | core_testado | Executar sem mutar original e classificar passou/falhou/observado/erro. |
 
 ## 18. Testes
 
@@ -240,12 +258,13 @@ Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade
 | E18-C06 | carga | planejado | Demonstrar carga com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C07 | segurança | planejado | Demonstrar segurança com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C08 | benchmark n8n | planejado | Demonstrar benchmark n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C09 | regressão determinística com semente | core_testado | Reproduzir 1000 casos matemáticos de seed 42. |
 
 ## 19. Depuração
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E19-C01 | resultado por nó | experimental | Demonstrar resultado por nó com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+| E19-C01 | resultado por nó | core_testado | Rastrear resultado no executor; UI pendente. |
 | E19-C02 | breakpoints | planejado | Demonstrar breakpoints com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
 | E19-C03 | step | planejado | Demonstrar step com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
 | E19-C04 | trace | planejado | Demonstrar trace com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
@@ -262,6 +281,7 @@ Fonte canônica: config/catalogo-celulas.json. Célula de catálogo = capacidade
 | E20-C04 | ADR | planejado | Demonstrar ADR com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C05 | mapa de módulos | planejado | Demonstrar mapa de módulos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C06 | migrações | planejado | Demonstrar migrações com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C07 | layout persistente compatível v1 | core_testado | Roundtrip de posições e descarte de posições inválidas. |
 
 ## 21. Segurança
 

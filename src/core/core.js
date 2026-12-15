@@ -1,6 +1,6 @@
 "use strict";
 function createCore(){
- const kinds=Object.freeze({constant:[],add:["a","b"],multiply:["a","b"],concat:["a","b"],upper:["a"],equals:["a","b"],output:["a"]});
+ const kinds=Object.freeze({constant:[],add:["a","b"],multiply:["a","b"],concat:["a","b"],upper:["a"],equals:["a","b"],subtract:["a","b"],divide:["a","b"],modulo:["a","b"],greater:["a","b"],less:["a","b"],and:["a","b"],or:["a","b"],not:["a"],lower:["a"],trim:["a"],length:["a"],choose:["a","b","c"],number:["a"],text:["a"],output:["a"]});
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  const scalar=x=>x===null||typeof x==="boolean"||typeof x==="string"&&x.length<=100000||typeof x==="number"&&Number.isFinite(x);
  function validate(g){
@@ -30,6 +30,12 @@ function createCore(){
    else if(n.kind==="concat"){if(typeof a!=="string"||typeof b!=="string")throw Error("Concatenação exige textos");value=a+b;}
    else if(n.kind==="upper"){if(typeof a!=="string")throw Error("Maiúsculas exige texto");value=a.toUpperCase();}
    else if(n.kind==="equals")value=a===b;
+   else if(["subtract","divide","modulo","greater","less"].includes(n.kind)){if(typeof a!=="number"||typeof b!=="number")throw Error("Operação exige números");if(["divide","modulo"].includes(n.kind)&&b===0)throw Error("Divisor zero");value=n.kind==="subtract"?a-b:n.kind==="divide"?a/b:n.kind==="modulo"?a%b:n.kind==="greater"?a>b:a<b;}
+   else if(["and","or","not"].includes(n.kind)){if(typeof a!=="boolean"||(n.kind!=="not"&&typeof b!=="boolean"))throw Error("Operação exige booleanos");value=n.kind==="and"?a&&b:n.kind==="or"?a||b:!a;}
+   else if(["lower","trim","length"].includes(n.kind)){if(typeof a!=="string")throw Error("Operação exige texto");value=n.kind==="lower"?a.toLowerCase():n.kind==="trim"?a.trim():Array.from(a).length;}
+   else if(n.kind==="choose"){if(typeof a!=="boolean")throw Error("Seleção exige condição booleana");value=a?b:get("c");}
+   else if(n.kind==="number"){if(typeof a!=="number"&&(typeof a!=="string"||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?$/.test(a.trim())))throw Error("Número decimal inválido");value=Number(a);}
+   else if(n.kind==="text")value=String(a);
    else value=a;
    if(!scalar(value))throw Error("Resultado excedeu limites ou não é finito");
    values.set(id,value);trace.push({id,kind:n.kind,value});
@@ -68,7 +74,8 @@ function createCore(){
   const nodes=raw.graph.nodes.map(n=>{if(!n||typeof n.id!=="string"||! /^[a-zA-Z0-9_-]{1,64}$/.test(n.id)||ids.has(n.id)||!own(kinds,n.kind)||n.kind==="constant"&&!scalar(n.value))throw Error("Nó inválido");ids.add(n.id);return {id:n.id,kind:n.kind,...(n.kind==="constant"?{value:n.value}:{})};});
   const ports=new Set();
   const edges=raw.graph.edges.map(e=>{if(!e||!ids.has(e.from)||!ids.has(e.to)||!kinds[nodes.find(n=>n.id===e.to).kind].includes(e.port)||ports.has(e.to+"."+e.port))throw Error("Conexão inválida");ports.add(e.to+"."+e.port);return {from:e.from,to:e.to,port:e.port};});
-  return {schema:"rip-project/1",graph:{nodes,edges},cells:raw.cells.map(cell),code:raw.code};
+  const layout={};for(const n of nodes){const p=raw.layout?.[n.id];if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<=10000&&p.y<=10000)Object.defineProperty(layout,n.id,{value:{x:p.x,y:p.y},enumerable:true,writable:true,configurable:true});}
+  return {schema:"rip-project/1",graph:{nodes,edges},cells:raw.cells.map(cell),code:raw.code,layout};
  }
  return {kinds,validate,execute,inspect,cell,exportHtml,importCell,project};
 }

@@ -17,3 +17,6 @@ Prioridade P0: núcleo compartilhado e contratos, segurança e preservação de 
 | A10 | Homologação | comparação funcional, segurança, desempenho, regressão e documentação |
 
 Não declarar superioridade antes de benchmark reproduzível. Paridade inicial inclui gatilhos manuais/agendados/webhooks, controle, expressões, transformação, conectores, credenciais, subfluxos, execuções, recuperação, projetos, permissões, IA/RAG, importação/exportação e extensões. O catálogo atual não enumera ainda todos os nós/versões do n8n; isso é requisito de A2. Referências adicionais: Scratch/Blockly, VS Code/Monaco, Cursor/Cline, Node-RED, Activepieces, Langflow/Flowise, Temporal, App Inventor, FlutterFlow, Penpot, DevTools, Playwright, Storybook, Jupyter e TensorBoard. A incorporação efetiva depende de auditoria de licença e testes.
+
+## Progresso alpha.2
+A1 parcial: editor DOM/SVG e layout; faltam E2E, recuperação automática, tipos compostos e acessibilidade auditada. A2 parcial: mais operações escalares, faltam gatilhos, execução persistente e conectores. A3 parcial: exportação JS unidirecional; faltam Monaco/LSP/DAP. A6 parcial: simulações e registro opcional de totais; faltam grafo, agentes e aprendizado. Demais marcos continuam pendentes.

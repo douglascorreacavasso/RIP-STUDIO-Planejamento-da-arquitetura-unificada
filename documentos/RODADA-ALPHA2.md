@@ -1,0 +1,5 @@
+# PTSA — rodada incremental alpha.2
+
+Base f70ed188431c83fc6ad5a8ffb2f6198accc20260. Escopo: A1/A2/A3/A6 parciais. Sem alteração do RIP original. 24 testes anteriores reexecutados, 1048 novos (incluindo 1000 casos matemáticos com semente 42), todos aprovados em V8. Total 1072. Teste de JS gerado executado somente em fixtures controladas. Comando local de reprodução: npm test. Não houve teste real de Electron, extensão, GPU, CI ou instalador. Não se declara campanha PTSA completa, agente autônomo ou benchmark competitivo. A interface gráfica é candidata não homologada.
+
+Decisões: DOM/SVG sem nova biblioteca para esta etapa; manter editor anterior; IR v1 estendido opcionalmente; DAG escalar sem efeitos externos; memória opt-in de contadores. Riscos: drag/scroll, armazenamento e CSP ainda exigem E2E; exportação JS unidirecional, não há execução de código livre; seleção condicional não é ramificação preguiçosa. Próxima ação: E2E, gatilhos/eventos, tipos estruturados e conectores, avaliação de dependências e paridade n8n. Rollback: revert do commit candidato, sem force push.
