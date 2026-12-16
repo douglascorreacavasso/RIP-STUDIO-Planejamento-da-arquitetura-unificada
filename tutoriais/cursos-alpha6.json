@@ -1,0 +1,482 @@
+[
+  {
+    "id": 10,
+    "sha": "e341ccf5a47bd0da17aebc0cfa6a2c14d14b50a7",
+    "version": "Mesa de Mimetismo V06 / README",
+    "lessons": [
+      {
+        "title": "Catálogo e dobras",
+        "steps": [
+          "Abra ORIGAMI pelo endereço oficial em computador.",
+          "Escolha uma dobradura no catálogo.",
+          "Na aba Dobras, use Animar e pause para comparar etapas."
+        ],
+        "exercise": "Registre a etapa em que duas camadas se aproximam e compare com a folha real.",
+        "question": "Qual é a entrada do catálogo?",
+        "options": [
+          "index.html",
+          "simulador.html",
+          "banco_origami.json"
+        ],
+        "answer": 0,
+        "explanation": "O README identifica index.html como aplicação e catálogo."
+      },
+      {
+        "title": "Modo Aula bilíngue",
+        "steps": [
+          "Abra Modo Aula no topo.",
+          "Escolha o passo a passo em português e inglês.",
+          "Use voz, vocabulário, quiz e ficha PDF."
+        ],
+        "exercise": "Explique uma dobra nos dois idiomas.",
+        "question": "O que a aula original oferece?",
+        "options": [
+          "Somente vídeo",
+          "Passos bilíngues, voz e quiz",
+          "Treinamento neural"
+        ],
+        "answer": 1,
+        "explanation": "O README descreve passos bilíngues, voz, vocabulário e quiz."
+      },
+      {
+        "title": "Mesa de Mimetismo",
+        "steps": [
+          "Abra mesa_mimetismo/ pelo README.",
+          "Importe referência própria ou desenhe forma.",
+          "Experimente espelhamento, edição de faces e exportação JSON; revise aberturas."
+        ],
+        "exercise": "Compare o molde exportado com a referência e anote aproximações.",
+        "question": "Planificação gerada prova fabricação?",
+        "options": [
+          "Sim",
+          "Somente A4",
+          "Não, exige validação física"
+        ],
+        "answer": 2,
+        "explanation": "A documentação separa geração de planificação e homologação física."
+      },
+      {
+        "title": "Editar pelo VS Code",
+        "steps": [
+          "Clone em pasta de estudo e abra no VS Code.",
+          "Localize index.html, simulador.html e js/.",
+          "Pesquise o texto de um botão, altere apenas uma cópia e confira no navegador."
+        ],
+        "exercise": "Registre arquivo e linha antes/depois.",
+        "question": "Onde se organizam fontes e recursos web?",
+        "options": [
+          "js/, assets/ e dependencies/",
+          "Somente PDF",
+          "Somente banco_origami.json"
+        ],
+        "answer": 0,
+        "explanation": "São diretórios indicados no README."
+      },
+      {
+        "title": "Validar e preservar",
+        "steps": [
+          "Consulte documentos/mesa_mimetismo.md e auditoria/mesa_mimetismo_v06.json.",
+          "Compare o JSON exportado e a visualização 3D.",
+          "Teste dobra simples e complexa, sem declarar física perfeita."
+        ],
+        "exercise": "Escreva um caso de regressão com resultado esperado e observado.",
+        "question": "Qual limitação é conhecida?",
+        "options": [
+          "Nenhuma",
+          "Formas complexas podem ter interseções",
+          "Não há simulador"
+        ],
+        "answer": 1,
+        "explanation": "A física simulada tem aproximações documentadas."
+      }
+    ],
+    "name": "ORIGAMI",
+    "repository": "https://github.com/douglascorreacavasso/ORIGAMI",
+    "source": "https://github.com/douglascorreacavasso/ORIGAMI/blob/main/README.md",
+    "status": "curso inicial documental; execução do programa não verificada"
+  },
+  {
+    "id": 15,
+    "sha": "185e4ac9bb7ecaea12b6177f4a3268564e0d7f4a",
+    "version": "NexSQL V39",
+    "lessons": [
+      {
+        "title": "Instalação e Análise rápida",
+        "steps": [
+          "Consulte o README V39 e a revisão do instalador.",
+          "Abra Análise rápida e cole SELECT id FROM pessoas WHERE id = 1, usando dados fictícios.",
+          "Não conecte banco real neste exercício."
+        ],
+        "exercise": "Registre a consulta e a prévia.",
+        "question": "NexSQL executa SQL profissional?",
+        "options": [
+          "Sim",
+          "Não, gera e diagnostica",
+          "Somente UPDATE"
+        ],
+        "answer": 1,
+        "explanation": "A execução profissional é externa e autorizada."
+      },
+      {
+        "title": "Organizar SELECT",
+        "steps": [
+          "Cole SELECT de estudo.",
+          "Clique Organizar SELECT ou Ctrl+Shift+Enter.",
+          "Confira prévia, copie ou aplique; use desfazer."
+        ],
+        "exercise": "Teste literal e comentário e confira preservação.",
+        "question": "A formatação deve alterar filtros?",
+        "options": [
+          "Não",
+          "Sim",
+          "Apenas CTE"
+        ],
+        "answer": 0,
+        "explanation": "Formatação conservadora preserva filtros."
+      },
+      {
+        "title": "Analisar e investigar",
+        "steps": [
+          "Clique Analisar ou Ctrl+Enter.",
+          "Use retorno fictício e quantidade esperada.",
+          "Abra Investigação avançada para cruzar listas; revise SQL gerado."
+        ],
+        "exercise": "Descreva um retorno vazio e um duplicado.",
+        "question": "Onde executar SQL profissional?",
+        "options": [
+          "Na aula",
+          "No RIP automaticamente",
+          "Em ambiente externo autorizado"
+        ],
+        "answer": 2,
+        "explanation": "O NexSQL não executa SQL profissional."
+      },
+      {
+        "title": "Aula e conhecimento",
+        "steps": [
+          "Abra Aula na V39.",
+          "Inicie a trilha de 14 níveis com dados fictícios.",
+          "Consulte explicações, revisão e desafios."
+        ],
+        "exercise": "Complete o primeiro nível e anote dificuldades.",
+        "question": "Quantos níveis a trilha V39 descreve?",
+        "options": [
+          "14",
+          "5",
+          "25"
+        ],
+        "answer": 0,
+        "explanation": "O README V39 documenta 14 níveis."
+      },
+      {
+        "title": "Manutenção VS Code",
+        "steps": [
+          "Clone NexSQL em pasta de estudo.",
+          "Abra APP/web/index.html e APP/web/docs/Atualizacao_V39.md.",
+          "Pesquise Organizar SELECT e investigue a ligação sem executar SQL profissional."
+        ],
+        "exercise": "Proponha teste de preservação de filtros.",
+        "question": "Qual pasta não deve ser publicada com dados privados?",
+        "options": [
+          "APP/dados",
+          "APP/web",
+          "DOCUMENTACAO"
+        ],
+        "answer": 0,
+        "explanation": "O README proíbe publicação de dados privados."
+      }
+    ],
+    "name": "NexSQL",
+    "repository": "https://github.com/douglascorreacavasso/NexSQL",
+    "source": "https://github.com/douglascorreacavasso/NexSQL/blob/main/README.md",
+    "status": "curso inicial documental; execução do programa não verificada"
+  },
+  {
+    "id": 28,
+    "sha": "f7efbd6f0c0ca34afa11f584ee0574a84b0eb684",
+    "version": "MRC 0.1.13 — README",
+    "lessons": [
+      {
+        "title": "Conferir versão",
+        "steps": [
+          "Leia as seções 0.1.13 e 0.1.11.",
+          "Confira a versão instalada; o EXE raiz é legado.",
+          "Abra projeto de teste sem dados privados."
+        ],
+        "exercise": "Registre versão e fonte de distribuição.",
+        "question": "O EXE antigo da raiz comprova 0.1.13?",
+        "options": [
+          "Sim",
+          "Não",
+          "Se renomeado"
+        ],
+        "answer": 1,
+        "explanation": "O README distingue binário legado da revisão nova."
+      },
+      {
+        "title": "Varredura de padrões",
+        "steps": [
+          "Abra projeto e aba Varredura.",
+          "Clique Procurar arquivos… e selecione padrão de estudo compatível.",
+          "Use Executar/Retomar, baixe resultados e consulte Histórico."
+        ],
+        "exercise": "Importe dois arquivos de estudo e compare saídas numeradas.",
+        "question": "Como fica a lista ao reabrir?",
+        "options": [
+          "Permanece sempre",
+          "Vazia; progresso pode permanecer",
+          "Apaga histórico"
+        ],
+        "answer": 1,
+        "explanation": "A lista vale durante a sessão; resultados permanecem em disco."
+      },
+      {
+        "title": "Motores no VS Code",
+        "steps": [
+          "Clone em pasta de estudo, abra no VS Code e crie ambiente Python isolado.",
+          "Consulte programa/ferramentas/mega_cruzamentos_temporais.py e mcr_sexta_dezena.py.",
+          "Leia entradas e saídas antes de rodar cálculos documentados."
+        ],
+        "exercise": "Identifique arquivos de saída e preserve bases originais.",
+        "question": "Onde ficam os núcleos reutilizáveis?",
+        "options": [
+          "programa/motores/MCR_V4 e MCR_V6",
+          "index.html",
+          "assets/"
+        ],
+        "answer": 0,
+        "explanation": "Esses caminhos são documentados."
+      },
+      {
+        "title": "Interpretar resultados",
+        "steps": [
+          "Compare frequência histórica e transições.",
+          "Separe treino e avaliação temporal, sem usar dados futuros.",
+          "Trate cobertura histórica como experimental, não garantia de previsão."
+        ],
+        "exercise": "Compare com acaso em dados sintéticos.",
+        "question": "Cobertura histórica garante previsão de sorteios?",
+        "options": [
+          "Sim",
+          "Não",
+          "Com 40 números"
+        ],
+        "answer": 1,
+        "explanation": "Resultados históricos não garantem previsão."
+      },
+      {
+        "title": "Regressão",
+        "steps": [
+          "Separe programa/interface de programa/motores.",
+          "Faça alteração pequena em cópia e preserve resultados anteriores.",
+          "Consulte documentos/ e scripts/."
+        ],
+        "exercise": "Crie fixture com saída conhecida.",
+        "question": "Por que preservar resultados?",
+        "options": [
+          "Comparar regressões",
+          "Apagar evidência",
+          "Evitar testes"
+        ],
+        "answer": 0,
+        "explanation": "Histórico permite comparar comportamento."
+      }
+    ],
+    "name": "MRC",
+    "repository": "https://github.com/douglascorreacavasso/MRC",
+    "source": "https://github.com/douglascorreacavasso/MRC/blob/main/README.md",
+    "status": "curso inicial documental; execução do programa não verificada"
+  },
+  {
+    "id": 30,
+    "sha": "8d529944192c84508ac43d966b33c45d5c8e7a65",
+    "version": "CIS — base consolidada 12/12/2026",
+    "lessons": [
+      {
+        "title": "Abrir CIS",
+        "steps": [
+          "Leia LEIA_PRIMEIRO.md e ESTADO.md.",
+          "Em cópia autorizada, confira INICIAR.bat e o servidor local descrito.",
+          "Verifique CIS_SAIDAS_DIR antes de gerar arquivos."
+        ],
+        "exercise": "Escolha pasta descartável para saída.",
+        "question": "Objetivo principal?",
+        "options": [
+          "Imagem/layout para site editável",
+          "Executar SQL",
+          "Partituras"
+        ],
+        "answer": 0,
+        "explanation": "O README define geração HTML/CSS/JS."
+      },
+      {
+        "title": "Três fluxos",
+        "steps": [
+          "Consulte documentos/FLUXOS_CRIACAO.md.",
+          "Use imagem própria no fluxo imagem → site e gere em pasta separada.",
+          "Compare o resultado e consulte edição e criação do zero."
+        ],
+        "exercise": "Anote três diferenças visuais.",
+        "question": "Sobrescrever original?",
+        "options": [
+          "Sim",
+          "Não",
+          "Só PNG"
+        ],
+        "answer": 1,
+        "explanation": "Preserve referência e cópias."
+      },
+      {
+        "title": "Inspecionar no VS Code",
+        "steps": [
+          "Abra a pasta clonada.",
+          "Identifique Python na raiz, web/ e aprendizado/.",
+          "Pesquise geração de HTML/CSS e siga imports sem executar código desconhecido."
+        ],
+        "exercise": "Desenhe entrada → processamento → saída.",
+        "question": "Onde está a interface?",
+        "options": [
+          "web/",
+          "testes/",
+          "instalador/"
+        ],
+        "answer": 0,
+        "explanation": "web/ contém interface e efeitos."
+      },
+      {
+        "title": "Modelos e integração",
+        "steps": [
+          "Consulte modelos/ e aprendizado/.",
+          "Leia INTERFACE.md.",
+          "Confira quais modelos estão ausentes; Big-LAMA grande não entra no Git."
+        ],
+        "exercise": "Registre dependências e limites.",
+        "question": "Big-LAMA grande está no Git?",
+        "options": [
+          "Sim",
+          "Não",
+          "É CSS"
+        ],
+        "answer": 1,
+        "explanation": "A ausência é explicitada no README."
+      },
+      {
+        "title": "Qualidade visual",
+        "steps": [
+          "Compare referência e resultado na mesma resolução.",
+          "Consulte testes/ e documentos/HOMOLOGACAO.md.",
+          "Registre falhas de geometria, texto e interação."
+        ],
+        "exercise": "Prepare uma captura e regressão visual.",
+        "question": "Instaladores estão homologados?",
+        "options": [
+          "Sim",
+          "Não, faltam comprovações",
+          "Só macOS"
+        ],
+        "answer": 1,
+        "explanation": "O projeto está em homologação."
+      }
+    ],
+    "name": "CIS",
+    "repository": "https://github.com/douglascorreacavasso/CIS",
+    "source": "https://github.com/douglascorreacavasso/CIS/blob/main/README.md",
+    "status": "curso inicial documental; execução do programa não verificada"
+  },
+  {
+    "id": 37,
+    "sha": "de5da97fec8556e2c4470d59e11d7693a0de368e",
+    "version": "ORFEU — README 16/12/2026",
+    "lessons": [
+      {
+        "title": "Instalação e diagnóstico",
+        "steps": [
+          "Confira revisão e motores disponíveis.",
+          "Leia INSTALAR_ORFEU.bat e INICIAR_ORFEU.bat antes de executar em ambiente isolado.",
+          "Se falhar, consulte DIAGNOSTICO_ORFEU.bat e programa/setup_log.txt."
+        ],
+        "exercise": "Identifique se falta núcleo ou modelo.",
+        "question": "Código de saída 2 significa?",
+        "options": [
+          "Instalação parcial",
+          "Aprovação integral",
+          "Nenhum arquivo"
+        ],
+        "answer": 0,
+        "explanation": "O README define 2 como parcial."
+      },
+      {
+        "title": "Estúdio MIDI",
+        "steps": [
+          "Abra MIDI se disponível na revisão instalada.",
+          "Crie notas no piano roll, ajuste tempo e quantização.",
+          "Exporte SMF e WAV, envie ao Arranjador quando disponível."
+        ],
+        "exercise": "Faça quatro notas e compare duração.",
+        "question": "MIDI ao vivo está completo?",
+        "options": [
+          "Sim",
+          "Não, pendente",
+          "Só com voz"
+        ],
+        "answer": 1,
+        "explanation": "MIDI ao vivo e CC estão pendentes."
+      },
+      {
+        "title": "Samples e loops",
+        "steps": [
+          "Abra Samples e loops.",
+          "Monte bateria em 16 passos e ajuste BPM e swing.",
+          "Exporte WAV/MIDI e confira no Arranjador."
+        ],
+        "exercise": "Crie compasso de bumbo e caixa.",
+        "question": "Quantos passos tem o sequenciador?",
+        "options": [
+          "16",
+          "6",
+          "128"
+        ],
+        "answer": 0,
+        "explanation": "O README descreve 16 passos."
+      },
+      {
+        "title": "Clonagem de voz responsável",
+        "steps": [
+          "Use voz própria ou autorização expressa.",
+          "Consulte documentos/PARIDADE_ETAPA_12A_20261216.md.",
+          "Avalie triagem e histórico; não confunda com treino de pesos."
+        ],
+        "exercise": "Defina critério de qualidade e compare gravações autorizadas.",
+        "question": "Triagem certifica identidade vocal?",
+        "options": [
+          "Sim",
+          "Não",
+          "Somente WAV"
+        ],
+        "answer": 1,
+        "explanation": "A documentação não certifica identidade nem treinamento."
+      },
+      {
+        "title": "VS Code e manutenção",
+        "steps": [
+          "Clone em pasta de estudo e abra programa/.",
+          "Inspecione Python, web e runners; consulte documentos/.",
+          "Localize exportação MIDI/WAV e proponha teste sintético."
+        ],
+        "exercise": "Registre entrada, formato de saída e comparação.",
+        "question": "Vozes clonadas pessoais estão no Git?",
+        "options": [
+          "Sim",
+          "Não",
+          "Só WAV"
+        ],
+        "answer": 1,
+        "explanation": "O README informa exclusão desses dados."
+      }
+    ],
+    "name": "ORFEU",
+    "repository": "https://github.com/douglascorreacavasso/ORFEU",
+    "source": "https://github.com/douglascorreacavasso/ORFEU/blob/main/README.md",
+    "status": "curso inicial documental; execução do programa não verificada"
+  }
+]

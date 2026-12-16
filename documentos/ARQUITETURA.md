@@ -66,3 +66,6 @@ runtime.js: fila rip-queue/1 de até 20 tarefas puras, 100 registros, orçamento
 
 ## 13. Alpha.5
 library.js: schema rip-library/1, até 30 componentes e 10 versões por ID, limite serializado 2 milhões de caracteres. Snapshot de DAG válido com saída e/ou células; código livre e imagem não incluídos. Inserção de cópia remapeia IDs/arestas, desloca layout abaixo do existente, mantém código do destino; não cria subfluxo com portas externas. Posições muito grandes podem coincidir no limite, células visuais mantêm posição original e podem sobrepor. Persistência manual sem criptografia: não incluir segredos. source.js: inspeção package.json por lista de nomes de dependências e scripts, sem executar ou resolver pacotes; índice heurístico de declarações JS/TS/Python, sem AST, com falsos positivos/negativos possíveis. Importação de fonte textual individual, sem alteração original ou execução. Não há clonagem integral automática.
+
+## 14. Alpha.6
+Academia: cursos em tutoriais/cursos-alpha6.json e cópia JS local, módulos com passos, exercícios, quiz e hash do README. Progresso rip-academy/1 guarda ID, índice e hash; invalida registros quando a fonte muda. Persistência manual, sem execução de código importado. Workflow Windows smoke proposto, resultados pendentes.

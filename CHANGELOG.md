@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5-alpha.6 — 16/12/2026
+- Academia com cinco cursos iniciais, 25 aulas, exercícios, quizzes e progresso por revisão. CI Windows de smoke acrescentada, execução ainda não confirmada.
+
+
 ## 0.1.4-alpha.5 — 15/12/2026
 - Biblioteca de componentes versionados, inserção sem colisão, análise estática de manifesto e índice textual de fonte.
 - 1858 testes em V8, 182 novos. UI e instaladores pendentes.

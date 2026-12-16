@@ -1,6 +1,6 @@
-# Inventário de células — alpha.5
+# Inventário alpha.6
 
-Core_testado significa função isolada, não homologação de UI.
+Núcleo testado não significa UI homologada.
 
 ## 1. Automação
 
@@ -350,6 +350,9 @@ Core_testado significa função isolada, não homologação de UI.
 | E24-C05 | exercícios | planejado | Demonstrar exercícios com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
 | E24-C06 | avaliação | planejado | Demonstrar avaliação com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
 | E24-C07 | sincronização | planejado | Demonstrar sincronização com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
+| E24-C08 | cursos iniciais com fonte identificada | experimental | 5 programas com 25 módulos baseados em README; não equivale a aulas completas verificadas. |
+| E24-C09 | quiz e progresso por versão | core_testado | Resposta, deduplicação, invalidação por revisão e roundtrip. |
+| E24-C10 | navegação entre módulos | experimental | Interface e persistência voluntária; E2E pendente. |
 
 ## 25. Distribuição
 

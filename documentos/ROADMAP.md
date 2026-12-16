@@ -26,3 +26,6 @@ A2 parcial: execução preguiçosa de seleção, ainda faltam eventos, filas, co
 
 ## Alpha.4
 A2 parcial: agendamento local e eventos manuais, falta cron/webhook/API, credenciais, filas com workers e efeitos externos idempotentes. A6 parcial: memória experimental por topologia, perturbações e varredura; faltam grafo global persistente integrado, agentes, modelos e aprendizado neural. E2E e instaladores continuam bloqueados.
+
+## Alpha.6
+A5 parcial: 5 cursos iniciais / 25 unidades, 51 cursos ainda não iniciados; 1400 unidades são meta inicial, não conclusão. A9 parcial: teste smoke Electron em Windows configurado, execução pendente. Preservar os 25 estúdios, quatro pilares e catálogo oficial.

@@ -19,3 +19,6 @@ Fluxo: Executar sob demanda ignora ramos não selecionados por choose e nós sem
 
 ## Alpha.4
 Agenda e eventos: crie fluxo válido, abra Agenda, escolha ID, tipo, modo e intervalo/atraso; cadastre cópia. Ative agenda para ticks por segundo enquanto o aplicativo está aberto; pause, execute vencidas ou dispare eventos manuais. Fila não inicia automaticamente ao abrir. Guardar localmente é opcional e salva constantes em claro, portanto não inclua segredos. Restaurar pausa a agenda. Histórico guarda status e contagens, não valores. Aprendizado experimental: abra o painel, investigue fluxo, consulte contagens, salve ou exporte memória, restaure ou apague quando necessário. O motor não modifica o fluxo original nem prova equivalência geral.
+
+## Alpha.6
+Aulas → pesquise programa → Abrir curso (quando disponível) → escolha módulo → siga passos → faça exercício em cópia autorizada → responda quiz. Salve progresso no catálogo; restaure ou limpe quando desejar. Quiz não comprova execução do exercício. Para os demais programas há roteiro VS Code genérico.

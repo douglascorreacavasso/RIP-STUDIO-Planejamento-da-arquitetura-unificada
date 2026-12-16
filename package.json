@@ -1,15 +1,16 @@
 {
   "name": "rip-studio",
   "productName": "RIP Studio",
-  "version": "0.1.4-alpha.5",
+  "version": "0.1.5-alpha.6",
   "private": true,
   "description": "Engenharia visual e reconstrução de software",
   "author": "Douglas Corrêa Cavasso",
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js",
-    "dist": "electron-builder --config instaladores/builder.json"
+    "test": "node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js",
+    "dist": "electron-builder --config instaladores/builder.json",
+    "test:ui": "electron testes/ui-smoke.cjs"
   },
   "devDependencies": {
     "electron": "^39.0.0",

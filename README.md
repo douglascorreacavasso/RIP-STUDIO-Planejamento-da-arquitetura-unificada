@@ -36,3 +36,6 @@ Modo sob demanda opcional, comparação de execução, grafo tipado de evidênci
 
 ## Alpha.4
 Agenda local, eventos manuais, fila serializável, memória experimental de topologias e contadores. [Relatório](documentos/RODADA-ALPHA4.md). Não é serviço externo nem aprendizado neural.
+
+## Alpha.6 — Academia
+Cursos iniciais de ORIGAMI, NexSQL, MRC, CIS e ORFEU, com 25 unidades e quizzes. Os 56 programas seguem catalogados. Veja [rodada alpha.6](documentos/RODADA-ALPHA6.md). Não equivale a homologação de cursos completos.

@@ -1,0 +1,259 @@
+{
+  "base": "71d36edfaec8afe1fdb0cc7b3b74da1931c51354",
+  "environment": "V8 isolado, funções da academia executadas",
+  "newTests": [
+    {
+      "name": "56 fichas preservadas",
+      "ok": true
+    },
+    {
+      "name": "5 cursos específicos",
+      "ok": true
+    },
+    {
+      "name": "programa pendente não inventa aula",
+      "ok": true
+    },
+    {
+      "name": "busca",
+      "ok": true
+    },
+    {
+      "name": "resposta inválida",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 0 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 1 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 2 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 3 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORIGAMI 4 avaliação",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 0 avaliação",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 1 avaliação",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 2 avaliação",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 3 avaliação",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "NexSQL 4 avaliação",
+      "ok": true
+    },
+    {
+      "name": "MRC 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "MRC 0 avaliação",
+      "ok": true
+    },
+    {
+      "name": "MRC 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "MRC 1 avaliação",
+      "ok": true
+    },
+    {
+      "name": "MRC 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "MRC 2 avaliação",
+      "ok": true
+    },
+    {
+      "name": "MRC 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "MRC 3 avaliação",
+      "ok": true
+    },
+    {
+      "name": "MRC 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "MRC 4 avaliação",
+      "ok": true
+    },
+    {
+      "name": "CIS 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CIS 0 avaliação",
+      "ok": true
+    },
+    {
+      "name": "CIS 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CIS 1 avaliação",
+      "ok": true
+    },
+    {
+      "name": "CIS 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CIS 2 avaliação",
+      "ok": true
+    },
+    {
+      "name": "CIS 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CIS 3 avaliação",
+      "ok": true
+    },
+    {
+      "name": "CIS 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CIS 4 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 0 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 1 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 2 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 3 avaliação",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "ORFEU 4 avaliação",
+      "ok": true
+    },
+    {
+      "name": "mudança da fonte invalida progresso",
+      "ok": true
+    }
+  ],
+  "regression": "bateria anterior preservada no npm test; não reexecutada nesta chamada",
+  "courseSources": [
+    {
+      "id": 10,
+      "sha": "e341ccf5a47bd0da17aebc0cfa6a2c14d14b50a7",
+      "source": "https://github.com/douglascorreacavasso/ORIGAMI/blob/main/README.md"
+    },
+    {
+      "id": 15,
+      "sha": "185e4ac9bb7ecaea12b6177f4a3268564e0d7f4a",
+      "source": "https://github.com/douglascorreacavasso/NexSQL/blob/main/README.md"
+    },
+    {
+      "id": 28,
+      "sha": "f7efbd6f0c0ca34afa11f584ee0574a84b0eb684",
+      "source": "https://github.com/douglascorreacavasso/MRC/blob/main/README.md"
+    },
+    {
+      "id": 30,
+      "sha": "8d529944192c84508ac43d966b33c45d5c8e7a65",
+      "source": "https://github.com/douglascorreacavasso/CIS/blob/main/README.md"
+    },
+    {
+      "id": 37,
+      "sha": "de5da97fec8556e2c4470d59e11d7693a0de368e",
+      "source": "https://github.com/douglascorreacavasso/ORFEU/blob/main/README.md"
+    }
+  ],
+  "ui": "sintaxe; workflow Windows criado, não confirmado"
+}
