@@ -456,8 +456,8 @@
       {
         "id": "E05-C06",
         "name": "comparação visual",
-        "status": "planejado",
-        "acceptance": "Demonstrar comparação visual com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico."
+        "status": "core_testado",
+        "acceptance": "Comparar RGBA de dimensões iguais sobre fundo preto, limiar e área alterada; não equivalência semântica."
       },
       {
         "id": "E05-C07",
@@ -480,14 +480,14 @@
       {
         "id": "E06-C01",
         "name": "importar vídeo",
-        "status": "planejado",
-        "acceptance": "Demonstrar importar vídeo com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo."
+        "status": "experimental",
+        "acceptance": "Selecionar MP4/WebM/OGV local até 250 MB; decoder Electron e arquivo real ainda não validados."
       },
       {
         "id": "E06-C02",
         "name": "extrair frames",
-        "status": "planejado",
-        "acceptance": "Demonstrar extrair frames com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo."
+        "status": "experimental",
+        "acceptance": "Amostragem de 2–12 quadros via seek e canvas; teste com vídeo real pendente."
       },
       {
         "id": "E06-C03",
@@ -504,8 +504,26 @@
       {
         "id": "E06-C05",
         "name": "comparar estados",
-        "status": "planejado",
-        "acceptance": "Demonstrar comparar estados com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo."
+        "status": "core_testado",
+        "acceptance": "Diferença pixel a pixel em quadros alinhados, fração alterada, caixa e mapa de calor."
+      },
+      {
+        "id": "E06-C06",
+        "name": "planejamento de amostragem temporal",
+        "status": "core_testado",
+        "acceptance": "Distribuir 2–12 instantes internos à duração, validar limites."
+      },
+      {
+        "id": "E06-C07",
+        "name": "linha temporal de mudanças visuais",
+        "status": "core_testado",
+        "acceptance": "Comparar quadros consecutivos e registrar fração de mudança sem inferir ações."
+      },
+      {
+        "id": "E06-C08",
+        "name": "exportação de quadros e regiões para células",
+        "status": "experimental",
+        "acceptance": "PNG, JSON e propostas de regiões; homologação de mídia real pendente."
       }
     ]
   },

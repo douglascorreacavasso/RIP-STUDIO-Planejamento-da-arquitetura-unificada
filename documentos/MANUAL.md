@@ -28,3 +28,6 @@ Abra Dados, escolha separador, cole CSV ou importe CSV/TSV/JSON. Use coluna, fil
 
 ## Alpha.8
 Depurador: crie fluxo válido, abra Depurador, indique IDs de breakpoints separados por vírgula e inicie. Passo executa nó; Continuar executa o atual e pausa antes do próximo breakpoint; Reiniciar restaura cópia da sessão. Alterações no fluxo não alteram sessão já criada. Fórmulas: informe expressão, variáveis JSON numéricas e casos com expected e tolerance opcional; Calcular ou Validar. Use ^ para potência. A comparação é numérica, não prova simbólica. O instalador Alpha.7 anterior passou em CI; Alpha.8 precisa da própria validação.
+
+## Alpha.9
+Vídeo e comparação → escolha quantidade de quadros → importe MP4/WebM/OGV local (decoder deve suportar). Ou carregue demonstração sintética, ou imagens A e B com mesma dimensão após escala. Compare dois quadros e revise mapa de calor; Analisar transições compara vizinhos; exporte PNG/JSON. Propor células usa contraste de fundo uniforme e confirmação; não identifica função. Limpar quadros libera referências em memória. Cancelamento interrompe após leitura atual. A comparação é pixel a pixel e sensível a deslocamento, iluminação e compressão. Sem áudio, OCR ou rastreamento de objeto.

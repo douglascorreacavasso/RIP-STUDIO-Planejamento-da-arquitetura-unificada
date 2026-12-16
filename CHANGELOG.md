@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8-alpha.9 — 16/12/2026
+- Mesa vídeo e comparação: amostragem local, diferença RGBA, mapa de calor, transições, exportação e propostas de células.
+- 200 novos testes V8. Alpha.8 aprovada em Core, Electron e instalador CI; Alpha.9 aguarda CI.
+
+
 ## 0.1.7-alpha.8 — 16/12/2026
 - Depurador integral com passos e breakpoints, avaliação segura de fórmulas, casos com tolerância.
 - 369 novos testes V8; Alpha.7 aprovada em Core, Electron e instalação Windows CI. Alpha.8 aguarda CI.

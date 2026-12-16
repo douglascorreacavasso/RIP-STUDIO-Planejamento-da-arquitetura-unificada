@@ -35,3 +35,6 @@ Dados e Matemática iniciados com operações tabulares puras e estatística des
 
 ## Alpha.8
 Depuração integral e expressões seguras avançaram; faltam DAP, depuração sob demanda, integração fórmula/IR, álgebra simbólica. A9: Alpha.7 aprovada em CI de instalação/reparo/remoção; candidato anterior disponível enquanto artefato não expirar. Atualização entre versões, rollback, assinatura e outras plataformas pendentes. Academia, IA, conectores, OCR e demais prioridades permanecem.
+
+## Alpha.9
+A4 parcial: quadro, amostragem de vídeo, comparação visual e transições; falta validação com mídia real, rastreamento, inferência de eventos, OCR e reconstrução funcional. A9: Alpha.8 aprovada em CI; Alpha.9 pendente. Academia mantém cinco cursos introdutórios; demais objetivos intactos.

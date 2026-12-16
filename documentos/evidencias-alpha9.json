@@ -1,0 +1,815 @@
+{
+  "base": "23374416c94451751dfc74285fbd56a012300bd5",
+  "environment": "V8 isolado; RGBA sintético",
+  "newTests": [
+    {
+      "name": "quadros sintéticos",
+      "ok": true
+    },
+    {
+      "name": "identidade",
+      "ok": true
+    },
+    {
+      "name": "mudança de posição",
+      "ok": true
+    },
+    {
+      "name": "mapa de calor",
+      "ok": true
+    },
+    {
+      "name": "simetria",
+      "ok": true
+    },
+    {
+      "name": "limiar alto",
+      "ok": true
+    },
+    {
+      "name": "fração normalizada",
+      "ok": true
+    },
+    {
+      "name": "transparência ignora RGB oculto",
+      "ok": true
+    },
+    {
+      "name": "dimensão divergente",
+      "ok": true
+    },
+    {
+      "name": "buffer inválido",
+      "ok": true
+    },
+    {
+      "name": "limiar inválido",
+      "ok": true
+    },
+    {
+      "name": "linha temporal",
+      "ok": true
+    },
+    {
+      "name": "ordem temporal inválida",
+      "ok": true
+    },
+    {
+      "name": "tempo repetido",
+      "ok": true
+    },
+    {
+      "name": "apenas um quadro",
+      "ok": true
+    },
+    {
+      "name": "região do quadro",
+      "ok": true
+    },
+    {
+      "name": "amostragem evita extremos",
+      "ok": true
+    },
+    {
+      "name": "duração inválida",
+      "ok": true
+    },
+    {
+      "name": "contagem inválida",
+      "ok": true
+    },
+    {
+      "name": "entrada preservada",
+      "ok": true
+    },
+    {
+      "name": "pixel-0",
+      "ok": true
+    },
+    {
+      "name": "pixel-1",
+      "ok": true
+    },
+    {
+      "name": "pixel-2",
+      "ok": true
+    },
+    {
+      "name": "pixel-3",
+      "ok": true
+    },
+    {
+      "name": "pixel-4",
+      "ok": true
+    },
+    {
+      "name": "pixel-5",
+      "ok": true
+    },
+    {
+      "name": "pixel-6",
+      "ok": true
+    },
+    {
+      "name": "pixel-7",
+      "ok": true
+    },
+    {
+      "name": "pixel-8",
+      "ok": true
+    },
+    {
+      "name": "pixel-9",
+      "ok": true
+    },
+    {
+      "name": "pixel-10",
+      "ok": true
+    },
+    {
+      "name": "pixel-11",
+      "ok": true
+    },
+    {
+      "name": "pixel-12",
+      "ok": true
+    },
+    {
+      "name": "pixel-13",
+      "ok": true
+    },
+    {
+      "name": "pixel-14",
+      "ok": true
+    },
+    {
+      "name": "pixel-15",
+      "ok": true
+    },
+    {
+      "name": "pixel-16",
+      "ok": true
+    },
+    {
+      "name": "pixel-17",
+      "ok": true
+    },
+    {
+      "name": "pixel-18",
+      "ok": true
+    },
+    {
+      "name": "pixel-19",
+      "ok": true
+    },
+    {
+      "name": "pixel-20",
+      "ok": true
+    },
+    {
+      "name": "pixel-21",
+      "ok": true
+    },
+    {
+      "name": "pixel-22",
+      "ok": true
+    },
+    {
+      "name": "pixel-23",
+      "ok": true
+    },
+    {
+      "name": "pixel-24",
+      "ok": true
+    },
+    {
+      "name": "pixel-25",
+      "ok": true
+    },
+    {
+      "name": "pixel-26",
+      "ok": true
+    },
+    {
+      "name": "pixel-27",
+      "ok": true
+    },
+    {
+      "name": "pixel-28",
+      "ok": true
+    },
+    {
+      "name": "pixel-29",
+      "ok": true
+    },
+    {
+      "name": "pixel-30",
+      "ok": true
+    },
+    {
+      "name": "pixel-31",
+      "ok": true
+    },
+    {
+      "name": "pixel-32",
+      "ok": true
+    },
+    {
+      "name": "pixel-33",
+      "ok": true
+    },
+    {
+      "name": "pixel-34",
+      "ok": true
+    },
+    {
+      "name": "pixel-35",
+      "ok": true
+    },
+    {
+      "name": "pixel-36",
+      "ok": true
+    },
+    {
+      "name": "pixel-37",
+      "ok": true
+    },
+    {
+      "name": "pixel-38",
+      "ok": true
+    },
+    {
+      "name": "pixel-39",
+      "ok": true
+    },
+    {
+      "name": "pixel-40",
+      "ok": true
+    },
+    {
+      "name": "pixel-41",
+      "ok": true
+    },
+    {
+      "name": "pixel-42",
+      "ok": true
+    },
+    {
+      "name": "pixel-43",
+      "ok": true
+    },
+    {
+      "name": "pixel-44",
+      "ok": true
+    },
+    {
+      "name": "pixel-45",
+      "ok": true
+    },
+    {
+      "name": "pixel-46",
+      "ok": true
+    },
+    {
+      "name": "pixel-47",
+      "ok": true
+    },
+    {
+      "name": "pixel-48",
+      "ok": true
+    },
+    {
+      "name": "pixel-49",
+      "ok": true
+    },
+    {
+      "name": "pixel-50",
+      "ok": true
+    },
+    {
+      "name": "pixel-51",
+      "ok": true
+    },
+    {
+      "name": "pixel-52",
+      "ok": true
+    },
+    {
+      "name": "pixel-53",
+      "ok": true
+    },
+    {
+      "name": "pixel-54",
+      "ok": true
+    },
+    {
+      "name": "pixel-55",
+      "ok": true
+    },
+    {
+      "name": "pixel-56",
+      "ok": true
+    },
+    {
+      "name": "pixel-57",
+      "ok": true
+    },
+    {
+      "name": "pixel-58",
+      "ok": true
+    },
+    {
+      "name": "pixel-59",
+      "ok": true
+    },
+    {
+      "name": "pixel-60",
+      "ok": true
+    },
+    {
+      "name": "pixel-61",
+      "ok": true
+    },
+    {
+      "name": "pixel-62",
+      "ok": true
+    },
+    {
+      "name": "pixel-63",
+      "ok": true
+    },
+    {
+      "name": "pixel-64",
+      "ok": true
+    },
+    {
+      "name": "pixel-65",
+      "ok": true
+    },
+    {
+      "name": "pixel-66",
+      "ok": true
+    },
+    {
+      "name": "pixel-67",
+      "ok": true
+    },
+    {
+      "name": "pixel-68",
+      "ok": true
+    },
+    {
+      "name": "pixel-69",
+      "ok": true
+    },
+    {
+      "name": "pixel-70",
+      "ok": true
+    },
+    {
+      "name": "pixel-71",
+      "ok": true
+    },
+    {
+      "name": "pixel-72",
+      "ok": true
+    },
+    {
+      "name": "pixel-73",
+      "ok": true
+    },
+    {
+      "name": "pixel-74",
+      "ok": true
+    },
+    {
+      "name": "pixel-75",
+      "ok": true
+    },
+    {
+      "name": "pixel-76",
+      "ok": true
+    },
+    {
+      "name": "pixel-77",
+      "ok": true
+    },
+    {
+      "name": "pixel-78",
+      "ok": true
+    },
+    {
+      "name": "pixel-79",
+      "ok": true
+    },
+    {
+      "name": "pixel-80",
+      "ok": true
+    },
+    {
+      "name": "pixel-81",
+      "ok": true
+    },
+    {
+      "name": "pixel-82",
+      "ok": true
+    },
+    {
+      "name": "pixel-83",
+      "ok": true
+    },
+    {
+      "name": "pixel-84",
+      "ok": true
+    },
+    {
+      "name": "pixel-85",
+      "ok": true
+    },
+    {
+      "name": "pixel-86",
+      "ok": true
+    },
+    {
+      "name": "pixel-87",
+      "ok": true
+    },
+    {
+      "name": "pixel-88",
+      "ok": true
+    },
+    {
+      "name": "pixel-89",
+      "ok": true
+    },
+    {
+      "name": "pixel-90",
+      "ok": true
+    },
+    {
+      "name": "pixel-91",
+      "ok": true
+    },
+    {
+      "name": "pixel-92",
+      "ok": true
+    },
+    {
+      "name": "pixel-93",
+      "ok": true
+    },
+    {
+      "name": "pixel-94",
+      "ok": true
+    },
+    {
+      "name": "pixel-95",
+      "ok": true
+    },
+    {
+      "name": "pixel-96",
+      "ok": true
+    },
+    {
+      "name": "pixel-97",
+      "ok": true
+    },
+    {
+      "name": "pixel-98",
+      "ok": true
+    },
+    {
+      "name": "pixel-99",
+      "ok": true
+    },
+    {
+      "name": "amostragem-0",
+      "ok": true
+    },
+    {
+      "name": "amostragem-1",
+      "ok": true
+    },
+    {
+      "name": "amostragem-2",
+      "ok": true
+    },
+    {
+      "name": "amostragem-3",
+      "ok": true
+    },
+    {
+      "name": "amostragem-4",
+      "ok": true
+    },
+    {
+      "name": "amostragem-5",
+      "ok": true
+    },
+    {
+      "name": "amostragem-6",
+      "ok": true
+    },
+    {
+      "name": "amostragem-7",
+      "ok": true
+    },
+    {
+      "name": "amostragem-8",
+      "ok": true
+    },
+    {
+      "name": "amostragem-9",
+      "ok": true
+    },
+    {
+      "name": "amostragem-10",
+      "ok": true
+    },
+    {
+      "name": "amostragem-11",
+      "ok": true
+    },
+    {
+      "name": "amostragem-12",
+      "ok": true
+    },
+    {
+      "name": "amostragem-13",
+      "ok": true
+    },
+    {
+      "name": "amostragem-14",
+      "ok": true
+    },
+    {
+      "name": "amostragem-15",
+      "ok": true
+    },
+    {
+      "name": "amostragem-16",
+      "ok": true
+    },
+    {
+      "name": "amostragem-17",
+      "ok": true
+    },
+    {
+      "name": "amostragem-18",
+      "ok": true
+    },
+    {
+      "name": "amostragem-19",
+      "ok": true
+    },
+    {
+      "name": "amostragem-20",
+      "ok": true
+    },
+    {
+      "name": "amostragem-21",
+      "ok": true
+    },
+    {
+      "name": "amostragem-22",
+      "ok": true
+    },
+    {
+      "name": "amostragem-23",
+      "ok": true
+    },
+    {
+      "name": "amostragem-24",
+      "ok": true
+    },
+    {
+      "name": "amostragem-25",
+      "ok": true
+    },
+    {
+      "name": "amostragem-26",
+      "ok": true
+    },
+    {
+      "name": "amostragem-27",
+      "ok": true
+    },
+    {
+      "name": "amostragem-28",
+      "ok": true
+    },
+    {
+      "name": "amostragem-29",
+      "ok": true
+    },
+    {
+      "name": "amostragem-30",
+      "ok": true
+    },
+    {
+      "name": "amostragem-31",
+      "ok": true
+    },
+    {
+      "name": "amostragem-32",
+      "ok": true
+    },
+    {
+      "name": "amostragem-33",
+      "ok": true
+    },
+    {
+      "name": "amostragem-34",
+      "ok": true
+    },
+    {
+      "name": "amostragem-35",
+      "ok": true
+    },
+    {
+      "name": "amostragem-36",
+      "ok": true
+    },
+    {
+      "name": "amostragem-37",
+      "ok": true
+    },
+    {
+      "name": "amostragem-38",
+      "ok": true
+    },
+    {
+      "name": "amostragem-39",
+      "ok": true
+    },
+    {
+      "name": "amostragem-40",
+      "ok": true
+    },
+    {
+      "name": "amostragem-41",
+      "ok": true
+    },
+    {
+      "name": "amostragem-42",
+      "ok": true
+    },
+    {
+      "name": "amostragem-43",
+      "ok": true
+    },
+    {
+      "name": "amostragem-44",
+      "ok": true
+    },
+    {
+      "name": "amostragem-45",
+      "ok": true
+    },
+    {
+      "name": "amostragem-46",
+      "ok": true
+    },
+    {
+      "name": "amostragem-47",
+      "ok": true
+    },
+    {
+      "name": "amostragem-48",
+      "ok": true
+    },
+    {
+      "name": "amostragem-49",
+      "ok": true
+    },
+    {
+      "name": "amostragem-50",
+      "ok": true
+    },
+    {
+      "name": "amostragem-51",
+      "ok": true
+    },
+    {
+      "name": "amostragem-52",
+      "ok": true
+    },
+    {
+      "name": "amostragem-53",
+      "ok": true
+    },
+    {
+      "name": "amostragem-54",
+      "ok": true
+    },
+    {
+      "name": "amostragem-55",
+      "ok": true
+    },
+    {
+      "name": "amostragem-56",
+      "ok": true
+    },
+    {
+      "name": "amostragem-57",
+      "ok": true
+    },
+    {
+      "name": "amostragem-58",
+      "ok": true
+    },
+    {
+      "name": "amostragem-59",
+      "ok": true
+    },
+    {
+      "name": "amostragem-60",
+      "ok": true
+    },
+    {
+      "name": "amostragem-61",
+      "ok": true
+    },
+    {
+      "name": "amostragem-62",
+      "ok": true
+    },
+    {
+      "name": "amostragem-63",
+      "ok": true
+    },
+    {
+      "name": "amostragem-64",
+      "ok": true
+    },
+    {
+      "name": "amostragem-65",
+      "ok": true
+    },
+    {
+      "name": "amostragem-66",
+      "ok": true
+    },
+    {
+      "name": "amostragem-67",
+      "ok": true
+    },
+    {
+      "name": "amostragem-68",
+      "ok": true
+    },
+    {
+      "name": "amostragem-69",
+      "ok": true
+    },
+    {
+      "name": "amostragem-70",
+      "ok": true
+    },
+    {
+      "name": "amostragem-71",
+      "ok": true
+    },
+    {
+      "name": "amostragem-72",
+      "ok": true
+    },
+    {
+      "name": "amostragem-73",
+      "ok": true
+    },
+    {
+      "name": "amostragem-74",
+      "ok": true
+    },
+    {
+      "name": "amostragem-75",
+      "ok": true
+    },
+    {
+      "name": "amostragem-76",
+      "ok": true
+    },
+    {
+      "name": "amostragem-77",
+      "ok": true
+    },
+    {
+      "name": "amostragem-78",
+      "ok": true
+    },
+    {
+      "name": "amostragem-79",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "core": 49917719588,
+    "ui": 49917719994,
+    "installer": 49917719438,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49917719438/artifacts/17055460272"
+  },
+  "currentCI": "pendente",
+  "videoDecoder": "não testado com arquivo real"
+}

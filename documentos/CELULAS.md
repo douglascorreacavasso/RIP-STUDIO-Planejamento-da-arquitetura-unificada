@@ -1,4 +1,4 @@
-# Inventário alpha.8
+# Inventário alpha.9
 
 Núcleo testado não significa UI homologada.
 
@@ -97,7 +97,7 @@ Núcleo testado não significa UI homologada.
 | E05-C03 | segmentação automática | experimental | Segmentação por contraste em fundo uniforme; validar fotos reais e condições variadas. |
 | E05-C04 | OCR | planejado | Demonstrar OCR com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C05 | detecção de componentes | planejado | Demonstrar detecção de componentes com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
-| E05-C06 | comparação visual | planejado | Demonstrar comparação visual com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
+| E05-C06 | comparação visual | core_testado | Comparar RGBA de dimensões iguais sobre fundo preto, limiar e área alterada; não equivalência semântica. |
 | E05-C07 | reconstrução funcional | planejado | Demonstrar reconstrução funcional com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C08 | detecção de regiões contrastantes RGBA | core_testado | Testar geometria em imagens sintéticas de fundo uniforme; não equivale a OCR. |
 
@@ -105,11 +105,14 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E06-C01 | importar vídeo | planejado | Demonstrar importar vídeo com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
-| E06-C02 | extrair frames | planejado | Demonstrar extrair frames com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+| E06-C01 | importar vídeo | experimental | Selecionar MP4/WebM/OGV local até 250 MB; decoder Electron e arquivo real ainda não validados. |
+| E06-C02 | extrair frames | experimental | Amostragem de 2–12 quadros via seek e canvas; teste com vídeo real pendente. |
 | E06-C03 | rastrear objetos | planejado | Demonstrar rastrear objetos com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
 | E06-C04 | inferir transições | planejado | Demonstrar inferir transições com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
-| E06-C05 | comparar estados | planejado | Demonstrar comparar estados com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+| E06-C05 | comparar estados | core_testado | Diferença pixel a pixel em quadros alinhados, fração alterada, caixa e mapa de calor. |
+| E06-C06 | planejamento de amostragem temporal | core_testado | Distribuir 2–12 instantes internos à duração, validar limites. |
+| E06-C07 | linha temporal de mudanças visuais | core_testado | Comparar quadros consecutivos e registrar fração de mudança sem inferir ações. |
+| E06-C08 | exportação de quadros e regiões para células | experimental | PNG, JSON e propostas de regiões; homologação de mídia real pendente. |
 
 ## 7. Inspeção web
 
