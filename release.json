@@ -1,12 +1,19 @@
 {
-  "version": "0.1.6-alpha.7",
+  "version": "0.1.7-alpha.8",
   "channel": "development",
   "production": false,
   "verifiedInstallers": [],
   "platforms": {
-    "windows": "CI de candidato configurada; não homologado",
+    "windows": "alpha.7 aprovada em CI de instalação; alpha.8 pendente",
     "linux": "build pendente",
     "macos": "build pendente"
   },
-  "downloads": []
+  "downloads": [],
+  "previousCandidate": {
+    "version": "0.1.6-alpha.7",
+    "commit": "562bca320e1dc86be87e5403d4c864a8620be042",
+    "run": 49913013650,
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49913013650/artifacts/17052950409",
+    "scope": "CI Windows: instalação, abertura do processo, reparo e remoção; sem homologação física ou assinatura"
+  }
 }

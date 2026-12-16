@@ -1,4 +1,4 @@
-# Inventário alpha.7
+# Inventário alpha.8
 
 Núcleo testado não significa UI homologada.
 
@@ -245,13 +245,14 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E16-C01 | expressões | planejado | Demonstrar expressões com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C01 | expressões | core_testado | Parser de operadores, funções permitidas e variáveis numéricas sem eval. |
 | E16-C02 | álgebra | planejado | Demonstrar álgebra com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
 | E16-C03 | estatística | core_testado | Contagem, soma, média, mínimo/máximo, mediana, variância populacional e rejeição de overflow. |
 | E16-C04 | unidades | planejado | Demonstrar unidades com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
 | E16-C05 | otimização | planejado | Demonstrar otimização com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
-| E16-C06 | validação de fórmulas | planejado | Demonstrar validação de fórmulas com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C06 | validação de fórmulas | core_testado | Comparar até 100 casos esperados com tolerância absoluta e erros controlados. |
 | E16-C07 | mesa de estatística descritiva | experimental | Calcular coluna atual e mostrar resultados; E2E pendente. |
+| E16-C08 | bancada de fórmulas e casos | experimental | Avaliar expressão e casos JSON em interface; smoke da rodada pendente. |
 
 ## 17. Simulações
 
@@ -288,11 +289,12 @@ Núcleo testado não significa UI homologada.
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
 | E19-C01 | resultado por nó | core_testado | Rastrear resultado no executor; UI pendente. |
-| E19-C02 | breakpoints | planejado | Demonstrar breakpoints com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
-| E19-C03 | step | planejado | Demonstrar step com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
-| E19-C04 | trace | planejado | Demonstrar trace com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
-| E19-C05 | replay | planejado | Demonstrar replay com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
-| E19-C06 | diagnóstico de falhas | planejado | Demonstrar diagnóstico de falhas com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração. |
+| E19-C02 | breakpoints | core_testado | Pausa antes de nó selecionado, retomada e alteração de paradas. |
+| E19-C03 | step | core_testado | Executar um nó por passo, com snapshot independente. |
+| E19-C04 | trace | core_testado | Registrar valores calculados em ordem integral. |
+| E19-C05 | replay | core_testado | Reiniciar sessão a partir da cópia original sem mutação. |
+| E19-C06 | diagnóstico de falhas | core_testado | Identificar nó e mensagem de erro sem prosseguir após falha. |
+| E19-C07 | bancada de depuração interativa | experimental | Executar passo/continuar/reiniciar e visualizar trace; smoke da rodada pendente. |
 
 ## 20. Arquitetura
 

@@ -1080,8 +1080,8 @@
       {
         "id": "E16-C01",
         "name": "expressões",
-        "status": "planejado",
-        "acceptance": "Demonstrar expressões com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática."
+        "status": "core_testado",
+        "acceptance": "Parser de operadores, funções permitidas e variáveis numéricas sem eval."
       },
       {
         "id": "E16-C02",
@@ -1110,14 +1110,20 @@
       {
         "id": "E16-C06",
         "name": "validação de fórmulas",
-        "status": "planejado",
-        "acceptance": "Demonstrar validação de fórmulas com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática."
+        "status": "core_testado",
+        "acceptance": "Comparar até 100 casos esperados com tolerância absoluta e erros controlados."
       },
       {
         "id": "E16-C07",
         "name": "mesa de estatística descritiva",
         "status": "experimental",
         "acceptance": "Calcular coluna atual e mostrar resultados; E2E pendente."
+      },
+      {
+        "id": "E16-C08",
+        "name": "bancada de fórmulas e casos",
+        "status": "experimental",
+        "acceptance": "Avaliar expressão e casos JSON em interface; smoke da rodada pendente."
       }
     ]
   },
@@ -1266,32 +1272,38 @@
       {
         "id": "E19-C02",
         "name": "breakpoints",
-        "status": "planejado",
-        "acceptance": "Demonstrar breakpoints com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração."
+        "status": "core_testado",
+        "acceptance": "Pausa antes de nó selecionado, retomada e alteração de paradas."
       },
       {
         "id": "E19-C03",
         "name": "step",
-        "status": "planejado",
-        "acceptance": "Demonstrar step com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração."
+        "status": "core_testado",
+        "acceptance": "Executar um nó por passo, com snapshot independente."
       },
       {
         "id": "E19-C04",
         "name": "trace",
-        "status": "planejado",
-        "acceptance": "Demonstrar trace com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração."
+        "status": "core_testado",
+        "acceptance": "Registrar valores calculados em ordem integral."
       },
       {
         "id": "E19-C05",
         "name": "replay",
-        "status": "planejado",
-        "acceptance": "Demonstrar replay com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração."
+        "status": "core_testado",
+        "acceptance": "Reiniciar sessão a partir da cópia original sem mutação."
       },
       {
         "id": "E19-C06",
         "name": "diagnóstico de falhas",
-        "status": "planejado",
-        "acceptance": "Demonstrar diagnóstico de falhas com entrada válida, erro controlado e evidência reproduzível no estúdio Depuração."
+        "status": "core_testado",
+        "acceptance": "Identificar nó e mensagem de erro sem prosseguir após falha."
+      },
+      {
+        "id": "E19-C07",
+        "name": "bancada de depuração interativa",
+        "status": "experimental",
+        "acceptance": "Executar passo/continuar/reiniciar e visualizar trace; smoke da rodada pendente."
       }
     ]
   },

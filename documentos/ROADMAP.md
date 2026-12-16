@@ -32,3 +32,6 @@ A5 parcial: 5 cursos iniciais / 25 unidades, 51 cursos ainda não iniciados; 140
 
 ## Alpha.7
 Dados e Matemática iniciados com operações tabulares puras e estatística descritiva. Ainda faltam SQL/SQLite/Postgres, linhagem, álgebra, fórmulas, otimização, integração ao IR. A9: candidato Windows configurado, aguarda build/teste e distribuição; Linux/macOS/atualização/rollback pendentes. Academia anterior preservada; faltam 51 cursos específicos e expansão dos cinco.
+
+## Alpha.8
+Depuração integral e expressões seguras avançaram; faltam DAP, depuração sob demanda, integração fórmula/IR, álgebra simbólica. A9: Alpha.7 aprovada em CI de instalação/reparo/remoção; candidato anterior disponível enquanto artefato não expirar. Atualização entre versões, rollback, assinatura e outras plataformas pendentes. Academia, IA, conectores, OCR e demais prioridades permanecem.

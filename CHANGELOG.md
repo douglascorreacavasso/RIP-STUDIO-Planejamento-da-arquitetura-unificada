@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7-alpha.8 — 16/12/2026
+- Depurador integral com passos e breakpoints, avaliação segura de fórmulas, casos com tolerância.
+- 369 novos testes V8; Alpha.7 aprovada em Core, Electron e instalação Windows CI. Alpha.8 aguarda CI.
+
+
 ## 0.1.6-alpha.7 — 16/12/2026
 - Mesas Dados e Matemática: CSV/JSON, filtro, ordenação, projeção, estatística e exportação protegida.
 - 217 novos testes isolados; smoke estendido e workflow de instalador Windows candidato. CI atual pendente.

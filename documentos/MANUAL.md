@@ -25,3 +25,6 @@ Aulas → pesquise programa → Abrir curso (quando disponível) → escolha mó
 
 ## Alpha.7
 Abra Dados, escolha separador, cole CSV ou importe CSV/TSV/JSON. Use coluna, filtro e valor, ordene ou mantenha só uma coluna; Restaurar importação recupera a tabela inicial. Exportar JSON preserva tipos; CSV protegido altera textos com possíveis fórmulas. Matemática usa a tabela atual, selecione coluna numérica e Calcular estatística; valores inválidos são contabilizados como ignorados. A tabela não é salva no projeto principal. O instalador candidato só deve ser obtido de artefato de CI aprovado, sem promessa de produção.
+
+## Alpha.8
+Depurador: crie fluxo válido, abra Depurador, indique IDs de breakpoints separados por vírgula e inicie. Passo executa nó; Continuar executa o atual e pausa antes do próximo breakpoint; Reiniciar restaura cópia da sessão. Alterações no fluxo não alteram sessão já criada. Fórmulas: informe expressão, variáveis JSON numéricas e casos com expected e tolerance opcional; Calcular ou Validar. Use ^ para potência. A comparação é numérica, não prova simbólica. O instalador Alpha.7 anterior passou em CI; Alpha.8 precisa da própria validação.

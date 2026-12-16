@@ -72,3 +72,6 @@ Academia: cursos em tutoriais/cursos-alpha6.json e cópia JS local, módulos com
 
 ## 15. Alpha.7
 Tabela rip-table/1 com colunas únicas, valores escalares, limites de tamanho. CSV parser com máquina de estados, aspas e separadores; exportação neutraliza prefixos de fórmula em texto, não equivale a roundtrip textual (use JSON). Transformações puras, estatística descritiva Welford, variância populacional. Tabela fica em memória e exporta separadamente do projeto. Workflow candidato NSIS Windows: smoke, build sem assinatura/publicação automática, instalação/reparo/remoção silenciosos, SHA-256 e artefato somente após sucesso. Ainda não comprova atualização entre versões, migração, rollback, assinatura ou homologação física.
+
+## 16. Alpha.8
+Depurador: sessão sobre cópia validada do DAG, ordem topológica integral, cálculo de cada nó usando núcleo original, trace, pausa antes de breakpoint, retomada a partir do nó atual, diagnóstico do nó e reinício. Não é DAP nem depuração de código livre/sob demanda. Fórmulas: parser descendente com precedência, potência associativa à direita, sinal unário, limites de tokens e profundidade, funções numéricas em allowlist, variáveis escalares e comparação de tolerância absoluta. Sem eval, sem álgebra simbólica. Vitrine aponta para candidato anterior aprovado em CI, sem afirmar que binário corresponde ao código novo.

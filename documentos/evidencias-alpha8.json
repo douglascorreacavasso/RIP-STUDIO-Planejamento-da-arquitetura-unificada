@@ -1,0 +1,1490 @@
+{
+  "base": "562bca320e1dc86be87e5403d4c864a8620be042",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "inicio sem execução",
+      "ok": true
+    },
+    {
+      "name": "passo individual",
+      "ok": true
+    },
+    {
+      "name": "breakpoint antes do nó",
+      "ok": true
+    },
+    {
+      "name": "continuar até saída",
+      "ok": true
+    },
+    {
+      "name": "breakpoint inicial",
+      "ok": true
+    },
+    {
+      "name": "diagnóstico de divisão por zero",
+      "ok": true
+    },
+    {
+      "name": "reiniciar sessão",
+      "ok": true
+    },
+    {
+      "name": "preserva grafo",
+      "ok": true
+    },
+    {
+      "name": "rejeita breakpoint inválido",
+      "ok": true
+    },
+    {
+      "name": "rejeita grafo incompleto",
+      "ok": true
+    },
+    {
+      "name": "snapshot independente",
+      "ok": true
+    },
+    {
+      "name": "breakpoint dinâmico",
+      "ok": true
+    },
+    {
+      "name": "fórmula 2+3*4",
+      "ok": true
+    },
+    {
+      "name": "fórmula (2+3)*4",
+      "ok": true
+    },
+    {
+      "name": "fórmula 2^3^2",
+      "ok": true
+    },
+    {
+      "name": "fórmula -2^2",
+      "ok": true
+    },
+    {
+      "name": "fórmula (-2)^2",
+      "ok": true
+    },
+    {
+      "name": "fórmula 2^-2",
+      "ok": true
+    },
+    {
+      "name": "fórmula 10%3",
+      "ok": true
+    },
+    {
+      "name": "fórmula sqrt(81)",
+      "ok": true
+    },
+    {
+      "name": "fórmula abs(-5)",
+      "ok": true
+    },
+    {
+      "name": "fórmula min(3,8)",
+      "ok": true
+    },
+    {
+      "name": "fórmula max(3,8)",
+      "ok": true
+    },
+    {
+      "name": "fórmula round(1.6)",
+      "ok": true
+    },
+    {
+      "name": "fórmula floor(1.9)",
+      "ok": true
+    },
+    {
+      "name": "fórmula ceil(1.1)",
+      "ok": true
+    },
+    {
+      "name": "fórmula 1e2+.5",
+      "ok": true
+    },
+    {
+      "name": "fórmula pi",
+      "ok": true
+    },
+    {
+      "name": "fórmula e",
+      "ok": true
+    },
+    {
+      "name": "rejeita 1/0",
+      "ok": true
+    },
+    {
+      "name": "rejeita sqrt(-1)",
+      "ok": true
+    },
+    {
+      "name": "rejeita 2^1024",
+      "ok": true
+    },
+    {
+      "name": "rejeita 1+",
+      "ok": true
+    },
+    {
+      "name": "rejeita 2 3",
+      "ok": true
+    },
+    {
+      "name": "rejeita foo(2)",
+      "ok": true
+    },
+    {
+      "name": "rejeita abs(1,2)",
+      "ok": true
+    },
+    {
+      "name": "rejeita Math.random()",
+      "ok": true
+    },
+    {
+      "name": "rejeita a.b",
+      "ok": true
+    },
+    {
+      "name": "rejeita x=1",
+      "ok": true
+    },
+    {
+      "name": "rejeita 1;2",
+      "ok": true
+    },
+    {
+      "name": "rejeita constructor",
+      "ok": true
+    },
+    {
+      "name": "rejeita __proto__",
+      "ok": true
+    },
+    {
+      "name": "rejeita ((((((((((((((((((((((((((((((",
+      "ok": true
+    },
+    {
+      "name": "variáveis",
+      "ok": true
+    },
+    {
+      "name": "variável inválida",
+      "ok": true
+    },
+    {
+      "name": "variável não sobrescreve função",
+      "ok": true
+    },
+    {
+      "name": "comparação tolerante",
+      "ok": true
+    },
+    {
+      "name": "comparação falha",
+      "ok": true
+    },
+    {
+      "name": "comparação erro",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-0",
+      "ok": true
+    },
+    {
+      "name": "expressão-0",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-1",
+      "ok": true
+    },
+    {
+      "name": "expressão-1",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-2",
+      "ok": true
+    },
+    {
+      "name": "expressão-2",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-3",
+      "ok": true
+    },
+    {
+      "name": "expressão-3",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-4",
+      "ok": true
+    },
+    {
+      "name": "expressão-4",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-5",
+      "ok": true
+    },
+    {
+      "name": "expressão-5",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-6",
+      "ok": true
+    },
+    {
+      "name": "expressão-6",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-7",
+      "ok": true
+    },
+    {
+      "name": "expressão-7",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-8",
+      "ok": true
+    },
+    {
+      "name": "expressão-8",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-9",
+      "ok": true
+    },
+    {
+      "name": "expressão-9",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-10",
+      "ok": true
+    },
+    {
+      "name": "expressão-10",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-11",
+      "ok": true
+    },
+    {
+      "name": "expressão-11",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-12",
+      "ok": true
+    },
+    {
+      "name": "expressão-12",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-13",
+      "ok": true
+    },
+    {
+      "name": "expressão-13",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-14",
+      "ok": true
+    },
+    {
+      "name": "expressão-14",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-15",
+      "ok": true
+    },
+    {
+      "name": "expressão-15",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-16",
+      "ok": true
+    },
+    {
+      "name": "expressão-16",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-17",
+      "ok": true
+    },
+    {
+      "name": "expressão-17",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-18",
+      "ok": true
+    },
+    {
+      "name": "expressão-18",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-19",
+      "ok": true
+    },
+    {
+      "name": "expressão-19",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-20",
+      "ok": true
+    },
+    {
+      "name": "expressão-20",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-21",
+      "ok": true
+    },
+    {
+      "name": "expressão-21",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-22",
+      "ok": true
+    },
+    {
+      "name": "expressão-22",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-23",
+      "ok": true
+    },
+    {
+      "name": "expressão-23",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-24",
+      "ok": true
+    },
+    {
+      "name": "expressão-24",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-25",
+      "ok": true
+    },
+    {
+      "name": "expressão-25",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-26",
+      "ok": true
+    },
+    {
+      "name": "expressão-26",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-27",
+      "ok": true
+    },
+    {
+      "name": "expressão-27",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-28",
+      "ok": true
+    },
+    {
+      "name": "expressão-28",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-29",
+      "ok": true
+    },
+    {
+      "name": "expressão-29",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-30",
+      "ok": true
+    },
+    {
+      "name": "expressão-30",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-31",
+      "ok": true
+    },
+    {
+      "name": "expressão-31",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-32",
+      "ok": true
+    },
+    {
+      "name": "expressão-32",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-33",
+      "ok": true
+    },
+    {
+      "name": "expressão-33",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-34",
+      "ok": true
+    },
+    {
+      "name": "expressão-34",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-35",
+      "ok": true
+    },
+    {
+      "name": "expressão-35",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-36",
+      "ok": true
+    },
+    {
+      "name": "expressão-36",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-37",
+      "ok": true
+    },
+    {
+      "name": "expressão-37",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-38",
+      "ok": true
+    },
+    {
+      "name": "expressão-38",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-39",
+      "ok": true
+    },
+    {
+      "name": "expressão-39",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-40",
+      "ok": true
+    },
+    {
+      "name": "expressão-40",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-41",
+      "ok": true
+    },
+    {
+      "name": "expressão-41",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-42",
+      "ok": true
+    },
+    {
+      "name": "expressão-42",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-43",
+      "ok": true
+    },
+    {
+      "name": "expressão-43",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-44",
+      "ok": true
+    },
+    {
+      "name": "expressão-44",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-45",
+      "ok": true
+    },
+    {
+      "name": "expressão-45",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-46",
+      "ok": true
+    },
+    {
+      "name": "expressão-46",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-47",
+      "ok": true
+    },
+    {
+      "name": "expressão-47",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-48",
+      "ok": true
+    },
+    {
+      "name": "expressão-48",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-49",
+      "ok": true
+    },
+    {
+      "name": "expressão-49",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-50",
+      "ok": true
+    },
+    {
+      "name": "expressão-50",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-51",
+      "ok": true
+    },
+    {
+      "name": "expressão-51",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-52",
+      "ok": true
+    },
+    {
+      "name": "expressão-52",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-53",
+      "ok": true
+    },
+    {
+      "name": "expressão-53",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-54",
+      "ok": true
+    },
+    {
+      "name": "expressão-54",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-55",
+      "ok": true
+    },
+    {
+      "name": "expressão-55",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-56",
+      "ok": true
+    },
+    {
+      "name": "expressão-56",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-57",
+      "ok": true
+    },
+    {
+      "name": "expressão-57",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-58",
+      "ok": true
+    },
+    {
+      "name": "expressão-58",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-59",
+      "ok": true
+    },
+    {
+      "name": "expressão-59",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-60",
+      "ok": true
+    },
+    {
+      "name": "expressão-60",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-61",
+      "ok": true
+    },
+    {
+      "name": "expressão-61",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-62",
+      "ok": true
+    },
+    {
+      "name": "expressão-62",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-63",
+      "ok": true
+    },
+    {
+      "name": "expressão-63",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-64",
+      "ok": true
+    },
+    {
+      "name": "expressão-64",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-65",
+      "ok": true
+    },
+    {
+      "name": "expressão-65",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-66",
+      "ok": true
+    },
+    {
+      "name": "expressão-66",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-67",
+      "ok": true
+    },
+    {
+      "name": "expressão-67",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-68",
+      "ok": true
+    },
+    {
+      "name": "expressão-68",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-69",
+      "ok": true
+    },
+    {
+      "name": "expressão-69",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-70",
+      "ok": true
+    },
+    {
+      "name": "expressão-70",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-71",
+      "ok": true
+    },
+    {
+      "name": "expressão-71",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-72",
+      "ok": true
+    },
+    {
+      "name": "expressão-72",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-73",
+      "ok": true
+    },
+    {
+      "name": "expressão-73",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-74",
+      "ok": true
+    },
+    {
+      "name": "expressão-74",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-75",
+      "ok": true
+    },
+    {
+      "name": "expressão-75",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-76",
+      "ok": true
+    },
+    {
+      "name": "expressão-76",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-77",
+      "ok": true
+    },
+    {
+      "name": "expressão-77",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-78",
+      "ok": true
+    },
+    {
+      "name": "expressão-78",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-79",
+      "ok": true
+    },
+    {
+      "name": "expressão-79",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-80",
+      "ok": true
+    },
+    {
+      "name": "expressão-80",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-81",
+      "ok": true
+    },
+    {
+      "name": "expressão-81",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-82",
+      "ok": true
+    },
+    {
+      "name": "expressão-82",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-83",
+      "ok": true
+    },
+    {
+      "name": "expressão-83",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-84",
+      "ok": true
+    },
+    {
+      "name": "expressão-84",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-85",
+      "ok": true
+    },
+    {
+      "name": "expressão-85",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-86",
+      "ok": true
+    },
+    {
+      "name": "expressão-86",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-87",
+      "ok": true
+    },
+    {
+      "name": "expressão-87",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-88",
+      "ok": true
+    },
+    {
+      "name": "expressão-88",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-89",
+      "ok": true
+    },
+    {
+      "name": "expressão-89",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-90",
+      "ok": true
+    },
+    {
+      "name": "expressão-90",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-91",
+      "ok": true
+    },
+    {
+      "name": "expressão-91",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-92",
+      "ok": true
+    },
+    {
+      "name": "expressão-92",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-93",
+      "ok": true
+    },
+    {
+      "name": "expressão-93",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-94",
+      "ok": true
+    },
+    {
+      "name": "expressão-94",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-95",
+      "ok": true
+    },
+    {
+      "name": "expressão-95",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-96",
+      "ok": true
+    },
+    {
+      "name": "expressão-96",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-97",
+      "ok": true
+    },
+    {
+      "name": "expressão-97",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-98",
+      "ok": true
+    },
+    {
+      "name": "expressão-98",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-99",
+      "ok": true
+    },
+    {
+      "name": "expressão-99",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-100",
+      "ok": true
+    },
+    {
+      "name": "expressão-100",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-101",
+      "ok": true
+    },
+    {
+      "name": "expressão-101",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-102",
+      "ok": true
+    },
+    {
+      "name": "expressão-102",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-103",
+      "ok": true
+    },
+    {
+      "name": "expressão-103",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-104",
+      "ok": true
+    },
+    {
+      "name": "expressão-104",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-105",
+      "ok": true
+    },
+    {
+      "name": "expressão-105",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-106",
+      "ok": true
+    },
+    {
+      "name": "expressão-106",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-107",
+      "ok": true
+    },
+    {
+      "name": "expressão-107",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-108",
+      "ok": true
+    },
+    {
+      "name": "expressão-108",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-109",
+      "ok": true
+    },
+    {
+      "name": "expressão-109",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-110",
+      "ok": true
+    },
+    {
+      "name": "expressão-110",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-111",
+      "ok": true
+    },
+    {
+      "name": "expressão-111",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-112",
+      "ok": true
+    },
+    {
+      "name": "expressão-112",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-113",
+      "ok": true
+    },
+    {
+      "name": "expressão-113",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-114",
+      "ok": true
+    },
+    {
+      "name": "expressão-114",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-115",
+      "ok": true
+    },
+    {
+      "name": "expressão-115",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-116",
+      "ok": true
+    },
+    {
+      "name": "expressão-116",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-117",
+      "ok": true
+    },
+    {
+      "name": "expressão-117",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-118",
+      "ok": true
+    },
+    {
+      "name": "expressão-118",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-119",
+      "ok": true
+    },
+    {
+      "name": "expressão-119",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-120",
+      "ok": true
+    },
+    {
+      "name": "expressão-120",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-121",
+      "ok": true
+    },
+    {
+      "name": "expressão-121",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-122",
+      "ok": true
+    },
+    {
+      "name": "expressão-122",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-123",
+      "ok": true
+    },
+    {
+      "name": "expressão-123",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-124",
+      "ok": true
+    },
+    {
+      "name": "expressão-124",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-125",
+      "ok": true
+    },
+    {
+      "name": "expressão-125",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-126",
+      "ok": true
+    },
+    {
+      "name": "expressão-126",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-127",
+      "ok": true
+    },
+    {
+      "name": "expressão-127",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-128",
+      "ok": true
+    },
+    {
+      "name": "expressão-128",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-129",
+      "ok": true
+    },
+    {
+      "name": "expressão-129",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-130",
+      "ok": true
+    },
+    {
+      "name": "expressão-130",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-131",
+      "ok": true
+    },
+    {
+      "name": "expressão-131",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-132",
+      "ok": true
+    },
+    {
+      "name": "expressão-132",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-133",
+      "ok": true
+    },
+    {
+      "name": "expressão-133",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-134",
+      "ok": true
+    },
+    {
+      "name": "expressão-134",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-135",
+      "ok": true
+    },
+    {
+      "name": "expressão-135",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-136",
+      "ok": true
+    },
+    {
+      "name": "expressão-136",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-137",
+      "ok": true
+    },
+    {
+      "name": "expressão-137",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-138",
+      "ok": true
+    },
+    {
+      "name": "expressão-138",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-139",
+      "ok": true
+    },
+    {
+      "name": "expressão-139",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-140",
+      "ok": true
+    },
+    {
+      "name": "expressão-140",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-141",
+      "ok": true
+    },
+    {
+      "name": "expressão-141",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-142",
+      "ok": true
+    },
+    {
+      "name": "expressão-142",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-143",
+      "ok": true
+    },
+    {
+      "name": "expressão-143",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-144",
+      "ok": true
+    },
+    {
+      "name": "expressão-144",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-145",
+      "ok": true
+    },
+    {
+      "name": "expressão-145",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-146",
+      "ok": true
+    },
+    {
+      "name": "expressão-146",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-147",
+      "ok": true
+    },
+    {
+      "name": "expressão-147",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-148",
+      "ok": true
+    },
+    {
+      "name": "expressão-148",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-149",
+      "ok": true
+    },
+    {
+      "name": "expressão-149",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-150",
+      "ok": true
+    },
+    {
+      "name": "expressão-150",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-151",
+      "ok": true
+    },
+    {
+      "name": "expressão-151",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-152",
+      "ok": true
+    },
+    {
+      "name": "expressão-152",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-153",
+      "ok": true
+    },
+    {
+      "name": "expressão-153",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-154",
+      "ok": true
+    },
+    {
+      "name": "expressão-154",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-155",
+      "ok": true
+    },
+    {
+      "name": "expressão-155",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-156",
+      "ok": true
+    },
+    {
+      "name": "expressão-156",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-157",
+      "ok": true
+    },
+    {
+      "name": "expressão-157",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-158",
+      "ok": true
+    },
+    {
+      "name": "expressão-158",
+      "ok": true
+    },
+    {
+      "name": "depuração-equivalência-159",
+      "ok": true
+    },
+    {
+      "name": "expressão-159",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "core": 49913013515,
+    "ui": 49913013360,
+    "installer": 49913013650,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49913013650/artifacts/17052950409"
+  },
+  "currentCI": "pendente na criação do commit"
+}
