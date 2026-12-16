@@ -1,0 +1,35 @@
+function testCompanion(C,A,P){
+ const rows=[];const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};
+ const g=P.sample(),p=P.plan(g),h=P.record(P.empty(),g,1);
+ test("remove cadeia inteira não utilizada",()=>p.status==="verificado"&&p.before===7&&p.after===4&&p.removed.length===3);
+ test("preserva saída integral",()=>C.execute(P.apply(g,p)).outputs[0].value===6);
+ test("preserva saída sob demanda",()=>A.executeDemand(P.apply(g,p)).outputs[0].value===6);
+ test("não altera grafo original",()=>g.nodes.length===7&&g.edges.length===4);
+ test("proposta stale",()=>{const x=P.sample();x.nodes[0].value=3;return reject(()=>P.apply(x,p));});
+ test("ignora candidato adulterado",()=>P.apply(g,{...p,candidate:{nodes:[],edges:[]}}).nodes.length===4);
+ test("sem proposta",()=>P.plan(p.candidate).status==="sem-proposta");
+ test("sem saída rejeitado",()=>reject(()=>P.plan({nodes:[{id:"a",kind:"constant",value:1}],edges:[]})));
+ test("incompleto rejeitado",()=>reject(()=>P.plan({nodes:g.nodes,edges:[]})));
+ test("erro em ramo morto bloqueia",()=>{const x=P.sample();x.nodes.find(n=>n.id==="word").value=1;const r=P.plan(x);return r.status==="bloqueado"&&r.eager==="inconclusivo"&&r.demand==="equivalente"&&reject(()=>P.apply(x,r));});
+ test("preserva zero negativo",()=>{const x=P.sample();x.nodes[0].value=-0;const r=P.plan(x);return Object.is(C.execute(P.apply(x,r)).outputs[0].value,-0);});
+ test("zero negativo muda assinatura",()=>{const x=P.sample();x.nodes[0].value=0;const r=P.plan(x);x.nodes[0].value=-0;return reject(()=>P.apply(x,r));});
+ test("registro sem constantes ou IDs",()=>{const x=P.sample();x.nodes.find(n=>n.id==="word").value="SEGREDO";const s=JSON.stringify(P.record(P.empty(),x,1));return !s.includes("SEGREDO")&&!s.includes("orphan")&&!s.includes('"value"');});
+ test("registro serializável",()=>JSON.stringify(P.restore(JSON.parse(JSON.stringify(h))))===JSON.stringify(h));
+ test("importação declara origem",()=>P.restore(h,true).records[0].origin==="importado"&&h.records[0].origin==="local");
+ test("grafo tipado íntegro",()=>{const v=P.graph(h),ids=new Set(v.vertices.map(x=>x.id));return ids.size===v.vertices.length&&v.edges.every(e=>ids.has(e.from)&&ids.has(e.to));});
+ test("agrega topologias",()=>{const x=P.record(h,g,2);return P.graph(x).summary.length===1&&P.graph(x).summary[0].runs===2;});
+ test("separa topologias",()=>P.graph(P.record(h,p.candidate,2)).summary.length===2);
+ test("aprovação registrada",()=>P.record(h,g,2,"aplicado").records[1].decision==="aplicado");
+ test("não aplica proposta inexistente",()=>reject(()=>P.record(h,p.candidate,2,"aplicado")));
+ test("exclui registro",()=>P.remove(h,1).records.length===0);
+ test("não reusa id",()=>P.record(P.remove(h,1),g,2).records[0].id===2);
+ test("contagem adulterada",()=>reject(()=>P.restore({...h,records:[{...h.records[0],after:200}]})));
+ test("estado adulterado",()=>reject(()=>P.restore({...h,records:[{...h.records[0],status:"bloqueado"}]})));
+ test("topologia adulterada",()=>reject(()=>P.restore({...h,records:[{...h.records[0],key:"{}"}]})));
+ test("proveniência inválida",()=>reject(()=>P.restore({...h,records:[{...h.records[0],origin:"desconhecido"}]})));
+ test("marca casos inconclusivos",()=>{const x=P.sample();x.nodes.find(n=>n.id==="word").value=1;return P.graph(P.record(P.empty(),x,1)).summary[0].inconclusive>0;});
+ test("sem descarte silencioso",()=>{const s={schema:"rip-companion/1",next:61,records:Array.from({length:60},(_,i)=>({...h.records[0],id:i+1}))};return reject(()=>P.record(s,g,100))&&P.restore(s).records.length===60;});
+ for(let i=0;i<100;i++)test("equivalência-"+i,()=>{const x=P.sample();x.nodes[0].value=i-50;x.nodes[1].value=i%17;const r=P.plan(x);return r.status==="verificado"&&Object.is(C.execute(x).outputs[0].value,C.execute(P.apply(x,r)).outputs[0].value);});
+ return rows;
+}
+const r=testCompanion(require("../src/core/core.js"),require("../src/core/advanced.js"),require("../src/core/companion.js"));const failed=r.filter(x=>!x.ok);console.log(JSON.stringify({total:r.length,failed},null,2));if(failed.length)process.exitCode=1;

@@ -47,3 +47,6 @@ A2: importação estrutural e projeção escalar restrita de n8n; falta compatib
 
 ## Alpha.12
 A7 parcial: MLP real local, treino/validação explícitos, inferência e checkpoints; faltam teste final independente, datasets reais versionados, workers/GPU, modelos externos, integração ao Companion, treinamento contínuo com aprovação e rollback comprovado. A5 academia preservada, 51 cursos iniciais faltantes. Alpha.11 Core/Electron aprovados, instalador pendente na consulta.
+
+## Alpha.13
+A6 parcial: hipóteses de poda, verificação por dois modos, grafo reconstruível de experiências e aprovação manual com ponto de restauração. Faltam grafo multidomínio, busca vetorial, agentes reais, aprendizado neural integrado, autoquestionamento amplo, E2E de aprovação e política de privacidade. A9: Alpha.12 aprovada em CI; Alpha.13 aguarda validação. Modo Aula preservado; 51 cursos específicos iniciais faltantes e cinco ainda incompletos.

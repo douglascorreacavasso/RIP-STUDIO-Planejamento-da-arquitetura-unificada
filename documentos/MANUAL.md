@@ -40,3 +40,6 @@ Importar n8n → carregue exemplo ou JSON autorizado sem segredos. Consulte rela
 
 ## Alpha.12
 Redes neurais · laboratório → Carregar dataset sintético XOR ou importar JSON com schema rip-neural-dataset/1, inputs, train e validation (linhas {x:[números],y:0 ou 1}). Defina ocultos, épocas, semente, taxa e Treinar rede. Compare baseline/final e histórico. Prever classe usa vetor JSON de tamanho correto. Continue treinamento ou exporte checkpoint; Restaurar pesos anteriores alterna modelo anterior/atual da sessão. Não há persistência automática; exporte antes de fechar. Importar dataset limpa o modelo após confirmação. Não use dados privados. O exemplo não mede generalização real.
+
+## Alpha.13
+Companion · hipóteses: Investigar exemplo sintético executa caso isolado de sete nós, sem tocar projeto. Investigar fluxo atual cria proposta e registro; se verificado, Aprovar e aplicar exige confirmação e checkpoint, e recalcula análise. Se projeto mudou, refaça investigação. Exporte memória/grafo, guarde ou restaure localmente; importados são evidência declarada, não nova execução. Relações organizadas por topologia, com proporções descritivas. Se atingir limites do histórico ou memória, exporte e exclua itens antes de aprovar. O sistema não usa LLM nem treinamento neural nessa etapa.

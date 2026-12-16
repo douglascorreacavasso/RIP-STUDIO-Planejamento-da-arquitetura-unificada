@@ -1,11 +1,11 @@
-# Inventário alpha.12
+# Inventário alpha.13
 
 Núcleo testado não significa UI homologada.
 
 ## 1. Automação
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E01-C01 | gatilho manual | experimental | Demonstrar gatilho manual com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C02 | cron | planejado | Demonstrar cron com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C03 | webhook | planejado | Demonstrar webhook com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
@@ -32,7 +32,7 @@ Núcleo testado não significa UI homologada.
 ## 2. Lógica
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E02-C01 | constante | core_testado | Demonstrar constante com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
 | E02-C02 | soma | core_testado | Demonstrar soma com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
 | E02-C03 | multiplicação | core_testado | Demonstrar multiplicação com entrada válida, erro controlado e evidência reproduzível no estúdio Lógica. |
@@ -64,7 +64,7 @@ Núcleo testado não significa UI homologada.
 ## 3. Código
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E03-C01 | editor textual | experimental | Demonstrar editor textual com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C02 | Monaco | planejado | Demonstrar Monaco com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C03 | LSP | planejado | Demonstrar LSP com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
@@ -80,7 +80,7 @@ Núcleo testado não significa UI homologada.
 ## 4. Interfaces
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E04-C01 | célula manual | experimental | Demonstrar célula manual com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
 | E04-C02 | edição de geometria | experimental | Demonstrar edição de geometria com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
 | E04-C03 | edição de texto | experimental | Demonstrar edição de texto com entrada válida, erro controlado e evidência reproduzível no estúdio Interfaces. |
@@ -94,7 +94,7 @@ Núcleo testado não significa UI homologada.
 ## 5. Mimetismo fotográfico
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E05-C01 | importação de imagem | experimental | Demonstrar importação de imagem com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C02 | seleção de região manual | experimental | Demonstrar seleção de região manual com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo fotográfico. |
 | E05-C03 | segmentação automática | experimental | Segmentação por contraste em fundo uniforme; validar fotos reais e condições variadas. |
@@ -107,7 +107,7 @@ Núcleo testado não significa UI homologada.
 ## 6. Mimetismo de vídeo
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E06-C01 | importar vídeo | experimental | Selecionar MP4/WebM/OGV local até 250 MB; decoder Electron e arquivo real ainda não validados. |
 | E06-C02 | extrair frames | experimental | Amostragem de 2–12 quadros via seek e canvas; teste com vídeo real pendente. |
 | E06-C03 | rastrear objetos | planejado | Demonstrar rastrear objetos com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
@@ -120,7 +120,7 @@ Núcleo testado não significa UI homologada.
 ## 7. Inspeção web
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E07-C01 | seletor por cursor | experimental | Demonstrar seletor por cursor com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
 | E07-C02 | captura DOM limitada | experimental | Demonstrar captura DOM limitada com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
 | E07-C03 | importar célula web | core_testado | Importar v1 e grupo v1 com recorte, validação, limites e operação atômica. |
@@ -135,7 +135,7 @@ Núcleo testado não significa UI homologada.
 ## 8. Engenharia reversa
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E08-C01 | inventário de pasta | experimental | Demonstrar inventário de pasta com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C02 | detecção de linguagem | planejado | Demonstrar detecção de linguagem com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C03 | análise AST | planejado | Demonstrar análise AST com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
@@ -150,7 +150,7 @@ Núcleo testado não significa UI homologada.
 ## 9. Componentes
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E09-C01 | criar célula | experimental | Demonstrar criar célula com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C02 | editar propriedades | experimental | Demonstrar editar propriedades com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C03 | biblioteca versionada | core_testado | Snapshots de DAG e células, versões imutáveis por API, roundtrip, sem código textual. |
@@ -165,7 +165,7 @@ Núcleo testado não significa UI homologada.
 ## 10. Aplicações
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E10-C01 | projeto local | experimental | Demonstrar projeto local com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
 | E10-C02 | salvar projeto JSON | experimental | Demonstrar salvar projeto JSON com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
 | E10-C03 | carregar projeto JSON | experimental | Demonstrar carregar projeto JSON com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
@@ -180,20 +180,20 @@ Núcleo testado não significa UI homologada.
 ## 11. Inteligências artificiais
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E11-C01 | modelos locais | planejado | Demonstrar modelos locais com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C02 | modelos externos | planejado | Demonstrar modelos externos com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C03 | agentes | planejado | Demonstrar agentes com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C04 | ferramentas | planejado | Demonstrar ferramentas com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C05 | RAG | planejado | Demonstrar RAG com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C06 | memória | planejado | Demonstrar memória com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
-| E11-C07 | avaliação | planejado | Demonstrar avaliação com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
-| E11-C08 | aprovação humana | planejado | Demonstrar aprovação humana com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C07 | avaliação | core_testado | Avaliar uma hipótese de poda em dois executores e bloquear resultados não comparáveis. |
+| E11-C08 | aprovação humana | experimental | Proposta de otimização depende de confirmação explícita, comparação e checkpoint; E2E de aprovação pendente. |
 
 ## 12. Redes neurais
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E12-C01 | dataset | core_testado | Validação de dados binários, dimensões, duas classes e separação exata entre partições. |
 | E12-C02 | arquitetura neural | core_testado | MLP 1–16 entradas, 1–16 ocultos, saída sigmoide. |
 | E12-C03 | treinamento | core_testado | Retropropagação SGD determinística e orçamento de operações. |
@@ -207,25 +207,26 @@ Núcleo testado não significa UI homologada.
 ## 13. Grafos
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E13-C01 | registro de eventos | experimental | Demonstrar registro de eventos com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
-| E13-C02 | relações tipadas | experimental | Subgrafo de evidências implementado; persistência e grafo cognitivo geral pendentes. |
-| E13-C03 | proveniência | experimental | Evidência de execução por estratégia; origem e versão global pendentes. |
-| E13-C04 | contradições | planejado | Demonstrar contradições com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
-| E13-C05 | grafo cognitivo persistente | planejado | Demonstrar grafo cognitivo persistente com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
-| E13-C06 | autovarredura | planejado | Demonstrar autovarredura com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
-| E13-C07 | confiança | planejado | Demonstrar confiança com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C02 | relações tipadas | core_testado | Vértices de topologia, hipótese, experiência, evidência e proposta com arestas íntegras. |
+| E13-C03 | proveniência | core_testado | IDs sequenciais, instante, origem local/importada, decisão e contagens; importações não reexecutadas. |
+| E13-C04 | contradições | core_testado | Arestas distintas para apoio, divergência e inconclusão observados. |
+| E13-C05 | grafo cognitivo persistente | experimental | Memória de até 60 experiências exportável, reconstrução do grafo e persistência manual; não grafo geral de todos os domínios. |
+| E13-C06 | autovarredura | core_testado | Recalcular relações e resumo por topologia quando memória é analisada; não processo autônomo em background. |
+| E13-C07 | confiança | experimental | Proporção observada em casos comparáveis, sem interpretação probabilística ou confiança estatística. |
 | E13-C08 | índice vetorial | planejado | Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
 | E13-C09 | memória local de métricas (opcional) | experimental | Persistir somente totais; apagar; teste UI pendente. |
 | E13-C10 | grafo de evidências por fluxo | core_testado | Entidades tipadas, relações íntegras, proveniência e hipótese restrita à entrada. |
 | E13-C11 | memória de evidências por topologia | core_testado | Serializar topologias indexadas e contagens, sem constantes; validar importação. |
 | E13-C12 | varredura de divergências e inconclusões | core_testado | Consolidar resultados e distinguir ausência de divergência de prova geral. |
 | E13-C13 | persistência local de conhecimento | experimental | Salvar/restaurar voluntariamente e apagar memória; E2E pendente. |
+| E13-C14 | bancada de hipóteses e proveniência | experimental | Memória, relatório de relações, exportação e aprovação manual; smoke pendente. |
 
 ## 14. Dados
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E14-C01 | schema | core_testado | Tabela rip-table/1: colunas únicas, valores escalares, limites e JSON validado. |
 | E14-C02 | consultas | planejado | Demonstrar consultas com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C03 | SQLite | planejado | Demonstrar SQLite com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
@@ -241,7 +242,7 @@ Núcleo testado não significa UI homologada.
 ## 15. Integrações
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E15-C01 | REST | planejado | Demonstrar REST com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C02 | OpenAPI | planejado | Demonstrar OpenAPI com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C03 | MCP | planejado | Demonstrar MCP com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
@@ -255,7 +256,7 @@ Núcleo testado não significa UI homologada.
 ## 16. Matemática
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E16-C01 | expressões | core_testado | Parser de operadores, funções permitidas e variáveis numéricas sem eval. |
 | E16-C02 | álgebra | planejado | Demonstrar álgebra com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
 | E16-C03 | estatística | core_testado | Contagem, soma, média, mínimo/máximo, mediana, variância populacional e rejeição de overflow. |
@@ -268,7 +269,7 @@ Núcleo testado não significa UI homologada.
 ## 17. Simulações
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E17-C01 | execução pura de fluxo | core_testado | Demonstrar execução pura de fluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C02 | cenários | planejado | Demonstrar cenários com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C03 | sementes | planejado | Demonstrar sementes com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
@@ -283,7 +284,7 @@ Núcleo testado não significa UI homologada.
 ## 18. Testes
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E18-C01 | validação de grafo | core_testado | Demonstrar validação de grafo com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C02 | teste unitário | experimental | Demonstrar teste unitário com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C03 | regressão | planejado | Demonstrar regressão com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
@@ -298,7 +299,7 @@ Núcleo testado não significa UI homologada.
 ## 19. Depuração
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E19-C01 | resultado por nó | core_testado | Rastrear resultado no executor; UI pendente. |
 | E19-C02 | breakpoints | core_testado | Pausa antes de nó selecionado, retomada e alteração de paradas. |
 | E19-C03 | step | core_testado | Executar um nó por passo, com snapshot independente. |
@@ -310,7 +311,7 @@ Núcleo testado não significa UI homologada.
 ## 20. Arquitetura
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E20-C01 | representação JSON inicial | experimental | Demonstrar representação JSON inicial com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C02 | contratos de tipos | planejado | Demonstrar contratos de tipos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C03 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
@@ -322,7 +323,7 @@ Núcleo testado não significa UI homologada.
 ## 21. Segurança
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E21-C01 | isolamento do renderer | experimental | Demonstrar isolamento do renderer com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C02 | seleção autorizada | experimental | Demonstrar seleção autorizada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C03 | limite de entrada | experimental | Demonstrar limite de entrada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
@@ -335,19 +336,20 @@ Núcleo testado não significa UI homologada.
 ## 22. Otimização
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
-| E22-C01 | sugestão de nó desconectado | experimental | Demonstrar sugestão de nó desconectado com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+|---|---|---|
+| E22-C01 | sugestão de nó desconectado | core_testado | Poda de nós sem caminho para saída; verificar saídas por modo, bloquear falhas e rejeitar proposta obsoleta. |
 | E22-C02 | perfil CPU | planejado | Demonstrar perfil CPU com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C03 | perfil memória | planejado | Demonstrar perfil memória com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C04 | cache | planejado | Demonstrar cache com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C05 | análise de gargalo | planejado | Demonstrar análise de gargalo com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C06 | benchmark | planejado | Demonstrar benchmark com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C07 | scheduler | planejado | Demonstrar scheduler com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C08 | poda verificada com checkpoint | core_testado | Recalcular proposta antes de aplicar, comparar valores inclusive zero negativo; checkpoint integrado experimental. |
 
 ## 23. Documentação
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E23-C01 | manual | experimental | Demonstrar manual com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
 | E23-C02 | catálogo de células | experimental | Demonstrar catálogo de células com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
 | E23-C03 | changelog | experimental | Demonstrar changelog com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
@@ -358,7 +360,7 @@ Núcleo testado não significa UI homologada.
 ## 24. Ensino
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E24-C01 | catálogo oficial | experimental | Demonstrar catálogo oficial com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
 | E24-C02 | roteiro VS Code | experimental | Demonstrar roteiro VS Code com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
 | E24-C03 | aulas específicas verificadas | planejado | Demonstrar aulas específicas verificadas com entrada válida, erro controlado e evidência reproduzível no estúdio Ensino. |
@@ -373,7 +375,7 @@ Núcleo testado não significa UI homologada.
 ## 25. Distribuição
 
 | ID | Capacidade | Estado | Aceitação |
-|---|---|---|---|
+|---|---|---|
 | E25-C01 | receita Windows | experimental | Demonstrar receita Windows com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
 | E25-C02 | receita Linux | experimental | Demonstrar receita Linux com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |
 | E25-C03 | receita macOS | experimental | Demonstrar receita macOS com entrada válida, erro controlado e evidência reproduzível no estúdio Distribuição. |

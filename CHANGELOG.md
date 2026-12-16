@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12-alpha.13 — 16/12/2026
+- Companion: poda estrutural comparada, memória de experimentos, grafo tipado, confirmação e checkpoint.
+- 128 testes V8. Alpha.12 aprovada em CI; Alpha.13 pendente.
+
+
 ## 0.1.11-alpha.12 — 16/12/2026
 - Laboratório MLP real: dataset, treino SGD, métricas, inferência e checkpoints.
 - 65 testes V8. Alpha.11 Core e Electron aprovados; instalador ainda em execução na consulta.

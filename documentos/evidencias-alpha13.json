@@ -1,0 +1,532 @@
+{
+  "base": "1272b591aeb7af82d81ecfe6124e631daa99334e",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "remove cadeia inteira não utilizada",
+      "ok": true
+    },
+    {
+      "name": "preserva saída integral",
+      "ok": true
+    },
+    {
+      "name": "preserva saída sob demanda",
+      "ok": true
+    },
+    {
+      "name": "não altera grafo original",
+      "ok": true
+    },
+    {
+      "name": "proposta stale",
+      "ok": true
+    },
+    {
+      "name": "ignora candidato adulterado",
+      "ok": true
+    },
+    {
+      "name": "sem proposta",
+      "ok": true
+    },
+    {
+      "name": "sem saída rejeitado",
+      "ok": true
+    },
+    {
+      "name": "incompleto rejeitado",
+      "ok": true
+    },
+    {
+      "name": "erro em ramo morto bloqueia",
+      "ok": true
+    },
+    {
+      "name": "preserva zero negativo",
+      "ok": true
+    },
+    {
+      "name": "zero negativo muda assinatura",
+      "ok": true
+    },
+    {
+      "name": "registro sem constantes ou IDs",
+      "ok": true
+    },
+    {
+      "name": "registro serializável",
+      "ok": true
+    },
+    {
+      "name": "importação declara origem",
+      "ok": true
+    },
+    {
+      "name": "grafo tipado íntegro",
+      "ok": true
+    },
+    {
+      "name": "agrega topologias",
+      "ok": true
+    },
+    {
+      "name": "separa topologias",
+      "ok": true
+    },
+    {
+      "name": "aprovação registrada",
+      "ok": true
+    },
+    {
+      "name": "não aplica proposta inexistente",
+      "ok": true
+    },
+    {
+      "name": "exclui registro",
+      "ok": true
+    },
+    {
+      "name": "não reusa id",
+      "ok": true
+    },
+    {
+      "name": "contagem adulterada",
+      "ok": true
+    },
+    {
+      "name": "estado adulterado",
+      "ok": true
+    },
+    {
+      "name": "topologia adulterada",
+      "ok": true
+    },
+    {
+      "name": "proveniência inválida",
+      "ok": true
+    },
+    {
+      "name": "marca casos inconclusivos",
+      "ok": true
+    },
+    {
+      "name": "sem descarte silencioso",
+      "ok": true
+    },
+    {
+      "name": "equivalência-0",
+      "ok": true
+    },
+    {
+      "name": "equivalência-1",
+      "ok": true
+    },
+    {
+      "name": "equivalência-2",
+      "ok": true
+    },
+    {
+      "name": "equivalência-3",
+      "ok": true
+    },
+    {
+      "name": "equivalência-4",
+      "ok": true
+    },
+    {
+      "name": "equivalência-5",
+      "ok": true
+    },
+    {
+      "name": "equivalência-6",
+      "ok": true
+    },
+    {
+      "name": "equivalência-7",
+      "ok": true
+    },
+    {
+      "name": "equivalência-8",
+      "ok": true
+    },
+    {
+      "name": "equivalência-9",
+      "ok": true
+    },
+    {
+      "name": "equivalência-10",
+      "ok": true
+    },
+    {
+      "name": "equivalência-11",
+      "ok": true
+    },
+    {
+      "name": "equivalência-12",
+      "ok": true
+    },
+    {
+      "name": "equivalência-13",
+      "ok": true
+    },
+    {
+      "name": "equivalência-14",
+      "ok": true
+    },
+    {
+      "name": "equivalência-15",
+      "ok": true
+    },
+    {
+      "name": "equivalência-16",
+      "ok": true
+    },
+    {
+      "name": "equivalência-17",
+      "ok": true
+    },
+    {
+      "name": "equivalência-18",
+      "ok": true
+    },
+    {
+      "name": "equivalência-19",
+      "ok": true
+    },
+    {
+      "name": "equivalência-20",
+      "ok": true
+    },
+    {
+      "name": "equivalência-21",
+      "ok": true
+    },
+    {
+      "name": "equivalência-22",
+      "ok": true
+    },
+    {
+      "name": "equivalência-23",
+      "ok": true
+    },
+    {
+      "name": "equivalência-24",
+      "ok": true
+    },
+    {
+      "name": "equivalência-25",
+      "ok": true
+    },
+    {
+      "name": "equivalência-26",
+      "ok": true
+    },
+    {
+      "name": "equivalência-27",
+      "ok": true
+    },
+    {
+      "name": "equivalência-28",
+      "ok": true
+    },
+    {
+      "name": "equivalência-29",
+      "ok": true
+    },
+    {
+      "name": "equivalência-30",
+      "ok": true
+    },
+    {
+      "name": "equivalência-31",
+      "ok": true
+    },
+    {
+      "name": "equivalência-32",
+      "ok": true
+    },
+    {
+      "name": "equivalência-33",
+      "ok": true
+    },
+    {
+      "name": "equivalência-34",
+      "ok": true
+    },
+    {
+      "name": "equivalência-35",
+      "ok": true
+    },
+    {
+      "name": "equivalência-36",
+      "ok": true
+    },
+    {
+      "name": "equivalência-37",
+      "ok": true
+    },
+    {
+      "name": "equivalência-38",
+      "ok": true
+    },
+    {
+      "name": "equivalência-39",
+      "ok": true
+    },
+    {
+      "name": "equivalência-40",
+      "ok": true
+    },
+    {
+      "name": "equivalência-41",
+      "ok": true
+    },
+    {
+      "name": "equivalência-42",
+      "ok": true
+    },
+    {
+      "name": "equivalência-43",
+      "ok": true
+    },
+    {
+      "name": "equivalência-44",
+      "ok": true
+    },
+    {
+      "name": "equivalência-45",
+      "ok": true
+    },
+    {
+      "name": "equivalência-46",
+      "ok": true
+    },
+    {
+      "name": "equivalência-47",
+      "ok": true
+    },
+    {
+      "name": "equivalência-48",
+      "ok": true
+    },
+    {
+      "name": "equivalência-49",
+      "ok": true
+    },
+    {
+      "name": "equivalência-50",
+      "ok": true
+    },
+    {
+      "name": "equivalência-51",
+      "ok": true
+    },
+    {
+      "name": "equivalência-52",
+      "ok": true
+    },
+    {
+      "name": "equivalência-53",
+      "ok": true
+    },
+    {
+      "name": "equivalência-54",
+      "ok": true
+    },
+    {
+      "name": "equivalência-55",
+      "ok": true
+    },
+    {
+      "name": "equivalência-56",
+      "ok": true
+    },
+    {
+      "name": "equivalência-57",
+      "ok": true
+    },
+    {
+      "name": "equivalência-58",
+      "ok": true
+    },
+    {
+      "name": "equivalência-59",
+      "ok": true
+    },
+    {
+      "name": "equivalência-60",
+      "ok": true
+    },
+    {
+      "name": "equivalência-61",
+      "ok": true
+    },
+    {
+      "name": "equivalência-62",
+      "ok": true
+    },
+    {
+      "name": "equivalência-63",
+      "ok": true
+    },
+    {
+      "name": "equivalência-64",
+      "ok": true
+    },
+    {
+      "name": "equivalência-65",
+      "ok": true
+    },
+    {
+      "name": "equivalência-66",
+      "ok": true
+    },
+    {
+      "name": "equivalência-67",
+      "ok": true
+    },
+    {
+      "name": "equivalência-68",
+      "ok": true
+    },
+    {
+      "name": "equivalência-69",
+      "ok": true
+    },
+    {
+      "name": "equivalência-70",
+      "ok": true
+    },
+    {
+      "name": "equivalência-71",
+      "ok": true
+    },
+    {
+      "name": "equivalência-72",
+      "ok": true
+    },
+    {
+      "name": "equivalência-73",
+      "ok": true
+    },
+    {
+      "name": "equivalência-74",
+      "ok": true
+    },
+    {
+      "name": "equivalência-75",
+      "ok": true
+    },
+    {
+      "name": "equivalência-76",
+      "ok": true
+    },
+    {
+      "name": "equivalência-77",
+      "ok": true
+    },
+    {
+      "name": "equivalência-78",
+      "ok": true
+    },
+    {
+      "name": "equivalência-79",
+      "ok": true
+    },
+    {
+      "name": "equivalência-80",
+      "ok": true
+    },
+    {
+      "name": "equivalência-81",
+      "ok": true
+    },
+    {
+      "name": "equivalência-82",
+      "ok": true
+    },
+    {
+      "name": "equivalência-83",
+      "ok": true
+    },
+    {
+      "name": "equivalência-84",
+      "ok": true
+    },
+    {
+      "name": "equivalência-85",
+      "ok": true
+    },
+    {
+      "name": "equivalência-86",
+      "ok": true
+    },
+    {
+      "name": "equivalência-87",
+      "ok": true
+    },
+    {
+      "name": "equivalência-88",
+      "ok": true
+    },
+    {
+      "name": "equivalência-89",
+      "ok": true
+    },
+    {
+      "name": "equivalência-90",
+      "ok": true
+    },
+    {
+      "name": "equivalência-91",
+      "ok": true
+    },
+    {
+      "name": "equivalência-92",
+      "ok": true
+    },
+    {
+      "name": "equivalência-93",
+      "ok": true
+    },
+    {
+      "name": "equivalência-94",
+      "ok": true
+    },
+    {
+      "name": "equivalência-95",
+      "ok": true
+    },
+    {
+      "name": "equivalência-96",
+      "ok": true
+    },
+    {
+      "name": "equivalência-97",
+      "ok": true
+    },
+    {
+      "name": "equivalência-98",
+      "ok": true
+    },
+    {
+      "name": "equivalência-99",
+      "ok": true
+    }
+  ],
+  "example": {
+    "before": 7,
+    "after": 4,
+    "output": 6,
+    "scope": "exemplo sintético; redução estrutural, não tempo de execução"
+  },
+  "previousCI": {
+    "core": 49924336293,
+    "ui": 49924336125,
+    "installer": 49924336289,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49924336289/artifacts/17058495630"
+  },
+  "currentCI": "pendente"
+}

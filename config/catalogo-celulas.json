@@ -852,14 +852,14 @@
       {
         "id": "E11-C07",
         "name": "avaliação",
-        "status": "planejado",
-        "acceptance": "Demonstrar avaliação com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais."
+        "status": "core_testado",
+        "acceptance": "Avaliar uma hipótese de poda em dois executores e bloquear resultados não comparáveis."
       },
       {
         "id": "E11-C08",
         "name": "aprovação humana",
-        "status": "planejado",
-        "acceptance": "Demonstrar aprovação humana com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais."
+        "status": "experimental",
+        "acceptance": "Proposta de otimização depende de confirmação explícita, comparação e checkpoint; E2E de aprovação pendente."
       }
     ]
   },
@@ -936,38 +936,38 @@
       {
         "id": "E13-C02",
         "name": "relações tipadas",
-        "status": "experimental",
-        "acceptance": "Subgrafo de evidências implementado; persistência e grafo cognitivo geral pendentes."
+        "status": "core_testado",
+        "acceptance": "Vértices de topologia, hipótese, experiência, evidência e proposta com arestas íntegras."
       },
       {
         "id": "E13-C03",
         "name": "proveniência",
-        "status": "experimental",
-        "acceptance": "Evidência de execução por estratégia; origem e versão global pendentes."
+        "status": "core_testado",
+        "acceptance": "IDs sequenciais, instante, origem local/importada, decisão e contagens; importações não reexecutadas."
       },
       {
         "id": "E13-C04",
         "name": "contradições",
-        "status": "planejado",
-        "acceptance": "Demonstrar contradições com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+        "status": "core_testado",
+        "acceptance": "Arestas distintas para apoio, divergência e inconclusão observados."
       },
       {
         "id": "E13-C05",
         "name": "grafo cognitivo persistente",
-        "status": "planejado",
-        "acceptance": "Demonstrar grafo cognitivo persistente com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+        "status": "experimental",
+        "acceptance": "Memória de até 60 experiências exportável, reconstrução do grafo e persistência manual; não grafo geral de todos os domínios."
       },
       {
         "id": "E13-C06",
         "name": "autovarredura",
-        "status": "planejado",
-        "acceptance": "Demonstrar autovarredura com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+        "status": "core_testado",
+        "acceptance": "Recalcular relações e resumo por topologia quando memória é analisada; não processo autônomo em background."
       },
       {
         "id": "E13-C07",
         "name": "confiança",
-        "status": "planejado",
-        "acceptance": "Demonstrar confiança com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+        "status": "experimental",
+        "acceptance": "Proporção observada em casos comparáveis, sem interpretação probabilística ou confiança estatística."
       },
       {
         "id": "E13-C08",
@@ -1004,6 +1004,12 @@
         "name": "persistência local de conhecimento",
         "status": "experimental",
         "acceptance": "Salvar/restaurar voluntariamente e apagar memória; E2E pendente."
+      },
+      {
+        "id": "E13-C14",
+        "name": "bancada de hipóteses e proveniência",
+        "status": "experimental",
+        "acceptance": "Memória, relatório de relações, exportação e aprovação manual; smoke pendente."
       }
     ]
   },
@@ -1482,8 +1488,8 @@
       {
         "id": "E22-C01",
         "name": "sugestão de nó desconectado",
-        "status": "experimental",
-        "acceptance": "Demonstrar sugestão de nó desconectado com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização."
+        "status": "core_testado",
+        "acceptance": "Poda de nós sem caminho para saída; verificar saídas por modo, bloquear falhas e rejeitar proposta obsoleta."
       },
       {
         "id": "E22-C02",
@@ -1520,6 +1526,12 @@
         "name": "scheduler",
         "status": "planejado",
         "acceptance": "Demonstrar scheduler com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização."
+      },
+      {
+        "id": "E22-C08",
+        "name": "poda verificada com checkpoint",
+        "status": "core_testado",
+        "acceptance": "Recalcular proposta antes de aplicar, comparar valores inclusive zero negativo; checkpoint integrado experimental."
       }
     ]
   },
