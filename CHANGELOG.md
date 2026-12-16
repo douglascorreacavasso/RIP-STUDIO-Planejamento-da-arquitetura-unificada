@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10-alpha.11 — 16/12/2026
+- Importação estrutural n8n e conversão restrita de atribuições escalares fixas, prévia e checkpoint.
+- 125 testes V8. Alpha.10 aprovada em CI; Alpha.11 pendente.
+
+
 ## 0.1.9-alpha.10 — 16/12/2026
 - Seleção web múltipla com metadados restritos e prévia; checkpoints de projeto com proteção antes da restauração.
 - 31 testes funcionais V8. Alpha.9 aprovada em CI; Alpha.10 pendente.

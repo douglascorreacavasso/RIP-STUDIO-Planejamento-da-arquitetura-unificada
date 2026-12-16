@@ -84,8 +84,8 @@
       {
         "id": "E01-C14",
         "name": "importação n8n",
-        "status": "planejado",
-        "acceptance": "Demonstrar importação n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Automação."
+        "status": "experimental",
+        "acceptance": "Importação JSON local e conversão restrita a Manual Trigger → Edit Fields fixo; compatibilidade ampla não comprovada."
       },
       {
         "id": "E01-C15",
@@ -116,6 +116,24 @@
         "name": "persistência opcional da fila",
         "status": "experimental",
         "acceptance": "Guardar e restaurar snapshots locais com consentimento; sem criptografia ou E2E."
+      },
+      {
+        "id": "E01-C20",
+        "name": "auditoria topológica n8n",
+        "status": "core_testado",
+        "acceptance": "Validar nós, conexões e ciclos; relatório sem parâmetros, nomes ou credenciais."
+      },
+      {
+        "id": "E01-C21",
+        "name": "conversão de atribuições fixas n8n",
+        "status": "core_testado",
+        "acceptance": "Converter subconjunto escalar permitido em DAG RIP e executar sem efeitos externos."
+      },
+      {
+        "id": "E01-C22",
+        "name": "prévia e restauração antes de importar fluxo",
+        "status": "experimental",
+        "acceptance": "Mostrar topologia, simular e criar checkpoint antes de substituir o fluxo."
       }
     ]
   },

@@ -1,4 +1,4 @@
-# Inventário alpha.10
+# Inventário alpha.11
 
 Núcleo testado não significa UI homologada.
 
@@ -19,12 +19,15 @@ Núcleo testado não significa UI homologada.
 | E01-C11 | tratamento de erros | planejado | Demonstrar tratamento de erros com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C12 | histórico | planejado | Demonstrar histórico com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C13 | conectores | planejado | Demonstrar conectores com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
-| E01-C14 | importação n8n | planejado | Demonstrar importação n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C14 | importação n8n | experimental | Importação JSON local e conversão restrita a Manual Trigger → Edit Fields fixo; compatibilidade ampla não comprovada. |
 | E01-C15 | editor gráfico com nós e conexões | experimental | Arrastar nó e ligar portas; preservar posição após reabrir; E2E pendente. |
 | E01-C16 | ramificação sob demanda | core_testado | Executar somente dependências das saídas e ramo escolhido; validar todos os vínculos. |
 | E01-C17 | agendamento por intervalo e execução única | core_testado | Relógio injetado, orçamento e retomada sem cascata de períodos perdidos. |
 | E01-C18 | evento manual local | core_testado | Disparar tarefa habilitada explicitamente, sem serviço externo. |
 | E01-C19 | persistência opcional da fila | experimental | Guardar e restaurar snapshots locais com consentimento; sem criptografia ou E2E. |
+| E01-C20 | auditoria topológica n8n | core_testado | Validar nós, conexões e ciclos; relatório sem parâmetros, nomes ou credenciais. |
+| E01-C21 | conversão de atribuições fixas n8n | core_testado | Converter subconjunto escalar permitido em DAG RIP e executar sem efeitos externos. |
+| E01-C22 | prévia e restauração antes de importar fluxo | experimental | Mostrar topologia, simular e criar checkpoint antes de substituir o fluxo. |
 
 ## 2. Lógica
 

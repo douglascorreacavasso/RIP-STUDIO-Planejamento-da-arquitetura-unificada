@@ -1,0 +1,31 @@
+function runN8n(C,N){
+ const rows=[];const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};const change=f=>{const s=N.sample();f(s);return s;};
+ test("estrutura e conexão",()=>N.inspect(N.sample()).edges[0].to==="n2");
+ test("JSON válido",()=>N.parse(JSON.stringify(N.sample())).nodes.length===2);
+ test("JSON inválido",()=>reject(()=>N.parse("{")));
+ test("limite de texto",()=>reject(()=>N.parse(" ".repeat(1000001))));
+ test("nomes duplicados",()=>reject(()=>N.inspect(change(s=>s.nodes[1].name=s.nodes[0].name))));
+ test("origem ausente",()=>reject(()=>N.inspect(change(s=>s.connections.x={}))));
+ test("destino ausente",()=>reject(()=>N.inspect(change(s=>s.connections["Manual Trigger"].main[0][0].node="x"))));
+ test("ciclo detectado",()=>N.inspect(change(s=>s.connections["Edit Fields"]={main:[[{node:"Manual Trigger",type:"main",index:0}]]})).cyclic);
+ test("relatório não inclui parâmetros/nomes/credenciais",()=>{const s=change(s=>{s.nodes[1].credentials={a:{id:"SECRET",name:"SECRET"}};s.nodes[1].parameters.x="SECRET";});const r=JSON.stringify(N.inspect(s));return !r.includes("SECRET")&&!r.includes("Edit Fields")&&r.includes('"hasCredentials":true');});
+ test("conversão executável",()=>{const r=N.convert(N.sample());return r.supported&&C.execute(r.project.graph).outputs.map(o=>o.value).join(",")==="42,true,RIP"&&r.mapping[0].field==="quantidade";});
+ test("preserva entrada",()=>{const s=N.sample(),before=JSON.stringify(s);N.convert(s);return before===JSON.stringify(s);});
+ test("expressão bloqueada",()=>!N.convert(change(s=>s.nodes[1].parameters.assignments.assignments[2].value="={{$json.x}}")).supported);
+ test("credencial bloqueada",()=>!N.convert(change(s=>s.nodes[1].credentials={})).supported);
+ test("HTTP bloqueado",()=>!N.convert(change(s=>s.nodes[1].type="n8n-nodes-base.httpRequest")).supported);
+ test("código bloqueado",()=>!N.convert(change(s=>s.nodes[1].type="n8n-nodes-base.code")).supported);
+ test("configuração desconhecida bloqueada",()=>!N.convert(change(s=>s.nodes[1].parameters.options.x=true)).supported);
+ test("versão desconhecida bloqueada",()=>!N.convert(change(s=>s.nodes[1].typeVersion=4)).supported);
+ test("dados fixados bloqueados",()=>!N.convert(change(s=>s.pinData={x:[{}]})).supported);
+ test("tipo divergente bloqueado",()=>!N.convert(change(s=>s.nodes[1].parameters.assignments.assignments[0].value="42")).supported);
+ test("campo composto bloqueado",()=>!N.convert(change(s=>s.nodes[1].parameters.assignments.assignments[0].name="a.b")).supported);
+ test("campo reservado bloqueado",()=>!N.convert(change(s=>s.nodes[1].parameters.assignments.assignments[0].name="__proto__")).supported);
+ test("campo duplicado bloqueado",()=>!N.convert(change(s=>s.nodes[1].parameters.assignments.assignments[1].name="quantidade")).supported);
+ test("porta não suportada",()=>!N.convert(change(s=>s.connections["Manual Trigger"].main[0][0].index=1)).supported);
+ test("modo JSON bloqueado",()=>!N.convert(change(s=>s.nodes[1].parameters.mode="raw")).supported);
+ test("dados adicionais bloqueados",()=>!N.convert(change(s=>s.nodes[1].parameters.includeOtherFields=true)).supported);
+ for(let i=0;i<100;i++)test("literal-"+i,()=>{const s=change(s=>s.nodes[1].parameters.assignments.assignments[0].value=i-50),r=N.convert(s);return r.supported&&C.execute(r.project.graph).outputs[0].value===i-50;});
+ return rows;
+}
+const r=runN8n(require("../src/core/core.js"),require("../src/core/n8n.js"));const failed=r.filter(x=>!x.ok);console.log(JSON.stringify({total:r.length,failed},null,2));if(failed.length)process.exitCode=1;

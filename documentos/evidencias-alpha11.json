@@ -1,0 +1,515 @@
+{
+  "base": "34d4b55b545c739d3f23893b0146a852ad7d6ebd",
+  "environment": "V8 isolado, fixtures sintéticas",
+  "newTests": [
+    {
+      "name": "estrutura e conexão",
+      "ok": true
+    },
+    {
+      "name": "JSON válido",
+      "ok": true
+    },
+    {
+      "name": "JSON inválido",
+      "ok": true
+    },
+    {
+      "name": "limite de texto",
+      "ok": true
+    },
+    {
+      "name": "nomes duplicados",
+      "ok": true
+    },
+    {
+      "name": "origem ausente",
+      "ok": true
+    },
+    {
+      "name": "destino ausente",
+      "ok": true
+    },
+    {
+      "name": "ciclo detectado",
+      "ok": true
+    },
+    {
+      "name": "relatório não inclui parâmetros/nomes/credenciais",
+      "ok": true
+    },
+    {
+      "name": "conversão executável",
+      "ok": true
+    },
+    {
+      "name": "preserva entrada",
+      "ok": true
+    },
+    {
+      "name": "expressão bloqueada",
+      "ok": true
+    },
+    {
+      "name": "credencial bloqueada",
+      "ok": true
+    },
+    {
+      "name": "HTTP bloqueado",
+      "ok": true
+    },
+    {
+      "name": "código bloqueado",
+      "ok": true
+    },
+    {
+      "name": "configuração desconhecida bloqueada",
+      "ok": true
+    },
+    {
+      "name": "versão desconhecida bloqueada",
+      "ok": true
+    },
+    {
+      "name": "dados fixados bloqueados",
+      "ok": true
+    },
+    {
+      "name": "tipo divergente bloqueado",
+      "ok": true
+    },
+    {
+      "name": "campo composto bloqueado",
+      "ok": true
+    },
+    {
+      "name": "campo reservado bloqueado",
+      "ok": true
+    },
+    {
+      "name": "campo duplicado bloqueado",
+      "ok": true
+    },
+    {
+      "name": "porta não suportada",
+      "ok": true
+    },
+    {
+      "name": "modo JSON bloqueado",
+      "ok": true
+    },
+    {
+      "name": "dados adicionais bloqueados",
+      "ok": true
+    },
+    {
+      "name": "literal-0",
+      "ok": true
+    },
+    {
+      "name": "literal-1",
+      "ok": true
+    },
+    {
+      "name": "literal-2",
+      "ok": true
+    },
+    {
+      "name": "literal-3",
+      "ok": true
+    },
+    {
+      "name": "literal-4",
+      "ok": true
+    },
+    {
+      "name": "literal-5",
+      "ok": true
+    },
+    {
+      "name": "literal-6",
+      "ok": true
+    },
+    {
+      "name": "literal-7",
+      "ok": true
+    },
+    {
+      "name": "literal-8",
+      "ok": true
+    },
+    {
+      "name": "literal-9",
+      "ok": true
+    },
+    {
+      "name": "literal-10",
+      "ok": true
+    },
+    {
+      "name": "literal-11",
+      "ok": true
+    },
+    {
+      "name": "literal-12",
+      "ok": true
+    },
+    {
+      "name": "literal-13",
+      "ok": true
+    },
+    {
+      "name": "literal-14",
+      "ok": true
+    },
+    {
+      "name": "literal-15",
+      "ok": true
+    },
+    {
+      "name": "literal-16",
+      "ok": true
+    },
+    {
+      "name": "literal-17",
+      "ok": true
+    },
+    {
+      "name": "literal-18",
+      "ok": true
+    },
+    {
+      "name": "literal-19",
+      "ok": true
+    },
+    {
+      "name": "literal-20",
+      "ok": true
+    },
+    {
+      "name": "literal-21",
+      "ok": true
+    },
+    {
+      "name": "literal-22",
+      "ok": true
+    },
+    {
+      "name": "literal-23",
+      "ok": true
+    },
+    {
+      "name": "literal-24",
+      "ok": true
+    },
+    {
+      "name": "literal-25",
+      "ok": true
+    },
+    {
+      "name": "literal-26",
+      "ok": true
+    },
+    {
+      "name": "literal-27",
+      "ok": true
+    },
+    {
+      "name": "literal-28",
+      "ok": true
+    },
+    {
+      "name": "literal-29",
+      "ok": true
+    },
+    {
+      "name": "literal-30",
+      "ok": true
+    },
+    {
+      "name": "literal-31",
+      "ok": true
+    },
+    {
+      "name": "literal-32",
+      "ok": true
+    },
+    {
+      "name": "literal-33",
+      "ok": true
+    },
+    {
+      "name": "literal-34",
+      "ok": true
+    },
+    {
+      "name": "literal-35",
+      "ok": true
+    },
+    {
+      "name": "literal-36",
+      "ok": true
+    },
+    {
+      "name": "literal-37",
+      "ok": true
+    },
+    {
+      "name": "literal-38",
+      "ok": true
+    },
+    {
+      "name": "literal-39",
+      "ok": true
+    },
+    {
+      "name": "literal-40",
+      "ok": true
+    },
+    {
+      "name": "literal-41",
+      "ok": true
+    },
+    {
+      "name": "literal-42",
+      "ok": true
+    },
+    {
+      "name": "literal-43",
+      "ok": true
+    },
+    {
+      "name": "literal-44",
+      "ok": true
+    },
+    {
+      "name": "literal-45",
+      "ok": true
+    },
+    {
+      "name": "literal-46",
+      "ok": true
+    },
+    {
+      "name": "literal-47",
+      "ok": true
+    },
+    {
+      "name": "literal-48",
+      "ok": true
+    },
+    {
+      "name": "literal-49",
+      "ok": true
+    },
+    {
+      "name": "literal-50",
+      "ok": true
+    },
+    {
+      "name": "literal-51",
+      "ok": true
+    },
+    {
+      "name": "literal-52",
+      "ok": true
+    },
+    {
+      "name": "literal-53",
+      "ok": true
+    },
+    {
+      "name": "literal-54",
+      "ok": true
+    },
+    {
+      "name": "literal-55",
+      "ok": true
+    },
+    {
+      "name": "literal-56",
+      "ok": true
+    },
+    {
+      "name": "literal-57",
+      "ok": true
+    },
+    {
+      "name": "literal-58",
+      "ok": true
+    },
+    {
+      "name": "literal-59",
+      "ok": true
+    },
+    {
+      "name": "literal-60",
+      "ok": true
+    },
+    {
+      "name": "literal-61",
+      "ok": true
+    },
+    {
+      "name": "literal-62",
+      "ok": true
+    },
+    {
+      "name": "literal-63",
+      "ok": true
+    },
+    {
+      "name": "literal-64",
+      "ok": true
+    },
+    {
+      "name": "literal-65",
+      "ok": true
+    },
+    {
+      "name": "literal-66",
+      "ok": true
+    },
+    {
+      "name": "literal-67",
+      "ok": true
+    },
+    {
+      "name": "literal-68",
+      "ok": true
+    },
+    {
+      "name": "literal-69",
+      "ok": true
+    },
+    {
+      "name": "literal-70",
+      "ok": true
+    },
+    {
+      "name": "literal-71",
+      "ok": true
+    },
+    {
+      "name": "literal-72",
+      "ok": true
+    },
+    {
+      "name": "literal-73",
+      "ok": true
+    },
+    {
+      "name": "literal-74",
+      "ok": true
+    },
+    {
+      "name": "literal-75",
+      "ok": true
+    },
+    {
+      "name": "literal-76",
+      "ok": true
+    },
+    {
+      "name": "literal-77",
+      "ok": true
+    },
+    {
+      "name": "literal-78",
+      "ok": true
+    },
+    {
+      "name": "literal-79",
+      "ok": true
+    },
+    {
+      "name": "literal-80",
+      "ok": true
+    },
+    {
+      "name": "literal-81",
+      "ok": true
+    },
+    {
+      "name": "literal-82",
+      "ok": true
+    },
+    {
+      "name": "literal-83",
+      "ok": true
+    },
+    {
+      "name": "literal-84",
+      "ok": true
+    },
+    {
+      "name": "literal-85",
+      "ok": true
+    },
+    {
+      "name": "literal-86",
+      "ok": true
+    },
+    {
+      "name": "literal-87",
+      "ok": true
+    },
+    {
+      "name": "literal-88",
+      "ok": true
+    },
+    {
+      "name": "literal-89",
+      "ok": true
+    },
+    {
+      "name": "literal-90",
+      "ok": true
+    },
+    {
+      "name": "literal-91",
+      "ok": true
+    },
+    {
+      "name": "literal-92",
+      "ok": true
+    },
+    {
+      "name": "literal-93",
+      "ok": true
+    },
+    {
+      "name": "literal-94",
+      "ok": true
+    },
+    {
+      "name": "literal-95",
+      "ok": true
+    },
+    {
+      "name": "literal-96",
+      "ok": true
+    },
+    {
+      "name": "literal-97",
+      "ok": true
+    },
+    {
+      "name": "literal-98",
+      "ok": true
+    },
+    {
+      "name": "literal-99",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "core": 49922539216,
+    "ui": 49922539146,
+    "installer": 49922539190,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49922539190/artifacts/17056224369"
+  },
+  "currentCI": "pendente",
+  "externalN8n": "não executado"
+}

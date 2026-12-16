@@ -41,3 +41,6 @@ A4 parcial: quadro, amostragem de vídeo, comparação visual e transições; fa
 
 ## Alpha.10
 A1/A4: checkpoints manuais e seleção múltipla web, hierarquia de selecionados e estilos limitados. Falta teste Chrome/Edge, integração de estilos completos ao IR, responsividade e reconstrução funcional. A9: Alpha.9 aprovada em CI; Alpha.10 aguarda seus testes. Modo Aula, IA, OCR, conectores e demais metas permanecem.
+
+## Alpha.11
+A2: importação estrutural e projeção escalar restrita de n8n; falta compatibilidade por nó/versão, fluxos reais, credenciais, conectores, gatilhos e benchmark. Alpha.10 aprovada em CI Windows, Alpha.11 pendente. Academia e demais metas preservadas.
