@@ -1,10 +1,10 @@
 {
-  "version": "0.1.10-alpha.11",
+  "version": "0.1.11-alpha.12",
   "channel": "development",
   "production": false,
   "verifiedInstallers": [],
   "platforms": {
-    "windows": "alpha.10 aprovada em CI; alpha.11 pendente",
+    "windows": "alpha.10 instalador aprovado; alpha.11 em validação na consulta; alpha.12 pendente",
     "linux": "build pendente",
     "macos": "build pendente"
   },

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.11-alpha.12 — 16/12/2026
+- Laboratório MLP real: dataset, treino SGD, métricas, inferência e checkpoints.
+- 65 testes V8. Alpha.11 Core e Electron aprovados; instalador ainda em execução na consulta.
+
+
 ## 0.1.10-alpha.11 — 16/12/2026
 - Importação estrutural n8n e conversão restrita de atribuições escalares fixas, prévia e checkpoint.
 - 125 testes V8. Alpha.10 aprovada em CI; Alpha.11 pendente.

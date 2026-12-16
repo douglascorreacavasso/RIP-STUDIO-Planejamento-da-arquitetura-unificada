@@ -37,3 +37,6 @@ Navegador: em Chrome/Edge, habilite modo desenvolvedor e carregue pasta src/inte
 
 ## Alpha.11
 Importar n8n → carregue exemplo ou JSON autorizado sem segredos. Consulte relatório topológico; fluxos não suportados são apenas inspecionados. Se a conversão estiver disponível, Simular conversão n8n executa DAG puro. Abrir conversão no editor exige confirmação e cria checkpoint; se o histórico estiver cheio, a operação falha sem trocar o fluxo. Preserva células e código do projeto, substitui só fluxo/layout. Não importar dados privados; literais aceitos podem conter conteúdo sensível, e o original fica em memória até limpar. Não executa HTTP, webhooks ou código n8n.
+
+## Alpha.12
+Redes neurais · laboratório → Carregar dataset sintético XOR ou importar JSON com schema rip-neural-dataset/1, inputs, train e validation (linhas {x:[números],y:0 ou 1}). Defina ocultos, épocas, semente, taxa e Treinar rede. Compare baseline/final e histórico. Prever classe usa vetor JSON de tamanho correto. Continue treinamento ou exporte checkpoint; Restaurar pesos anteriores alterna modelo anterior/atual da sessão. Não há persistência automática; exporte antes de fechar. Importar dataset limpa o modelo após confirmação. Não use dados privados. O exemplo não mede generalização real.

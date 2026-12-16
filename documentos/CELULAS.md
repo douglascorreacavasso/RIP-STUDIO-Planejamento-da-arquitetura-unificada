@@ -1,4 +1,4 @@
-# Inventário alpha.11
+# Inventário alpha.12
 
 Núcleo testado não significa UI homologada.
 
@@ -194,14 +194,15 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E12-C01 | dataset | planejado | Demonstrar dataset com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
-| E12-C02 | arquitetura neural | planejado | Demonstrar arquitetura neural com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
-| E12-C03 | treinamento | planejado | Demonstrar treinamento com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
-| E12-C04 | validação | planejado | Demonstrar validação com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
-| E12-C05 | checkpoint | planejado | Demonstrar checkpoint com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
-| E12-C06 | inferência | planejado | Demonstrar inferência com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
-| E12-C07 | otimização | planejado | Demonstrar otimização com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
-| E12-C08 | rollback | planejado | Demonstrar rollback com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais. |
+| E12-C01 | dataset | core_testado | Validação de dados binários, dimensões, duas classes e separação exata entre partições. |
+| E12-C02 | arquitetura neural | core_testado | MLP 1–16 entradas, 1–16 ocultos, saída sigmoide. |
+| E12-C03 | treinamento | core_testado | Retropropagação SGD determinística e orçamento de operações. |
+| E12-C04 | validação | core_testado | Entropia cruzada e acurácia em partições separadas; sem teste final independente. |
+| E12-C05 | checkpoint | core_testado | Serialização e validação de pesos com limites. |
+| E12-C06 | inferência | core_testado | Probabilidade e classe em entrada numérica validada. |
+| E12-C07 | otimização | experimental | SGD com taxa ajustável; sem comparação de otimizadores ou GPU. |
+| E12-C08 | rollback | experimental | Restaurar pesos anteriores em sessão e exportar checkpoint; E2E pendente. |
+| E12-C09 | bancada neural interativa | experimental | Dataset local, parâmetros, treino, métricas, inferência e checkpoint; smoke pendente. |
 
 ## 13. Grafos
 

@@ -1,0 +1,32 @@
+function testNeural(N){
+ const rows=[];const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};
+ const d=N.sample(),opts={epochs:150,hidden:6,seed:42,rate:.08},r=N.train(d,opts);
+ test("dataset separado",()=>d.train.length===32&&d.validation.length===12);
+ test("vazamento exato bloqueado",()=>reject(()=>N.dataset({...d,validation:[...d.validation,d.train[0]]})));
+ test("classe ausente bloqueada",()=>reject(()=>N.dataset({...d,validation:d.validation.filter(x=>x.y===0)})));
+ test("entrada não finita bloqueada",()=>reject(()=>N.dataset({...d,train:[...d.train,{x:[Infinity,0],y:1}]})));
+ test("dimensão inválida",()=>reject(()=>N.dataset({...d,inputs:3})));
+ test("semente determinística",()=>JSON.stringify(N.init(2,6,42))===JSON.stringify(N.init(2,6,42)));
+ test("sementes diferentes",()=>JSON.stringify(N.init(2,6,42))!==JSON.stringify(N.init(2,6,43)));
+ test("checkpoint roundtrip",()=>JSON.stringify(N.restore(JSON.parse(JSON.stringify(r.model))))===JSON.stringify(r.model));
+ test("checkpoint inválido",()=>reject(()=>N.restore({...r.model,b2:Infinity})));
+ test("treinamento altera pesos",()=>JSON.stringify(r.model)!==JSON.stringify(r.previous));
+ test("redução de perda no exemplo",()=>r.improved&&r.final.validation.loss<r.baseline.validation.loss);
+ test("XOR validação sintética",()=>r.final.validation.accuracy>=.9);
+ test("inferência positiva",()=>N.predict(r.model,[1,-1]).label===1);
+ test("inferência negativa",()=>N.predict(r.model,[1,1]).label===0);
+ test("inferência dimensão inválida",()=>reject(()=>N.predict(r.model,[1])));
+ test("inferência não numérica",()=>reject(()=>N.predict(r.model,["1",1])));
+ test("determinismo treino",()=>JSON.stringify(N.train(d,opts).model)===JSON.stringify(r.model));
+ test("preserva dataset",()=>{const before=JSON.stringify(d);N.train(d,{...opts,epochs:2});return before===JSON.stringify(d);});
+ test("rollback preservado",()=>JSON.stringify(r.previous)===JSON.stringify(N.init(2,6,42)));
+ test("retomada não altera checkpoint",()=>{const before=JSON.stringify(r.model);N.train(d,{...opts,epochs:2},r.model);return before===JSON.stringify(r.model);});
+ test("arquitetura incompatível",()=>reject(()=>N.train(d,{...opts,hidden:5},r.model)));
+ test("épocas inválidas",()=>reject(()=>N.train(d,{...opts,epochs:501})));
+ test("taxa inválida",()=>reject(()=>N.train(d,{...opts,rate:0})));
+ test("orçamento bloqueado",()=>reject(()=>N.train({...d,train:Array.from({length:2000},(_,i)=>d.train[i%32])},{...opts,epochs:500,hidden:16})));
+ test("histórico finito",()=>r.history.every(e=>Number.isFinite(e.train.loss)&&Number.isFinite(e.validation.loss)));
+ for(let i=1;i<=40;i++)test("inferência-semente-"+i,()=>{const m=N.init(2,4,i),p=N.predict(m,[.5,-.5]);return p.probability>=0&&p.probability<=1&&[0,1].includes(p.label);});
+ return {rows,metrics:{baseline:r.baseline,final:r.final,epochs:opts.epochs,seed:opts.seed}};
+}
+const r=testNeural(require("../src/core/neural.js"));const failed=r.rows.filter(x=>!x.ok);console.log(JSON.stringify({total:r.rows.length,failed,metrics:r.metrics},null,2));if(failed.length)process.exitCode=1;

@@ -870,50 +870,56 @@
       {
         "id": "E12-C01",
         "name": "dataset",
-        "status": "planejado",
-        "acceptance": "Demonstrar dataset com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "core_testado",
+        "acceptance": "Validação de dados binários, dimensões, duas classes e separação exata entre partições."
       },
       {
         "id": "E12-C02",
         "name": "arquitetura neural",
-        "status": "planejado",
-        "acceptance": "Demonstrar arquitetura neural com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "core_testado",
+        "acceptance": "MLP 1–16 entradas, 1–16 ocultos, saída sigmoide."
       },
       {
         "id": "E12-C03",
         "name": "treinamento",
-        "status": "planejado",
-        "acceptance": "Demonstrar treinamento com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "core_testado",
+        "acceptance": "Retropropagação SGD determinística e orçamento de operações."
       },
       {
         "id": "E12-C04",
         "name": "validação",
-        "status": "planejado",
-        "acceptance": "Demonstrar validação com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "core_testado",
+        "acceptance": "Entropia cruzada e acurácia em partições separadas; sem teste final independente."
       },
       {
         "id": "E12-C05",
         "name": "checkpoint",
-        "status": "planejado",
-        "acceptance": "Demonstrar checkpoint com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "core_testado",
+        "acceptance": "Serialização e validação de pesos com limites."
       },
       {
         "id": "E12-C06",
         "name": "inferência",
-        "status": "planejado",
-        "acceptance": "Demonstrar inferência com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "core_testado",
+        "acceptance": "Probabilidade e classe em entrada numérica validada."
       },
       {
         "id": "E12-C07",
         "name": "otimização",
-        "status": "planejado",
-        "acceptance": "Demonstrar otimização com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "experimental",
+        "acceptance": "SGD com taxa ajustável; sem comparação de otimizadores ou GPU."
       },
       {
         "id": "E12-C08",
         "name": "rollback",
-        "status": "planejado",
-        "acceptance": "Demonstrar rollback com entrada válida, erro controlado e evidência reproduzível no estúdio Redes neurais."
+        "status": "experimental",
+        "acceptance": "Restaurar pesos anteriores em sessão e exportar checkpoint; E2E pendente."
+      },
+      {
+        "id": "E12-C09",
+        "name": "bancada neural interativa",
+        "status": "experimental",
+        "acceptance": "Dataset local, parâmetros, treino, métricas, inferência e checkpoint; smoke pendente."
       }
     ]
   },

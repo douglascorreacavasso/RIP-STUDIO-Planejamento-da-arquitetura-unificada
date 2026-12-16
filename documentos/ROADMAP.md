@@ -44,3 +44,6 @@ A1/A4: checkpoints manuais e seleção múltipla web, hierarquia de selecionados
 
 ## Alpha.11
 A2: importação estrutural e projeção escalar restrita de n8n; falta compatibilidade por nó/versão, fluxos reais, credenciais, conectores, gatilhos e benchmark. Alpha.10 aprovada em CI Windows, Alpha.11 pendente. Academia e demais metas preservadas.
+
+## Alpha.12
+A7 parcial: MLP real local, treino/validação explícitos, inferência e checkpoints; faltam teste final independente, datasets reais versionados, workers/GPU, modelos externos, integração ao Companion, treinamento contínuo com aprovação e rollback comprovado. A5 academia preservada, 51 cursos iniciais faltantes. Alpha.11 Core/Electron aprovados, instalador pendente na consulta.

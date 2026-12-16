@@ -1,0 +1,302 @@
+{
+  "base": "fc980a9951f727a8539716ea1081371e5862bd28",
+  "environment": "V8 isolado; dataset sintético",
+  "newTests": [
+    {
+      "name": "dataset separado",
+      "ok": true
+    },
+    {
+      "name": "vazamento exato bloqueado",
+      "ok": true
+    },
+    {
+      "name": "classe ausente bloqueada",
+      "ok": true
+    },
+    {
+      "name": "entrada não finita bloqueada",
+      "ok": true
+    },
+    {
+      "name": "dimensão inválida",
+      "ok": true
+    },
+    {
+      "name": "semente determinística",
+      "ok": true
+    },
+    {
+      "name": "sementes diferentes",
+      "ok": true
+    },
+    {
+      "name": "checkpoint roundtrip",
+      "ok": true
+    },
+    {
+      "name": "checkpoint inválido",
+      "ok": true
+    },
+    {
+      "name": "treinamento altera pesos",
+      "ok": true
+    },
+    {
+      "name": "redução de perda no exemplo",
+      "ok": true
+    },
+    {
+      "name": "XOR validação sintética",
+      "ok": true
+    },
+    {
+      "name": "inferência positiva",
+      "ok": true
+    },
+    {
+      "name": "inferência negativa",
+      "ok": true
+    },
+    {
+      "name": "inferência dimensão inválida",
+      "ok": true
+    },
+    {
+      "name": "inferência não numérica",
+      "ok": true
+    },
+    {
+      "name": "determinismo treino",
+      "ok": true
+    },
+    {
+      "name": "preserva dataset",
+      "ok": true
+    },
+    {
+      "name": "rollback preservado",
+      "ok": true
+    },
+    {
+      "name": "retomada não altera checkpoint",
+      "ok": true
+    },
+    {
+      "name": "arquitetura incompatível",
+      "ok": true
+    },
+    {
+      "name": "épocas inválidas",
+      "ok": true
+    },
+    {
+      "name": "taxa inválida",
+      "ok": true
+    },
+    {
+      "name": "orçamento bloqueado",
+      "ok": true
+    },
+    {
+      "name": "histórico finito",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-1",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-2",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-3",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-4",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-5",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-6",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-7",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-8",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-9",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-10",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-11",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-12",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-13",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-14",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-15",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-16",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-17",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-18",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-19",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-20",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-21",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-22",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-23",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-24",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-25",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-26",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-27",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-28",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-29",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-30",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-31",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-32",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-33",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-34",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-35",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-36",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-37",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-38",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-39",
+      "ok": true
+    },
+    {
+      "name": "inferência-semente-40",
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "baseline": {
+      "train": {
+        "loss": 0.8119173641991978,
+        "accuracy": 0.5,
+        "count": 32
+      },
+      "validation": {
+        "loss": 0.8025816974293661,
+        "accuracy": 0.5,
+        "count": 12
+      }
+    },
+    "final": {
+      "train": {
+        "loss": 0.0035229125199371988,
+        "accuracy": 1,
+        "count": 32
+      },
+      "validation": {
+        "loss": 0.0033437060452804084,
+        "accuracy": 1,
+        "count": 12
+      }
+    },
+    "epochs": 150,
+    "seed": 42
+  },
+  "previousCI": {
+    "core": 49923620464,
+    "ui": 49923620500,
+    "conclusion": "success",
+    "installer": 49923620564,
+    "installerStatus": "in_progress"
+  },
+  "currentCI": "pendente"
+}
