@@ -948,8 +948,8 @@
       {
         "id": "E14-C01",
         "name": "schema",
-        "status": "planejado",
-        "acceptance": "Demonstrar schema com entrada válida, erro controlado e evidência reproduzível no estúdio Dados."
+        "status": "core_testado",
+        "acceptance": "Tabela rip-table/1: colunas únicas, valores escalares, limites e JSON validado."
       },
       {
         "id": "E14-C02",
@@ -972,14 +972,14 @@
       {
         "id": "E14-C05",
         "name": "importação CSV",
-        "status": "planejado",
-        "acceptance": "Demonstrar importação CSV com entrada válida, erro controlado e evidência reproduzível no estúdio Dados."
+        "status": "core_testado",
+        "acceptance": "CSV com aspas, campos multilinha, BOM, CRLF, separador configurável e rejeição de malformados."
       },
       {
         "id": "E14-C06",
         "name": "transformação",
-        "status": "planejado",
-        "acceptance": "Demonstrar transformação com entrada válida, erro controlado e evidência reproduzível no estúdio Dados."
+        "status": "core_testado",
+        "acceptance": "Filtrar, ordenar e projetar colunas sem mutar entrada; fixtures isoladas."
       },
       {
         "id": "E14-C07",
@@ -998,6 +998,18 @@
         "name": "inventário de metadados categorizado",
         "status": "core_testado",
         "acceptance": "Classificar arquivos autorizados sem ler conteúdo."
+      },
+      {
+        "id": "E14-C10",
+        "name": "exportação CSV protegida e JSON fiel",
+        "status": "core_testado",
+        "acceptance": "Neutralizar textos com prefixos de fórmula; JSON preserva valores e tipos."
+      },
+      {
+        "id": "E14-C11",
+        "name": "mesa de dados com prévia e filtros",
+        "status": "experimental",
+        "acceptance": "Testar controles e prévia no Electron; persistência de tabela ainda manual."
       }
     ]
   },
@@ -1080,8 +1092,8 @@
       {
         "id": "E16-C03",
         "name": "estatística",
-        "status": "planejado",
-        "acceptance": "Demonstrar estatística com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática."
+        "status": "core_testado",
+        "acceptance": "Contagem, soma, média, mínimo/máximo, mediana, variância populacional e rejeição de overflow."
       },
       {
         "id": "E16-C04",
@@ -1100,6 +1112,12 @@
         "name": "validação de fórmulas",
         "status": "planejado",
         "acceptance": "Demonstrar validação de fórmulas com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática."
+      },
+      {
+        "id": "E16-C07",
+        "name": "mesa de estatística descritiva",
+        "status": "experimental",
+        "acceptance": "Calcular coluna atual e mostrar resultados; E2E pendente."
       }
     ]
   },

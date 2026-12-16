@@ -1,0 +1,884 @@
+{
+  "base": "8e0dc88063e97d03b4e9b889db2de08106c30c9f",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "BOM e CRLF",
+      "ok": true
+    },
+    {
+      "name": "aspas e delimitador",
+      "ok": true
+    },
+    {
+      "name": "linha interna em campo",
+      "ok": true
+    },
+    {
+      "name": "separador ponto e vírgula",
+      "ok": true
+    },
+    {
+      "name": "separador tab",
+      "ok": true
+    },
+    {
+      "name": "campo vazio final",
+      "ok": true
+    },
+    {
+      "name": "aspas vazias",
+      "ok": true
+    },
+    {
+      "name": "aspas abertas",
+      "ok": true
+    },
+    {
+      "name": "aspas internas inválidas",
+      "ok": true
+    },
+    {
+      "name": "sufixo inválido",
+      "ok": true
+    },
+    {
+      "name": "colunas duplicadas",
+      "ok": true
+    },
+    {
+      "name": "linha irregular",
+      "ok": true
+    },
+    {
+      "name": "header vazio",
+      "ok": true
+    },
+    {
+      "name": "limite de entrada",
+      "ok": true
+    },
+    {
+      "name": "roundtrip JSON",
+      "ok": true
+    },
+    {
+      "name": "JSON sem schema",
+      "ok": true
+    },
+    {
+      "name": "JSON aninhado rejeitado",
+      "ok": true
+    },
+    {
+      "name": "filtro igualdade",
+      "ok": true
+    },
+    {
+      "name": "filtro contém",
+      "ok": true
+    },
+    {
+      "name": "filtro maior",
+      "ok": true
+    },
+    {
+      "name": "filtro menor",
+      "ok": true
+    },
+    {
+      "name": "filtro vazio",
+      "ok": true
+    },
+    {
+      "name": "filtro inválido",
+      "ok": true
+    },
+    {
+      "name": "coluna inexistente",
+      "ok": true
+    },
+    {
+      "name": "ordenar decrescente",
+      "ok": true
+    },
+    {
+      "name": "ordenação estável",
+      "ok": true
+    },
+    {
+      "name": "ordenação inválida",
+      "ok": true
+    },
+    {
+      "name": "selecionar colunas",
+      "ok": true
+    },
+    {
+      "name": "preserva original",
+      "ok": true
+    },
+    {
+      "name": "estatística conhecida",
+      "ok": true
+    },
+    {
+      "name": "mediana par",
+      "ok": true
+    },
+    {
+      "name": "não numérico ignorado",
+      "ok": true
+    },
+    {
+      "name": "sem números",
+      "ok": true
+    },
+    {
+      "name": "overflow rejeitado",
+      "ok": true
+    },
+    {
+      "name": "CSV formula neutralizada",
+      "ok": true
+    },
+    {
+      "name": "CSV header neutralizado",
+      "ok": true
+    },
+    {
+      "name": "CSV preserva aspas",
+      "ok": true
+    },
+    {
+      "name": "estatística-0",
+      "ok": true
+    },
+    {
+      "name": "estatística-1",
+      "ok": true
+    },
+    {
+      "name": "estatística-2",
+      "ok": true
+    },
+    {
+      "name": "estatística-3",
+      "ok": true
+    },
+    {
+      "name": "estatística-4",
+      "ok": true
+    },
+    {
+      "name": "estatística-5",
+      "ok": true
+    },
+    {
+      "name": "estatística-6",
+      "ok": true
+    },
+    {
+      "name": "estatística-7",
+      "ok": true
+    },
+    {
+      "name": "estatística-8",
+      "ok": true
+    },
+    {
+      "name": "estatística-9",
+      "ok": true
+    },
+    {
+      "name": "estatística-10",
+      "ok": true
+    },
+    {
+      "name": "estatística-11",
+      "ok": true
+    },
+    {
+      "name": "estatística-12",
+      "ok": true
+    },
+    {
+      "name": "estatística-13",
+      "ok": true
+    },
+    {
+      "name": "estatística-14",
+      "ok": true
+    },
+    {
+      "name": "estatística-15",
+      "ok": true
+    },
+    {
+      "name": "estatística-16",
+      "ok": true
+    },
+    {
+      "name": "estatística-17",
+      "ok": true
+    },
+    {
+      "name": "estatística-18",
+      "ok": true
+    },
+    {
+      "name": "estatística-19",
+      "ok": true
+    },
+    {
+      "name": "estatística-20",
+      "ok": true
+    },
+    {
+      "name": "estatística-21",
+      "ok": true
+    },
+    {
+      "name": "estatística-22",
+      "ok": true
+    },
+    {
+      "name": "estatística-23",
+      "ok": true
+    },
+    {
+      "name": "estatística-24",
+      "ok": true
+    },
+    {
+      "name": "estatística-25",
+      "ok": true
+    },
+    {
+      "name": "estatística-26",
+      "ok": true
+    },
+    {
+      "name": "estatística-27",
+      "ok": true
+    },
+    {
+      "name": "estatística-28",
+      "ok": true
+    },
+    {
+      "name": "estatística-29",
+      "ok": true
+    },
+    {
+      "name": "estatística-30",
+      "ok": true
+    },
+    {
+      "name": "estatística-31",
+      "ok": true
+    },
+    {
+      "name": "estatística-32",
+      "ok": true
+    },
+    {
+      "name": "estatística-33",
+      "ok": true
+    },
+    {
+      "name": "estatística-34",
+      "ok": true
+    },
+    {
+      "name": "estatística-35",
+      "ok": true
+    },
+    {
+      "name": "estatística-36",
+      "ok": true
+    },
+    {
+      "name": "estatística-37",
+      "ok": true
+    },
+    {
+      "name": "estatística-38",
+      "ok": true
+    },
+    {
+      "name": "estatística-39",
+      "ok": true
+    },
+    {
+      "name": "estatística-40",
+      "ok": true
+    },
+    {
+      "name": "estatística-41",
+      "ok": true
+    },
+    {
+      "name": "estatística-42",
+      "ok": true
+    },
+    {
+      "name": "estatística-43",
+      "ok": true
+    },
+    {
+      "name": "estatística-44",
+      "ok": true
+    },
+    {
+      "name": "estatística-45",
+      "ok": true
+    },
+    {
+      "name": "estatística-46",
+      "ok": true
+    },
+    {
+      "name": "estatística-47",
+      "ok": true
+    },
+    {
+      "name": "estatística-48",
+      "ok": true
+    },
+    {
+      "name": "estatística-49",
+      "ok": true
+    },
+    {
+      "name": "estatística-50",
+      "ok": true
+    },
+    {
+      "name": "estatística-51",
+      "ok": true
+    },
+    {
+      "name": "estatística-52",
+      "ok": true
+    },
+    {
+      "name": "estatística-53",
+      "ok": true
+    },
+    {
+      "name": "estatística-54",
+      "ok": true
+    },
+    {
+      "name": "estatística-55",
+      "ok": true
+    },
+    {
+      "name": "estatística-56",
+      "ok": true
+    },
+    {
+      "name": "estatística-57",
+      "ok": true
+    },
+    {
+      "name": "estatística-58",
+      "ok": true
+    },
+    {
+      "name": "estatística-59",
+      "ok": true
+    },
+    {
+      "name": "estatística-60",
+      "ok": true
+    },
+    {
+      "name": "estatística-61",
+      "ok": true
+    },
+    {
+      "name": "estatística-62",
+      "ok": true
+    },
+    {
+      "name": "estatística-63",
+      "ok": true
+    },
+    {
+      "name": "estatística-64",
+      "ok": true
+    },
+    {
+      "name": "estatística-65",
+      "ok": true
+    },
+    {
+      "name": "estatística-66",
+      "ok": true
+    },
+    {
+      "name": "estatística-67",
+      "ok": true
+    },
+    {
+      "name": "estatística-68",
+      "ok": true
+    },
+    {
+      "name": "estatística-69",
+      "ok": true
+    },
+    {
+      "name": "estatística-70",
+      "ok": true
+    },
+    {
+      "name": "estatística-71",
+      "ok": true
+    },
+    {
+      "name": "estatística-72",
+      "ok": true
+    },
+    {
+      "name": "estatística-73",
+      "ok": true
+    },
+    {
+      "name": "estatística-74",
+      "ok": true
+    },
+    {
+      "name": "estatística-75",
+      "ok": true
+    },
+    {
+      "name": "estatística-76",
+      "ok": true
+    },
+    {
+      "name": "estatística-77",
+      "ok": true
+    },
+    {
+      "name": "estatística-78",
+      "ok": true
+    },
+    {
+      "name": "estatística-79",
+      "ok": true
+    },
+    {
+      "name": "estatística-80",
+      "ok": true
+    },
+    {
+      "name": "estatística-81",
+      "ok": true
+    },
+    {
+      "name": "estatística-82",
+      "ok": true
+    },
+    {
+      "name": "estatística-83",
+      "ok": true
+    },
+    {
+      "name": "estatística-84",
+      "ok": true
+    },
+    {
+      "name": "estatística-85",
+      "ok": true
+    },
+    {
+      "name": "estatística-86",
+      "ok": true
+    },
+    {
+      "name": "estatística-87",
+      "ok": true
+    },
+    {
+      "name": "estatística-88",
+      "ok": true
+    },
+    {
+      "name": "estatística-89",
+      "ok": true
+    },
+    {
+      "name": "estatística-90",
+      "ok": true
+    },
+    {
+      "name": "estatística-91",
+      "ok": true
+    },
+    {
+      "name": "estatística-92",
+      "ok": true
+    },
+    {
+      "name": "estatística-93",
+      "ok": true
+    },
+    {
+      "name": "estatística-94",
+      "ok": true
+    },
+    {
+      "name": "estatística-95",
+      "ok": true
+    },
+    {
+      "name": "estatística-96",
+      "ok": true
+    },
+    {
+      "name": "estatística-97",
+      "ok": true
+    },
+    {
+      "name": "estatística-98",
+      "ok": true
+    },
+    {
+      "name": "estatística-99",
+      "ok": true
+    },
+    {
+      "name": "estatística-100",
+      "ok": true
+    },
+    {
+      "name": "estatística-101",
+      "ok": true
+    },
+    {
+      "name": "estatística-102",
+      "ok": true
+    },
+    {
+      "name": "estatística-103",
+      "ok": true
+    },
+    {
+      "name": "estatística-104",
+      "ok": true
+    },
+    {
+      "name": "estatística-105",
+      "ok": true
+    },
+    {
+      "name": "estatística-106",
+      "ok": true
+    },
+    {
+      "name": "estatística-107",
+      "ok": true
+    },
+    {
+      "name": "estatística-108",
+      "ok": true
+    },
+    {
+      "name": "estatística-109",
+      "ok": true
+    },
+    {
+      "name": "estatística-110",
+      "ok": true
+    },
+    {
+      "name": "estatística-111",
+      "ok": true
+    },
+    {
+      "name": "estatística-112",
+      "ok": true
+    },
+    {
+      "name": "estatística-113",
+      "ok": true
+    },
+    {
+      "name": "estatística-114",
+      "ok": true
+    },
+    {
+      "name": "estatística-115",
+      "ok": true
+    },
+    {
+      "name": "estatística-116",
+      "ok": true
+    },
+    {
+      "name": "estatística-117",
+      "ok": true
+    },
+    {
+      "name": "estatística-118",
+      "ok": true
+    },
+    {
+      "name": "estatística-119",
+      "ok": true
+    },
+    {
+      "name": "estatística-120",
+      "ok": true
+    },
+    {
+      "name": "estatística-121",
+      "ok": true
+    },
+    {
+      "name": "estatística-122",
+      "ok": true
+    },
+    {
+      "name": "estatística-123",
+      "ok": true
+    },
+    {
+      "name": "estatística-124",
+      "ok": true
+    },
+    {
+      "name": "estatística-125",
+      "ok": true
+    },
+    {
+      "name": "estatística-126",
+      "ok": true
+    },
+    {
+      "name": "estatística-127",
+      "ok": true
+    },
+    {
+      "name": "estatística-128",
+      "ok": true
+    },
+    {
+      "name": "estatística-129",
+      "ok": true
+    },
+    {
+      "name": "estatística-130",
+      "ok": true
+    },
+    {
+      "name": "estatística-131",
+      "ok": true
+    },
+    {
+      "name": "estatística-132",
+      "ok": true
+    },
+    {
+      "name": "estatística-133",
+      "ok": true
+    },
+    {
+      "name": "estatística-134",
+      "ok": true
+    },
+    {
+      "name": "estatística-135",
+      "ok": true
+    },
+    {
+      "name": "estatística-136",
+      "ok": true
+    },
+    {
+      "name": "estatística-137",
+      "ok": true
+    },
+    {
+      "name": "estatística-138",
+      "ok": true
+    },
+    {
+      "name": "estatística-139",
+      "ok": true
+    },
+    {
+      "name": "estatística-140",
+      "ok": true
+    },
+    {
+      "name": "estatística-141",
+      "ok": true
+    },
+    {
+      "name": "estatística-142",
+      "ok": true
+    },
+    {
+      "name": "estatística-143",
+      "ok": true
+    },
+    {
+      "name": "estatística-144",
+      "ok": true
+    },
+    {
+      "name": "estatística-145",
+      "ok": true
+    },
+    {
+      "name": "estatística-146",
+      "ok": true
+    },
+    {
+      "name": "estatística-147",
+      "ok": true
+    },
+    {
+      "name": "estatística-148",
+      "ok": true
+    },
+    {
+      "name": "estatística-149",
+      "ok": true
+    },
+    {
+      "name": "estatística-150",
+      "ok": true
+    },
+    {
+      "name": "estatística-151",
+      "ok": true
+    },
+    {
+      "name": "estatística-152",
+      "ok": true
+    },
+    {
+      "name": "estatística-153",
+      "ok": true
+    },
+    {
+      "name": "estatística-154",
+      "ok": true
+    },
+    {
+      "name": "estatística-155",
+      "ok": true
+    },
+    {
+      "name": "estatística-156",
+      "ok": true
+    },
+    {
+      "name": "estatística-157",
+      "ok": true
+    },
+    {
+      "name": "estatística-158",
+      "ok": true
+    },
+    {
+      "name": "estatística-159",
+      "ok": true
+    },
+    {
+      "name": "estatística-160",
+      "ok": true
+    },
+    {
+      "name": "estatística-161",
+      "ok": true
+    },
+    {
+      "name": "estatística-162",
+      "ok": true
+    },
+    {
+      "name": "estatística-163",
+      "ok": true
+    },
+    {
+      "name": "estatística-164",
+      "ok": true
+    },
+    {
+      "name": "estatística-165",
+      "ok": true
+    },
+    {
+      "name": "estatística-166",
+      "ok": true
+    },
+    {
+      "name": "estatística-167",
+      "ok": true
+    },
+    {
+      "name": "estatística-168",
+      "ok": true
+    },
+    {
+      "name": "estatística-169",
+      "ok": true
+    },
+    {
+      "name": "estatística-170",
+      "ok": true
+    },
+    {
+      "name": "estatística-171",
+      "ok": true
+    },
+    {
+      "name": "estatística-172",
+      "ok": true
+    },
+    {
+      "name": "estatística-173",
+      "ok": true
+    },
+    {
+      "name": "estatística-174",
+      "ok": true
+    },
+    {
+      "name": "estatística-175",
+      "ok": true
+    },
+    {
+      "name": "estatística-176",
+      "ok": true
+    },
+    {
+      "name": "estatística-177",
+      "ok": true
+    },
+    {
+      "name": "estatística-178",
+      "ok": true
+    },
+    {
+      "name": "estatística-179",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "commit": "8e0dc88063e97d03b4e9b889db2de08106c30c9f",
+    "core": "success",
+    "windowsSmoke": "success",
+    "run": 49911944771,
+    "artifact": 17049839432
+  },
+  "regression": "bateria anterior preservada no npm test; nova rodada CI pendente",
+  "ui": "sintaxe",
+  "installer": "workflow candidato; não executado nesta chamada"
+}

@@ -29,3 +29,6 @@ A2 parcial: agendamento local e eventos manuais, falta cron/webhook/API, credenc
 
 ## Alpha.6
 A5 parcial: 5 cursos iniciais / 25 unidades, 51 cursos ainda não iniciados; 1400 unidades são meta inicial, não conclusão. A9 parcial: teste smoke Electron em Windows configurado, execução pendente. Preservar os 25 estúdios, quatro pilares e catálogo oficial.
+
+## Alpha.7
+Dados e Matemática iniciados com operações tabulares puras e estatística descritiva. Ainda faltam SQL/SQLite/Postgres, linhagem, álgebra, fórmulas, otimização, integração ao IR. A9: candidato Windows configurado, aguarda build/teste e distribuição; Linux/macOS/atualização/rollback pendentes. Academia anterior preservada; faltam 51 cursos específicos e expansão dos cinco.

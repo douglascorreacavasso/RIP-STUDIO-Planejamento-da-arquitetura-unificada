@@ -1,4 +1,4 @@
-# Inventário alpha.6
+# Inventário alpha.7
 
 Núcleo testado não significa UI homologada.
 
@@ -215,15 +215,17 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E14-C01 | schema | planejado | Demonstrar schema com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C01 | schema | core_testado | Tabela rip-table/1: colunas únicas, valores escalares, limites e JSON validado. |
 | E14-C02 | consultas | planejado | Demonstrar consultas com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C03 | SQLite | planejado | Demonstrar SQLite com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C04 | PostgreSQL | planejado | Demonstrar PostgreSQL com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
-| E14-C05 | importação CSV | planejado | Demonstrar importação CSV com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
-| E14-C06 | transformação | planejado | Demonstrar transformação com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C05 | importação CSV | core_testado | CSV com aspas, campos multilinha, BOM, CRLF, separador configurável e rejeição de malformados. |
+| E14-C06 | transformação | core_testado | Filtrar, ordenar e projetar colunas sem mutar entrada; fixtures isoladas. |
 | E14-C07 | linhagem | planejado | Demonstrar linhagem com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C08 | backup | planejado | Demonstrar backup com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C09 | inventário de metadados categorizado | core_testado | Classificar arquivos autorizados sem ler conteúdo. |
+| E14-C10 | exportação CSV protegida e JSON fiel | core_testado | Neutralizar textos com prefixos de fórmula; JSON preserva valores e tipos. |
+| E14-C11 | mesa de dados com prévia e filtros | experimental | Testar controles e prévia no Electron; persistência de tabela ainda manual. |
 
 ## 15. Integrações
 
@@ -245,10 +247,11 @@ Núcleo testado não significa UI homologada.
 |---|---|---|---|
 | E16-C01 | expressões | planejado | Demonstrar expressões com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
 | E16-C02 | álgebra | planejado | Demonstrar álgebra com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
-| E16-C03 | estatística | planejado | Demonstrar estatística com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C03 | estatística | core_testado | Contagem, soma, média, mínimo/máximo, mediana, variância populacional e rejeição de overflow. |
 | E16-C04 | unidades | planejado | Demonstrar unidades com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
 | E16-C05 | otimização | planejado | Demonstrar otimização com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
 | E16-C06 | validação de fórmulas | planejado | Demonstrar validação de fórmulas com entrada válida, erro controlado e evidência reproduzível no estúdio Matemática. |
+| E16-C07 | mesa de estatística descritiva | experimental | Calcular coluna atual e mostrar resultados; E2E pendente. |
 
 ## 17. Simulações
 

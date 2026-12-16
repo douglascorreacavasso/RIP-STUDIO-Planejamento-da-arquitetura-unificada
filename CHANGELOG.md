@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6-alpha.7 — 16/12/2026
+- Mesas Dados e Matemática: CSV/JSON, filtro, ordenação, projeção, estatística e exportação protegida.
+- 217 novos testes isolados; smoke estendido e workflow de instalador Windows candidato. CI atual pendente.
+
+
 ## 0.1.5-alpha.6 — 16/12/2026
 - Academia com cinco cursos iniciais, 25 aulas, exercícios, quizzes e progresso por revisão. CI Windows de smoke acrescentada, execução ainda não confirmada.
 

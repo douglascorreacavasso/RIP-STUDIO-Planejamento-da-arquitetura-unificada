@@ -69,3 +69,6 @@ library.js: schema rip-library/1, até 30 componentes e 10 versões por ID, limi
 
 ## 14. Alpha.6
 Academia: cursos em tutoriais/cursos-alpha6.json e cópia JS local, módulos com passos, exercícios, quiz e hash do README. Progresso rip-academy/1 guarda ID, índice e hash; invalida registros quando a fonte muda. Persistência manual, sem execução de código importado. Workflow Windows smoke proposto, resultados pendentes.
+
+## 15. Alpha.7
+Tabela rip-table/1 com colunas únicas, valores escalares, limites de tamanho. CSV parser com máquina de estados, aspas e separadores; exportação neutraliza prefixos de fórmula em texto, não equivale a roundtrip textual (use JSON). Transformações puras, estatística descritiva Welford, variância populacional. Tabela fica em memória e exporta separadamente do projeto. Workflow candidato NSIS Windows: smoke, build sem assinatura/publicação automática, instalação/reparo/remoção silenciosos, SHA-256 e artefato somente após sucesso. Ainda não comprova atualização entre versões, migração, rollback, assinatura ou homologação física.

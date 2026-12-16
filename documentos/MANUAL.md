@@ -22,3 +22,6 @@ Agenda e eventos: crie fluxo válido, abra Agenda, escolha ID, tipo, modo e inte
 
 ## Alpha.6
 Aulas → pesquise programa → Abrir curso (quando disponível) → escolha módulo → siga passos → faça exercício em cópia autorizada → responda quiz. Salve progresso no catálogo; restaure ou limpe quando desejar. Quiz não comprova execução do exercício. Para os demais programas há roteiro VS Code genérico.
+
+## Alpha.7
+Abra Dados, escolha separador, cole CSV ou importe CSV/TSV/JSON. Use coluna, filtro e valor, ordene ou mantenha só uma coluna; Restaurar importação recupera a tabela inicial. Exportar JSON preserva tipos; CSV protegido altera textos com possíveis fórmulas. Matemática usa a tabela atual, selecione coluna numérica e Calcular estatística; valores inválidos são contabilizados como ignorados. A tabela não é salva no projeto principal. O instalador candidato só deve ser obtido de artefato de CI aprovado, sem promessa de produção.

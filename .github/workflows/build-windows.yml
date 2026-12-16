@@ -1,0 +1,50 @@
+name: Windows installer candidate
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run test:ui
+      - run: npm run dist -- --win nsis --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Install, repair, and uninstall candidate in CI
+        shell: pwsh
+        run: |
+          $installer = Join-Path $PWD 'dist/Instalar_Windows.exe'
+          if (!(Test-Path $installer)) { throw 'Installer missing' }
+          $target = Join-Path $env:RUNNER_TEMP 'RIPStudioCandidate'
+          $p = Start-Process -FilePath $installer -ArgumentList "/S","/D=$target" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Install exit $($p.ExitCode)" }
+          $appExe = Join-Path $target 'RIP Studio.exe'
+          if (!(Test-Path $appExe)) { throw 'Installed executable missing' }
+          $proc = Start-Process -FilePath $appExe -PassThru
+          Start-Sleep -Seconds 6
+          if ($proc.HasExited) { throw 'Installed app closed unexpectedly' }
+          Stop-Process -Id $proc.Id -Force
+          $p = Start-Process -FilePath $installer -ArgumentList "/S","/D=$target" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path $appExe)) { throw 'Repair failed' }
+          $uninstall = Join-Path $target 'Uninstall RIP Studio.exe'
+          if (!(Test-Path $uninstall)) { throw 'Uninstaller missing' }
+          $p = Start-Process -FilePath $uninstall -ArgumentList "/S" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Uninstall failed' }
+          Start-Sleep -Seconds 4
+          if (Test-Path $appExe) { throw 'App remained installed' }
+          $hash = Get-FileHash $installer -Algorithm SHA256
+          "$($hash.Hash.ToLower())  Instalar_Windows.exe" | Set-Content dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RIP-Studio-Windows-candidate
+          path: |
+            dist/Instalar_Windows.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
