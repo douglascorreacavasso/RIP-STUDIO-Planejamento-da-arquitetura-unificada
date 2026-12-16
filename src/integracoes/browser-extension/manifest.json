@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "RIP Studio — Seletor",
-  "version": "0.1.0",
-  "description": "Captura manual de geometria de elemento autorizado; sem credenciais.",
+  "version": "0.2.0",
+  "description": "Seleção múltipla manual de geometria e estilos limitados; sem conteúdo ou credenciais.",
   "permissions": [
     "activeTab",
     "scripting",

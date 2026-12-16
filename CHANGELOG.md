@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9-alpha.10 — 16/12/2026
+- Seleção web múltipla com metadados restritos e prévia; checkpoints de projeto com proteção antes da restauração.
+- 31 testes funcionais V8. Alpha.9 aprovada em CI; Alpha.10 pendente.
+
+
 ## 0.1.8-alpha.9 — 16/12/2026
 - Mesa vídeo e comparação: amostragem local, diferença RGBA, mapa de calor, transições, exportação e propostas de células.
 - 200 novos testes V8. Alpha.8 aprovada em Core, Electron e instalador CI; Alpha.9 aguarda CI.

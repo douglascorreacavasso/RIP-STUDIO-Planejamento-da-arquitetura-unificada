@@ -1,4 +1,4 @@
-# Inventário alpha.9
+# Inventário alpha.10
 
 Núcleo testado não significa UI homologada.
 
@@ -120,12 +120,14 @@ Núcleo testado não significa UI homologada.
 |---|---|---|---|
 | E07-C01 | seletor por cursor | experimental | Demonstrar seletor por cursor com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
 | E07-C02 | captura DOM limitada | experimental | Demonstrar captura DOM limitada com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
-| E07-C03 | importar célula web | experimental | Demonstrar importar célula web com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
-| E07-C04 | seleção múltipla | planejado | Demonstrar seleção múltipla com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
-| E07-C05 | hierarquia | planejado | Demonstrar hierarquia com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C03 | importar célula web | core_testado | Importar v1 e grupo v1 com recorte, validação, limites e operação atômica. |
+| E07-C04 | seleção múltipla | experimental | Extensão captura até 60 elementos com seleção explícita; Chrome/Edge real pendente. |
+| E07-C05 | hierarquia | core_testado | Validar pais selecionados, rejeitar ciclos e referências inexistentes. |
 | E07-C06 | estilos responsivos | planejado | Demonstrar estilos responsivos com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
 | E07-C07 | gravar interações | planejado | Demonstrar gravar interações com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
 | E07-C08 | mapa de navegação | planejado | Demonstrar mapa de navegação com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web. |
+| E07-C09 | estilos básicos sanitizados | core_testado | Cor, fonte, raio, borda e display limitados; não incorpora CSS arbitrário. |
+| E07-C10 | prévia de grupo web | experimental | Prévia e relatório antes de confirmar inclusão; smoke pendente. |
 
 ## 8. Engenharia reversa
 
@@ -169,6 +171,8 @@ Núcleo testado não significa UI homologada.
 | E10-C06 | desktop | planejado | Demonstrar desktop com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
 | E10-C07 | mobile | planejado | Demonstrar mobile com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
 | E10-C08 | migração | planejado | Demonstrar migração com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações. |
+| E10-C09 | pontos de restauração do projeto | core_testado | Snapshots independentes, limite sem eliminação automática, backup antes da restauração. |
+| E10-C10 | histórico local opcional | experimental | Exportação, importação, persistência voluntária e exclusão; E2E pendente. |
 
 ## 11. Inteligências artificiais
 

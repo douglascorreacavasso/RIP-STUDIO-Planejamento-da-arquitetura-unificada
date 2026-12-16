@@ -38,3 +38,6 @@ Depuração integral e expressões seguras avançaram; faltam DAP, depuração s
 
 ## Alpha.9
 A4 parcial: quadro, amostragem de vídeo, comparação visual e transições; falta validação com mídia real, rastreamento, inferência de eventos, OCR e reconstrução funcional. A9: Alpha.8 aprovada em CI; Alpha.9 pendente. Academia mantém cinco cursos introdutórios; demais objetivos intactos.
+
+## Alpha.10
+A1/A4: checkpoints manuais e seleção múltipla web, hierarquia de selecionados e estilos limitados. Falta teste Chrome/Edge, integração de estilos completos ao IR, responsividade e reconstrução funcional. A9: Alpha.9 aprovada em CI; Alpha.10 aguarda seus testes. Modo Aula, IA, OCR, conectores e demais metas permanecem.

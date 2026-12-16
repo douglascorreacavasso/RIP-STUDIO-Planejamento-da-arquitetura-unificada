@@ -1,0 +1,37 @@
+function runTests(C,W,H){
+ const rows=[];const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};
+ const sample=W.sample(),p={schema:"rip-project/1",graph:{nodes:[],edges:[]},cells:[],code:"original",layout:{}};
+ test("três elementos e hierarquia",()=>W.preview(sample).report[1].parent==="e1"&&W.preview(sample).cells.length===3);
+ test("geometria percentual",()=>W.preview(sample).cells[0].x===10&&W.preview(sample).cells[0].w===80);
+ test("cor de fundo",()=>W.preview(sample).cells[1].color==="#227cbd");
+ test("estilos permitidos",()=>W.normalize(sample).elements[1].style.fontSize===16);
+ test("dados extras ignorados",()=>{const s=W.sample();s.elements[0].style.backgroundImage="url(secret)";s.elements[0].text="SECRET";s.url="secret";return !JSON.stringify(W.normalize(s)).includes("secret")&&!JSON.stringify(W.normalize(s)).includes("SECRET");});
+ test("tag não é HTML",()=>{const s=W.sample();s.elements[0].tag="<script>";return reject(()=>W.preview(s));});
+ test("estilo injetado não é usado",()=>{const s=W.sample();s.elements[0].style.background="url(x)";return W.preview(s).cells[0].color==="#227cbd";});
+ test("pai ausente",()=>{const s=W.sample();s.elements[1].parent="e9";return reject(()=>W.normalize(s));});
+ test("ciclo",()=>{const s=W.sample();s.elements[0].parent="e2";return reject(()=>W.normalize(s));});
+ test("ID duplicado",()=>{const s=W.sample();s.elements[1].id="e1";return reject(()=>W.normalize(s));});
+ test("pai próprio",()=>{const s=W.sample();s.elements[0].parent="e1";return reject(()=>W.normalize(s));});
+ test("viewport inválida",()=>{const s=W.sample();s.viewport.width=0;return reject(()=>W.preview(s));});
+ test("retângulo fora",()=>{const s=W.sample();s.elements[2].rect.x=2000;return W.preview(s).skipped===1&&W.preview(s).cells.length===2;});
+ test("recorte parcial",()=>{const s=W.sample();s.elements[0].rect.x=-100;return W.preview(s).cells[0].x===0&&W.preview(s).cells[0].w===70;});
+ test("compatibilidade v1",()=>W.preview({schema:"rip-web-cell/1",tag:"button",viewport:{width:100,height:100},rect:{x:10,y:20,width:30,height:40}}).cells[0].text==="button");
+ test("importação atômica",()=>{const cells=Array.from({length:499},()=>W.preview(sample).cells[0]);return reject(()=>W.insert(cells,sample))&&cells.length===499;});
+ test("sem mutação de entrada",()=>{const before=JSON.stringify(sample);const result=W.insert([],sample);return result.added===3&&JSON.stringify(sample)===before;});
+ test("salvar checkpoint",()=>H.save(H.empty(),p,"Inicial",100).items[0].project.code==="original");
+ test("cópia independente",()=>{const q={...p},h=H.save(H.empty(),q,"Inicial",100);q.code="alterado";return h.items[0].project.code==="original";});
+ test("restauração com proteção",()=>{const h=H.save(H.empty(),p,"Inicial",100),r=H.recover(h,1,{...p,code:"novo"},200);return r.project.code==="original"&&r.state.items[1].project.code==="novo"&&h.items.length===1;});
+ test("roundtrip",()=>{const h=H.save(H.empty(),p,"Inicial",100);return JSON.stringify(H.restore(JSON.parse(JSON.stringify(h))))===JSON.stringify(h);});
+ test("id ausente",()=>reject(()=>H.recover(H.empty(),1,p,200)));
+ test("rótulo inválido",()=>reject(()=>H.save(H.empty(),p,"",100)));
+ test("data inválida",()=>reject(()=>H.save(H.empty(),p,"x",-1)));
+ test("excluir",()=>H.remove(H.save(H.empty(),p,"x",100),1).items.length===0);
+ test("exclusão não reutiliza ID",()=>H.save(H.remove(H.save(H.empty(),p,"x",100),1),p,"y",200).items[0].id===2);
+ test("limite não elimina pontos",()=>{let h=H.empty();for(let i=0;i<12;i++)h=H.save(h,p,"x",i);return reject(()=>H.save(h,p,"y",99))&&reject(()=>H.recover(h,1,p,100))&&h.items.length===12;});
+ test("schema adulterado",()=>reject(()=>H.restore({schema:"rip-history/1",next:1,items:[{id:1,label:"x",at:0,project:p}]})));
+ test("rascunho preservado",()=>{const draft={...p,graph:{nodes:[{id:"x",kind:"add"}],edges:[]}};return H.save(H.empty(),draft,"rascunho",100).items[0].project.graph.nodes.length===1;});
+ test("projeto inválido rejeitado",()=>reject(()=>H.save(H.empty(),{...p,code:1},"x",100)));
+ test("limite de bytes sem perda",()=>{let h=H.empty();const q={...p,code:"x".repeat(490000)};for(let i=0;i<4;i++)h=H.save(h,q,"x",i);return reject(()=>H.save(h,q,"x",5))&&h.items.length===4;});
+ return rows;
+}
+const r=runTests(require("../src/core/core.js"),require("../src/core/webcapture.js"),require("../src/core/history.js"));const failed=r.filter(x=>!x.ok);console.log(JSON.stringify({total:r.length,failed},null,2));if(failed.length)process.exitCode=1;

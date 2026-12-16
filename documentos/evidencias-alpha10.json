@@ -1,0 +1,139 @@
+{
+  "base": "e5181ae031313b9da70dbded1cb1a876b87125f3",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "três elementos e hierarquia",
+      "ok": true
+    },
+    {
+      "name": "geometria percentual",
+      "ok": true
+    },
+    {
+      "name": "cor de fundo",
+      "ok": true
+    },
+    {
+      "name": "estilos permitidos",
+      "ok": true
+    },
+    {
+      "name": "dados extras ignorados",
+      "ok": true
+    },
+    {
+      "name": "tag não é HTML",
+      "ok": true
+    },
+    {
+      "name": "estilo injetado não é usado",
+      "ok": true
+    },
+    {
+      "name": "pai ausente",
+      "ok": true
+    },
+    {
+      "name": "ciclo",
+      "ok": true
+    },
+    {
+      "name": "ID duplicado",
+      "ok": true
+    },
+    {
+      "name": "pai próprio",
+      "ok": true
+    },
+    {
+      "name": "viewport inválida",
+      "ok": true
+    },
+    {
+      "name": "retângulo fora",
+      "ok": true
+    },
+    {
+      "name": "recorte parcial",
+      "ok": true
+    },
+    {
+      "name": "compatibilidade v1",
+      "ok": true
+    },
+    {
+      "name": "importação atômica",
+      "ok": true
+    },
+    {
+      "name": "sem mutação de entrada",
+      "ok": true
+    },
+    {
+      "name": "salvar checkpoint",
+      "ok": true
+    },
+    {
+      "name": "cópia independente",
+      "ok": true
+    },
+    {
+      "name": "restauração com proteção",
+      "ok": true
+    },
+    {
+      "name": "roundtrip",
+      "ok": true
+    },
+    {
+      "name": "id ausente",
+      "ok": true
+    },
+    {
+      "name": "rótulo inválido",
+      "ok": true
+    },
+    {
+      "name": "data inválida",
+      "ok": true
+    },
+    {
+      "name": "excluir",
+      "ok": true
+    },
+    {
+      "name": "exclusão não reutiliza ID",
+      "ok": true
+    },
+    {
+      "name": "limite não elimina pontos",
+      "ok": true
+    },
+    {
+      "name": "schema adulterado",
+      "ok": true
+    },
+    {
+      "name": "rascunho preservado",
+      "ok": true
+    },
+    {
+      "name": "projeto inválido rejeitado",
+      "ok": true
+    },
+    {
+      "name": "limite de bytes sem perda",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "core": 49920089347,
+    "ui": 49920089374,
+    "installer": 49920089344,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49920089344/artifacts/17055683197"
+  },
+  "currentCI": "pendente",
+  "extension": "sintaxe; teste em Chrome/Edge não realizado"
+}

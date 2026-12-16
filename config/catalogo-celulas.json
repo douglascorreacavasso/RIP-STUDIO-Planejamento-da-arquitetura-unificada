@@ -546,20 +546,20 @@
       {
         "id": "E07-C03",
         "name": "importar célula web",
-        "status": "experimental",
-        "acceptance": "Demonstrar importar célula web com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web."
+        "status": "core_testado",
+        "acceptance": "Importar v1 e grupo v1 com recorte, validação, limites e operação atômica."
       },
       {
         "id": "E07-C04",
         "name": "seleção múltipla",
-        "status": "planejado",
-        "acceptance": "Demonstrar seleção múltipla com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web."
+        "status": "experimental",
+        "acceptance": "Extensão captura até 60 elementos com seleção explícita; Chrome/Edge real pendente."
       },
       {
         "id": "E07-C05",
         "name": "hierarquia",
-        "status": "planejado",
-        "acceptance": "Demonstrar hierarquia com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web."
+        "status": "core_testado",
+        "acceptance": "Validar pais selecionados, rejeitar ciclos e referências inexistentes."
       },
       {
         "id": "E07-C06",
@@ -578,6 +578,18 @@
         "name": "mapa de navegação",
         "status": "planejado",
         "acceptance": "Demonstrar mapa de navegação com entrada válida, erro controlado e evidência reproduzível no estúdio Inspeção web."
+      },
+      {
+        "id": "E07-C09",
+        "name": "estilos básicos sanitizados",
+        "status": "core_testado",
+        "acceptance": "Cor, fonte, raio, borda e display limitados; não incorpora CSS arbitrário."
+      },
+      {
+        "id": "E07-C10",
+        "name": "prévia de grupo web",
+        "status": "experimental",
+        "acceptance": "Prévia e relatório antes de confirmar inclusão; smoke pendente."
       }
     ]
   },
@@ -764,6 +776,18 @@
         "name": "migração",
         "status": "planejado",
         "acceptance": "Demonstrar migração com entrada válida, erro controlado e evidência reproduzível no estúdio Aplicações."
+      },
+      {
+        "id": "E10-C09",
+        "name": "pontos de restauração do projeto",
+        "status": "core_testado",
+        "acceptance": "Snapshots independentes, limite sem eliminação automática, backup antes da restauração."
+      },
+      {
+        "id": "E10-C10",
+        "name": "histórico local opcional",
+        "status": "experimental",
+        "acceptance": "Exportação, importação, persistência voluntária e exclusão; E2E pendente."
       }
     ]
   },
