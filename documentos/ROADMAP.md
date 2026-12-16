@@ -50,3 +50,6 @@ A7 parcial: MLP real local, treino/validação explícitos, inferência e checkp
 
 ## Alpha.13
 A6 parcial: hipóteses de poda, verificação por dois modos, grafo reconstruível de experiências e aprovação manual com ponto de restauração. Faltam grafo multidomínio, busca vetorial, agentes reais, aprendizado neural integrado, autoquestionamento amplo, E2E de aprovação e política de privacidade. A9: Alpha.12 aprovada em CI; Alpha.13 aguarda validação. Modo Aula preservado; 51 cursos específicos iniciais faltantes e cinco ainda incompletos.
+
+## Alpha.14
+A5: 10 cursos iniciais / 50 unidades (46 programas sem curso específico; todos os 10 ainda incompletos perante a meta de 25 unidades por programa). 1400 unidades são meta curricular, não equivalem automaticamente a módulos completos ou homologados. Falta auditoria real por tela, botão, código e exercícios. A9 Alpha.13 aprovada em CI; Alpha.14 pendente. Todos os demais marcos permanecem.

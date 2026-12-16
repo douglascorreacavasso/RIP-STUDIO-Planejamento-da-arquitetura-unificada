@@ -67,7 +67,7 @@
     "name": "ORIGAMI",
     "repository": "https://github.com/douglascorreacavasso/ORIGAMI",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/10%20-%20ORIGAMI.docx",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 11,
@@ -102,7 +102,7 @@
     "name": "NexSQL",
     "repository": "https://github.com/douglascorreacavasso/NexSQL",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/15%20-%20NexSQL.docx",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 16,
@@ -193,7 +193,7 @@
     "name": "MRC",
     "repository": "https://github.com/douglascorreacavasso/MRC",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/28%20-%20MRC.docx",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 29,
@@ -207,7 +207,7 @@
     "name": "CIS",
     "repository": "https://github.com/douglascorreacavasso/CIS",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/30%20-%20CIS.docx",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 31,
@@ -256,7 +256,7 @@
     "name": "ORFEU",
     "repository": "https://github.com/douglascorreacavasso/ORFEU",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/37%20-%20ORFEU.docx",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 38,
@@ -270,7 +270,7 @@
     "name": "OCROTA",
     "repository": "https://github.com/douglascorreacavasso/OCROTA",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/39%20-%20OCROTA.md",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 40,
@@ -361,7 +361,7 @@
     "name": "Studio-Games",
     "repository": "https://github.com/douglascorreacavasso/Studio-Games",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/52%20-%20Studio-Games.docx",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 53,
@@ -375,20 +375,20 @@
     "name": "Arquiteto-Infinity",
     "repository": "https://github.com/douglascorreacavasso/-Arquiteto-Infinity",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/54%20-%20Arquiteto-Infinity.md",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 55,
     "name": "CAIN---Autotelic",
     "repository": "https://github.com/douglascorreacavasso/CAIN---Autotelic",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/55%20-%20CAIN---Autotelic.md",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   },
   {
     "id": 56,
     "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes",
     "repository": "https://github.com/douglascorreacavasso/VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes",
     "documentation": "https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/56%20-%20VOTRA.md",
-    "status": "catalogado; curso específico pendente"
+    "status": "curso introdutório documental disponível; currículo completo pendente"
   }
 ]

@@ -1627,7 +1627,7 @@
         "id": "E24-C08",
         "name": "cursos iniciais com fonte identificada",
         "status": "experimental",
-        "acceptance": "5 programas com 25 módulos baseados em README; não equivale a aulas completas verificadas."
+        "acceptance": "10 programas com 50 unidades documentais; 46 cursos iniciais restantes; não equivale a curso completo."
       },
       {
         "id": "E24-C09",
@@ -1640,6 +1640,12 @@
         "name": "navegação entre módulos",
         "status": "experimental",
         "acceptance": "Interface e persistência voluntária; E2E pendente."
+      },
+      {
+        "id": "E24-C11",
+        "name": "filtro e portabilidade de progresso",
+        "status": "experimental",
+        "acceptance": "Busca, filtro por disponibilidade e importação/exportação validada de progresso; teste gráfico pendente."
       }
     ]
   },

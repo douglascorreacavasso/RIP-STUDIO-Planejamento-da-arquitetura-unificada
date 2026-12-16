@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.3-alpha.4
+# RIP Studio — 0.1.13-alpha.14
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -12,7 +12,7 @@ npm test
 npm start
 ```
 
-Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. Receitas presentes; nenhum instalador foi gerado ou testado nesta rodada. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
+Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. A Alpha.13 possui candidato Windows aprovado em CI; a Alpha.14 aguarda seus próprios testes. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
 
 ## Documentação
 - [Arquitetura detalhada](documentos/ARQUITETURA.md)
@@ -24,7 +24,7 @@ Para gerar candidato de instalação na plataforma correspondente: `npm run dist
 - [Protocolo universal](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/PROTOCOLO.md) e [PTSA](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/PTSA_PROTOCOLO_V1.0.md).
 
 ## English
-Local desktop development alpha. The pure workflow core has isolated JavaScript tests. Electron UI, browser extension, packaging, full automation parity, neural training and detailed program-specific lessons are not yet verified. No production binaries.
+Local desktop development alpha. The pure workflow core has isolated JavaScript tests. Windows Electron and installer smoke passed on Alpha.13; browser extension, production distribution, full automation parity and complete program-specific courses remain pending.
 
 Licença do projeto: aguarda decisão do autor; dependências mantêm suas licenças. Não há autorização implícita de reutilização de software de terceiros.
 
@@ -39,3 +39,6 @@ Agenda local, eventos manuais, fila serializável, memória experimental de topo
 
 ## Alpha.6 — Academia
 Cursos iniciais de ORIGAMI, NexSQL, MRC, CIS e ORFEU, com 25 unidades e quizzes. Os 56 programas seguem catalogados. Veja [rodada alpha.6](documentos/RODADA-ALPHA6.md). Não equivale a homologação de cursos completos.
+
+## Alpha.14
+10 cursos introdutórios e 50 unidades. [Base ativa](tutoriais/cursos-alpha14.json), [rodada](documentos/RODADA-ALPHA14.md). [Candidato Windows Alpha.13](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49927393749/artifacts/17059181110). Não é versão estável.

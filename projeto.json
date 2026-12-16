@@ -1,6 +1,6 @@
 {
   "name": "RIP Studio",
-  "version": "0.1.12-alpha.13",
+  "version": "0.1.13-alpha.14",
   "author": "Douglas Corrêa Cavasso",
   "modality": "desktop local",
   "entry": "src/main.cjs",

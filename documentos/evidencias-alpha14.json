@@ -1,0 +1,333 @@
+{
+  "base": "ea8e95fd94d6cde0aa356b5fd6c40becb83339e1",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "catálogo preservado",
+      "ok": true
+    },
+    {
+      "name": "50 módulos",
+      "ok": true
+    },
+    {
+      "name": "sem duplicação de ID",
+      "ok": true
+    },
+    {
+      "name": "aulas anteriores idênticas",
+      "ok": true
+    },
+    {
+      "name": "progresso anterior compatível",
+      "ok": true
+    },
+    {
+      "name": "programa sem curso não inventa conteúdo",
+      "ok": true
+    },
+    {
+      "name": "OCROTA procedência",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 0 quiz",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 1 quiz",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 2 quiz",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 3 quiz",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "OCROTA 4 quiz",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games procedência",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 0 quiz",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 1 quiz",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 2 quiz",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 3 quiz",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Studio-Games 4 quiz",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity procedência",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 0 quiz",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 1 quiz",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 2 quiz",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 3 quiz",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "Arquiteto-Infinity 4 quiz",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic procedência",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 0 quiz",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 1 quiz",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 2 quiz",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 3 quiz",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "CAIN---Autotelic 4 quiz",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes procedência",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 0 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 0 quiz",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 1 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 1 quiz",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 2 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 2 quiz",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 3 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 3 quiz",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 4 conteúdo",
+      "ok": true
+    },
+    {
+      "name": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes 4 quiz",
+      "ok": true
+    },
+    {
+      "name": "progresso completo exportável",
+      "ok": true
+    }
+  ],
+  "previousAcademyRegression": {
+    "count": 56,
+    "failed": 0
+  },
+  "sources": [
+    {
+      "id": 39,
+      "sources": [
+        {
+          "path": "README.md",
+          "sha": "1bf4da74a9ad05163d4eaf55a8a5fb9ce95ec225"
+        },
+        {
+          "path": "documentos/EVOLUCAO-20.md",
+          "sha": "880de8ded743a9a9a98e07b8c056d38bc1fab500"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "sources": [
+        {
+          "path": "README.md",
+          "sha": "5d553061add656e9bf20651f7fdd1598a5eb15e8"
+        },
+        {
+          "path": "ORIGEM.md",
+          "sha": "0463e8b3903008872d3cce96a55d0fbef793a878"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "sources": [
+        {
+          "path": "README.md",
+          "sha": "093138e59a32a660852942d2bc4487b4533c52b3"
+        },
+        {
+          "path": "docs/ARQUITETURA.md",
+          "sha": "2745274542ef4460d6a557737fce4b1caceb294c"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "sources": [
+        {
+          "path": "README.md",
+          "sha": "1f9ff328a564ee79e505869b5306ff73d145c9a6"
+        },
+        {
+          "path": "docs/arquitetura.md",
+          "sha": "807bd3612bb23fe9cf736b72f659585db17979c7"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "sources": [
+        {
+          "path": "README.md",
+          "sha": "48e505002aeaa76dda285d1ff74adb8758a34f7f"
+        },
+        {
+          "path": "documentos/ALPHA8_AVALIACAO_FUNCIONAL.md",
+          "sha": "beb49d9a94c98d27e252d946ade275419c92794e"
+        }
+      ]
+    }
+  ],
+  "previousCI": {
+    "core": 49927393790,
+    "ui": 49927393774,
+    "installer": 49927393749,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49927393749/artifacts/17059181110"
+  },
+  "currentCI": "pendente"
+}

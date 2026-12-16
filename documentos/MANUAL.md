@@ -43,3 +43,6 @@ Redes neurais · laboratório → Carregar dataset sintético XOR ou importar JS
 
 ## Alpha.13
 Companion · hipóteses: Investigar exemplo sintético executa caso isolado de sete nós, sem tocar projeto. Investigar fluxo atual cria proposta e registro; se verificado, Aprovar e aplicar exige confirmação e checkpoint, e recalcula análise. Se projeto mudou, refaça investigação. Exporte memória/grafo, guarde ou restaure localmente; importados são evidência declarada, não nova execução. Relações organizadas por topologia, com proporções descritivas. Se atingir limites do histórico ou memória, exporte e exclua itens antes de aprovar. O sistema não usa LLM nem treinamento neural nessa etapa.
+
+## Alpha.14
+Modo Aula: 10 cursos iniciais, 50 unidades; filtre cursos disponíveis ou pendentes, pesquise e abra cada módulo. Novos cursos: OCROTA, VOTRA, Studio Games, Arquiteto Infinity e CAIN Autotelic. As unidades indicam fonte documental; não representam execução dos programas de origem. Exporte/importar progresso JSON valida os IDs e hashes conhecidos; importação substitui progresso em memória após confirmação. Salve localmente ou exporte antes de fechar. Os cursos anteriores e progresso compatível são preservados.

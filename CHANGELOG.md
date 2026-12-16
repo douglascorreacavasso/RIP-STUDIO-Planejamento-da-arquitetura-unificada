@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.13-alpha.14 — 16/12/2026
+- Academia: mais cinco cursos documentais, total dez cursos e 50 unidades; filtro e progresso portátil.
+- 62 novos testes V8; Alpha.13 aprovada em CI, Alpha.14 pendente.
+
+
 ## 0.1.12-alpha.13 — 16/12/2026
 - Companion: poda estrutural comparada, memória de experimentos, grafo tipado, confirmação e checkpoint.
 - 128 testes V8. Alpha.12 aprovada em CI; Alpha.13 pendente.
