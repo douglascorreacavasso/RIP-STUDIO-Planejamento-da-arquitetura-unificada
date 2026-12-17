@@ -529,25 +529,25 @@
         "id": "E06-C01",
         "name": "importar vídeo",
         "status": "experimental",
-        "acceptance": "Selecionar MP4/WebM/OGV local até 250 MB; decoder Electron e arquivo real ainda não validados."
+        "acceptance": "Fixture WebM VP8 real incorporada ao smoke; resultado de decodificação pendente."
       },
       {
         "id": "E06-C02",
         "name": "extrair frames",
         "status": "experimental",
-        "acceptance": "Amostragem de 2–12 quadros via seek e canvas; teste com vídeo real pendente."
+        "acceptance": "Limpeza em finally e teste WebM real de quatro quadros configurado; CI pendente."
       },
       {
         "id": "E06-C03",
         "name": "rastrear objetos",
-        "status": "planejado",
-        "acceptance": "Demonstrar rastrear objetos com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo."
+        "status": "experimental",
+        "acceptance": "Associação de regiões consecutivas por geometria, cor e tamanho, sem identidade semântica; testes sintéticos aprovados."
       },
       {
         "id": "E06-C04",
         "name": "inferir transições",
-        "status": "planejado",
-        "acceptance": "Demonstrar inferir transições com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo."
+        "status": "experimental",
+        "acceptance": "Hipóteses de nova região, ausência e deslocamento em quadros amostrados; não inferência de eventos reais."
       },
       {
         "id": "E06-C05",
@@ -572,6 +572,18 @@
         "name": "exportação de quadros e regiões para células",
         "status": "experimental",
         "acceptance": "PNG, JSON e propostas de regiões; homologação de mídia real pendente."
+      },
+      {
+        "id": "E06-C09",
+        "name": "associação mútua sem ambiguidade",
+        "status": "core_testado",
+        "acceptance": "Correspondência um a um, limiares de distância/tamanho/cor, empates e ausência."
+      },
+      {
+        "id": "E06-C10",
+        "name": "trajetórias e sobreposição gráfica",
+        "status": "experimental",
+        "acceptance": "Quadros anotados e exportação de trajetórias; smoke pendente."
       }
     ]
   },

@@ -73,3 +73,6 @@ Desempenho e carga: escolha repetições e aquecimento, meça fluxo atual ou exe
 
 ## Alpha.23
 Desempenho e carga: desktop executa benchmark em worker dedicado; prazo padrão 15 segundos. Cancelar benchmark encerra a tarefa; resultados incompletos não são exportados. Se prazo expirar, reduza repetições. O relatório concluído identifica worker-thread; ambiente sem bridge usa execução cooperativa. Não execute código arbitrário nem confunda com isolamento de segurança.
+
+## Alpha.25
+Vídeo e comparação → importe vídeo local ou demonstração. Rastrear regiões usa o limiar selecionado e associa caixas consecutivas por distância, cor e tamanho. Veja IDs desenhados nos quadros e eventos hipotéticos; oclusão e ambiguidades podem gerar novos IDs. Exporte JSON mediante confirmação. Não identifica objetos ou ações reais.

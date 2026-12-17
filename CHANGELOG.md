@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.24-alpha.25 — 17/12/2026
+- Associação de regiões em vídeo, visualização de trajetórias e fixture WebM VP8 para teste real de mídia. 56 testes V8 aprovados; smoke de mídia pendente.
+
+
 ## 0.1.23-alpha.24 — 17/12/2026
 - Ciclo protegido Companion + regressão + documentação + checkpoint; 53 testes V8 aprovados.
 - Alpha.23 corrigida aprovada nas três CI; Alpha.24 pendente.

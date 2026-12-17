@@ -1,0 +1,247 @@
+{
+  "base": "6dc8bdd744ce46759ab7357512405ad155d309e2",
+  "environment": "V8 isolado; quadros e regiões sintéticos",
+  "newTests": [
+    {
+      "name": "associação próxima",
+      "ok": true
+    },
+    {
+      "name": "distância impede associação",
+      "ok": true
+    },
+    {
+      "name": "cor impede associação",
+      "ok": true
+    },
+    {
+      "name": "tamanho impede associação",
+      "ok": true
+    },
+    {
+      "name": "empate ambíguo não força identidade",
+      "ok": true
+    },
+    {
+      "name": "um para um",
+      "ok": true
+    },
+    {
+      "name": "sem regiões",
+      "ok": true
+    },
+    {
+      "name": "surgimento",
+      "ok": true
+    },
+    {
+      "name": "desaparecimento",
+      "ok": true
+    },
+    {
+      "name": "posição inválida",
+      "ok": true
+    },
+    {
+      "name": "limiar inválido",
+      "ok": true
+    },
+    {
+      "name": "demonstração de movimento",
+      "ok": true
+    },
+    {
+      "name": "ordem inválida",
+      "ok": true
+    },
+    {
+      "name": "quadro único",
+      "ok": true
+    },
+    {
+      "name": "sem alteração de pixels",
+      "ok": true
+    },
+    {
+      "name": "oclusão não reidentifica",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-0",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-1",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-2",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-3",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-4",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-5",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-6",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-7",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-8",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-9",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-10",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-11",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-12",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-13",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-14",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-15",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-16",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-17",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-18",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-19",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-20",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-21",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-22",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-23",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-24",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-25",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-26",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-27",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-28",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-29",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-30",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-31",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-32",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-33",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-34",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-35",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-36",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-37",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-38",
+      "ok": true
+    },
+    {
+      "name": "deslocamento-39",
+      "ok": true
+    }
+  ],
+  "fixture": {
+    "format": "WebM VP8",
+    "width": 32,
+    "height": 32,
+    "durationSeconds": 2,
+    "bytes": 810,
+    "source": "gerado localmente por FFmpeg a partir de fundo branco e quadrado azul em duas posições",
+    "smoke": "pendente"
+  },
+  "previousCI": {
+    "core": 50048605130,
+    "ui": 50048605037,
+    "installer": 50048605063,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50048605063/artifacts/17112504713"
+  },
+  "currentCI": "pendente"
+}

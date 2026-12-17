@@ -1,4 +1,4 @@
-# Inventário alpha.24
+# Inventário alpha.25
 
 Núcleo testado não significa UI homologada.
 
@@ -113,14 +113,16 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E06-C01 | importar vídeo | experimental | Selecionar MP4/WebM/OGV local até 250 MB; decoder Electron e arquivo real ainda não validados. |
-| E06-C02 | extrair frames | experimental | Amostragem de 2–12 quadros via seek e canvas; teste com vídeo real pendente. |
-| E06-C03 | rastrear objetos | planejado | Demonstrar rastrear objetos com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
-| E06-C04 | inferir transições | planejado | Demonstrar inferir transições com entrada válida, erro controlado e evidência reproduzível no estúdio Mimetismo de vídeo. |
+| E06-C01 | importar vídeo | experimental | Fixture WebM VP8 real incorporada ao smoke; resultado de decodificação pendente. |
+| E06-C02 | extrair frames | experimental | Limpeza em finally e teste WebM real de quatro quadros configurado; CI pendente. |
+| E06-C03 | rastrear objetos | experimental | Associação de regiões consecutivas por geometria, cor e tamanho, sem identidade semântica; testes sintéticos aprovados. |
+| E06-C04 | inferir transições | experimental | Hipóteses de nova região, ausência e deslocamento em quadros amostrados; não inferência de eventos reais. |
 | E06-C05 | comparar estados | core_testado | Diferença pixel a pixel em quadros alinhados, fração alterada, caixa e mapa de calor. |
 | E06-C06 | planejamento de amostragem temporal | core_testado | Distribuir 2–12 instantes internos à duração, validar limites. |
 | E06-C07 | linha temporal de mudanças visuais | core_testado | Comparar quadros consecutivos e registrar fração de mudança sem inferir ações. |
 | E06-C08 | exportação de quadros e regiões para células | experimental | PNG, JSON e propostas de regiões; homologação de mídia real pendente. |
+| E06-C09 | associação mútua sem ambiguidade | core_testado | Correspondência um a um, limiares de distância/tamanho/cor, empates e ausência. |
+| E06-C10 | trajetórias e sobreposição gráfica | experimental | Quadros anotados e exportação de trajetórias; smoke pendente. |
 
 ## 7. Inspeção web
 

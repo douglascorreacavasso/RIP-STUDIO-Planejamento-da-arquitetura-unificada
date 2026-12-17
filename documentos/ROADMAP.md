@@ -80,3 +80,6 @@ Otimização/Testes: benchmark limitado, latência, equivalência e cancelamento
 
 ## Alpha.23
 Worker inicial de benchmark implementado; testes simulados aprovados, testes reais e integração pendentes. Ainda faltam pool paralelo, scheduler geral, limites OS, sandbox arbitrário, profiling CPU/memória. Alpha.21/22 Core aprovado e Windows cancelado no smoke; diagnóstico adicionado. Academia preservada.
+
+## Alpha.25
+Mimetismo vídeo: associação geométrica/cromática, trajetórias e hipóteses de mudança; limites 2–12 quadros, 4 milhões de pixels, 80 regiões por quadro. Faltam rastreamento robusto a oclusão/câmera, OCR, semântica e reconstrução funcional. Alpha.24 aprovada; Alpha.25 pendente.
