@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.14-alpha.15 — 16/12/2026
+- Contratos reutilizáveis tipados, execução individual e lotes da Mesa de Dados, política de erros.
+- 132 novos testes V8. Alpha.14 aprovada em CI; Alpha.15 pendente.
+
+
 ## 0.1.13-alpha.14 — 16/12/2026
 - Academia: mais cinco cursos documentais, total dez cursos e 50 unidades; filtro e progresso portátil.
 - 62 novos testes V8; Alpha.13 aprovada em CI, Alpha.14 pendente.

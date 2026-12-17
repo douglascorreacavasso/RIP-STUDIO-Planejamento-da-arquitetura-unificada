@@ -1,4 +1,4 @@
-# Inventário alpha.14
+# Inventário alpha.15
 
 Núcleo testado não significa UI homologada.
 
@@ -13,10 +13,10 @@ Núcleo testado não significa UI homologada.
 | E01-C05 | fila | experimental | Fila local serializável de tarefas puras, restaurada mediante ação explícita; timer e armazenamento exigem E2E. |
 | E01-C06 | espera | planejado | Demonstrar espera com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C07 | ramificação | planejado | Demonstrar ramificação com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
-| E01-C08 | subfluxo | planejado | Demonstrar subfluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
-| E01-C09 | repetição | planejado | Demonstrar repetição com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C08 | subfluxo | experimental | Contrato executável isolado com entradas e saídas nomeadas; composição de subfluxos dentro de DAG ainda pendente. |
+| E01-C09 | repetição | core_testado | Repetição finita por linha de tabela, sem laço geral, estado acumulado ou efeitos externos. |
 | E01-C10 | merge | planejado | Demonstrar merge com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
-| E01-C11 | tratamento de erros | planejado | Demonstrar tratamento de erros com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
+| E01-C11 | tratamento de erros | core_testado | Políticas de continuar/parar em lote, contagem de falhas e linhas não processadas; não try/catch visual geral. |
 | E01-C12 | histórico | planejado | Demonstrar histórico com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C13 | conectores | planejado | Demonstrar conectores com entrada válida, erro controlado e evidência reproduzível no estúdio Automação. |
 | E01-C14 | importação n8n | experimental | Importação JSON local e conversão restrita a Manual Trigger → Edit Fields fixo; compatibilidade ampla não comprovada. |
@@ -28,6 +28,8 @@ Núcleo testado não significa UI homologada.
 | E01-C20 | auditoria topológica n8n | core_testado | Validar nós, conexões e ciclos; relatório sem parâmetros, nomes ou credenciais. |
 | E01-C21 | conversão de atribuições fixas n8n | core_testado | Converter subconjunto escalar permitido em DAG RIP e executar sem efeitos externos. |
 | E01-C22 | prévia e restauração antes de importar fluxo | experimental | Mostrar topologia, simular e criar checkpoint antes de substituir o fluxo. |
+| E01-C23 | execução reutilizável de contrato | core_testado | Executar DAG com entradas obrigatórias e saídas verificadas em ambos os modos. |
+| E01-C24 | bancada subfluxos e lotes | experimental | Criar/importar/exportar contrato, executar individual/lote e transferir resultados; smoke pendente. |
 
 ## 2. Lógica
 
@@ -154,7 +156,7 @@ Núcleo testado não significa UI homologada.
 | E09-C01 | criar célula | experimental | Demonstrar criar célula com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C02 | editar propriedades | experimental | Demonstrar editar propriedades com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C03 | biblioteca versionada | core_testado | Snapshots de DAG e células, versões imutáveis por API, roundtrip, sem código textual. |
-| E09-C04 | contratos | planejado | Demonstrar contratos com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
+| E09-C04 | contratos | core_testado | rip-subflow/1 com mapeamento tipado de constantes e saídas, validação e execução pura. |
 | E09-C05 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
 | E09-C06 | reuso | core_testado | Inserção independente com remapeamento de IDs, preservação do projeto e testes de saídas. |
 | E09-C07 | publicação | planejado | Demonstrar publicação com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes. |
@@ -238,6 +240,7 @@ Núcleo testado não significa UI homologada.
 | E14-C09 | inventário de metadados categorizado | core_testado | Classificar arquivos autorizados sem ler conteúdo. |
 | E14-C10 | exportação CSV protegida e JSON fiel | core_testado | Neutralizar textos com prefixos de fórmula; JSON preserva valores e tipos. |
 | E14-C11 | mesa de dados com prévia e filtros | experimental | Testar controles e prévia no Electron; persistência de tabela ainda manual. |
+| E14-C12 | processar tabela por fluxo | core_testado | Mapeamento explícito de coluna, conversão restrita, resultados tabulares tipados por índice de linha. |
 
 ## 15. Integrações
 

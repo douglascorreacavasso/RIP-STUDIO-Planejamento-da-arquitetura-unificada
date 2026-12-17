@@ -1,0 +1,555 @@
+{
+  "base": "fa161b3906d04872cb3c0584c447ef4ca9ad36f0",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "contrato roundtrip",
+      "ok": true
+    },
+    {
+      "name": "execução individual",
+      "ok": true
+    },
+    {
+      "name": "modo sob demanda",
+      "ok": true
+    },
+    {
+      "name": "entrada ausente",
+      "ok": true
+    },
+    {
+      "name": "entrada extra",
+      "ok": true
+    },
+    {
+      "name": "tipo estrito",
+      "ok": true
+    },
+    {
+      "name": "tipo inválido não finito",
+      "ok": true
+    },
+    {
+      "name": "modo inválido",
+      "ok": true
+    },
+    {
+      "name": "porta aponta para nó errado",
+      "ok": true
+    },
+    {
+      "name": "saída não mapeada",
+      "ok": true
+    },
+    {
+      "name": "tipo padrão incompatível",
+      "ok": true
+    },
+    {
+      "name": "nome reservado",
+      "ok": true
+    },
+    {
+      "name": "saída tipo incompatível",
+      "ok": true
+    },
+    {
+      "name": "batch com conversão explícita",
+      "ok": true
+    },
+    {
+      "name": "batch sem conversão",
+      "ok": true
+    },
+    {
+      "name": "continua após erro",
+      "ok": true
+    },
+    {
+      "name": "interrompe no primeiro erro",
+      "ok": true
+    },
+    {
+      "name": "mapeamento ausente",
+      "ok": true
+    },
+    {
+      "name": "mapeamento coluna desconhecida",
+      "ok": true
+    },
+    {
+      "name": "mapeamento sem opção explícita",
+      "ok": true
+    },
+    {
+      "name": "zero preservado",
+      "ok": true
+    },
+    {
+      "name": "decimal científico",
+      "ok": true
+    },
+    {
+      "name": "espaço vazio não vira zero",
+      "ok": true
+    },
+    {
+      "name": "resultado não finito",
+      "ok": true
+    },
+    {
+      "name": "tabela vazia",
+      "ok": true
+    },
+    {
+      "name": "dados e contrato intactos",
+      "ok": true
+    },
+    {
+      "name": "limite de linhas",
+      "ok": true
+    },
+    {
+      "name": "modo de erro desconhecido",
+      "ok": true
+    },
+    {
+      "name": "preserva resultados tipados no JSON",
+      "ok": true
+    },
+    {
+      "name": "contrato com saída adicional exige mapeamento",
+      "ok": true
+    },
+    {
+      "name": "booleano explícito",
+      "ok": true
+    },
+    {
+      "name": "lote sem entradas usa constantes",
+      "ok": true
+    },
+    {
+      "name": "repetição-0",
+      "ok": true
+    },
+    {
+      "name": "repetição-1",
+      "ok": true
+    },
+    {
+      "name": "repetição-2",
+      "ok": true
+    },
+    {
+      "name": "repetição-3",
+      "ok": true
+    },
+    {
+      "name": "repetição-4",
+      "ok": true
+    },
+    {
+      "name": "repetição-5",
+      "ok": true
+    },
+    {
+      "name": "repetição-6",
+      "ok": true
+    },
+    {
+      "name": "repetição-7",
+      "ok": true
+    },
+    {
+      "name": "repetição-8",
+      "ok": true
+    },
+    {
+      "name": "repetição-9",
+      "ok": true
+    },
+    {
+      "name": "repetição-10",
+      "ok": true
+    },
+    {
+      "name": "repetição-11",
+      "ok": true
+    },
+    {
+      "name": "repetição-12",
+      "ok": true
+    },
+    {
+      "name": "repetição-13",
+      "ok": true
+    },
+    {
+      "name": "repetição-14",
+      "ok": true
+    },
+    {
+      "name": "repetição-15",
+      "ok": true
+    },
+    {
+      "name": "repetição-16",
+      "ok": true
+    },
+    {
+      "name": "repetição-17",
+      "ok": true
+    },
+    {
+      "name": "repetição-18",
+      "ok": true
+    },
+    {
+      "name": "repetição-19",
+      "ok": true
+    },
+    {
+      "name": "repetição-20",
+      "ok": true
+    },
+    {
+      "name": "repetição-21",
+      "ok": true
+    },
+    {
+      "name": "repetição-22",
+      "ok": true
+    },
+    {
+      "name": "repetição-23",
+      "ok": true
+    },
+    {
+      "name": "repetição-24",
+      "ok": true
+    },
+    {
+      "name": "repetição-25",
+      "ok": true
+    },
+    {
+      "name": "repetição-26",
+      "ok": true
+    },
+    {
+      "name": "repetição-27",
+      "ok": true
+    },
+    {
+      "name": "repetição-28",
+      "ok": true
+    },
+    {
+      "name": "repetição-29",
+      "ok": true
+    },
+    {
+      "name": "repetição-30",
+      "ok": true
+    },
+    {
+      "name": "repetição-31",
+      "ok": true
+    },
+    {
+      "name": "repetição-32",
+      "ok": true
+    },
+    {
+      "name": "repetição-33",
+      "ok": true
+    },
+    {
+      "name": "repetição-34",
+      "ok": true
+    },
+    {
+      "name": "repetição-35",
+      "ok": true
+    },
+    {
+      "name": "repetição-36",
+      "ok": true
+    },
+    {
+      "name": "repetição-37",
+      "ok": true
+    },
+    {
+      "name": "repetição-38",
+      "ok": true
+    },
+    {
+      "name": "repetição-39",
+      "ok": true
+    },
+    {
+      "name": "repetição-40",
+      "ok": true
+    },
+    {
+      "name": "repetição-41",
+      "ok": true
+    },
+    {
+      "name": "repetição-42",
+      "ok": true
+    },
+    {
+      "name": "repetição-43",
+      "ok": true
+    },
+    {
+      "name": "repetição-44",
+      "ok": true
+    },
+    {
+      "name": "repetição-45",
+      "ok": true
+    },
+    {
+      "name": "repetição-46",
+      "ok": true
+    },
+    {
+      "name": "repetição-47",
+      "ok": true
+    },
+    {
+      "name": "repetição-48",
+      "ok": true
+    },
+    {
+      "name": "repetição-49",
+      "ok": true
+    },
+    {
+      "name": "repetição-50",
+      "ok": true
+    },
+    {
+      "name": "repetição-51",
+      "ok": true
+    },
+    {
+      "name": "repetição-52",
+      "ok": true
+    },
+    {
+      "name": "repetição-53",
+      "ok": true
+    },
+    {
+      "name": "repetição-54",
+      "ok": true
+    },
+    {
+      "name": "repetição-55",
+      "ok": true
+    },
+    {
+      "name": "repetição-56",
+      "ok": true
+    },
+    {
+      "name": "repetição-57",
+      "ok": true
+    },
+    {
+      "name": "repetição-58",
+      "ok": true
+    },
+    {
+      "name": "repetição-59",
+      "ok": true
+    },
+    {
+      "name": "repetição-60",
+      "ok": true
+    },
+    {
+      "name": "repetição-61",
+      "ok": true
+    },
+    {
+      "name": "repetição-62",
+      "ok": true
+    },
+    {
+      "name": "repetição-63",
+      "ok": true
+    },
+    {
+      "name": "repetição-64",
+      "ok": true
+    },
+    {
+      "name": "repetição-65",
+      "ok": true
+    },
+    {
+      "name": "repetição-66",
+      "ok": true
+    },
+    {
+      "name": "repetição-67",
+      "ok": true
+    },
+    {
+      "name": "repetição-68",
+      "ok": true
+    },
+    {
+      "name": "repetição-69",
+      "ok": true
+    },
+    {
+      "name": "repetição-70",
+      "ok": true
+    },
+    {
+      "name": "repetição-71",
+      "ok": true
+    },
+    {
+      "name": "repetição-72",
+      "ok": true
+    },
+    {
+      "name": "repetição-73",
+      "ok": true
+    },
+    {
+      "name": "repetição-74",
+      "ok": true
+    },
+    {
+      "name": "repetição-75",
+      "ok": true
+    },
+    {
+      "name": "repetição-76",
+      "ok": true
+    },
+    {
+      "name": "repetição-77",
+      "ok": true
+    },
+    {
+      "name": "repetição-78",
+      "ok": true
+    },
+    {
+      "name": "repetição-79",
+      "ok": true
+    },
+    {
+      "name": "repetição-80",
+      "ok": true
+    },
+    {
+      "name": "repetição-81",
+      "ok": true
+    },
+    {
+      "name": "repetição-82",
+      "ok": true
+    },
+    {
+      "name": "repetição-83",
+      "ok": true
+    },
+    {
+      "name": "repetição-84",
+      "ok": true
+    },
+    {
+      "name": "repetição-85",
+      "ok": true
+    },
+    {
+      "name": "repetição-86",
+      "ok": true
+    },
+    {
+      "name": "repetição-87",
+      "ok": true
+    },
+    {
+      "name": "repetição-88",
+      "ok": true
+    },
+    {
+      "name": "repetição-89",
+      "ok": true
+    },
+    {
+      "name": "repetição-90",
+      "ok": true
+    },
+    {
+      "name": "repetição-91",
+      "ok": true
+    },
+    {
+      "name": "repetição-92",
+      "ok": true
+    },
+    {
+      "name": "repetição-93",
+      "ok": true
+    },
+    {
+      "name": "repetição-94",
+      "ok": true
+    },
+    {
+      "name": "repetição-95",
+      "ok": true
+    },
+    {
+      "name": "repetição-96",
+      "ok": true
+    },
+    {
+      "name": "repetição-97",
+      "ok": true
+    },
+    {
+      "name": "repetição-98",
+      "ok": true
+    },
+    {
+      "name": "repetição-99",
+      "ok": true
+    }
+  ],
+  "example": {
+    "input": [
+      2,
+      4,
+      6
+    ],
+    "output": [
+      6,
+      12,
+      18
+    ],
+    "passed": 3
+  },
+  "previousCI": {
+    "core": 49935693184,
+    "ui": 49935693281,
+    "installer": 49935693211,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49935693211/artifacts/17061983160"
+  },
+  "currentCI": "pendente"
+}

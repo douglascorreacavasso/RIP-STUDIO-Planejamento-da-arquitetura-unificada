@@ -46,3 +46,6 @@ Companion · hipóteses: Investigar exemplo sintético executa caso isolado de s
 
 ## Alpha.14
 Modo Aula: 10 cursos iniciais, 50 unidades; filtre cursos disponíveis ou pendentes, pesquise e abra cada módulo. Novos cursos: OCROTA, VOTRA, Studio Games, Arquiteto Infinity e CAIN Autotelic. As unidades indicam fonte documental; não representam execução dos programas de origem. Exporte/importar progresso JSON valida os IDs e hashes conhecidos; importação substitui progresso em memória após confirmação. Salve localmente ou exporte antes de fechar. Os cursos anteriores e progresso compatível são preservados.
+
+## Alpha.15
+Subfluxos e lotes → crie contrato a partir do fluxo válido, revise portas, tipos de saída e nome. Exporte/importar contrato JSON (pode conter constantes privadas). Execute uma vez com objeto JSON ou mapeie entradas a colunas da Mesa de Dados, usando coerce true/false. Escolha integral/sob demanda e política de erro. Demonstração usa 2,4,6 e multiplica por 3, resultando 6,12,18. Exporte relatório ou transfira resultado à Mesa de Dados após confirmação; exporte a tabela anterior antes de substituí-la. Não há execução assíncrona nem histórico de lote automático.

@@ -48,14 +48,14 @@
       {
         "id": "E01-C08",
         "name": "subfluxo",
-        "status": "planejado",
-        "acceptance": "Demonstrar subfluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Automação."
+        "status": "experimental",
+        "acceptance": "Contrato executável isolado com entradas e saídas nomeadas; composição de subfluxos dentro de DAG ainda pendente."
       },
       {
         "id": "E01-C09",
         "name": "repetição",
-        "status": "planejado",
-        "acceptance": "Demonstrar repetição com entrada válida, erro controlado e evidência reproduzível no estúdio Automação."
+        "status": "core_testado",
+        "acceptance": "Repetição finita por linha de tabela, sem laço geral, estado acumulado ou efeitos externos."
       },
       {
         "id": "E01-C10",
@@ -66,8 +66,8 @@
       {
         "id": "E01-C11",
         "name": "tratamento de erros",
-        "status": "planejado",
-        "acceptance": "Demonstrar tratamento de erros com entrada válida, erro controlado e evidência reproduzível no estúdio Automação."
+        "status": "core_testado",
+        "acceptance": "Políticas de continuar/parar em lote, contagem de falhas e linhas não processadas; não try/catch visual geral."
       },
       {
         "id": "E01-C12",
@@ -134,6 +134,18 @@
         "name": "prévia e restauração antes de importar fluxo",
         "status": "experimental",
         "acceptance": "Mostrar topologia, simular e criar checkpoint antes de substituir o fluxo."
+      },
+      {
+        "id": "E01-C23",
+        "name": "execução reutilizável de contrato",
+        "status": "core_testado",
+        "acceptance": "Executar DAG com entradas obrigatórias e saídas verificadas em ambos os modos."
+      },
+      {
+        "id": "E01-C24",
+        "name": "bancada subfluxos e lotes",
+        "status": "experimental",
+        "acceptance": "Criar/importar/exportar contrato, executar individual/lote e transferir resultados; smoke pendente."
       }
     ]
   },
@@ -702,8 +714,8 @@
       {
         "id": "E09-C04",
         "name": "contratos",
-        "status": "planejado",
-        "acceptance": "Demonstrar contratos com entrada válida, erro controlado e evidência reproduzível no estúdio Componentes."
+        "status": "core_testado",
+        "acceptance": "rip-subflow/1 com mapeamento tipado de constantes e saídas, validação e execução pura."
       },
       {
         "id": "E09-C05",
@@ -1082,6 +1094,12 @@
         "name": "mesa de dados com prévia e filtros",
         "status": "experimental",
         "acceptance": "Testar controles e prévia no Electron; persistência de tabela ainda manual."
+      },
+      {
+        "id": "E14-C12",
+        "name": "processar tabela por fluxo",
+        "status": "core_testado",
+        "acceptance": "Mapeamento explícito de coluna, conversão restrita, resultados tabulares tipados por índice de linha."
       }
     ]
   },
