@@ -65,3 +65,6 @@ Dados: junção local tipada, linhagem por linha e backup de duas tabelas. SQLit
 
 ## Alpha.18
 Código/Engenharia reversa: AST JS real com Acorn integrado e conversor de subconjunto escalar; testes de árvore aprovados, testes do parser e UI pendentes. Faltam TS/JSX/Python AST, análise semântica e escopos, refatoração, Monaco, LSP/DAP, conversão ampla. Alpha.17 aprovada em CI, Alpha.18 pendente. Academia e demais marcos preservados.
+
+## Alpha.19
+Arquitetura/Código: mapa virtual de ES modules e renomeação restrita com comparação do IR; fixtures de mapa aprovadas, integração Acorn e UI novas pendentes. Alpha.18 CI aprovada. Faltam resolução Node/TS/CommonJS, refatoração geral, Monaco, LSP, DAP, Git, conectores e demais metas. Academia preservada.

@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.17-alpha.18
+# RIP Studio — 0.1.18-alpha.19
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -54,3 +54,6 @@ Junções locais em JavaScript e backup das duas tabelas, com linhagem por linha
 
 ## Alpha.18
 Análise JavaScript ES2024 com Acorn 8.15.0 (MIT) e conversão de subconjunto escalar puro. Requer npm install. [Relatório](documentos/RODADA-ALPHA18.md). [Candidato Windows Alpha.17 aprovado]( https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49943289119/artifacts/17066043202).
+
+## Alpha.19
+Mapa de módulos ES e refatoração restrita a const de fluxo escalar. [Relatório](documentos/RODADA-ALPHA19.md). [Candidato Windows Alpha.18 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49979655890/artifacts/17081883097).

@@ -1,4 +1,4 @@
-# Inventário alpha.18
+# Inventário alpha.19
 
 Núcleo testado não significa UI homologada.
 
@@ -73,13 +73,14 @@ Núcleo testado não significa UI homologada.
 | E03-C04 | DAP | planejado | Demonstrar DAP com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C05 | terminal isolado | planejado | Demonstrar terminal isolado com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C06 | Git | planejado | Demonstrar Git com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
-| E03-C07 | refatoração | planejado | Demonstrar refatoração com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
-| E03-C08 | conversão AST | experimental | Subconjunto de const e expressões escalares convertido em DAG, parser e interface ainda pendentes de CI. |
+| E03-C07 | refatoração | experimental | Renomear const em subconjunto puro, reanalisar e comparar IR/saídas; integração real pendente. |
+| E03-C08 | conversão AST | core_testado | Subconjunto const/expressões escalares com parser Acorn real aprovado na Alpha.18. |
 | E03-C09 | bloco de código livre | planejado | Demonstrar bloco de código livre com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C10 | exportação JavaScript de DAG | core_testado | Comparar saída do código gerado com executor; não converter JS arbitrário. |
 | E03-C11 | importação de arquivo fonte para edição | experimental | Leitura de cópia autorizada com confirmação de substituição; E2E pendente. |
 | E03-C12 | conversor de árvore escalar para DAG | core_testado | Const simples, operações escalares, referências e mapa de origem; rejeição de efeitos e tipos incompatíveis. |
 | E03-C13 | bancada AST e aprovação de conversão | experimental | Análise local com IPC restrita e checkpoint antes de alterar fluxo; smoke pendente. |
+| E03-C14 | prévia de renomeação e checkpoint | experimental | Aplicação explícita ao código após verificação, sem modificar arquivo original; smoke pendente. |
 
 ## 4. Interfaces
 
@@ -142,7 +143,7 @@ Núcleo testado não significa UI homologada.
 |---|---|---|---|
 | E08-C01 | inventário de pasta | experimental | Demonstrar inventário de pasta com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C02 | detecção de linguagem | planejado | Demonstrar detecção de linguagem com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
-| E08-C03 | análise AST | experimental | Parser Acorn ES2024, relatório estrutural; integração real em CI pendente. |
+| E08-C03 | análise AST | core_testado | Acorn ES2024 integrado, testes reais do parser e smoke da Alpha.18 aprovados. |
 | E08-C04 | dependências | experimental | Inspeção estática de package.json; sem resolução de versões ou auditoria. |
 | E08-C05 | recursos binários autorizados | planejado | Demonstrar recursos binários autorizados com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C06 | observação de comportamento | planejado | Demonstrar observação de comportamento com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
@@ -324,11 +325,12 @@ Núcleo testado não significa UI homologada.
 |---|---|---|---|
 | E20-C01 | representação JSON inicial | experimental | Demonstrar representação JSON inicial com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C02 | contratos de tipos | planejado | Demonstrar contratos de tipos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
-| E20-C03 | dependências | planejado | Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C03 | dependências | experimental | Mapa de imports/reexports relativos ES modules, dependências ausentes e externas; integração parser pendente. |
 | E20-C04 | ADR | planejado | Demonstrar ADR com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
-| E20-C05 | mapa de módulos | planejado | Demonstrar mapa de módulos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
+| E20-C05 | mapa de módulos | experimental | Mapa de até 60 fontes JS/MJS, ciclos estáticos e erros parciais; interface pendente. |
 | E20-C06 | migrações | planejado | Demonstrar migrações com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C07 | layout persistente compatível v1 | core_testado | Roundtrip de posições e descarte de posições inválidas. |
+| E20-C08 | resolução relativa e ciclos estáticos | core_testado | Fixtures AST, caminhos virtuais, estados de resolução e grupos mutuamente alcançáveis. |
 
 ## 21. Segurança
 

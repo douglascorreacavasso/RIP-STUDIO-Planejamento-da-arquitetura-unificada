@@ -58,3 +58,6 @@ Junções e backup: A é tabela atual, B é auxiliar importada por CSV/JSON. Con
 
 ## Alpha.18
 AST · JavaScript → importe JS/MJS/CJS ou copie código do projeto, selecione Script ou Módulo. Analisar sintaxe AST mostra estrutura; Converter AST em fluxo gera DAG apenas para o subconjunto puro. Exemplo const a=2; const b=3; a*b; retorna 6. Revise mapa de origem e saída; Aplicar fluxo convertido exige confirmação e checkpoint. Não altera arquivo original. Relatórios podem conter nomes e constantes; exportação explícita. TypeScript/JSX, funções e código arbitrário não são convertidos. Limite de 100 mil caracteres.
+
+## Alpha.19
+Arquitetura e refatoração: demonstre mapa ou selecione pasta autorizada de JS/MJS. Confirme leitura local; confira arquivos, dependências resolvidas, ausentes, externas e ciclos. Nomes e especificadores podem ser privados; exporte somente quando autorizado. Para renomear, use código escalar do projeto ou exemplo, informe identificador anterior/novo, verifique proposta e revise saída. Aplicar código refatorado cria checkpoint antes de substituir código do projeto, não arquivo original nem fluxo. Se código atual divergir, reanalise. Não suporta refatoração geral, classes, escopos complexos ou TS.

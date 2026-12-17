@@ -1,0 +1,42 @@
+function testArchitecture(M){
+ const rows=[];const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};
+ const f=(path,source="")=>({path,source}),imp=(value,type="ImportDeclaration")=>({type,source:{type:"Literal",value}});
+ // Fixtures de AST para testar o grafo independentemente do parser.
+ const trees={one:{type:"Program",body:[imp("./b.js"),imp("acorn")]},two:{type:"Program",body:[imp("./a.js","ExportAllDeclaration")]},missing:{type:"Program",body:[imp("./missing.js")]},dynamic:{type:"Program",body:[{type:"ExpressionStatement",expression:{type:"ImportExpression",source:{type:"Literal",value:"./a.js"}}}]},empty:{type:"Program",body:[]}};
+ const parser={parse:s=>{if(!trees[s])throw Error("sintaxe");return trees[s];}};
+ test("caminho relativo",()=>M.target("lib/a.js","../b.js").path==="b.js");
+ test("raiz bloqueada",()=>M.target("a.js","../b.js").status==="fora-da-raiz");
+ test("sem extensão não inferido",()=>M.target("a.js","./b").status==="não-suportado");
+ test("pacote externo",()=>M.target("a.js","acorn").status==="externo");
+ test("duplicado rejeitado",()=>reject(()=>M.validate([f("a.js"),f("a.js")])));
+ test("caminho absoluto rejeitado",()=>reject(()=>M.validate([f("/a.js")])));
+ test("travessia rejeitada",()=>reject(()=>M.validate([f("../a.js")])));
+ test("dependência instalada não lida",()=>reject(()=>M.validate([f("node_modules/a.js")])));
+ test("limite de arquivos",()=>reject(()=>M.validate(Array.from({length:61},(_,i)=>f(i+".js")))));
+ test("limite de fonte",()=>reject(()=>M.validate([f("a.js"," ".repeat(100001))])));
+ test("limite total",()=>reject(()=>M.validate(Array.from({length:6},(_,i)=>f(i+".js"," ".repeat(100000))))));
+ test("resolução e externo",()=>{const r=M.graph([f("a.js","one"),f("b.js","empty")],parser);return r.metrics.resolved===1&&r.metrics.external===1&&r.cycles.length===0;});
+ test("ciclo estático",()=>{const r=M.graph([f("a.js","one"),f("b.js","two")],parser);return r.cycles.length===1&&r.cycles[0].join(",")==="a.js,b.js";});
+ test("dinâmico não gera ciclo estático",()=>M.graph([f("a.js","one"),f("b.js","dynamic")],parser).cycles.length===0);
+ test("ausente explícito",()=>M.graph([f("a.js","missing")],parser).edges[0].expected==="missing.js");
+ test("erro parcial",()=>M.graph([f("a.js","one"),f("b.js","invalid")],parser).metrics.parseErrors===1);
+ test("destino com erro",()=>M.graph([f("a.js","one"),f("b.js","invalid")],parser).edges.some(e=>e.status==="destino-com-erro"));
+ test("não inclui fonte",()=>!JSON.stringify(M.graph([f("a.js","one")],parser)).includes('"source"'));
+ test("renomear nome inválido bloqueado antes do parser",()=>reject(()=>M.rename("x","script","x","x-y",{})));
+ test("renomear para mesmo nome bloqueado",()=>reject(()=>M.rename("x","script","x","x",{})));
+ for(let i=0;i<60;i++)test("normalização-"+i,()=>M.target("a/b/c"+i+".js","../d"+i+".js").path==="a/d"+i+".js");
+ return rows;
+}
+const M=require("../src/core/architecture.js"),acorn=require("acorn");
+const rows=testArchitecture(M),test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}},reject=f=>{try{f();return false;}catch{return true;}};
+test("Acorn mapa real",()=>{const r=M.graph(M.sample(),acorn);return r.metrics.resolved===1&&r.metrics.missing===1&&r.metrics.parsed===3;});
+test("Acorn ciclo real",()=>M.graph([{path:"a.js",source:"import './b.js'"},{path:"b.js",source:"export * from './a.js'"}],acorn).cycles.length===1);
+test("Acorn dinâmica",()=>M.graph([{path:"a.js",source:"import('./a.js')"}],acorn).cycles.length===0);
+test("renomeação real",()=>{const r=M.rename("const a=2; const b=a*3; a+b;","script","a","base",acorn);return r.source==="const base=2; const b=base*3; base+b;"&&r.replacements.length===3&&r.outputs[0].value===8;});
+test("comentários e strings preservados",()=>M.rename('const a="a"; /* a */ a+"a";',"script","a","texto",acorn).source==='const texto="a"; /* a */ texto+"a";');
+test("conflito rejeitado",()=>reject(()=>M.rename("const a=1; const b=2; a+b;","script","a","b",acorn)));
+test("palavra reservada rejeitada",()=>reject(()=>M.rename("const a=1; a;","script","a","class",acorn)));
+test("código fora do subconjunto rejeitado",()=>reject(()=>M.rename("const a=1; console.log(a);","script","a","b",acorn)));
+test("identificador com escape rejeitado",()=>reject(()=>M.rename("const \\u0061=1; a;","script","a","b",acorn)));
+test("export default",()=>M.rename("const a=2; export default a;","module","a","b",acorn).source==="const b=2; export default b;");
+const failed=rows.filter(x=>!x.ok);console.log(JSON.stringify({total:rows.length,failed},null,2));if(failed.length)process.exitCode=1;

@@ -360,14 +360,14 @@
       {
         "id": "E03-C07",
         "name": "refatoração",
-        "status": "planejado",
-        "acceptance": "Demonstrar refatoração com entrada válida, erro controlado e evidência reproduzível no estúdio Código."
+        "status": "experimental",
+        "acceptance": "Renomear const em subconjunto puro, reanalisar e comparar IR/saídas; integração real pendente."
       },
       {
         "id": "E03-C08",
         "name": "conversão AST",
-        "status": "experimental",
-        "acceptance": "Subconjunto de const e expressões escalares convertido em DAG, parser e interface ainda pendentes de CI."
+        "status": "core_testado",
+        "acceptance": "Subconjunto const/expressões escalares com parser Acorn real aprovado na Alpha.18."
       },
       {
         "id": "E03-C09",
@@ -398,6 +398,12 @@
         "name": "bancada AST e aprovação de conversão",
         "status": "experimental",
         "acceptance": "Análise local com IPC restrita e checkpoint antes de alterar fluxo; smoke pendente."
+      },
+      {
+        "id": "E03-C14",
+        "name": "prévia de renomeação e checkpoint",
+        "status": "experimental",
+        "acceptance": "Aplicação explícita ao código após verificação, sem modificar arquivo original; smoke pendente."
       }
     ]
   },
@@ -654,8 +660,8 @@
       {
         "id": "E08-C03",
         "name": "análise AST",
-        "status": "experimental",
-        "acceptance": "Parser Acorn ES2024, relatório estrutural; integração real em CI pendente."
+        "status": "core_testado",
+        "acceptance": "Acorn ES2024 integrado, testes reais do parser e smoke da Alpha.18 aprovados."
       },
       {
         "id": "E08-C04",
@@ -1458,8 +1464,8 @@
       {
         "id": "E20-C03",
         "name": "dependências",
-        "status": "planejado",
-        "acceptance": "Demonstrar dependências com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura."
+        "status": "experimental",
+        "acceptance": "Mapa de imports/reexports relativos ES modules, dependências ausentes e externas; integração parser pendente."
       },
       {
         "id": "E20-C04",
@@ -1470,8 +1476,8 @@
       {
         "id": "E20-C05",
         "name": "mapa de módulos",
-        "status": "planejado",
-        "acceptance": "Demonstrar mapa de módulos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura."
+        "status": "experimental",
+        "acceptance": "Mapa de até 60 fontes JS/MJS, ciclos estáticos e erros parciais; interface pendente."
       },
       {
         "id": "E20-C06",
@@ -1484,6 +1490,12 @@
         "name": "layout persistente compatível v1",
         "status": "core_testado",
         "acceptance": "Roundtrip de posições e descarte de posições inválidas."
+      },
+      {
+        "id": "E20-C08",
+        "name": "resolução relativa e ciclos estáticos",
+        "status": "core_testado",
+        "acceptance": "Fixtures AST, caminhos virtuais, estados de resolução e grupos mutuamente alcançáveis."
       }
     ]
   },

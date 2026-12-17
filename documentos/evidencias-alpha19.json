@@ -1,0 +1,335 @@
+{
+  "base": "6de483d25c148b04bed3f8b823b4f6025d018937",
+  "environment": "V8 isolado; fixtures AST e caminhos virtuais",
+  "newTests": [
+    {
+      "name": "caminho relativo",
+      "ok": true
+    },
+    {
+      "name": "raiz bloqueada",
+      "ok": true
+    },
+    {
+      "name": "sem extensão não inferido",
+      "ok": true
+    },
+    {
+      "name": "pacote externo",
+      "ok": true
+    },
+    {
+      "name": "duplicado rejeitado",
+      "ok": true
+    },
+    {
+      "name": "caminho absoluto rejeitado",
+      "ok": true
+    },
+    {
+      "name": "travessia rejeitada",
+      "ok": true
+    },
+    {
+      "name": "dependência instalada não lida",
+      "ok": true
+    },
+    {
+      "name": "limite de arquivos",
+      "ok": true
+    },
+    {
+      "name": "limite de fonte",
+      "ok": true
+    },
+    {
+      "name": "limite total",
+      "ok": true
+    },
+    {
+      "name": "resolução e externo",
+      "ok": true
+    },
+    {
+      "name": "ciclo estático",
+      "ok": true
+    },
+    {
+      "name": "dinâmico não gera ciclo estático",
+      "ok": true
+    },
+    {
+      "name": "ausente explícito",
+      "ok": true
+    },
+    {
+      "name": "erro parcial",
+      "ok": true
+    },
+    {
+      "name": "destino com erro",
+      "ok": true
+    },
+    {
+      "name": "não inclui fonte",
+      "ok": true
+    },
+    {
+      "name": "renomear nome inválido bloqueado antes do parser",
+      "ok": true
+    },
+    {
+      "name": "renomear para mesmo nome bloqueado",
+      "ok": true
+    },
+    {
+      "name": "normalização-0",
+      "ok": true
+    },
+    {
+      "name": "normalização-1",
+      "ok": true
+    },
+    {
+      "name": "normalização-2",
+      "ok": true
+    },
+    {
+      "name": "normalização-3",
+      "ok": true
+    },
+    {
+      "name": "normalização-4",
+      "ok": true
+    },
+    {
+      "name": "normalização-5",
+      "ok": true
+    },
+    {
+      "name": "normalização-6",
+      "ok": true
+    },
+    {
+      "name": "normalização-7",
+      "ok": true
+    },
+    {
+      "name": "normalização-8",
+      "ok": true
+    },
+    {
+      "name": "normalização-9",
+      "ok": true
+    },
+    {
+      "name": "normalização-10",
+      "ok": true
+    },
+    {
+      "name": "normalização-11",
+      "ok": true
+    },
+    {
+      "name": "normalização-12",
+      "ok": true
+    },
+    {
+      "name": "normalização-13",
+      "ok": true
+    },
+    {
+      "name": "normalização-14",
+      "ok": true
+    },
+    {
+      "name": "normalização-15",
+      "ok": true
+    },
+    {
+      "name": "normalização-16",
+      "ok": true
+    },
+    {
+      "name": "normalização-17",
+      "ok": true
+    },
+    {
+      "name": "normalização-18",
+      "ok": true
+    },
+    {
+      "name": "normalização-19",
+      "ok": true
+    },
+    {
+      "name": "normalização-20",
+      "ok": true
+    },
+    {
+      "name": "normalização-21",
+      "ok": true
+    },
+    {
+      "name": "normalização-22",
+      "ok": true
+    },
+    {
+      "name": "normalização-23",
+      "ok": true
+    },
+    {
+      "name": "normalização-24",
+      "ok": true
+    },
+    {
+      "name": "normalização-25",
+      "ok": true
+    },
+    {
+      "name": "normalização-26",
+      "ok": true
+    },
+    {
+      "name": "normalização-27",
+      "ok": true
+    },
+    {
+      "name": "normalização-28",
+      "ok": true
+    },
+    {
+      "name": "normalização-29",
+      "ok": true
+    },
+    {
+      "name": "normalização-30",
+      "ok": true
+    },
+    {
+      "name": "normalização-31",
+      "ok": true
+    },
+    {
+      "name": "normalização-32",
+      "ok": true
+    },
+    {
+      "name": "normalização-33",
+      "ok": true
+    },
+    {
+      "name": "normalização-34",
+      "ok": true
+    },
+    {
+      "name": "normalização-35",
+      "ok": true
+    },
+    {
+      "name": "normalização-36",
+      "ok": true
+    },
+    {
+      "name": "normalização-37",
+      "ok": true
+    },
+    {
+      "name": "normalização-38",
+      "ok": true
+    },
+    {
+      "name": "normalização-39",
+      "ok": true
+    },
+    {
+      "name": "normalização-40",
+      "ok": true
+    },
+    {
+      "name": "normalização-41",
+      "ok": true
+    },
+    {
+      "name": "normalização-42",
+      "ok": true
+    },
+    {
+      "name": "normalização-43",
+      "ok": true
+    },
+    {
+      "name": "normalização-44",
+      "ok": true
+    },
+    {
+      "name": "normalização-45",
+      "ok": true
+    },
+    {
+      "name": "normalização-46",
+      "ok": true
+    },
+    {
+      "name": "normalização-47",
+      "ok": true
+    },
+    {
+      "name": "normalização-48",
+      "ok": true
+    },
+    {
+      "name": "normalização-49",
+      "ok": true
+    },
+    {
+      "name": "normalização-50",
+      "ok": true
+    },
+    {
+      "name": "normalização-51",
+      "ok": true
+    },
+    {
+      "name": "normalização-52",
+      "ok": true
+    },
+    {
+      "name": "normalização-53",
+      "ok": true
+    },
+    {
+      "name": "normalização-54",
+      "ok": true
+    },
+    {
+      "name": "normalização-55",
+      "ok": true
+    },
+    {
+      "name": "normalização-56",
+      "ok": true
+    },
+    {
+      "name": "normalização-57",
+      "ok": true
+    },
+    {
+      "name": "normalização-58",
+      "ok": true
+    },
+    {
+      "name": "normalização-59",
+      "ok": true
+    }
+  ],
+  "parserTestsConfigured": 10,
+  "previousCI": {
+    "core": 49979655847,
+    "ui": 49979655881,
+    "installer": 49979655890,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49979655890/artifacts/17081883097"
+  },
+  "currentCI": "pendente"
+}

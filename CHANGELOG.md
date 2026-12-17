@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.18-alpha.19 — 17/12/2026
+- Mapa de dependências ES modules, ciclos estáticos, renomeação supervisionada de const com igualdade de IR; correção CSP para vídeo blob local.
+- 80 testes V8 de fixtures e validação aprovados; 10 testes Acorn adicionais configurados. Alpha.18 CI aprovada; Alpha.19 pendente.
+
+
 ## 0.1.17-alpha.18 — 17/12/2026
 - Análise AST com Acorn e conversão de expressões escalares em DAG; checkpoint e mapa de origem.
 - 104 testes de árvores sintéticas aprovados; 10 testes Acorn configurados. Alpha.17 CI aprovada; Alpha.18 pendente.
