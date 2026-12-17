@@ -28,7 +28,7 @@ function createData(){
   if(!rows.length)throw Error("CSV vazio");
   return validate({columns:rows.shift(),rows});
  }
- function fromJSON(text){if(typeof text!=="string"||text.length>MAXTEXT)throw Error("JSON grande");const x=JSON.parse(text);if(x?.schema!=="rip-table/1")throw Error("Use rip-table/1");return validate(x);}
+ function fromJSON(text){if(typeof text!=="string"||text.length>MAXTEXT*2)throw Error("JSON grande");const x=JSON.parse(text);if(x?.schema!=="rip-table/1")throw Error("Use rip-table/1");return validate(x);}
  function index(t,col){const i=t.columns.indexOf(col);if(i<0)throw Error("Coluna não encontrada");return i;}
  const number=v=>{if(typeof v==="number")return v;if(typeof v!=="string"||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(v.trim()))throw Error("Valor não numérico");const n=Number(v);if(!Number.isFinite(n))throw Error("Valor não finito");return n;};
  function filter(raw,col,op,value){const t=validate(raw),i=index(t,col);if(!["equals","contains","greater","less","empty"].includes(op)||!scalar(value))throw Error("Filtro inválido");let bound;if(["greater","less"].includes(op))bound=number(value);return {...t,rows:t.rows.filter(r=>{const v=r[i];if(op==="empty")return v===null||v==="";if(op==="equals")return v===value;if(op==="contains")return typeof v==="string"&&v.includes(String(value));try{return op==="greater"?number(v)>bound:number(v)<bound;}catch{return false;}})};}

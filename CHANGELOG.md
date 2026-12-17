@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.16-alpha.17 — 16/12/2026
+- Junções inner/left/full, chaves compostas, linhagem por linha e backup de duas tabelas. Ajuste de limite JSON e exportação compacta.
+- 103 testes V8 aprovados; Alpha.16 Core/Electron aprovados; instalador completed/success. Alpha.17 pendente.
+
+
 ## 0.1.15-alpha.16 — 16/12/2026
 - SQLite temporário com consulta estruturada e bridge restrita; 16 testes do gerador aprovados, 8 testes de SQLite real e smoke configurados.
 - Alpha.15 aprovada em CI; Alpha.16 pendente.

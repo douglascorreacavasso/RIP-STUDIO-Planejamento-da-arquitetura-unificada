@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.15-alpha.16
+# RIP Studio — 0.1.16-alpha.17
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -12,7 +12,7 @@ npm test
 npm start
 ```
 
-Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. A Alpha.15 possui candidato Windows aprovado em CI; a Alpha.16 aguarda seus próprios testes. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
+Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. A Alpha.16 possui candidato Windows aprovado em CI; a Alpha.17 aguarda seus próprios testes. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
 
 ## Documentação
 - [Arquitetura detalhada](documentos/ARQUITETURA.md)
@@ -48,3 +48,6 @@ Contratos rip-subflow/1 e execução em lote de tabelas. [Relatório](documentos
 
 ## Alpha.16
 SQLite temporário sobre tabelas locais; consulta JSON validada, sem SQL livre. [Relatório](documentos/RODADA-ALPHA16.md). [Candidato Windows Alpha.15](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49939444572/artifacts/17064558445).
+
+## Alpha.17
+Junções locais em JavaScript e backup das duas tabelas, com linhagem por linha. [Relatório](documentos/RODADA-ALPHA17.md).

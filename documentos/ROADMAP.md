@@ -59,3 +59,6 @@ A2/A3 parcial: contratos de subfluxos isolados, execução por linha, tratamento
 
 ## Alpha.16
 Mesa Dados: gerador de consulta parametrizada aprovado em V8; SQLite local temporário e UI implementados, testes reais Node/Electron pendentes. Banco persistente, PostgreSQL, SQL livre seguro, linhagem, backup e conectores ainda pendentes. Alpha.15 CI aprovada; Alpha.16 aguardando validação. Academia preservada.
+
+## Alpha.17
+Dados: junção local tipada, linhagem por linha e backup de duas tabelas. SQLite temporário Alpha.16 confirmado Core/Electron. Ainda faltam persistência nativa, PostgreSQL, SQL JOIN nativo, histórico global e backups automáticos. Alpha.17 CI pendente. Cursos e demais metas preservados.

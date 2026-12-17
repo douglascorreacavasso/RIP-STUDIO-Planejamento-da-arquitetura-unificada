@@ -1,0 +1,32 @@
+function testTables(J,D){
+ const rows=[];const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};
+ const {left:a,right:b,spec:s}=J.sample(),q=mode=>J.join(a,b,{...s,mode});
+ test("inner many-to-many",()=>q("inner").table.rows.length===2);
+ test("left preserva não correspondentes",()=>q("left").table.rows.length===4&&q("left").table.rows[3][2]===null);
+ test("full preserva ambos",()=>q("full").table.rows.length===5&&q("full").table.rows[4][0]===null);
+ test("linhagem",()=>JSON.stringify(q("full").lineage)===JSON.stringify([{left:1,right:1},{left:1,right:2},{left:2,right:null},{left:3,right:null},{left:null,right:3}]));
+ test("métricas",()=>{const m=q("full").metrics;return m.pairs===2&&m.matchedLeft===1&&m.matchedRight===2&&m.leftOnly===2&&m.rightOnly===1;});
+ test("colunas homônimas",()=>q("inner").table.columns.join(",")==="A.id,A.nome,B.id,B.grupo");
+ test("chave desconhecida",()=>reject(()=>J.join(a,b,{...s,keys:[{left:"missing",right:"id"}]})));
+ test("chave repetida",()=>reject(()=>J.join(a,b,{...s,keys:[s.keys[0],s.keys[0]]})));
+ test("modo inválido",()=>reject(()=>q("cross")));
+ const t=(rs)=>D.validate({columns:["k"],rows:rs.map(x=>[x])});
+ const single={mode:"full",keys:[{left:"k",right:"k"}]};
+ test("null não casa",()=>J.join(t([null]),t([null]),single).table.rows.length===2);
+ test("número não casa texto",()=>J.join(t([1]),t(["1"]),single).metrics.pairs===0);
+ test("booleano não casa número",()=>J.join(t([true]),t([1]),single).metrics.pairs===0);
+ test("zero numérico",()=>J.join(t([-0]),t([0]),single).metrics.pairs===1);
+ test("texto com separadores",()=>J.join(t(["a,b"]),t(["a,b"]),single).metrics.pairs===1);
+ test("chave composta",()=>{const x=D.validate({columns:["a","b"],rows:[["x","y"],["x","z"]]});return J.join(x,x,{mode:"inner",keys:[{left:"a",right:"a"},{left:"b",right:"b"}]}).metrics.pairs===2;});
+ test("tabela vazia",()=>J.join(t([]),t([1]),single).metrics.rightOnly===1);
+ test("rejeita explosão cartesiana",()=>reject(()=>J.join(t(Array(101).fill(1)),t(Array(101).fill(1)),single)));
+ test("preserva entradas",()=>{const before=JSON.stringify({a,b});q("full");return before===JSON.stringify({a,b});});
+ test("backup roundtrip",()=>{const p=J.backup(a,b,"Inicial",123);return JSON.stringify(J.restore(JSON.parse(JSON.stringify(p))))===JSON.stringify(p);});
+ test("backup independente",()=>{const x=t([1]),p=J.backup(x,b,"x",1);x.rows[0][0]=2;return p.left.rows[0][0]===1;});
+ test("backup inválido",()=>reject(()=>J.restore({schema:"rip-data-backup/1"})));
+ test("data inválida",()=>reject(()=>J.backup(a,b,"x",-1)));
+ test("label inválido",()=>reject(()=>J.backup(a,b," ",1)));
+ for(let i=0;i<80;i++)test("junção-referência-"+i,()=>{const l=Array.from({length:i%9},(_,j)=>j%3),r=Array.from({length:i%7},(_,j)=>(j+1)%3),expected=l.flatMap(x=>r.filter(y=>y===x)).length;return J.join(t(l),t(r),{...single,mode:"inner"}).metrics.pairs===expected;});
+ return rows;
+}
+const r=testTables(require("../src/core/tables.js"),require("../src/core/data.js"));const failed=r.filter(x=>!x.ok);console.log(JSON.stringify({total:r.length,failed},null,2));if(failed.length)process.exitCode=1;

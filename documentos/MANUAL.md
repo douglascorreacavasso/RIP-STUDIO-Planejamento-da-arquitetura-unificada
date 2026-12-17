@@ -52,3 +52,6 @@ Subfluxos e lotes → crie contrato a partir do fluxo válido, revise portas, ti
 
 ## Alpha.16
 SQLite local → Consulte tabela atual com JSON select (op column/count/sum/avg/min/max, column, as), where (column, op eq/ne/gt/gte/lt/lte/contains/isNull/notNull, value quando aplicável), groupBy (nomes das colunas), orderBy (as,direction asc/desc), limit 1–1000. Demonstração soma valores numéricos por grupo. CSV contém texto; use JSON com números para somar, não há conversão automática. Resultado mostra SQL gerado e truncamento; exporte ou transfira após confirmação. Não há acesso a arquivo .db, SQL livre, credenciais ou servidor.
+
+## Alpha.17
+Junções e backup: A é tabela atual, B é auxiliar importada por CSV/JSON. Configure mode inner/left/full e keys [{left:'colunaA',right:'colunaB'}] em JSON válido (aspas duplas). Execute e confira preview, métricas e índices. Demonstração isolada não substitui tabela. Exporte resultado com linhagem; para enviar uma junção real aos Dados, confirme e garanta que A não mudou. Exportar backup gera JSON com A/B; Restaurar backup substitui ambas após confirmação. Guarde backup anterior antes de restaurar. Arquivo em claro: não use dados secretos.

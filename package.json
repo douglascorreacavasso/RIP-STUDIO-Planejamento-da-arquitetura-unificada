@@ -1,14 +1,14 @@
 {
   "name": "rip-studio",
   "productName": "RIP Studio",
-  "version": "0.1.15-alpha.16",
+  "version": "0.1.16-alpha.17",
   "private": true,
   "description": "Engenharia visual e reconstrução de software",
   "author": "Douglas Corrêa Cavasso",
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js && node testes/data.test.js && node testes/debug-formula.test.js && node testes/vision.test.js && node testes/web-history.test.js && node testes/n8n.test.js && node testes/neural.test.js && node testes/companion.test.js && node testes/academy-expansion.test.js && node testes/batch.test.js && node testes/sql-query.test.js",
+    "test": "node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js && node testes/data.test.js && node testes/debug-formula.test.js && node testes/vision.test.js && node testes/web-history.test.js && node testes/n8n.test.js && node testes/neural.test.js && node testes/companion.test.js && node testes/academy-expansion.test.js && node testes/batch.test.js && node testes/sql-query.test.js && node testes/tables.test.js",
     "dist": "electron-builder --config instaladores/builder.json",
     "test:ui": "electron testes/ui-smoke.cjs"
   },
