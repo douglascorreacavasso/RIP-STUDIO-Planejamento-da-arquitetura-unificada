@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.19-alpha.20
+# RIP Studio — 0.1.20-alpha.21
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -60,3 +60,6 @@ Mapa de módulos ES e refatoração restrita a const de fluxo escalar. [Relatór
 
 ## Alpha.20
 Cofre local experimental com criptografia do sistema, sem exportar credenciais ou disponibilizar valores ao renderer. [Relatório](documentos/RODADA-ALPHA20.md). [Candidato Windows Alpha.19 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49993984019/artifacts/17087039706).
+
+## Alpha.21
+Regressão de fluxos com expectativas explícitas e documentação estrutural sem valores. [Relatório](documentos/RODADA-ALPHA21.md). [Candidato Windows Alpha.20 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743).

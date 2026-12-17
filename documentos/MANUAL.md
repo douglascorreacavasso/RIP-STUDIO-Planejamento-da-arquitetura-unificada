@@ -64,3 +64,6 @@ Arquitetura e refatoração: demonstre mapa ou selecione pasta autorizada de JS/
 
 ## Alpha.20
 Cofre de credenciais → informe identificador sem informação secreta e valor no campo senha. Salvar não substitui identificador existente; use Substituir credencial com confirmação. Atualizar lista mostra apenas nomes/datas e disponibilidade; Excluir remove registro após confirmação. Se criptografia segura indisponível, não grave. Sem função de revelar ou exportar; mantenha suas chaves originais em armazenamento seguro independente. A exclusão não garante apagamento físico do disco; dados podem permanecer após desinstalação. Não há consumo por conectores nesta versão. Não use credenciais reais antes da validação.
+
+## Alpha.21
+Regressão de fluxos: edite ou importe suíte rip-regression/1 com name e cases [{id,inputs,expected}]. Use IDs de constantes nas entradas e IDs de saídas nas expectativas. Execute sobre fluxo atual; ambos os modos devem passar, e erros aparecem separadamente. Exemplo 2×3 passa nos dois casos da suíte de exemplo. Exporte suíte e relatório após revisar conteúdo. Documentação automática: abra com o projeto atual para ver inventário e diagrama em fonte Mermaid; exporte Markdown, Mermaid ou JSON. O relatório não inclui valores/código, mas revela estrutura. Não representa manual funcional completo.

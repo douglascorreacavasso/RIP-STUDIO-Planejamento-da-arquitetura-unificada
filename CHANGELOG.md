@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.20-alpha.21 — 17/12/2026
+- Suítes portáteis de regressão em dois modos e documentação estrutural Markdown/Mermaid/JSON.
+- 101 testes V8 aprovados. Alpha.20 CI aprovada, Alpha.21 pendente. Preservado registro Marketron da revisão intermediária.
+
+
 ## 0.1.19-alpha.20 — 17/12/2026
 - Cofre de credenciais local com safeStorage e gravação por arquivo temporário; sem leitura de segredo pelo renderer.
 - 20 testes de política aprovados, 4 testes de disco e smoke OS configurados. Alpha.19 CI aprovada; Alpha.20 pendente.

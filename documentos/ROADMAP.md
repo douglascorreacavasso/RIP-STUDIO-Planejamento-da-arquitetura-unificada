@@ -71,3 +71,6 @@ Arquitetura/Código: mapa virtual de ES modules e renomeação restrita com comp
 
 ## Alpha.20
 Segurança/Integrações: cofre local experimental com safeStorage e bridge restrita, política testada em V8, testes de disco e OS configurados. Faltam testes de segurança independentes, conectores que consumam credenciais no main, OAuth, RBAC, auditoria e gestão de ciclo de vida. Alpha.19 CI aprovada; Alpha.20 pendente. Academia preservada.
+
+## Alpha.21
+Testes/Documentação: suíte de regressão explícita nos dois modos, documentação estrutural e Mermaid. Faltam testes de carga/visuais no aplicativo, E2E de projetos arbitrários, renderização gráfica Mermaid, documentação semântica, integração de testes ao Companion. Alpha.20 aprovada CI, Alpha.21 pendente. Registro de experiência Marketron preservado, sem promover para treino neural. Academia preservada.

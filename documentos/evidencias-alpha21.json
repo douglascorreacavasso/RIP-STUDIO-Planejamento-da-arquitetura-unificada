@@ -1,0 +1,420 @@
+{
+  "base": "3a0019a50fcec5c68277fd222021141664348faa",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "suíte roundtrip",
+      "ok": true
+    },
+    {
+      "name": "dois modos passam",
+      "ok": true
+    },
+    {
+      "name": "regressão detectada",
+      "ok": true
+    },
+    {
+      "name": "saída ausente",
+      "ok": true
+    },
+    {
+      "name": "saída extra",
+      "ok": true
+    },
+    {
+      "name": "tipo estrito",
+      "ok": true
+    },
+    {
+      "name": "entrada desconhecida",
+      "ok": true
+    },
+    {
+      "name": "erro não passa",
+      "ok": true
+    },
+    {
+      "name": "sem mutação",
+      "ok": true
+    },
+    {
+      "name": "duplicidade",
+      "ok": true
+    },
+    {
+      "name": "expectativa obrigatória",
+      "ok": true
+    },
+    {
+      "name": "valor não finito",
+      "ok": true
+    },
+    {
+      "name": "limite de casos",
+      "ok": true
+    },
+    {
+      "name": "sem saídas",
+      "ok": true
+    },
+    {
+      "name": "documentação válida",
+      "ok": true
+    },
+    {
+      "name": "diagrama arestas",
+      "ok": true
+    },
+    {
+      "name": "rascunho incompleto documentado",
+      "ok": true
+    },
+    {
+      "name": "ciclo documentado",
+      "ok": true
+    },
+    {
+      "name": "sem divulgação de conteúdo",
+      "ok": true
+    },
+    {
+      "name": "vazio documentado",
+      "ok": true
+    },
+    {
+      "name": "markdown contém diagrama",
+      "ok": true
+    },
+    {
+      "name": "regressão-0",
+      "ok": true
+    },
+    {
+      "name": "regressão-1",
+      "ok": true
+    },
+    {
+      "name": "regressão-2",
+      "ok": true
+    },
+    {
+      "name": "regressão-3",
+      "ok": true
+    },
+    {
+      "name": "regressão-4",
+      "ok": true
+    },
+    {
+      "name": "regressão-5",
+      "ok": true
+    },
+    {
+      "name": "regressão-6",
+      "ok": true
+    },
+    {
+      "name": "regressão-7",
+      "ok": true
+    },
+    {
+      "name": "regressão-8",
+      "ok": true
+    },
+    {
+      "name": "regressão-9",
+      "ok": true
+    },
+    {
+      "name": "regressão-10",
+      "ok": true
+    },
+    {
+      "name": "regressão-11",
+      "ok": true
+    },
+    {
+      "name": "regressão-12",
+      "ok": true
+    },
+    {
+      "name": "regressão-13",
+      "ok": true
+    },
+    {
+      "name": "regressão-14",
+      "ok": true
+    },
+    {
+      "name": "regressão-15",
+      "ok": true
+    },
+    {
+      "name": "regressão-16",
+      "ok": true
+    },
+    {
+      "name": "regressão-17",
+      "ok": true
+    },
+    {
+      "name": "regressão-18",
+      "ok": true
+    },
+    {
+      "name": "regressão-19",
+      "ok": true
+    },
+    {
+      "name": "regressão-20",
+      "ok": true
+    },
+    {
+      "name": "regressão-21",
+      "ok": true
+    },
+    {
+      "name": "regressão-22",
+      "ok": true
+    },
+    {
+      "name": "regressão-23",
+      "ok": true
+    },
+    {
+      "name": "regressão-24",
+      "ok": true
+    },
+    {
+      "name": "regressão-25",
+      "ok": true
+    },
+    {
+      "name": "regressão-26",
+      "ok": true
+    },
+    {
+      "name": "regressão-27",
+      "ok": true
+    },
+    {
+      "name": "regressão-28",
+      "ok": true
+    },
+    {
+      "name": "regressão-29",
+      "ok": true
+    },
+    {
+      "name": "regressão-30",
+      "ok": true
+    },
+    {
+      "name": "regressão-31",
+      "ok": true
+    },
+    {
+      "name": "regressão-32",
+      "ok": true
+    },
+    {
+      "name": "regressão-33",
+      "ok": true
+    },
+    {
+      "name": "regressão-34",
+      "ok": true
+    },
+    {
+      "name": "regressão-35",
+      "ok": true
+    },
+    {
+      "name": "regressão-36",
+      "ok": true
+    },
+    {
+      "name": "regressão-37",
+      "ok": true
+    },
+    {
+      "name": "regressão-38",
+      "ok": true
+    },
+    {
+      "name": "regressão-39",
+      "ok": true
+    },
+    {
+      "name": "regressão-40",
+      "ok": true
+    },
+    {
+      "name": "regressão-41",
+      "ok": true
+    },
+    {
+      "name": "regressão-42",
+      "ok": true
+    },
+    {
+      "name": "regressão-43",
+      "ok": true
+    },
+    {
+      "name": "regressão-44",
+      "ok": true
+    },
+    {
+      "name": "regressão-45",
+      "ok": true
+    },
+    {
+      "name": "regressão-46",
+      "ok": true
+    },
+    {
+      "name": "regressão-47",
+      "ok": true
+    },
+    {
+      "name": "regressão-48",
+      "ok": true
+    },
+    {
+      "name": "regressão-49",
+      "ok": true
+    },
+    {
+      "name": "regressão-50",
+      "ok": true
+    },
+    {
+      "name": "regressão-51",
+      "ok": true
+    },
+    {
+      "name": "regressão-52",
+      "ok": true
+    },
+    {
+      "name": "regressão-53",
+      "ok": true
+    },
+    {
+      "name": "regressão-54",
+      "ok": true
+    },
+    {
+      "name": "regressão-55",
+      "ok": true
+    },
+    {
+      "name": "regressão-56",
+      "ok": true
+    },
+    {
+      "name": "regressão-57",
+      "ok": true
+    },
+    {
+      "name": "regressão-58",
+      "ok": true
+    },
+    {
+      "name": "regressão-59",
+      "ok": true
+    },
+    {
+      "name": "regressão-60",
+      "ok": true
+    },
+    {
+      "name": "regressão-61",
+      "ok": true
+    },
+    {
+      "name": "regressão-62",
+      "ok": true
+    },
+    {
+      "name": "regressão-63",
+      "ok": true
+    },
+    {
+      "name": "regressão-64",
+      "ok": true
+    },
+    {
+      "name": "regressão-65",
+      "ok": true
+    },
+    {
+      "name": "regressão-66",
+      "ok": true
+    },
+    {
+      "name": "regressão-67",
+      "ok": true
+    },
+    {
+      "name": "regressão-68",
+      "ok": true
+    },
+    {
+      "name": "regressão-69",
+      "ok": true
+    },
+    {
+      "name": "regressão-70",
+      "ok": true
+    },
+    {
+      "name": "regressão-71",
+      "ok": true
+    },
+    {
+      "name": "regressão-72",
+      "ok": true
+    },
+    {
+      "name": "regressão-73",
+      "ok": true
+    },
+    {
+      "name": "regressão-74",
+      "ok": true
+    },
+    {
+      "name": "regressão-75",
+      "ok": true
+    },
+    {
+      "name": "regressão-76",
+      "ok": true
+    },
+    {
+      "name": "regressão-77",
+      "ok": true
+    },
+    {
+      "name": "regressão-78",
+      "ok": true
+    },
+    {
+      "name": "regressão-79",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "commit": "e9d5d1f6ae89453755c579610eb1168c0c86c07e",
+    "core": 49994958648,
+    "ui": 49994958636,
+    "installer": 49994958675,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743"
+  },
+  "currentCI": "pendente",
+  "experiencePreserved": "experiencias/grafo_auditoria_interfaces_20261217.json"
+}

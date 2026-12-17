@@ -1,4 +1,4 @@
-# Inventário alpha.20
+# Inventário alpha.21
 
 Núcleo testado não significa UI homologada.
 
@@ -298,7 +298,7 @@ Núcleo testado não significa UI homologada.
 |---|---|---|---|
 | E18-C01 | validação de grafo | core_testado | Demonstrar validação de grafo com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C02 | teste unitário | experimental | Demonstrar teste unitário com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
-| E18-C03 | regressão | planejado | Demonstrar regressão com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C03 | regressão | core_testado | Suítes de expectativas explícitas; validação e execução nos dois modos, detecção de falhas e erros. |
 | E18-C04 | E2E | planejado | Demonstrar E2E com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C05 | visual | planejado | Demonstrar visual com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C06 | carga | planejado | Demonstrar carga com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
@@ -306,6 +306,7 @@ Núcleo testado não significa UI homologada.
 | E18-C08 | benchmark n8n | planejado | Demonstrar benchmark n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C09 | regressão determinística com semente | core_testado | Reproduzir 1000 casos matemáticos de seed 42. |
 | E18-C10 | fixtures visuais sintéticas | core_testado | Reproduzir imagens RGBA e comparar caixas detectadas. |
+| E18-C11 | suíte de regressão portátil | experimental | Importar/exportar e reexecutar suíte no projeto atual; smoke pendente. |
 
 ## 19. Depuração
 
@@ -339,13 +340,13 @@ Núcleo testado não significa UI homologada.
 | E21-C01 | isolamento do renderer | experimental | Demonstrar isolamento do renderer com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C02 | seleção autorizada | experimental | Demonstrar seleção autorizada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C03 | limite de entrada | experimental | Demonstrar limite de entrada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
-| E21-C04 | cofre de segredos | experimental | Criptografia OS, metadados sem valores, substituição explícita e IPC restrita; teste real pendente. |
+| E21-C04 | cofre de segredos | core_testado | Política, safeStorage Windows, IPC e leitura interna sintética aprovados em CI Alpha.20; auditoria independente pendente. |
 | E21-C05 | RBAC | planejado | Demonstrar RBAC com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C06 | auditoria | planejado | Demonstrar auditoria com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C07 | proteção de dados | planejado | Demonstrar proteção de dados com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C08 | sandbox de código | planejado | Demonstrar sandbox de código com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C09 | política de credenciais e validação | core_testado | Rejeitar gravação sem criptografia, conflito, corrupção, limites e falha de roundtrip; testes com adaptadores simulados. |
-| E21-C10 | persistência criptografada local | experimental | Arquivo de cifras via safeStorage, gravação temporária e rename, teste real Windows pendente. |
+| E21-C10 | persistência criptografada local | core_testado | Disco e safeStorage Windows aprovados em CI Alpha.20; sem homologação física. |
 
 ## 22. Otimização
 
@@ -368,8 +369,9 @@ Núcleo testado não significa UI homologada.
 | E23-C02 | catálogo de células | experimental | Demonstrar catálogo de células com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
 | E23-C03 | changelog | experimental | Demonstrar changelog com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
 | E23-C04 | evidências | experimental | Demonstrar evidências com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
-| E23-C05 | documentação automática | planejado | Demonstrar documentação automática com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
-| E23-C06 | diagramas | planejado | Demonstrar diagramas com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação. |
+| E23-C05 | documentação automática | core_testado | Inventário estrutural e Markdown gerados sem executar ou divulgar conteúdo do projeto. |
+| E23-C06 | diagramas | core_testado | Fonte Mermaid determinística, IDs anonimizados, conexões e portas; renderização interativa pendente. |
+| E23-C07 | exportação estrutural em três formatos | experimental | Markdown, Mermaid e JSON; smoke pendente. |
 
 ## 24. Ensino
 

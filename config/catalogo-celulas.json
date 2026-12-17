@@ -1350,8 +1350,8 @@
       {
         "id": "E18-C03",
         "name": "regressão",
-        "status": "planejado",
-        "acceptance": "Demonstrar regressão com entrada válida, erro controlado e evidência reproduzível no estúdio Testes."
+        "status": "core_testado",
+        "acceptance": "Suítes de expectativas explícitas; validação e execução nos dois modos, detecção de falhas e erros."
       },
       {
         "id": "E18-C04",
@@ -1394,6 +1394,12 @@
         "name": "fixtures visuais sintéticas",
         "status": "core_testado",
         "acceptance": "Reproduzir imagens RGBA e comparar caixas detectadas."
+      },
+      {
+        "id": "E18-C11",
+        "name": "suíte de regressão portátil",
+        "status": "experimental",
+        "acceptance": "Importar/exportar e reexecutar suíte no projeto atual; smoke pendente."
       }
     ]
   },
@@ -1524,8 +1530,8 @@
       {
         "id": "E21-C04",
         "name": "cofre de segredos",
-        "status": "experimental",
-        "acceptance": "Criptografia OS, metadados sem valores, substituição explícita e IPC restrita; teste real pendente."
+        "status": "core_testado",
+        "acceptance": "Política, safeStorage Windows, IPC e leitura interna sintética aprovados em CI Alpha.20; auditoria independente pendente."
       },
       {
         "id": "E21-C05",
@@ -1560,8 +1566,8 @@
       {
         "id": "E21-C10",
         "name": "persistência criptografada local",
-        "status": "experimental",
-        "acceptance": "Arquivo de cifras via safeStorage, gravação temporária e rename, teste real Windows pendente."
+        "status": "core_testado",
+        "acceptance": "Disco e safeStorage Windows aprovados em CI Alpha.20; sem homologação física."
       }
     ]
   },
@@ -1650,14 +1656,20 @@
       {
         "id": "E23-C05",
         "name": "documentação automática",
-        "status": "planejado",
-        "acceptance": "Demonstrar documentação automática com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação."
+        "status": "core_testado",
+        "acceptance": "Inventário estrutural e Markdown gerados sem executar ou divulgar conteúdo do projeto."
       },
       {
         "id": "E23-C06",
         "name": "diagramas",
-        "status": "planejado",
-        "acceptance": "Demonstrar diagramas com entrada válida, erro controlado e evidência reproduzível no estúdio Documentação."
+        "status": "core_testado",
+        "acceptance": "Fonte Mermaid determinística, IDs anonimizados, conexões e portas; renderização interativa pendente."
+      },
+      {
+        "id": "E23-C07",
+        "name": "exportação estrutural em três formatos",
+        "status": "experimental",
+        "acceptance": "Markdown, Mermaid e JSON; smoke pendente."
       }
     ]
   },
