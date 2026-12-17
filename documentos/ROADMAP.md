@@ -89,3 +89,6 @@ Recuperação local TF-IDF/cosseno, memória documental e contexto literal. Falt
 
 ## Alpha.27
 Ollama loopback e RAG lexical implementados com confirmação. Faltam validação com modelo real, embeddings neurais, streaming, cancelamento efetivo do servidor, modelos externos, agentes, REST genérico e auditoria de referências. Alpha.26 aprovada; Alpha.27 pendente.
+
+## Alpha.28
+RAG embeddings e Monaco integrados em código; CI pendente. Inferência local e interrupção real ainda precisam de evidências. Próxima prioridade: Blockly, OCR, LSP, DAP e integrações restantes.

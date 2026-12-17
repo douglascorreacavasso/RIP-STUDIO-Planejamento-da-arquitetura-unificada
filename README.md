@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.26-alpha.27
+# RIP Studio — 0.1.27-alpha.28
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -81,3 +81,6 @@ Ollama local e recuperação documental com revisão explícita de contexto. [Re
 
 ### Revisão Alpha.27
 Cancelamento de consulta Ollama via IPC/HTTP; não garante parada do servidor. Core inicial aprovado; teste gráfico inicial falhou, revisão pendente. Último instalador aprovado Alpha.26.
+
+## Alpha.28
+RAG neural e Monaco. [Relatório](documentos/RODADA-ALPHA28.md). [Candidato Windows Alpha.27 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50114960334/artifacts/17144424822). `npm run test:ollama:live` executa teste de modelos reais somente com Ollama local já instalado.

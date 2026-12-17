@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.27-alpha.28 — 17/12/2026
+- RAG com embeddings Ollama, Monaco ESM local e múltiplas abas. 46 testes V8 aprovados; 2 testes HTTP adicionais e smoke configurados. Alpha.27 revisão aprovada nas três CI.
+
+
 ## 0.1.26-alpha.27 — 17/12/2026
 - Integração Ollama loopback, RAG com revisão de contexto e referências. 60 testes de contrato V8 aprovados; 3 testes HTTP e smoke simulando modelo configurados. Alpha.26 CI aprovada.
 

@@ -1,4 +1,4 @@
-# Inventário alpha.27 — revisão de estabilidade
+# Inventário alpha.28
 
 ## 1. Automação
 
@@ -66,7 +66,7 @@
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
 | E03-C01 | editor textual | experimental | Demonstrar editor textual com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
-| E03-C02 | Monaco | planejado | Demonstrar Monaco com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C02 | Monaco | experimental | Editor ESM Monaco local, fontes e múltiplas abas; build e Electron reais em CI pendentes. |
 | E03-C03 | LSP | planejado | Demonstrar LSP com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C04 | DAP | planejado | Demonstrar DAP com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C05 | terminal isolado | planejado | Demonstrar terminal isolado com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
@@ -79,6 +79,7 @@
 | E03-C12 | conversor de árvore escalar para DAG | core_testado | Const simples, operações escalares, referências e mapa de origem; rejeição de efeitos e tipos incompatíveis. |
 | E03-C13 | bancada AST e aprovação de conversão | experimental | Análise local com IPC restrita e checkpoint antes de alterar fluxo; smoke pendente. |
 | E03-C14 | prévia de renomeação e checkpoint | experimental | Aplicação explícita ao código após verificação, sem modificar arquivo original; smoke pendente. |
+| E03-C15 | estado de múltiplas abas de fonte | core_testado | Abrir, selecionar, editar, limites e descarte explícito testados em V8. |
 
 ## 4. Interfaces
 
@@ -191,7 +192,7 @@
 | E11-C02 | modelos externos | planejado | Demonstrar modelos externos com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C03 | agentes | planejado | Demonstrar agentes com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C04 | ferramentas | planejado | Demonstrar ferramentas com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
-| E11-C05 | RAG | experimental | Recuperação lexical, revisão de contexto e geração via Ollama; teste com modelo real pendente. |
+| E11-C05 | RAG | experimental | Índice neural via /api/embed, busca cosseno e resposta com fontes; inferência real pendente. |
 | E11-C06 | memória | experimental | Memória documental local por sessão, importação/exportação explícitas; sem armazenamento automático. |
 | E11-C07 | avaliação | core_testado | Avaliar uma hipótese de poda em dois executores e bloquear resultados não comparáveis. |
 | E11-C08 | aprovação humana | experimental | Proposta de otimização depende de confirmação explícita, comparação e checkpoint; E2E de aprovação pendente. |
@@ -199,6 +200,7 @@
 | E11-C10 | ciclo protegido com checkpoint e experiência | core_testado | Resultado transacional em memória, preservação do projeto original e rollback; UI pendente. |
 | E11-C11 | recuperação de contexto com origem | core_testado | Trechos literais com documento e posições UTF-16, score lexical, sem geração ou execução. |
 | E11-C12 | contrato de contexto e referências RAG | core_testado | Valida fontes e offsets, prepara mensagem sem ferramentas, sinaliza referências desconhecidas; testes simulados. |
+| E11-C13 | bancada RAG neural com revisão | experimental | Indexação e consulta via modelo de embeddings Ollama; teste de inferência real separado. |
 
 ## 12. Redes neurais
 
@@ -233,6 +235,7 @@
 | E13-C13 | persistência local de conhecimento | experimental | Salvar/restaurar voluntariamente e apagar memória; E2E pendente. |
 | E13-C14 | bancada de hipóteses e proveniência | experimental | Memória, relatório de relações, exportação e aprovação manual; smoke pendente. |
 | E13-C15 | bancada de memória documental | experimental | Importar texto autorizado, pesquisar, excluir e exportar; smoke pendente. |
+| E13-C16 | validação e ranqueamento de embeddings densos | core_testado | Vetores normalizados, dimensão, digest, proveniência e cancelamento; testes de contrato com vetores simulados. |
 
 ## 14. Dados
 
@@ -268,8 +271,8 @@
 | E15-C07 | MQTT | planejado | Demonstrar MQTT com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C08 | WebSocket | planejado | Demonstrar WebSocket com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C09 | adaptadores ecossistema | planejado | Demonstrar adaptadores ecossistema com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
-| E15-C10 | transporte Ollama loopback restrito | experimental | HTTP sem redirecionamento, limite de resposta, timeout e rotas fixas; teste HTTP real configurado. |
-| E15-C11 | cancelamento de consulta local | experimental | AbortController, cancelamento HTTP pelo proprietário IPC, descarte de resposta atrasada; teste nativo pendente. Não garante parada da inferência no servidor. |
+| E15-C10 | transporte Ollama loopback restrito | core_testado | HTTP loopback real com servidor fixture, limite de corpo/resposta e rotas autorizadas aprovados CI Alpha.27; inferência real pendente. |
+| E15-C11 | cancelamento de consulta local | core_testado | Abort HTTP real e pré-cancelamento aprovados CI Alpha.27; não comprova parada da inferência interna. |
 
 ## 16. Matemática
 

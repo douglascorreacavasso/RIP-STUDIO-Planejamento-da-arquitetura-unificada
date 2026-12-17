@@ -3,7 +3,7 @@ const http=require("node:http");
 function createTransport(port=11434,timeout=120000,maxBytes=1048576){
  // Port is injectable solely by trusted main-process tests, never renderer input.
  return (method,route,body,signal)=>new Promise((resolve,reject)=>{
-  if(!((method==="GET"&&route==="/api/tags")||(method==="POST"&&route==="/api/chat"))){reject(Error("Rota não autorizada"));return;}
+  if(!((method==="GET"&&route==="/api/tags")||(method==="POST"&&["/api/chat","/api/embed"].includes(route)))){reject(Error("Rota não autorizada"));return;}
   if(signal?.aborted){reject(Error("Consulta cancelada"));return;}
   const data=body===null?null:JSON.stringify(body);
   if(data!==null&&Buffer.byteLength(data)>65536){reject(Error("Consulta acima do limite"));return;}

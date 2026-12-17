@@ -82,3 +82,6 @@ Memória documental · busca: adicione texto ou TXT/MD autorizado, pesquise e co
 
 ## Alpha.27
 IA local · Ollama: instale Ollama separadamente, mantenha serviço em 127.0.0.1:11434 e baixe um modelo local compatível. Liste modelos, selecione e escreva pergunta. Opcionalmente recupere trechos da memória, revise o JSON e confirme o envio. Resposta não é verificada; referências desconhecidas aparecem separadamente. Não envie segredos, pois RIP não controla a configuração do servidor Ollama nem garante ausência de encaminhamento externo. Prazo HTTP de 120 s por chamada, sem download automático nem ferramentas.
+
+## Alpha.28
+RAG neural: carregue documentos em Memória documental, liste modelos, escolha embedding e chat separados, autorize indexação, busque e confira trechos, autorize resposta. Máximo 64 trechos. Monaco: abra fontes locais, edite e alterne até 12 abas; Salvar cópia baixa arquivo novo, não sobrescreve original. Copiar aba para projeto cria checkpoint. Abas só em sessão. Para teste real no Windows, instale Node 22 e Ollama; `ollama pull qwen2.5:0.5b`, `ollama pull nomic-embed-text`, `node testes/ollama-live.cjs qwen2.5:0.5b nomic-embed-text:latest`. Use serviço dedicado sem outras consultas. O relatório `ollama-live-evidencias.json` distingue falhas de sucesso; descarregamento via /api/ps não instrumenta scheduler interno.

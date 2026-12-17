@@ -330,8 +330,8 @@
       {
         "id": "E03-C02",
         "name": "Monaco",
-        "status": "planejado",
-        "acceptance": "Demonstrar Monaco com entrada válida, erro controlado e evidência reproduzível no estúdio Código."
+        "status": "experimental",
+        "acceptance": "Editor ESM Monaco local, fontes e múltiplas abas; build e Electron reais em CI pendentes."
       },
       {
         "id": "E03-C03",
@@ -404,6 +404,12 @@
         "name": "prévia de renomeação e checkpoint",
         "status": "experimental",
         "acceptance": "Aplicação explícita ao código após verificação, sem modificar arquivo original; smoke pendente."
+      },
+      {
+        "id": "E03-C15",
+        "name": "estado de múltiplas abas de fonte",
+        "status": "core_testado",
+        "acceptance": "Abrir, selecionar, editar, limites e descarte explícito testados em V8."
       }
     ]
   },
@@ -889,7 +895,7 @@
         "id": "E11-C05",
         "name": "RAG",
         "status": "experimental",
-        "acceptance": "Recuperação lexical, revisão de contexto e geração via Ollama; teste com modelo real pendente."
+        "acceptance": "Índice neural via /api/embed, busca cosseno e resposta com fontes; inferência real pendente."
       },
       {
         "id": "E11-C06",
@@ -932,6 +938,12 @@
         "name": "contrato de contexto e referências RAG",
         "status": "core_testado",
         "acceptance": "Valida fontes e offsets, prepara mensagem sem ferramentas, sinaliza referências desconhecidas; testes simulados."
+      },
+      {
+        "id": "E11-C13",
+        "name": "bancada RAG neural com revisão",
+        "status": "experimental",
+        "acceptance": "Indexação e consulta via modelo de embeddings Ollama; teste de inferência real separado."
       }
     ]
   },
@@ -1088,6 +1100,12 @@
         "name": "bancada de memória documental",
         "status": "experimental",
         "acceptance": "Importar texto autorizado, pesquisar, excluir e exportar; smoke pendente."
+      },
+      {
+        "id": "E13-C16",
+        "name": "validação e ranqueamento de embeddings densos",
+        "status": "core_testado",
+        "acceptance": "Vetores normalizados, dimensão, digest, proveniência e cancelamento; testes de contrato com vetores simulados."
       }
     ]
   },
@@ -1254,14 +1272,14 @@
       {
         "id": "E15-C10",
         "name": "transporte Ollama loopback restrito",
-        "status": "experimental",
-        "acceptance": "HTTP sem redirecionamento, limite de resposta, timeout e rotas fixas; teste HTTP real configurado."
+        "status": "core_testado",
+        "acceptance": "HTTP loopback real com servidor fixture, limite de corpo/resposta e rotas autorizadas aprovados CI Alpha.27; inferência real pendente."
       },
       {
         "id": "E15-C11",
         "name": "cancelamento de consulta local",
-        "status": "experimental",
-        "acceptance": "AbortController, cancelamento HTTP pelo proprietário IPC, descarte de resposta atrasada; teste nativo pendente. Não garante parada da inferência no servidor."
+        "status": "core_testado",
+        "acceptance": "Abort HTTP real e pré-cancelamento aprovados CI Alpha.27; não comprova parada da inferência interna."
       }
     ]
   },

@@ -1,0 +1,204 @@
+{
+  "base": "70fc0e50f196ec58ee2f1bc4ed6f58652bf4a989",
+  "previousCI": {
+    "core": 50114960235,
+    "ui": 50114960194,
+    "installer": 50114960334,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50114960334/artifacts/17144424822"
+  },
+  "newTests": {
+    "semantic": [
+      {
+        "name": "normalização",
+        "ok": true
+      },
+      {
+        "name": "vetor nulo",
+        "ok": true
+      },
+      {
+        "name": "dimensão incompatível",
+        "ok": true
+      },
+      {
+        "name": "NaN rejeitado",
+        "ok": true
+      },
+      {
+        "name": "contagem inválida",
+        "ok": true
+      },
+      {
+        "name": "dimensão limitada",
+        "ok": true
+      },
+      {
+        "name": "indexação e recuperação",
+        "ok": true
+      },
+      {
+        "name": "origem literal",
+        "ok": true
+      },
+      {
+        "name": "modelo alterado",
+        "ok": true
+      },
+      {
+        "name": "modelo ausente",
+        "ok": true
+      },
+      {
+        "name": "memória vazia",
+        "ok": true
+      },
+      {
+        "name": "cancelamento",
+        "ok": true
+      },
+      {
+        "name": "orçamento",
+        "ok": true
+      },
+      {
+        "name": "consulta vazia",
+        "ok": true
+      },
+      {
+        "name": "sem truncamento",
+        "ok": true
+      },
+      {
+        "name": "rank-0",
+        "ok": true
+      },
+      {
+        "name": "rank-1",
+        "ok": true
+      },
+      {
+        "name": "rank-2",
+        "ok": true
+      },
+      {
+        "name": "rank-3",
+        "ok": true
+      },
+      {
+        "name": "rank-4",
+        "ok": true
+      },
+      {
+        "name": "rank-5",
+        "ok": true
+      },
+      {
+        "name": "rank-6",
+        "ok": true
+      },
+      {
+        "name": "rank-7",
+        "ok": true
+      },
+      {
+        "name": "rank-8",
+        "ok": true
+      },
+      {
+        "name": "rank-9",
+        "ok": true
+      },
+      {
+        "name": "rank-10",
+        "ok": true
+      },
+      {
+        "name": "rank-11",
+        "ok": true
+      },
+      {
+        "name": "rank-12",
+        "ok": true
+      },
+      {
+        "name": "rank-13",
+        "ok": true
+      },
+      {
+        "name": "rank-14",
+        "ok": true
+      },
+      {
+        "name": "rank-15",
+        "ok": true
+      },
+      {
+        "name": "rank-16",
+        "ok": true
+      },
+      {
+        "name": "rank-17",
+        "ok": true
+      },
+      {
+        "name": "rank-18",
+        "ok": true
+      },
+      {
+        "name": "rank-19",
+        "ok": true
+      }
+    ],
+    "tabs": [
+      {
+        "name": "abre duas abas",
+        "ok": true
+      },
+      {
+        "name": "seleção",
+        "ok": true
+      },
+      {
+        "name": "edição preserva outras",
+        "ok": true
+      },
+      {
+        "name": "bloqueia descarte",
+        "ok": true
+      },
+      {
+        "name": "descarte autorizado",
+        "ok": true
+      },
+      {
+        "name": "extensão inválida",
+        "ok": true
+      },
+      {
+        "name": "nome inválido",
+        "ok": true
+      },
+      {
+        "name": "binário",
+        "ok": true
+      },
+      {
+        "name": "texto longo",
+        "ok": true
+      },
+      {
+        "name": "aba ausente",
+        "ok": true
+      },
+      {
+        "name": "limite abas",
+        "ok": true
+      }
+    ]
+  },
+  "httpTestsConfigured": 2,
+  "liveOllama": "não executado: Ollama ausente no ambiente; script separado",
+  "monaco": "build/GUI pendentes de CI; testes de estado de abas executados",
+  "currentCI": "pendente"
+}
