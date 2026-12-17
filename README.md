@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.14-alpha.15
+# RIP Studio — 0.1.15-alpha.16
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -12,7 +12,7 @@ npm test
 npm start
 ```
 
-Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. A Alpha.14 possui candidato Windows aprovado em CI; a Alpha.15 aguarda seus próprios testes. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
+Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. A Alpha.15 possui candidato Windows aprovado em CI; a Alpha.16 aguarda seus próprios testes. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
 
 ## Documentação
 - [Arquitetura detalhada](documentos/ARQUITETURA.md)
@@ -24,7 +24,7 @@ Para gerar candidato de instalação na plataforma correspondente: `npm run dist
 - [Protocolo universal](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/PROTOCOLO.md) e [PTSA](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/blob/main/PTSA_PROTOCOLO_V1.0.md).
 
 ## English
-Local desktop development alpha. The pure workflow core has isolated JavaScript tests. Windows Electron and installer smoke passed on Alpha.14; browser extension, production distribution, full automation parity and complete program-specific courses remain pending.
+Local desktop development alpha. The pure workflow core has isolated JavaScript tests. Windows Electron and installer smoke passed on Alpha.15; browser extension, production distribution, full automation parity and complete program-specific courses remain pending.
 
 Licença do projeto: aguarda decisão do autor; dependências mantêm suas licenças. Não há autorização implícita de reutilização de software de terceiros.
 
@@ -45,3 +45,6 @@ Cursos iniciais de ORIGAMI, NexSQL, MRC, CIS e ORFEU, com 25 unidades e quizzes.
 
 ## Alpha.15
 Contratos rip-subflow/1 e execução em lote de tabelas. [Relatório](documentos/RODADA-ALPHA15.md). [Candidato Windows Alpha.14](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49935693211/artifacts/17061983160).
+
+## Alpha.16
+SQLite temporário sobre tabelas locais; consulta JSON validada, sem SQL livre. [Relatório](documentos/RODADA-ALPHA16.md). [Candidato Windows Alpha.15](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49939444572/artifacts/17064558445).

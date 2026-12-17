@@ -49,3 +49,6 @@ Modo Aula: 10 cursos iniciais, 50 unidades; filtre cursos disponíveis ou penden
 
 ## Alpha.15
 Subfluxos e lotes → crie contrato a partir do fluxo válido, revise portas, tipos de saída e nome. Exporte/importar contrato JSON (pode conter constantes privadas). Execute uma vez com objeto JSON ou mapeie entradas a colunas da Mesa de Dados, usando coerce true/false. Escolha integral/sob demanda e política de erro. Demonstração usa 2,4,6 e multiplica por 3, resultando 6,12,18. Exporte relatório ou transfira resultado à Mesa de Dados após confirmação; exporte a tabela anterior antes de substituí-la. Não há execução assíncrona nem histórico de lote automático.
+
+## Alpha.16
+SQLite local → Consulte tabela atual com JSON select (op column/count/sum/avg/min/max, column, as), where (column, op eq/ne/gt/gte/lt/lte/contains/isNull/notNull, value quando aplicável), groupBy (nomes das colunas), orderBy (as,direction asc/desc), limit 1–1000. Demonstração soma valores numéricos por grupo. CSV contém texto; use JSON com números para somar, não há conversão automática. Resultado mostra SQL gerado e truncamento; exporte ou transfira após confirmação. Não há acesso a arquivo .db, SQL livre, credenciais ou servidor.

@@ -56,3 +56,6 @@ A5: 10 cursos iniciais / 50 unidades (46 programas sem curso específico; todos 
 
 ## Alpha.15
 A2/A3 parcial: contratos de subfluxos isolados, execução por linha, tratamento de falhas por lote e ligação à Mesa de Dados. Faltam composição aninhada, laços gerais, merge, efeitos externos, workers, conectores e agendamento avançado. Academia preservada: 10 cursos / 50 unidades. Alpha.14 aprovada em CI; Alpha.15 pendente.
+
+## Alpha.16
+Mesa Dados: gerador de consulta parametrizada aprovado em V8; SQLite local temporário e UI implementados, testes reais Node/Electron pendentes. Banco persistente, PostgreSQL, SQL livre seguro, linhagem, backup e conectores ainda pendentes. Alpha.15 CI aprovada; Alpha.16 aguardando validação. Academia preservada.

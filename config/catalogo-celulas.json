@@ -1038,14 +1038,14 @@
       {
         "id": "E14-C02",
         "name": "consultas",
-        "status": "planejado",
-        "acceptance": "Demonstrar consultas com entrada válida, erro controlado e evidência reproduzível no estúdio Dados."
+        "status": "experimental",
+        "acceptance": "SQLite em memória via bridge restrita, consulta estruturada SELECT; testes reais em Node/Electron configurados, CI pendente."
       },
       {
         "id": "E14-C03",
         "name": "SQLite",
-        "status": "planejado",
-        "acceptance": "Demonstrar SQLite com entrada válida, erro controlado e evidência reproduzível no estúdio Dados."
+        "status": "experimental",
+        "acceptance": "SQLite em memória via bridge restrita, consulta estruturada SELECT; testes reais em Node/Electron configurados, CI pendente."
       },
       {
         "id": "E14-C04",
@@ -1100,6 +1100,18 @@
         "name": "processar tabela por fluxo",
         "status": "core_testado",
         "acceptance": "Mapeamento explícito de coluna, conversão restrita, resultados tabulares tipados por índice de linha."
+      },
+      {
+        "id": "E14-C13",
+        "name": "gerador parametrizado de consultas",
+        "status": "core_testado",
+        "acceptance": "Projeção, filtros, agrupamento e ordenação validados; identificadores internos e valores vinculados."
+      },
+      {
+        "id": "E14-C14",
+        "name": "bancada SQLite temporária",
+        "status": "experimental",
+        "acceptance": "Consulta de tabela local, resultado e SQL gerado, transferência e exportação; smoke pendente."
       }
     ]
   },

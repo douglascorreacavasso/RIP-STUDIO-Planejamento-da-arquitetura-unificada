@@ -1,4 +1,4 @@
-# Inventário alpha.15
+# Inventário alpha.16
 
 Núcleo testado não significa UI homologada.
 
@@ -230,8 +230,8 @@ Núcleo testado não significa UI homologada.
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
 | E14-C01 | schema | core_testado | Tabela rip-table/1: colunas únicas, valores escalares, limites e JSON validado. |
-| E14-C02 | consultas | planejado | Demonstrar consultas com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
-| E14-C03 | SQLite | planejado | Demonstrar SQLite com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
+| E14-C02 | consultas | experimental | SQLite em memória via bridge restrita, consulta estruturada SELECT; testes reais em Node/Electron configurados, CI pendente. |
+| E14-C03 | SQLite | experimental | SQLite em memória via bridge restrita, consulta estruturada SELECT; testes reais em Node/Electron configurados, CI pendente. |
 | E14-C04 | PostgreSQL | planejado | Demonstrar PostgreSQL com entrada válida, erro controlado e evidência reproduzível no estúdio Dados. |
 | E14-C05 | importação CSV | core_testado | CSV com aspas, campos multilinha, BOM, CRLF, separador configurável e rejeição de malformados. |
 | E14-C06 | transformação | core_testado | Filtrar, ordenar e projetar colunas sem mutar entrada; fixtures isoladas. |
@@ -241,6 +241,8 @@ Núcleo testado não significa UI homologada.
 | E14-C10 | exportação CSV protegida e JSON fiel | core_testado | Neutralizar textos com prefixos de fórmula; JSON preserva valores e tipos. |
 | E14-C11 | mesa de dados com prévia e filtros | experimental | Testar controles e prévia no Electron; persistência de tabela ainda manual. |
 | E14-C12 | processar tabela por fluxo | core_testado | Mapeamento explícito de coluna, conversão restrita, resultados tabulares tipados por índice de linha. |
+| E14-C13 | gerador parametrizado de consultas | core_testado | Projeção, filtros, agrupamento e ordenação validados; identificadores internos e valores vinculados. |
+| E14-C14 | bancada SQLite temporária | experimental | Consulta de tabela local, resultado e SQL gerado, transferência e exportação; smoke pendente. |
 
 ## 15. Integrações
 

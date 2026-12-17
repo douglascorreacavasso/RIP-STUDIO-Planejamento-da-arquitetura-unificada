@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.15-alpha.16 — 16/12/2026
+- SQLite temporário com consulta estruturada e bridge restrita; 16 testes do gerador aprovados, 8 testes de SQLite real e smoke configurados.
+- Alpha.15 aprovada em CI; Alpha.16 pendente.
+
+
 ## 0.1.14-alpha.15 — 16/12/2026
 - Contratos reutilizáveis tipados, execução individual e lotes da Mesa de Dados, política de erros.
 - 132 novos testes V8. Alpha.14 aprovada em CI; Alpha.15 pendente.

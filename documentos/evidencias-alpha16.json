@@ -1,0 +1,79 @@
+{
+  "base": "0b411af43d3700d2bce2c0f86df131f58066fb17",
+  "environment": "V8 isolado (gerador SQL)",
+  "newTests": [
+    {
+      "name": "SQL e parâmetros separados",
+      "ok": true
+    },
+    {
+      "name": "valores hostis são parâmetros",
+      "ok": true
+    },
+    {
+      "name": "identificadores hostis não entram no SQL",
+      "ok": true
+    },
+    {
+      "name": "rejeita SQL livre",
+      "ok": true
+    },
+    {
+      "name": "operação desconhecida",
+      "ok": true
+    },
+    {
+      "name": "coluna inexistente",
+      "ok": true
+    },
+    {
+      "name": "alias duplicado",
+      "ok": true
+    },
+    {
+      "name": "agrupamento exige colunas não agregadas",
+      "ok": true
+    },
+    {
+      "name": "agrupamento válido",
+      "ok": true
+    },
+    {
+      "name": "limite",
+      "ok": true
+    },
+    {
+      "name": "ordenar alias desconhecido",
+      "ok": true
+    },
+    {
+      "name": "NULL explícito",
+      "ok": true
+    },
+    {
+      "name": "NULL inválido em igualdade",
+      "ok": true
+    },
+    {
+      "name": "contains parametrizado",
+      "ok": true
+    },
+    {
+      "name": "comparação ordinal textual rejeitada",
+      "ok": true
+    },
+    {
+      "name": "preserva entrada",
+      "ok": true
+    }
+  ],
+  "nativeTestsConfigured": 8,
+  "previousCI": {
+    "core": 49939444512,
+    "ui": 49939444523,
+    "installer": 49939444572,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49939444572/artifacts/17064558445"
+  },
+  "currentCI": "pendente"
+}

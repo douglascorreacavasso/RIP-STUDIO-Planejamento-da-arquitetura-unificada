@@ -1,0 +1,36 @@
+function testPlan(Q,D){
+ const tests=[];const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");tests.push({name,ok:true});}catch(e){tests.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};
+ const t=D.validate({columns:["nome","valor"],rows:[["A",2],["B",4],["C",6]]}),s={select:[{column:"nome",op:"column",as:"nome"},{column:"valor",op:"column",as:"valor"}],where:[{column:"valor",op:"gt",value:2}],orderBy:[{as:"valor",direction:"desc"}],limit:10};
+ const p=Q.prepare(t,s);
+ test("SQL e parâmetros separados",()=>p.sql==="SELECT c0 AS o0, c1 AS o1 FROM dados WHERE (typeof(c1) IN ('integer','real') AND c1 > ?) ORDER BY o1 DESC, rid ASC LIMIT 11"&&p.params[0]===2);
+ test("valores hostis são parâmetros",()=>{const p=Q.prepare(t,{...s,where:[{column:"nome",op:"eq",value:"'; DROP TABLE dados;--"}]});return !p.sql.includes("DROP")&&p.params[0].includes("DROP");});
+ test("identificadores hostis não entram no SQL",()=>{const x=D.validate({columns:["x); DROP TABLE dados;--"],rows:[[1]]}),p=Q.prepare(x,{select:[{column:x.columns[0],op:"column",as:"y;--"}]});return !p.sql.includes("DROP")&&!p.sql.includes("y;");});
+ test("rejeita SQL livre",()=>reject(()=>Q.prepare(t,{...s,sql:"DROP TABLE dados"})));
+ test("operação desconhecida",()=>reject(()=>Q.prepare(t,{select:[{op:"load_extension",column:"valor",as:"x"}]})));
+ test("coluna inexistente",()=>reject(()=>Q.prepare(t,{select:[{op:"column",column:"x",as:"x"}]})));
+ test("alias duplicado",()=>reject(()=>Q.prepare(t,{select:[s.select[0],s.select[0]]})));
+ test("agrupamento exige colunas não agregadas",()=>reject(()=>Q.prepare(t,{select:[s.select[0],{op:"sum",column:"valor",as:"total"}]})));
+ test("agrupamento válido",()=>Q.prepare(t,{select:[s.select[0],{op:"sum",column:"valor",as:"total"}],groupBy:["nome"]}).sql.includes("GROUP BY c0"));
+ test("limite",()=>reject(()=>Q.prepare(t,{...s,limit:1001})));
+ test("ordenar alias desconhecido",()=>reject(()=>Q.prepare(t,{...s,orderBy:[{as:"x",direction:"asc"}]})));
+ test("NULL explícito",()=>Q.prepare(t,{...s,where:[{column:"nome",op:"isNull"}]}).sql.includes("c0 IS NULL"));
+ test("NULL inválido em igualdade",()=>reject(()=>Q.prepare(t,{...s,where:[{column:"nome",op:"eq",value:null}]})));
+ test("contains parametrizado",()=>Q.prepare(t,{...s,where:[{column:"nome",op:"contains",value:"%_"}]}).params[0]==="%_");
+ test("comparação ordinal textual rejeitada",()=>reject(()=>Q.prepare(t,{...s,where:[{column:"nome",op:"gt",value:"A"}]})));
+ test("preserva entrada",()=>{const before=JSON.stringify({t,s});Q.prepare(t,s);return before===JSON.stringify({t,s});});
+ return tests;
+}
+const D=require("../src/core/data.js"),Q=require("../src/core/sql-query.js"),{DatabaseSync}=require("node:sqlite");
+const rows=testPlan(Q,D);const test=(name,f)=>{try{if(!f())throw Error("resultado divergente");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:e.message});}};
+const t=D.validate({columns:["grupo","valor"],rows:[["A",2],["A",4],["B",6],["B","8"],["B",null]]});
+const proj={select:[{op:"column",column:"grupo",as:"grupo"},{op:"column",column:"valor",as:"valor"}]};
+const run=s=>Q.run(t,s,DatabaseSync);
+test("SQLite real filtro ordenado",()=>JSON.stringify(run({...proj,where:[{column:"valor",op:"gt",value:2}],orderBy:[{as:"valor",direction:"desc"}]}).table.rows)==='[["B",6],["A",4]]');
+test("SQLite real agrupamento",()=>JSON.stringify(run({select:[proj.select[0],{op:"sum",column:"valor",as:"total"},{op:"count",column:"*",as:"n"}],groupBy:["grupo"]}).table.rows)==='[["A",6,2],["B",6,3]]');
+test("SQLite real NULL",()=>run({...proj,where:[{column:"valor",op:"isNull"}]}).table.rows.length===1);
+test("SQLite real limite truncado",()=>{const r=run({...proj,limit:2});return r.truncated&&r.table.rows.length===2;});
+test("SQLite real literal hostil",()=>run({...proj,where:[{column:"grupo",op:"eq",value:"'; DROP TABLE dados;--"}]}).table.rows.length===0);
+test("SQLite real contagem texto distinto de número",()=>run({...proj,where:[{column:"valor",op:"eq",value:"8"}]}).table.rows.length===1);
+test("SQLite real média",()=>run({select:[{op:"avg",column:"valor",as:"media"}]}).table.rows[0][0]===4);
+test("SQLite real vazio",()=>Q.run(D.validate({columns:["x"],rows:[]}),{select:[{op:"count",column:"*",as:"n"}]},DatabaseSync).table.rows[0][0]===0);
+const failed=rows.filter(x=>!x.ok);console.log(JSON.stringify({total:rows.length,failed},null,2));if(failed.length)process.exitCode=1;
