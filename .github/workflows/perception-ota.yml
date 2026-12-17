@@ -1,0 +1,28 @@
+name: RIP native OTA detection
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/OTA
+          ref: e5f7e0cd383f6cbf59611a6964deb6494ff10280
+          path: .fixtures/ota
+          persist-credentials: false
+      - run: pip install numpy Pillow opencv-python-headless scipy 'scikit-image>=0.25,<0.27'
+      - run: |
+          export TEST_PNG="$(python -c "from PIL import Image,ImageDraw; import io,base64; im=Image.new('RGB',(64,64)); ImageDraw.Draw(im).rectangle((10,10,40,40),fill='white'); b=io.BytesIO(); im.save(b,format='PNG'); print(base64.b64encode(b.getvalue()).decode())")"
+          node testes/perception-ota-native.test.cjs
+        env:
+          PERCEPTION_FIXTURES: ${{ github.workspace }}/.fixtures
