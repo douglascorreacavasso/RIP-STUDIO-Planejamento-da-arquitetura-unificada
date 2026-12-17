@@ -1,0 +1,45 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "auditoria-interfaces-20261217-rip-studio",
+  "date": "2026-12-17",
+  "owner": "Douglas Corrêa Cavasso",
+  "role": "RIP Studio",
+  "nodes": [
+    {
+      "id": "capturas-49994877755",
+      "type": "evidence",
+      "label": "Reconstrução de 25 células de interface do Marketron",
+      "status": "observed",
+      "source": "https://github.com/douglascorreacavasso/Marketron/tree/evidencias/telas-49994877755/documentos/capturas/rodada-visual/",
+      "tags": [
+        "ui",
+        "qa"
+      ],
+      "metrics": {
+        "celulas": 25,
+        "limite": "reconstrução geométrica de células, não aplicativo funcional"
+      }
+    },
+    {
+      "id": "licao-interface",
+      "type": "lesson",
+      "label": "Reconstrução de 25 células de interface do Marketron",
+      "rule": "Usar geometria DOM e preservar relações; células reconstruídas não comprovam execução dos controles.",
+      "status": "candidate_rule",
+      "tags": [
+        "ui",
+        "qa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "capturas-49994877755",
+      "to": "licao-interface",
+      "relation": "supports"
+    }
+  ],
+  "training_status": "not_neural_training",
+  "gep_status": "not_imported",
+  "promotion": "candidate"
+}
