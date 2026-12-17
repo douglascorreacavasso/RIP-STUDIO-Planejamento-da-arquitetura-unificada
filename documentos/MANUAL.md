@@ -61,3 +61,6 @@ AST · JavaScript → importe JS/MJS/CJS ou copie código do projeto, selecione 
 
 ## Alpha.19
 Arquitetura e refatoração: demonstre mapa ou selecione pasta autorizada de JS/MJS. Confirme leitura local; confira arquivos, dependências resolvidas, ausentes, externas e ciclos. Nomes e especificadores podem ser privados; exporte somente quando autorizado. Para renomear, use código escalar do projeto ou exemplo, informe identificador anterior/novo, verifique proposta e revise saída. Aplicar código refatorado cria checkpoint antes de substituir código do projeto, não arquivo original nem fluxo. Se código atual divergir, reanalise. Não suporta refatoração geral, classes, escopos complexos ou TS.
+
+## Alpha.20
+Cofre de credenciais → informe identificador sem informação secreta e valor no campo senha. Salvar não substitui identificador existente; use Substituir credencial com confirmação. Atualizar lista mostra apenas nomes/datas e disponibilidade; Excluir remove registro após confirmação. Se criptografia segura indisponível, não grave. Sem função de revelar ou exportar; mantenha suas chaves originais em armazenamento seguro independente. A exclusão não garante apagamento físico do disco; dados podem permanecer após desinstalação. Não há consumo por conectores nesta versão. Não use credenciais reais antes da validação.

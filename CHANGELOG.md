@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.19-alpha.20 — 17/12/2026
+- Cofre de credenciais local com safeStorage e gravação por arquivo temporário; sem leitura de segredo pelo renderer.
+- 20 testes de política aprovados, 4 testes de disco e smoke OS configurados. Alpha.19 CI aprovada; Alpha.20 pendente.
+
+
 ## 0.1.18-alpha.19 — 17/12/2026
 - Mapa de dependências ES modules, ciclos estáticos, renomeação supervisionada de const com igualdade de IR; correção CSP para vídeo blob local.
 - 80 testes V8 de fixtures e validação aprovados; 10 testes Acorn adicionais configurados. Alpha.18 CI aprovada; Alpha.19 pendente.

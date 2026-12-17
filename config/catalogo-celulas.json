@@ -360,8 +360,8 @@
       {
         "id": "E03-C07",
         "name": "refatoração",
-        "status": "experimental",
-        "acceptance": "Renomear const em subconjunto puro, reanalisar e comparar IR/saídas; integração real pendente."
+        "status": "core_testado",
+        "acceptance": "Renomeação restrita de const; testes Acorn e smoke Alpha.19 aprovados."
       },
       {
         "id": "E03-C08",
@@ -1182,8 +1182,8 @@
       {
         "id": "E15-C05",
         "name": "credenciais",
-        "status": "planejado",
-        "acceptance": "Demonstrar credenciais com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações."
+        "status": "experimental",
+        "acceptance": "Cofre local com safeStorage; conectores ainda não utilizam credenciais; teste OS pendente."
       },
       {
         "id": "E15-C06",
@@ -1464,8 +1464,8 @@
       {
         "id": "E20-C03",
         "name": "dependências",
-        "status": "experimental",
-        "acceptance": "Mapa de imports/reexports relativos ES modules, dependências ausentes e externas; integração parser pendente."
+        "status": "core_testado",
+        "acceptance": "Mapa relativo de ES modules; testes reais Acorn Alpha.19 aprovados."
       },
       {
         "id": "E20-C04",
@@ -1476,8 +1476,8 @@
       {
         "id": "E20-C05",
         "name": "mapa de módulos",
-        "status": "experimental",
-        "acceptance": "Mapa de até 60 fontes JS/MJS, ciclos estáticos e erros parciais; interface pendente."
+        "status": "core_testado",
+        "acceptance": "Mapa limitado e ciclos estáticos; smoke Alpha.19 aprovado."
       },
       {
         "id": "E20-C06",
@@ -1524,8 +1524,8 @@
       {
         "id": "E21-C04",
         "name": "cofre de segredos",
-        "status": "planejado",
-        "acceptance": "Demonstrar cofre de segredos com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança."
+        "status": "experimental",
+        "acceptance": "Criptografia OS, metadados sem valores, substituição explícita e IPC restrita; teste real pendente."
       },
       {
         "id": "E21-C05",
@@ -1550,6 +1550,18 @@
         "name": "sandbox de código",
         "status": "planejado",
         "acceptance": "Demonstrar sandbox de código com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança."
+      },
+      {
+        "id": "E21-C09",
+        "name": "política de credenciais e validação",
+        "status": "core_testado",
+        "acceptance": "Rejeitar gravação sem criptografia, conflito, corrupção, limites e falha de roundtrip; testes com adaptadores simulados."
+      },
+      {
+        "id": "E21-C10",
+        "name": "persistência criptografada local",
+        "status": "experimental",
+        "acceptance": "Arquivo de cifras via safeStorage, gravação temporária e rename, teste real Windows pendente."
       }
     ]
   },

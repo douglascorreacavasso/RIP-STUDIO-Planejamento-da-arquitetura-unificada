@@ -68,3 +68,6 @@ Código/Engenharia reversa: AST JS real com Acorn integrado e conversor de subco
 
 ## Alpha.19
 Arquitetura/Código: mapa virtual de ES modules e renomeação restrita com comparação do IR; fixtures de mapa aprovadas, integração Acorn e UI novas pendentes. Alpha.18 CI aprovada. Faltam resolução Node/TS/CommonJS, refatoração geral, Monaco, LSP, DAP, Git, conectores e demais metas. Academia preservada.
+
+## Alpha.20
+Segurança/Integrações: cofre local experimental com safeStorage e bridge restrita, política testada em V8, testes de disco e OS configurados. Faltam testes de segurança independentes, conectores que consumam credenciais no main, OAuth, RBAC, auditoria e gestão de ciclo de vida. Alpha.19 CI aprovada; Alpha.20 pendente. Academia preservada.

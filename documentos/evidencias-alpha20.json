@@ -1,0 +1,96 @@
+{
+  "base": "a1b49153fdb8388bc674b57775e4fdea8daa8b4d",
+  "environment": "V8 isolado; adaptadores de disco e criptografia simulados",
+  "newTests": [
+    {
+      "name": "cofre vazio",
+      "ok": true
+    },
+    {
+      "name": "metadados não retornam cifra nem valor",
+      "ok": true
+    },
+    {
+      "name": "leitura interna",
+      "ok": true
+    },
+    {
+      "name": "substituição explícita",
+      "ok": true
+    },
+    {
+      "name": "excluir",
+      "ok": true
+    },
+    {
+      "name": "sem criptografia falha fechada",
+      "ok": true
+    },
+    {
+      "name": "leitura bloqueada sem criptografia",
+      "ok": true
+    },
+    {
+      "name": "falha de disco não substitui",
+      "ok": true
+    },
+    {
+      "name": "corrupção não sobrescreve",
+      "ok": true
+    },
+    {
+      "name": "id malformado",
+      "ok": true
+    },
+    {
+      "name": "id reservado",
+      "ok": true
+    },
+    {
+      "name": "segredo vazio",
+      "ok": true
+    },
+    {
+      "name": "segredo longo",
+      "ok": true
+    },
+    {
+      "name": "data inválida",
+      "ok": true
+    },
+    {
+      "name": "cifra inválida",
+      "ok": true
+    },
+    {
+      "name": "falha roundtrip",
+      "ok": true
+    },
+    {
+      "name": "duplicado em disco",
+      "ok": true
+    },
+    {
+      "name": "limite de registros",
+      "ok": true
+    },
+    {
+      "name": "exclusão ausente",
+      "ok": true
+    },
+    {
+      "name": "erro criptográfico sanitizado",
+      "ok": true
+    }
+  ],
+  "filesystemTestsConfigured": 4,
+  "nativeWindowsSmokeConfigured": true,
+  "previousCI": {
+    "core": 49993984069,
+    "ui": 49993985611,
+    "installer": 49993984019,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49993984019/artifacts/17087039706"
+  },
+  "currentCI": "pendente"
+}

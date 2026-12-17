@@ -1,19 +1,19 @@
 {
-  "version": "0.1.18-alpha.19",
+  "version": "0.1.19-alpha.20",
   "channel": "development",
   "production": false,
   "verifiedInstallers": [],
   "platforms": {
-    "windows": "alpha.18 aprovada em CI; alpha.19 pendente",
+    "windows": "alpha.19 aprovada em CI; alpha.20 pendente",
     "linux": "build pendente",
     "macos": "build pendente"
   },
   "downloads": [],
   "previousCandidate": {
-    "version": "0.1.17-alpha.18",
-    "commit": "6de483d25c148b04bed3f8b823b4f6025d018937",
-    "run": 49979655890,
-    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49979655890/artifacts/17081883097",
+    "version": "0.1.18-alpha.19",
+    "commit": "a1b49153fdb8388bc674b57775e4fdea8daa8b4d",
+    "run": 49993984019,
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49993984019/artifacts/17087039706",
     "scope": "CI Windows instalação, abertura, reparo e remoção; sem assinatura ou homologação física"
   }
 }

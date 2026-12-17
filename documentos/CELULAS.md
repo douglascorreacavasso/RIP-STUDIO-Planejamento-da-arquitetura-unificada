@@ -1,4 +1,4 @@
-# Inventário alpha.19
+# Inventário alpha.20
 
 Núcleo testado não significa UI homologada.
 
@@ -73,7 +73,7 @@ Núcleo testado não significa UI homologada.
 | E03-C04 | DAP | planejado | Demonstrar DAP com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C05 | terminal isolado | planejado | Demonstrar terminal isolado com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C06 | Git | planejado | Demonstrar Git com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
-| E03-C07 | refatoração | experimental | Renomear const em subconjunto puro, reanalisar e comparar IR/saídas; integração real pendente. |
+| E03-C07 | refatoração | core_testado | Renomeação restrita de const; testes Acorn e smoke Alpha.19 aprovados. |
 | E03-C08 | conversão AST | core_testado | Subconjunto const/expressões escalares com parser Acorn real aprovado na Alpha.18. |
 | E03-C09 | bloco de código livre | planejado | Demonstrar bloco de código livre com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C10 | exportação JavaScript de DAG | core_testado | Comparar saída do código gerado com executor; não converter JS arbitrário. |
@@ -258,7 +258,7 @@ Núcleo testado não significa UI homologada.
 | E15-C02 | OpenAPI | planejado | Demonstrar OpenAPI com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C03 | MCP | planejado | Demonstrar MCP com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C04 | OAuth | planejado | Demonstrar OAuth com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
-| E15-C05 | credenciais | planejado | Demonstrar credenciais com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C05 | credenciais | experimental | Cofre local com safeStorage; conectores ainda não utilizam credenciais; teste OS pendente. |
 | E15-C06 | plugins | planejado | Demonstrar plugins com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C07 | MQTT | planejado | Demonstrar MQTT com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C08 | WebSocket | planejado | Demonstrar WebSocket com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
@@ -325,9 +325,9 @@ Núcleo testado não significa UI homologada.
 |---|---|---|---|
 | E20-C01 | representação JSON inicial | experimental | Demonstrar representação JSON inicial com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C02 | contratos de tipos | planejado | Demonstrar contratos de tipos com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
-| E20-C03 | dependências | experimental | Mapa de imports/reexports relativos ES modules, dependências ausentes e externas; integração parser pendente. |
+| E20-C03 | dependências | core_testado | Mapa relativo de ES modules; testes reais Acorn Alpha.19 aprovados. |
 | E20-C04 | ADR | planejado | Demonstrar ADR com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
-| E20-C05 | mapa de módulos | experimental | Mapa de até 60 fontes JS/MJS, ciclos estáticos e erros parciais; interface pendente. |
+| E20-C05 | mapa de módulos | core_testado | Mapa limitado e ciclos estáticos; smoke Alpha.19 aprovado. |
 | E20-C06 | migrações | planejado | Demonstrar migrações com entrada válida, erro controlado e evidência reproduzível no estúdio Arquitetura. |
 | E20-C07 | layout persistente compatível v1 | core_testado | Roundtrip de posições e descarte de posições inválidas. |
 | E20-C08 | resolução relativa e ciclos estáticos | core_testado | Fixtures AST, caminhos virtuais, estados de resolução e grupos mutuamente alcançáveis. |
@@ -339,11 +339,13 @@ Núcleo testado não significa UI homologada.
 | E21-C01 | isolamento do renderer | experimental | Demonstrar isolamento do renderer com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C02 | seleção autorizada | experimental | Demonstrar seleção autorizada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C03 | limite de entrada | experimental | Demonstrar limite de entrada com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
-| E21-C04 | cofre de segredos | planejado | Demonstrar cofre de segredos com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C04 | cofre de segredos | experimental | Criptografia OS, metadados sem valores, substituição explícita e IPC restrita; teste real pendente. |
 | E21-C05 | RBAC | planejado | Demonstrar RBAC com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C06 | auditoria | planejado | Demonstrar auditoria com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C07 | proteção de dados | planejado | Demonstrar proteção de dados com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
 | E21-C08 | sandbox de código | planejado | Demonstrar sandbox de código com entrada válida, erro controlado e evidência reproduzível no estúdio Segurança. |
+| E21-C09 | política de credenciais e validação | core_testado | Rejeitar gravação sem criptografia, conflito, corrupção, limites e falha de roundtrip; testes com adaptadores simulados. |
+| E21-C10 | persistência criptografada local | experimental | Arquivo de cifras via safeStorage, gravação temporária e rename, teste real Windows pendente. |
 
 ## 22. Otimização
 
