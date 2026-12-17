@@ -1302,14 +1302,14 @@
       {
         "id": "E17-C06",
         "name": "comparação de alternativas",
-        "status": "planejado",
-        "acceptance": "Demonstrar comparação de alternativas com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações."
+        "status": "core_testado",
+        "acceptance": "Compara os dois modos por saídas e contagem de nós; não seleção automática de arquitetura."
       },
       {
         "id": "E17-C07",
         "name": "limites de recursos",
-        "status": "planejado",
-        "acceptance": "Demonstrar limites de recursos com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações."
+        "status": "core_testado",
+        "acceptance": "Orçamento de visitas, iterações e tamanho do grafo para benchmark; não limite de RAM/CPU do SO."
       },
       {
         "id": "E17-C08",
@@ -1368,8 +1368,8 @@
       {
         "id": "E18-C06",
         "name": "carga",
-        "status": "planejado",
-        "acceptance": "Demonstrar carga com entrada válida, erro controlado e evidência reproduzível no estúdio Testes."
+        "status": "core_testado",
+        "acceptance": "Execução repetida limitada, contagens de sucesso/erro, equivalência e cancelamento cooperativo; não carga distribuída."
       },
       {
         "id": "E18-C07",
@@ -1608,8 +1608,8 @@
       {
         "id": "E22-C06",
         "name": "benchmark",
-        "status": "planejado",
-        "acceptance": "Demonstrar benchmark com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização."
+        "status": "core_testado",
+        "acceptance": "Comparação integral/sob demanda, estatística de tempo, aquecimento e ordem alternada; testes determinísticos de relógio."
       },
       {
         "id": "E22-C07",
@@ -1622,6 +1622,18 @@
         "name": "poda verificada com checkpoint",
         "status": "core_testado",
         "acceptance": "Recalcular proposta antes de aplicar, comparar valores inclusive zero negativo; checkpoint integrado experimental."
+      },
+      {
+        "id": "E22-C09",
+        "name": "estatísticas de latência local",
+        "status": "core_testado",
+        "acceptance": "Mínimo, máximo, média, mediana, p95 e total de amostras bem-sucedidas."
+      },
+      {
+        "id": "E22-C10",
+        "name": "bancada de benchmark cooperativo",
+        "status": "experimental",
+        "acceptance": "Medições locais por performance.now, cancelamento entre pares e exportação; smoke pendente."
       }
     ]
   },

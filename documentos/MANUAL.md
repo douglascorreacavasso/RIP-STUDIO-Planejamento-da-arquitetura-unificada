@@ -67,3 +67,6 @@ Cofre de credenciais → informe identificador sem informação secreta e valor 
 
 ## Alpha.21
 Regressão de fluxos: edite ou importe suíte rip-regression/1 com name e cases [{id,inputs,expected}]. Use IDs de constantes nas entradas e IDs de saídas nas expectativas. Execute sobre fluxo atual; ambos os modos devem passar, e erros aparecem separadamente. Exemplo 2×3 passa nos dois casos da suíte de exemplo. Exporte suíte e relatório após revisar conteúdo. Documentação automática: abra com o projeto atual para ver inventário e diagrama em fonte Mermaid; exporte Markdown, Mermaid ou JSON. O relatório não inclui valores/código, mas revela estrutura. Não representa manual funcional completo.
+
+## Alpha.22
+Desempenho e carga: escolha repetições e aquecimento, meça fluxo atual ou exemplo isolado com nós não utilizados. Compare tempos de parede, quantidade de nós e equivalência. Cancelar interrompe entre pares; não cancela uma execução individual. Exporte JSON após conferir eventuais mensagens de erro. Tempos dependem do computador e não representam perfil de CPU ou memória. Use os resultados como evidências experimentais locais, não prova de superioridade.

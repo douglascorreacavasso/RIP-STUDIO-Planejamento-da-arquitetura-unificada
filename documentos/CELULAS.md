@@ -1,4 +1,4 @@
-# Inventário alpha.21
+# Inventário alpha.22
 
 Núcleo testado não significa UI homologada.
 
@@ -286,8 +286,8 @@ Núcleo testado não significa UI homologada.
 | E17-C03 | sementes | planejado | Demonstrar sementes com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C04 | workers | planejado | Demonstrar workers com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C05 | sandbox | planejado | Demonstrar sandbox com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
-| E17-C06 | comparação de alternativas | planejado | Demonstrar comparação de alternativas com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
-| E17-C07 | limites de recursos | planejado | Demonstrar limites de recursos com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C06 | comparação de alternativas | core_testado | Compara os dois modos por saídas e contagem de nós; não seleção automática de arquitetura. |
+| E17-C07 | limites de recursos | core_testado | Orçamento de visitas, iterações e tamanho do grafo para benchmark; não limite de RAM/CPU do SO. |
 | E17-C08 | comparação de cenários com expectativas | core_testado | Executar sem mutar original e classificar passou/falhou/observado/erro. |
 | E17-C09 | comparação integral versus sob demanda | core_testado | Comparar saídas por ID, distinguir erro e inconclusão. |
 | E17-C10 | geração de cenários por perturbação | core_testado | Variações limitadas de uma constante, comparação sem mutação. |
@@ -301,7 +301,7 @@ Núcleo testado não significa UI homologada.
 | E18-C03 | regressão | core_testado | Suítes de expectativas explícitas; validação e execução nos dois modos, detecção de falhas e erros. |
 | E18-C04 | E2E | planejado | Demonstrar E2E com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C05 | visual | planejado | Demonstrar visual com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
-| E18-C06 | carga | planejado | Demonstrar carga com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
+| E18-C06 | carga | core_testado | Execução repetida limitada, contagens de sucesso/erro, equivalência e cancelamento cooperativo; não carga distribuída. |
 | E18-C07 | segurança | planejado | Demonstrar segurança com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C08 | benchmark n8n | planejado | Demonstrar benchmark n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C09 | regressão determinística com semente | core_testado | Reproduzir 1000 casos matemáticos de seed 42. |
@@ -357,9 +357,11 @@ Núcleo testado não significa UI homologada.
 | E22-C03 | perfil memória | planejado | Demonstrar perfil memória com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C04 | cache | planejado | Demonstrar cache com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C05 | análise de gargalo | planejado | Demonstrar análise de gargalo com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
-| E22-C06 | benchmark | planejado | Demonstrar benchmark com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
+| E22-C06 | benchmark | core_testado | Comparação integral/sob demanda, estatística de tempo, aquecimento e ordem alternada; testes determinísticos de relógio. |
 | E22-C07 | scheduler | planejado | Demonstrar scheduler com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C08 | poda verificada com checkpoint | core_testado | Recalcular proposta antes de aplicar, comparar valores inclusive zero negativo; checkpoint integrado experimental. |
+| E22-C09 | estatísticas de latência local | core_testado | Mínimo, máximo, média, mediana, p95 e total de amostras bem-sucedidas. |
+| E22-C10 | bancada de benchmark cooperativo | experimental | Medições locais por performance.now, cancelamento entre pares e exportação; smoke pendente. |
 
 ## 23. Documentação
 

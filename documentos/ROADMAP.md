@@ -74,3 +74,6 @@ Segurança/Integrações: cofre local experimental com safeStorage e bridge rest
 
 ## Alpha.21
 Testes/Documentação: suíte de regressão explícita nos dois modos, documentação estrutural e Mermaid. Faltam testes de carga/visuais no aplicativo, E2E de projetos arbitrários, renderização gráfica Mermaid, documentação semântica, integração de testes ao Companion. Alpha.20 aprovada CI, Alpha.21 pendente. Registro de experiência Marketron preservado, sem promover para treino neural. Academia preservada.
+
+## Alpha.22
+Otimização/Testes: benchmark limitado, latência, equivalência e cancelamento. Faltam workers, profiler CPU/memória, cache, scheduler, benchmark n8n e carga distribuída. Alpha.21 Core aprovado, Windows cancelado. Alpha.22 pendente. Academia e demais metas preservadas.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.21-alpha.22 — 17/12/2026
+- Benchmark dos dois motores, carga limitada e cancelamento cooperativo; 78 testes V8 aprovados. Teste de relógio real Node configurado. Alpha.21 Core aprovado, Windows cancelado; Alpha.22 pendente.
+
+
 ## 0.1.20-alpha.21 — 17/12/2026
 - Suítes portáteis de regressão em dois modos e documentação estrutural Markdown/Mermaid/JSON.
 - 101 testes V8 aprovados. Alpha.20 CI aprovada, Alpha.21 pendente. Preservado registro Marketron da revisão intermediária.

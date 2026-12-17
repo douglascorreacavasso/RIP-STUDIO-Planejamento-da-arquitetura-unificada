@@ -1,0 +1,335 @@
+{
+  "base": "1f0f232ac49f18a1cd72ca685ef7319210b42235",
+  "environment": "V8 isolado; relógio simulado, execução real dos DAGs",
+  "newTests": [
+    {
+      "name": "estatística par",
+      "ok": true
+    },
+    {
+      "name": "percentil",
+      "ok": true
+    },
+    {
+      "name": "média e total",
+      "ok": true
+    },
+    {
+      "name": "amostra inválida",
+      "ok": true
+    },
+    {
+      "name": "amostra vazia",
+      "ok": true
+    },
+    {
+      "name": "limite repetições",
+      "ok": true
+    },
+    {
+      "name": "limite aquecimento",
+      "ok": true
+    },
+    {
+      "name": "orçamento de visitas",
+      "ok": true
+    },
+    {
+      "name": "sem saída",
+      "ok": true
+    },
+    {
+      "name": "pares e aquecimento",
+      "ok": true
+    },
+    {
+      "name": "nós visitados",
+      "ok": true
+    },
+    {
+      "name": "sem mutação",
+      "ok": true
+    },
+    {
+      "name": "cancelamento",
+      "ok": true
+    },
+    {
+      "name": "cancelamento inicial",
+      "ok": true
+    },
+    {
+      "name": "erro nos dois modos",
+      "ok": true
+    },
+    {
+      "name": "erro em ramo não visitado",
+      "ok": true
+    },
+    {
+      "name": "relógio não monotônico",
+      "ok": true
+    },
+    {
+      "name": "intervalo cede execução",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-0",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-1",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-2",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-3",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-4",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-5",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-6",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-7",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-8",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-9",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-10",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-11",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-12",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-13",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-14",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-15",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-16",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-17",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-18",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-19",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-20",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-21",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-22",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-23",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-24",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-25",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-26",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-27",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-28",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-29",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-30",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-31",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-32",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-33",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-34",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-35",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-36",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-37",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-38",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-39",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-40",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-41",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-42",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-43",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-44",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-45",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-46",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-47",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-48",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-49",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-50",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-51",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-52",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-53",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-54",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-55",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-56",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-57",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-58",
+      "ok": true
+    },
+    {
+      "name": "carga-estrutural-59",
+      "ok": true
+    }
+  ],
+  "structural": {
+    "completed": 50,
+    "equivalent": 50,
+    "nodes": 34,
+    "eagerVisited": 34,
+    "demandVisited": 4
+  },
+  "liveClockTestConfigured": 1,
+  "previousCI": {
+    "core": 49995966866,
+    "conclusion": "success",
+    "ui": 49995966752,
+    "installer": 49995966818,
+    "windowsConclusion": "cancelled",
+    "lastApprovedArtifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743"
+  },
+  "currentCI": "pendente"
+}
