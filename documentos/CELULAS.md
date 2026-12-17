@@ -1,4 +1,4 @@
-# Inventário alpha.17
+# Inventário alpha.18
 
 Núcleo testado não significa UI homologada.
 
@@ -74,10 +74,12 @@ Núcleo testado não significa UI homologada.
 | E03-C05 | terminal isolado | planejado | Demonstrar terminal isolado com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C06 | Git | planejado | Demonstrar Git com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C07 | refatoração | planejado | Demonstrar refatoração com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
-| E03-C08 | conversão AST | planejado | Demonstrar conversão AST com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
+| E03-C08 | conversão AST | experimental | Subconjunto de const e expressões escalares convertido em DAG, parser e interface ainda pendentes de CI. |
 | E03-C09 | bloco de código livre | planejado | Demonstrar bloco de código livre com entrada válida, erro controlado e evidência reproduzível no estúdio Código. |
 | E03-C10 | exportação JavaScript de DAG | core_testado | Comparar saída do código gerado com executor; não converter JS arbitrário. |
 | E03-C11 | importação de arquivo fonte para edição | experimental | Leitura de cópia autorizada com confirmação de substituição; E2E pendente. |
+| E03-C12 | conversor de árvore escalar para DAG | core_testado | Const simples, operações escalares, referências e mapa de origem; rejeição de efeitos e tipos incompatíveis. |
+| E03-C13 | bancada AST e aprovação de conversão | experimental | Análise local com IPC restrita e checkpoint antes de alterar fluxo; smoke pendente. |
 
 ## 4. Interfaces
 
@@ -140,7 +142,7 @@ Núcleo testado não significa UI homologada.
 |---|---|---|---|
 | E08-C01 | inventário de pasta | experimental | Demonstrar inventário de pasta com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C02 | detecção de linguagem | planejado | Demonstrar detecção de linguagem com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
-| E08-C03 | análise AST | planejado | Demonstrar análise AST com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
+| E08-C03 | análise AST | experimental | Parser Acorn ES2024, relatório estrutural; integração real em CI pendente. |
 | E08-C04 | dependências | experimental | Inspeção estática de package.json; sem resolução de versões ou auditoria. |
 | E08-C05 | recursos binários autorizados | planejado | Demonstrar recursos binários autorizados com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
 | E08-C06 | observação de comportamento | planejado | Demonstrar observação de comportamento com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa. |
@@ -148,6 +150,7 @@ Núcleo testado não significa UI homologada.
 | E08-C08 | classificação de arquivos por extensão | core_testado | Contabilizar linguagens e categorias sem ler nem executar arquivos. |
 | E08-C09 | inventário de manifesto Node | core_testado | Extrair nomes de dependências e scripts, sem comandos/URLs ou execução. |
 | E08-C10 | índice heurístico de declarações JS/TS/Python | core_testado | Identificar declarações de linha nos casos suportados; não AST. |
+| E08-C11 | inventário de árvore sintática | core_testado | Contagem, declarações, chamadas e imports sobre AST, limites e omissão de valores literais. |
 
 ## 9. Componentes
 

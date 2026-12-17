@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.17-alpha.18 — 17/12/2026
+- Análise AST com Acorn e conversão de expressões escalares em DAG; checkpoint e mapa de origem.
+- 104 testes de árvores sintéticas aprovados; 10 testes Acorn configurados. Alpha.17 CI aprovada; Alpha.18 pendente.
+
+
 ## 0.1.16-alpha.17 — 16/12/2026
 - Junções inner/left/full, chaves compostas, linhagem por linha e backup de duas tabelas. Ajuste de limite JSON e exportação compacta.
 - 103 testes V8 aprovados; Alpha.16 Core/Electron aprovados; instalador completed/success. Alpha.17 pendente.

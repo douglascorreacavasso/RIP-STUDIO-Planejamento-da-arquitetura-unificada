@@ -1,0 +1,432 @@
+{
+  "base": "cf499cec5a292f6ca01200dd8c0b8aac3193911b",
+  "environment": "V8 isolado; árvores ESTree sintéticas",
+  "newTests": [
+    {
+      "name": "AST realista conta declarações",
+      "ok": true
+    },
+    {
+      "name": "AST conta tipos",
+      "ok": true
+    },
+    {
+      "name": "conversão executável",
+      "ok": true
+    },
+    {
+      "name": "mapa de origem por nó",
+      "ok": true
+    },
+    {
+      "name": "const reusada sem duplicação",
+      "ok": true
+    },
+    {
+      "name": "concatenação",
+      "ok": true
+    },
+    {
+      "name": "igualdade estrita",
+      "ok": true
+    },
+    {
+      "name": "comparação",
+      "ok": true
+    },
+    {
+      "name": "zero negativo",
+      "ok": true
+    },
+    {
+      "name": "referência ausente",
+      "ok": true
+    },
+    {
+      "name": "coerção não suportada",
+      "ok": true
+    },
+    {
+      "name": "chamada bloqueada",
+      "ok": true
+    },
+    {
+      "name": "acesso membro bloqueado",
+      "ok": true
+    },
+    {
+      "name": "divisão zero rejeitada",
+      "ok": true
+    },
+    {
+      "name": "infinito rejeitado",
+      "ok": true
+    },
+    {
+      "name": "mutação bloqueada",
+      "ok": true
+    },
+    {
+      "name": "sem expressão final",
+      "ok": true
+    },
+    {
+      "name": "não omite erros em const inutilizada",
+      "ok": true
+    },
+    {
+      "name": "relatório omite valores",
+      "ok": true
+    },
+    {
+      "name": "não altera AST",
+      "ok": true
+    },
+    {
+      "name": "modo inválido antes do parser",
+      "ok": true
+    },
+    {
+      "name": "limite texto antes do parser",
+      "ok": true
+    },
+    {
+      "name": "limite profundidade",
+      "ok": true
+    },
+    {
+      "name": "export default",
+      "ok": true
+    },
+    {
+      "name": "aritmética-0",
+      "ok": true
+    },
+    {
+      "name": "aritmética-1",
+      "ok": true
+    },
+    {
+      "name": "aritmética-2",
+      "ok": true
+    },
+    {
+      "name": "aritmética-3",
+      "ok": true
+    },
+    {
+      "name": "aritmética-4",
+      "ok": true
+    },
+    {
+      "name": "aritmética-5",
+      "ok": true
+    },
+    {
+      "name": "aritmética-6",
+      "ok": true
+    },
+    {
+      "name": "aritmética-7",
+      "ok": true
+    },
+    {
+      "name": "aritmética-8",
+      "ok": true
+    },
+    {
+      "name": "aritmética-9",
+      "ok": true
+    },
+    {
+      "name": "aritmética-10",
+      "ok": true
+    },
+    {
+      "name": "aritmética-11",
+      "ok": true
+    },
+    {
+      "name": "aritmética-12",
+      "ok": true
+    },
+    {
+      "name": "aritmética-13",
+      "ok": true
+    },
+    {
+      "name": "aritmética-14",
+      "ok": true
+    },
+    {
+      "name": "aritmética-15",
+      "ok": true
+    },
+    {
+      "name": "aritmética-16",
+      "ok": true
+    },
+    {
+      "name": "aritmética-17",
+      "ok": true
+    },
+    {
+      "name": "aritmética-18",
+      "ok": true
+    },
+    {
+      "name": "aritmética-19",
+      "ok": true
+    },
+    {
+      "name": "aritmética-20",
+      "ok": true
+    },
+    {
+      "name": "aritmética-21",
+      "ok": true
+    },
+    {
+      "name": "aritmética-22",
+      "ok": true
+    },
+    {
+      "name": "aritmética-23",
+      "ok": true
+    },
+    {
+      "name": "aritmética-24",
+      "ok": true
+    },
+    {
+      "name": "aritmética-25",
+      "ok": true
+    },
+    {
+      "name": "aritmética-26",
+      "ok": true
+    },
+    {
+      "name": "aritmética-27",
+      "ok": true
+    },
+    {
+      "name": "aritmética-28",
+      "ok": true
+    },
+    {
+      "name": "aritmética-29",
+      "ok": true
+    },
+    {
+      "name": "aritmética-30",
+      "ok": true
+    },
+    {
+      "name": "aritmética-31",
+      "ok": true
+    },
+    {
+      "name": "aritmética-32",
+      "ok": true
+    },
+    {
+      "name": "aritmética-33",
+      "ok": true
+    },
+    {
+      "name": "aritmética-34",
+      "ok": true
+    },
+    {
+      "name": "aritmética-35",
+      "ok": true
+    },
+    {
+      "name": "aritmética-36",
+      "ok": true
+    },
+    {
+      "name": "aritmética-37",
+      "ok": true
+    },
+    {
+      "name": "aritmética-38",
+      "ok": true
+    },
+    {
+      "name": "aritmética-39",
+      "ok": true
+    },
+    {
+      "name": "aritmética-40",
+      "ok": true
+    },
+    {
+      "name": "aritmética-41",
+      "ok": true
+    },
+    {
+      "name": "aritmética-42",
+      "ok": true
+    },
+    {
+      "name": "aritmética-43",
+      "ok": true
+    },
+    {
+      "name": "aritmética-44",
+      "ok": true
+    },
+    {
+      "name": "aritmética-45",
+      "ok": true
+    },
+    {
+      "name": "aritmética-46",
+      "ok": true
+    },
+    {
+      "name": "aritmética-47",
+      "ok": true
+    },
+    {
+      "name": "aritmética-48",
+      "ok": true
+    },
+    {
+      "name": "aritmética-49",
+      "ok": true
+    },
+    {
+      "name": "aritmética-50",
+      "ok": true
+    },
+    {
+      "name": "aritmética-51",
+      "ok": true
+    },
+    {
+      "name": "aritmética-52",
+      "ok": true
+    },
+    {
+      "name": "aritmética-53",
+      "ok": true
+    },
+    {
+      "name": "aritmética-54",
+      "ok": true
+    },
+    {
+      "name": "aritmética-55",
+      "ok": true
+    },
+    {
+      "name": "aritmética-56",
+      "ok": true
+    },
+    {
+      "name": "aritmética-57",
+      "ok": true
+    },
+    {
+      "name": "aritmética-58",
+      "ok": true
+    },
+    {
+      "name": "aritmética-59",
+      "ok": true
+    },
+    {
+      "name": "aritmética-60",
+      "ok": true
+    },
+    {
+      "name": "aritmética-61",
+      "ok": true
+    },
+    {
+      "name": "aritmética-62",
+      "ok": true
+    },
+    {
+      "name": "aritmética-63",
+      "ok": true
+    },
+    {
+      "name": "aritmética-64",
+      "ok": true
+    },
+    {
+      "name": "aritmética-65",
+      "ok": true
+    },
+    {
+      "name": "aritmética-66",
+      "ok": true
+    },
+    {
+      "name": "aritmética-67",
+      "ok": true
+    },
+    {
+      "name": "aritmética-68",
+      "ok": true
+    },
+    {
+      "name": "aritmética-69",
+      "ok": true
+    },
+    {
+      "name": "aritmética-70",
+      "ok": true
+    },
+    {
+      "name": "aritmética-71",
+      "ok": true
+    },
+    {
+      "name": "aritmética-72",
+      "ok": true
+    },
+    {
+      "name": "aritmética-73",
+      "ok": true
+    },
+    {
+      "name": "aritmética-74",
+      "ok": true
+    },
+    {
+      "name": "aritmética-75",
+      "ok": true
+    },
+    {
+      "name": "aritmética-76",
+      "ok": true
+    },
+    {
+      "name": "aritmética-77",
+      "ok": true
+    },
+    {
+      "name": "aritmética-78",
+      "ok": true
+    },
+    {
+      "name": "aritmética-79",
+      "ok": true
+    }
+  ],
+  "parserTestsConfigured": 10,
+  "dependency": "acorn@8.15.0",
+  "previousCI": {
+    "core": 49943289019,
+    "ui": 49943289082,
+    "installer": 49943289119,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49943289119/artifacts/17066043202"
+  },
+  "currentCI": "pendente"
+}

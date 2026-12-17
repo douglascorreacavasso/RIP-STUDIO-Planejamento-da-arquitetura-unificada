@@ -55,3 +55,6 @@ SQLite local → Consulte tabela atual com JSON select (op column/count/sum/avg/
 
 ## Alpha.17
 Junções e backup: A é tabela atual, B é auxiliar importada por CSV/JSON. Configure mode inner/left/full e keys [{left:'colunaA',right:'colunaB'}] em JSON válido (aspas duplas). Execute e confira preview, métricas e índices. Demonstração isolada não substitui tabela. Exporte resultado com linhagem; para enviar uma junção real aos Dados, confirme e garanta que A não mudou. Exportar backup gera JSON com A/B; Restaurar backup substitui ambas após confirmação. Guarde backup anterior antes de restaurar. Arquivo em claro: não use dados secretos.
+
+## Alpha.18
+AST · JavaScript → importe JS/MJS/CJS ou copie código do projeto, selecione Script ou Módulo. Analisar sintaxe AST mostra estrutura; Converter AST em fluxo gera DAG apenas para o subconjunto puro. Exemplo const a=2; const b=3; a*b; retorna 6. Revise mapa de origem e saída; Aplicar fluxo convertido exige confirmação e checkpoint. Não altera arquivo original. Relatórios podem conter nomes e constantes; exportação explícita. TypeScript/JSX, funções e código arbitrário não são convertidos. Limite de 100 mil caracteres.

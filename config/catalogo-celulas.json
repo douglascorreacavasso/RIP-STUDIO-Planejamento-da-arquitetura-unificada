@@ -366,8 +366,8 @@
       {
         "id": "E03-C08",
         "name": "conversão AST",
-        "status": "planejado",
-        "acceptance": "Demonstrar conversão AST com entrada válida, erro controlado e evidência reproduzível no estúdio Código."
+        "status": "experimental",
+        "acceptance": "Subconjunto de const e expressões escalares convertido em DAG, parser e interface ainda pendentes de CI."
       },
       {
         "id": "E03-C09",
@@ -386,6 +386,18 @@
         "name": "importação de arquivo fonte para edição",
         "status": "experimental",
         "acceptance": "Leitura de cópia autorizada com confirmação de substituição; E2E pendente."
+      },
+      {
+        "id": "E03-C12",
+        "name": "conversor de árvore escalar para DAG",
+        "status": "core_testado",
+        "acceptance": "Const simples, operações escalares, referências e mapa de origem; rejeição de efeitos e tipos incompatíveis."
+      },
+      {
+        "id": "E03-C13",
+        "name": "bancada AST e aprovação de conversão",
+        "status": "experimental",
+        "acceptance": "Análise local com IPC restrita e checkpoint antes de alterar fluxo; smoke pendente."
       }
     ]
   },
@@ -642,8 +654,8 @@
       {
         "id": "E08-C03",
         "name": "análise AST",
-        "status": "planejado",
-        "acceptance": "Demonstrar análise AST com entrada válida, erro controlado e evidência reproduzível no estúdio Engenharia reversa."
+        "status": "experimental",
+        "acceptance": "Parser Acorn ES2024, relatório estrutural; integração real em CI pendente."
       },
       {
         "id": "E08-C04",
@@ -686,6 +698,12 @@
         "name": "índice heurístico de declarações JS/TS/Python",
         "status": "core_testado",
         "acceptance": "Identificar declarações de linha nos casos suportados; não AST."
+      },
+      {
+        "id": "E08-C11",
+        "name": "inventário de árvore sintática",
+        "status": "core_testado",
+        "acceptance": "Contagem, declarações, chamadas e imports sobre AST, limites e omissão de valores literais."
       }
     ]
   },

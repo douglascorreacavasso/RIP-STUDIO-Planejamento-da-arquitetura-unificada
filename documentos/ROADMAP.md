@@ -62,3 +62,6 @@ Mesa Dados: gerador de consulta parametrizada aprovado em V8; SQLite local tempo
 
 ## Alpha.17
 Dados: junção local tipada, linhagem por linha e backup de duas tabelas. SQLite temporário Alpha.16 confirmado Core/Electron. Ainda faltam persistência nativa, PostgreSQL, SQL JOIN nativo, histórico global e backups automáticos. Alpha.17 CI pendente. Cursos e demais metas preservados.
+
+## Alpha.18
+Código/Engenharia reversa: AST JS real com Acorn integrado e conversor de subconjunto escalar; testes de árvore aprovados, testes do parser e UI pendentes. Faltam TS/JSX/Python AST, análise semântica e escopos, refatoração, Monaco, LSP/DAP, conversão ampla. Alpha.17 aprovada em CI, Alpha.18 pendente. Academia e demais marcos preservados.
