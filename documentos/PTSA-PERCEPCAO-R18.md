@@ -1,0 +1,2 @@
+# R18 — RIP Studio + OTA
+Cliente Node em src/core/perception-client.cjs, `otaRegions(pngBase64,token)`, conecta ao OTA local por protocolo R17. Uso explícito no processo principal/Node, não expor token ao renderer. Preserva src/core/vision.js e detecção local; não ligado à interface nem IPC nesta rodada. Teste Node contra serviço Python OTA fixado em e5f7e0cd383f6cbf59611a6964deb6494ff10280. Nenhuma execução de automações. Pendente ligação ao fluxo gráfico, instalador e demais motores.
