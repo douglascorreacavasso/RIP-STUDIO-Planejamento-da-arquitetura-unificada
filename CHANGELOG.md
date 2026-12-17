@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.23-alpha.24 — 17/12/2026
+- Ciclo protegido Companion + regressão + documentação + checkpoint; 53 testes V8 aprovados.
+- Alpha.23 corrigida aprovada nas três CI; Alpha.24 pendente.
+
+
 ## 0.1.22-alpha.23 — 17/12/2026
 - Worker dedicado de benchmark, prazo, cancelamento, limites V8 e diagnóstico do smoke. Corrigida confirmação modal sem resposta no segundo carregamento do exemplo.
 - 32 testes de controle aprovados; dois testes Node reais configurados. Alpha.22 Core aprovado, Windows cancelado durante smoke.

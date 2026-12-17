@@ -896,6 +896,18 @@
         "name": "aprovação humana",
         "status": "experimental",
         "acceptance": "Proposta de otimização depende de confirmação explícita, comparação e checkpoint; E2E de aprovação pendente."
+      },
+      {
+        "id": "E11-C09",
+        "name": "regressão obrigatória para proposta protegida",
+        "status": "core_testado",
+        "acceptance": "Validação antes/depois nos dois motores, rejeição de proposta obsoleta ou adulterada."
+      },
+      {
+        "id": "E11-C10",
+        "name": "ciclo protegido com checkpoint e experiência",
+        "status": "core_testado",
+        "acceptance": "Resultado transacional em memória, preservação do projeto original e rollback; UI pendente."
       }
     ]
   },
@@ -1290,8 +1302,8 @@
       {
         "id": "E17-C04",
         "name": "workers",
-        "status": "experimental",
-        "acceptance": "Worker Node dedicado ao benchmark; cancelamento, prazo e IPC; testes nativos configurados."
+        "status": "core_testado",
+        "acceptance": "Worker Node dedicado, integração Electron e instalador Alpha.23 aprovados; pool geral pendente."
       },
       {
         "id": "E17-C05",
@@ -1405,7 +1417,7 @@
         "id": "E18-C11",
         "name": "suíte de regressão portátil",
         "status": "experimental",
-        "acceptance": "Importar/exportar e reexecutar suíte no projeto atual; smoke pendente."
+        "acceptance": "Execução gráfica aprovada Alpha.23; importação/exportação ainda não homologadas."
       }
     ]
   },
@@ -1638,8 +1650,8 @@
       {
         "id": "E22-C10",
         "name": "bancada de benchmark cooperativo",
-        "status": "experimental",
-        "acceptance": "Medições locais por performance.now, cancelamento entre pares e exportação; smoke pendente."
+        "status": "core_testado",
+        "acceptance": "Benchmark worker e relógio real aprovados em CI Alpha.23; fallback cooperativo."
       }
     ]
   },
@@ -1688,6 +1700,12 @@
         "name": "exportação estrutural em três formatos",
         "status": "experimental",
         "acceptance": "Markdown, Mermaid e JSON; smoke pendente."
+      },
+      {
+        "id": "E23-C08",
+        "name": "evidência estrutural de alteração supervisionada",
+        "status": "core_testado",
+        "acceptance": "Relatório sem assinaturas com valores; inventário após poda, métricas e IDs removidos."
       }
     ]
   },

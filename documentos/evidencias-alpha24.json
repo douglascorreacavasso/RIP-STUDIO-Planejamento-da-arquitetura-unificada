@@ -1,0 +1,226 @@
+{
+  "base": "daba569cfa4462302ee5f1ae61dcd1fb073e7e73",
+  "environment": "V8 isolado",
+  "newTests": [
+    {
+      "name": "poda verificada com duas regressões",
+      "ok": true
+    },
+    {
+      "name": "aplicação com checkpoint",
+      "ok": true
+    },
+    {
+      "name": "preserva código e células",
+      "ok": true
+    },
+    {
+      "name": "não altera argumentos",
+      "ok": true
+    },
+    {
+      "name": "bloqueia expectativa errada",
+      "ok": true
+    },
+    {
+      "name": "bloqueia remoção de constante usada por suíte",
+      "ok": true
+    },
+    {
+      "name": "bloqueia fluxo alterado",
+      "ok": true
+    },
+    {
+      "name": "bloqueia suíte alterada",
+      "ok": true
+    },
+    {
+      "name": "não confia em status adulterado",
+      "ok": true
+    },
+    {
+      "name": "relatório não expõe assinaturas",
+      "ok": true
+    },
+    {
+      "name": "sem poda não aprovável",
+      "ok": true
+    },
+    {
+      "name": "checkpoint cheio bloqueia sem efeito",
+      "ok": true
+    },
+    {
+      "name": "rollback recupera original",
+      "ok": true
+    },
+    {
+      "name": "variação-0",
+      "ok": true
+    },
+    {
+      "name": "variação-1",
+      "ok": true
+    },
+    {
+      "name": "variação-2",
+      "ok": true
+    },
+    {
+      "name": "variação-3",
+      "ok": true
+    },
+    {
+      "name": "variação-4",
+      "ok": true
+    },
+    {
+      "name": "variação-5",
+      "ok": true
+    },
+    {
+      "name": "variação-6",
+      "ok": true
+    },
+    {
+      "name": "variação-7",
+      "ok": true
+    },
+    {
+      "name": "variação-8",
+      "ok": true
+    },
+    {
+      "name": "variação-9",
+      "ok": true
+    },
+    {
+      "name": "variação-10",
+      "ok": true
+    },
+    {
+      "name": "variação-11",
+      "ok": true
+    },
+    {
+      "name": "variação-12",
+      "ok": true
+    },
+    {
+      "name": "variação-13",
+      "ok": true
+    },
+    {
+      "name": "variação-14",
+      "ok": true
+    },
+    {
+      "name": "variação-15",
+      "ok": true
+    },
+    {
+      "name": "variação-16",
+      "ok": true
+    },
+    {
+      "name": "variação-17",
+      "ok": true
+    },
+    {
+      "name": "variação-18",
+      "ok": true
+    },
+    {
+      "name": "variação-19",
+      "ok": true
+    },
+    {
+      "name": "variação-20",
+      "ok": true
+    },
+    {
+      "name": "variação-21",
+      "ok": true
+    },
+    {
+      "name": "variação-22",
+      "ok": true
+    },
+    {
+      "name": "variação-23",
+      "ok": true
+    },
+    {
+      "name": "variação-24",
+      "ok": true
+    },
+    {
+      "name": "variação-25",
+      "ok": true
+    },
+    {
+      "name": "variação-26",
+      "ok": true
+    },
+    {
+      "name": "variação-27",
+      "ok": true
+    },
+    {
+      "name": "variação-28",
+      "ok": true
+    },
+    {
+      "name": "variação-29",
+      "ok": true
+    },
+    {
+      "name": "variação-30",
+      "ok": true
+    },
+    {
+      "name": "variação-31",
+      "ok": true
+    },
+    {
+      "name": "variação-32",
+      "ok": true
+    },
+    {
+      "name": "variação-33",
+      "ok": true
+    },
+    {
+      "name": "variação-34",
+      "ok": true
+    },
+    {
+      "name": "variação-35",
+      "ok": true
+    },
+    {
+      "name": "variação-36",
+      "ok": true
+    },
+    {
+      "name": "variação-37",
+      "ok": true
+    },
+    {
+      "name": "variação-38",
+      "ok": true
+    },
+    {
+      "name": "variação-39",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "core": 50047301934,
+    "ui": 50047302011,
+    "installer": 50047301905,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50047301905/artifacts/17110344823"
+  },
+  "currentCI": "pendente"
+}

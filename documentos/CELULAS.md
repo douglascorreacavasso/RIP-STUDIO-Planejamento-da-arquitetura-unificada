@@ -1,4 +1,4 @@
-# Inventário alpha.23
+# Inventário alpha.24
 
 Núcleo testado não significa UI homologada.
 
@@ -195,6 +195,8 @@ Núcleo testado não significa UI homologada.
 | E11-C06 | memória | planejado | Demonstrar memória com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C07 | avaliação | core_testado | Avaliar uma hipótese de poda em dois executores e bloquear resultados não comparáveis. |
 | E11-C08 | aprovação humana | experimental | Proposta de otimização depende de confirmação explícita, comparação e checkpoint; E2E de aprovação pendente. |
+| E11-C09 | regressão obrigatória para proposta protegida | core_testado | Validação antes/depois nos dois motores, rejeição de proposta obsoleta ou adulterada. |
+| E11-C10 | ciclo protegido com checkpoint e experiência | core_testado | Resultado transacional em memória, preservação do projeto original e rollback; UI pendente. |
 
 ## 12. Redes neurais
 
@@ -284,7 +286,7 @@ Núcleo testado não significa UI homologada.
 | E17-C01 | execução pura de fluxo | core_testado | Demonstrar execução pura de fluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C02 | cenários | planejado | Demonstrar cenários com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C03 | sementes | planejado | Demonstrar sementes com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
-| E17-C04 | workers | experimental | Worker Node dedicado ao benchmark; cancelamento, prazo e IPC; testes nativos configurados. |
+| E17-C04 | workers | core_testado | Worker Node dedicado, integração Electron e instalador Alpha.23 aprovados; pool geral pendente. |
 | E17-C05 | sandbox | planejado | Demonstrar sandbox com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C06 | comparação de alternativas | core_testado | Compara os dois modos por saídas e contagem de nós; não seleção automática de arquitetura. |
 | E17-C07 | limites de recursos | core_testado | Orçamento de visitas, iterações e tamanho do grafo para benchmark; não limite de RAM/CPU do SO. |
@@ -307,7 +309,7 @@ Núcleo testado não significa UI homologada.
 | E18-C08 | benchmark n8n | planejado | Demonstrar benchmark n8n com entrada válida, erro controlado e evidência reproduzível no estúdio Testes. |
 | E18-C09 | regressão determinística com semente | core_testado | Reproduzir 1000 casos matemáticos de seed 42. |
 | E18-C10 | fixtures visuais sintéticas | core_testado | Reproduzir imagens RGBA e comparar caixas detectadas. |
-| E18-C11 | suíte de regressão portátil | experimental | Importar/exportar e reexecutar suíte no projeto atual; smoke pendente. |
+| E18-C11 | suíte de regressão portátil | experimental | Execução gráfica aprovada Alpha.23; importação/exportação ainda não homologadas. |
 
 ## 19. Depuração
 
@@ -362,7 +364,7 @@ Núcleo testado não significa UI homologada.
 | E22-C07 | scheduler | planejado | Demonstrar scheduler com entrada válida, erro controlado e evidência reproduzível no estúdio Otimização. |
 | E22-C08 | poda verificada com checkpoint | core_testado | Recalcular proposta antes de aplicar, comparar valores inclusive zero negativo; checkpoint integrado experimental. |
 | E22-C09 | estatísticas de latência local | core_testado | Mínimo, máximo, média, mediana, p95 e total de amostras bem-sucedidas. |
-| E22-C10 | bancada de benchmark cooperativo | experimental | Medições locais por performance.now, cancelamento entre pares e exportação; smoke pendente. |
+| E22-C10 | bancada de benchmark cooperativo | core_testado | Benchmark worker e relógio real aprovados em CI Alpha.23; fallback cooperativo. |
 
 ## 23. Documentação
 
@@ -375,6 +377,7 @@ Núcleo testado não significa UI homologada.
 | E23-C05 | documentação automática | core_testado | Inventário estrutural e Markdown gerados sem executar ou divulgar conteúdo do projeto. |
 | E23-C06 | diagramas | core_testado | Fonte Mermaid determinística, IDs anonimizados, conexões e portas; renderização interativa pendente. |
 | E23-C07 | exportação estrutural em três formatos | experimental | Markdown, Mermaid e JSON; smoke pendente. |
+| E23-C08 | evidência estrutural de alteração supervisionada | core_testado | Relatório sem assinaturas com valores; inventário após poda, métricas e IDs removidos. |
 
 ## 24. Ensino
 
