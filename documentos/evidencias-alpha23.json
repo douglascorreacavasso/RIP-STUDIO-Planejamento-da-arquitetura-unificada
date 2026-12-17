@@ -141,5 +141,14 @@
     "cancelledStep": "npm run test:ui",
     "lastApprovedArtifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743"
   },
-  "currentCI": "pendente"
+  "currentCI": "pendente",
+  "smokeDiagnosis": {
+    "finding": "segundo clique em Exemplo 2 × 3 com fluxo existente abre confirm síncrono sem resposta no teste oculto",
+    "status": "causa provável, aguardando nova CI",
+    "fix": "substituição temporária de window.confirm apenas no teste, mensagem e quantidade verificadas, restauração em finally"
+  },
+  "alpha23InitialCore": {
+    "run": 50047128345,
+    "conclusion": "success"
+  }
 }

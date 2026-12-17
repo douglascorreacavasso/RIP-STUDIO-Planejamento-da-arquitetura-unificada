@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.1.22-alpha.23 — 17/12/2026
-- Worker dedicado de benchmark, prazo, cancelamento, limites V8 e diagnóstico do smoke.
+- Worker dedicado de benchmark, prazo, cancelamento, limites V8 e diagnóstico do smoke. Corrigida confirmação modal sem resposta no segundo carregamento do exemplo.
 - 32 testes de controle aprovados; dois testes Node reais configurados. Alpha.22 Core aprovado, Windows cancelado durante smoke.
 
 
