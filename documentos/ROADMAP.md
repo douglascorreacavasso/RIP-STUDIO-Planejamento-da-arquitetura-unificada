@@ -77,3 +77,6 @@ Testes/Documentação: suíte de regressão explícita nos dois modos, documenta
 
 ## Alpha.22
 Otimização/Testes: benchmark limitado, latência, equivalência e cancelamento. Faltam workers, profiler CPU/memória, cache, scheduler, benchmark n8n e carga distribuída. Alpha.21 Core aprovado, Windows cancelado. Alpha.22 pendente. Academia e demais metas preservadas.
+
+## Alpha.23
+Worker inicial de benchmark implementado; testes simulados aprovados, testes reais e integração pendentes. Ainda faltam pool paralelo, scheduler geral, limites OS, sandbox arbitrário, profiling CPU/memória. Alpha.21/22 Core aprovado e Windows cancelado no smoke; diagnóstico adicionado. Academia preservada.

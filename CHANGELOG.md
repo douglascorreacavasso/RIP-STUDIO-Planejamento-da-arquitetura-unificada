@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.22-alpha.23 — 17/12/2026
+- Worker dedicado de benchmark, prazo, cancelamento, limites V8 e diagnóstico do smoke.
+- 32 testes de controle aprovados; dois testes Node reais configurados. Alpha.22 Core aprovado, Windows cancelado durante smoke.
+
+
 ## 0.1.21-alpha.22 — 17/12/2026
 - Benchmark dos dois motores, carga limitada e cancelamento cooperativo; 78 testes V8 aprovados. Teste de relógio real Node configurado. Alpha.21 Core aprovado, Windows cancelado; Alpha.22 pendente.
 

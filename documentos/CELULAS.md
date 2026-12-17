@@ -1,4 +1,4 @@
-# Inventário alpha.22
+# Inventário alpha.23
 
 Núcleo testado não significa UI homologada.
 
@@ -284,13 +284,14 @@ Núcleo testado não significa UI homologada.
 | E17-C01 | execução pura de fluxo | core_testado | Demonstrar execução pura de fluxo com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C02 | cenários | planejado | Demonstrar cenários com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C03 | sementes | planejado | Demonstrar sementes com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
-| E17-C04 | workers | planejado | Demonstrar workers com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
+| E17-C04 | workers | experimental | Worker Node dedicado ao benchmark; cancelamento, prazo e IPC; testes nativos configurados. |
 | E17-C05 | sandbox | planejado | Demonstrar sandbox com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações. |
 | E17-C06 | comparação de alternativas | core_testado | Compara os dois modos por saídas e contagem de nós; não seleção automática de arquitetura. |
 | E17-C07 | limites de recursos | core_testado | Orçamento de visitas, iterações e tamanho do grafo para benchmark; não limite de RAM/CPU do SO. |
 | E17-C08 | comparação de cenários com expectativas | core_testado | Executar sem mutar original e classificar passou/falhou/observado/erro. |
 | E17-C09 | comparação integral versus sob demanda | core_testado | Comparar saídas por ID, distinguir erro e inconclusão. |
 | E17-C10 | geração de cenários por perturbação | core_testado | Variações limitadas de uma constante, comparação sem mutação. |
+| E17-C11 | controle de tarefas e cancelamento | core_testado | Um job por vez, dono, timeout, finalização única, eventos atrasados e erros; adaptadores simulados. |
 
 ## 18. Testes
 

@@ -1,0 +1,145 @@
+{
+  "base": "5dac2aad6ebc7a525e173ced3fa42a7ad5ace43d",
+  "environment": "V8 isolado; ciclo de vida com worker e relógio simulados",
+  "newTests": [
+    {
+      "name": "conclusão",
+      "ok": true
+    },
+    {
+      "name": "cancelamento",
+      "ok": true
+    },
+    {
+      "name": "outro dono não cancela",
+      "ok": true
+    },
+    {
+      "name": "tempo limite",
+      "ok": true
+    },
+    {
+      "name": "worker ocupado",
+      "ok": true
+    },
+    {
+      "name": "mensagem inválida",
+      "ok": true
+    },
+    {
+      "name": "saída prematura",
+      "ok": true
+    },
+    {
+      "name": "erro sanitizado",
+      "ok": true
+    },
+    {
+      "name": "evento atrasado não encerra nova tarefa",
+      "ok": true
+    },
+    {
+      "name": "prazo inválido",
+      "ok": true
+    },
+    {
+      "name": "preparação rejeita antes de iniciar",
+      "ok": true
+    },
+    {
+      "name": "cancelamento sem tarefa",
+      "ok": true
+    },
+    {
+      "name": "ciclo-0",
+      "ok": true
+    },
+    {
+      "name": "ciclo-1",
+      "ok": true
+    },
+    {
+      "name": "ciclo-2",
+      "ok": true
+    },
+    {
+      "name": "ciclo-3",
+      "ok": true
+    },
+    {
+      "name": "ciclo-4",
+      "ok": true
+    },
+    {
+      "name": "ciclo-5",
+      "ok": true
+    },
+    {
+      "name": "ciclo-6",
+      "ok": true
+    },
+    {
+      "name": "ciclo-7",
+      "ok": true
+    },
+    {
+      "name": "ciclo-8",
+      "ok": true
+    },
+    {
+      "name": "ciclo-9",
+      "ok": true
+    },
+    {
+      "name": "ciclo-10",
+      "ok": true
+    },
+    {
+      "name": "ciclo-11",
+      "ok": true
+    },
+    {
+      "name": "ciclo-12",
+      "ok": true
+    },
+    {
+      "name": "ciclo-13",
+      "ok": true
+    },
+    {
+      "name": "ciclo-14",
+      "ok": true
+    },
+    {
+      "name": "ciclo-15",
+      "ok": true
+    },
+    {
+      "name": "ciclo-16",
+      "ok": true
+    },
+    {
+      "name": "ciclo-17",
+      "ok": true
+    },
+    {
+      "name": "ciclo-18",
+      "ok": true
+    },
+    {
+      "name": "ciclo-19",
+      "ok": true
+    }
+  ],
+  "nativeTestsConfigured": 2,
+  "previousCI": {
+    "core": 50001803357,
+    "conclusion": "success",
+    "ui": 50001803292,
+    "installer": 50001803348,
+    "windowsConclusion": "cancelled",
+    "cancelledStep": "npm run test:ui",
+    "lastApprovedArtifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743"
+  },
+  "currentCI": "pendente"
+}

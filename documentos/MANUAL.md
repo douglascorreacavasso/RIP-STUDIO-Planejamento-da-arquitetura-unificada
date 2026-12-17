@@ -70,3 +70,6 @@ Regressão de fluxos: edite ou importe suíte rip-regression/1 com name e cases 
 
 ## Alpha.22
 Desempenho e carga: escolha repetições e aquecimento, meça fluxo atual ou exemplo isolado com nós não utilizados. Compare tempos de parede, quantidade de nós e equivalência. Cancelar interrompe entre pares; não cancela uma execução individual. Exporte JSON após conferir eventuais mensagens de erro. Tempos dependem do computador e não representam perfil de CPU ou memória. Use os resultados como evidências experimentais locais, não prova de superioridade.
+
+## Alpha.23
+Desempenho e carga: desktop executa benchmark em worker dedicado; prazo padrão 15 segundos. Cancelar benchmark encerra a tarefa; resultados incompletos não são exportados. Se prazo expirar, reduza repetições. O relatório concluído identifica worker-thread; ambiente sem bridge usa execução cooperativa. Não execute código arbitrário nem confunda com isolamento de segurança.

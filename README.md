@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.21-alpha.22
+# RIP Studio — 0.1.22-alpha.23
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -66,3 +66,6 @@ Regressão de fluxos com expectativas explícitas e documentação estrutural se
 
 ## Alpha.22
 Benchmark local de fluxo, tempo de parede e equivalência. [Relatório](documentos/RODADA-ALPHA22.md). [Candidato Windows Alpha.20 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743). Alpha.21 Core aprovado, rotinas Windows canceladas; Alpha.22 pendente.
+
+## Alpha.23
+Worker de benchmark com prazo e cancelamento. [Relatório](documentos/RODADA-ALPHA23.md). [Último candidato aprovado Alpha.20](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743). Windows Alpha.21 e Alpha.22 cancelado durante smoke; Alpha.23 pendente.

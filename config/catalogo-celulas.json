@@ -1290,8 +1290,8 @@
       {
         "id": "E17-C04",
         "name": "workers",
-        "status": "planejado",
-        "acceptance": "Demonstrar workers com entrada válida, erro controlado e evidência reproduzível no estúdio Simulações."
+        "status": "experimental",
+        "acceptance": "Worker Node dedicado ao benchmark; cancelamento, prazo e IPC; testes nativos configurados."
       },
       {
         "id": "E17-C05",
@@ -1328,6 +1328,12 @@
         "name": "geração de cenários por perturbação",
         "status": "core_testado",
         "acceptance": "Variações limitadas de uma constante, comparação sem mutação."
+      },
+      {
+        "id": "E17-C11",
+        "name": "controle de tarefas e cancelamento",
+        "status": "core_testado",
+        "acceptance": "Um job por vez, dono, timeout, finalização única, eventos atrasados e erros; adaptadores simulados."
       }
     ]
   },

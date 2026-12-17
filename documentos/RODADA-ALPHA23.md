@@ -1,0 +1,3 @@
+# Alpha.23 — worker e estabilidade
+
+32 testes do coordenador aprovados em V8. Dois testes reais Node worker_threads e integração Electron configurados, ainda não executados. Um worker dedicado, não pool; cancelamento e timeout descartam parcial; limites de heap não são limite total de RAM. Somente DAG validado, não sandbox de código arbitrário. Alpha.22 Core aprovado, UI e instalador cancelados durante npm run test:ui; causa não identificada. Logs por ação e watchdog no smoke para diagnóstico. Último instalador confirmado https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/49994958675/artifacts/17088616743. Preservados os cursos, experiências e código anterior. Rollback por revert.
