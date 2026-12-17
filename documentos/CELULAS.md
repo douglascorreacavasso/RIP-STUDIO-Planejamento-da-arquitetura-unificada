@@ -1,4 +1,4 @@
-# Inventário alpha.25
+# Inventário alpha.26
 
 Núcleo testado não significa UI homologada.
 
@@ -113,8 +113,8 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E06-C01 | importar vídeo | experimental | Fixture WebM VP8 real incorporada ao smoke; resultado de decodificação pendente. |
-| E06-C02 | extrair frames | experimental | Limpeza em finally e teste WebM real de quatro quadros configurado; CI pendente. |
+| E06-C01 | importar vídeo | core_testado | WebM VP8 real decodificado na CI Electron Alpha.25; MP4/OGV ainda não verificados. |
+| E06-C02 | extrair frames | core_testado | Quatro quadros WebM reais e mudança visual comprovados no smoke Alpha.25. |
 | E06-C03 | rastrear objetos | experimental | Associação de regiões consecutivas por geometria, cor e tamanho, sem identidade semântica; testes sintéticos aprovados. |
 | E06-C04 | inferir transições | experimental | Hipóteses de nova região, ausência e deslocamento em quadros amostrados; não inferência de eventos reais. |
 | E06-C05 | comparar estados | core_testado | Diferença pixel a pixel em quadros alinhados, fração alterada, caixa e mapa de calor. |
@@ -122,7 +122,7 @@ Núcleo testado não significa UI homologada.
 | E06-C07 | linha temporal de mudanças visuais | core_testado | Comparar quadros consecutivos e registrar fração de mudança sem inferir ações. |
 | E06-C08 | exportação de quadros e regiões para células | experimental | PNG, JSON e propostas de regiões; homologação de mídia real pendente. |
 | E06-C09 | associação mútua sem ambiguidade | core_testado | Correspondência um a um, limiares de distância/tamanho/cor, empates e ausência. |
-| E06-C10 | trajetórias e sobreposição gráfica | experimental | Quadros anotados e exportação de trajetórias; smoke pendente. |
+| E06-C10 | trajetórias e sobreposição gráfica | experimental | Rastreamento sintético e sobreposição aprovados no smoke Alpha.25; exportação e robustez real pendentes. |
 
 ## 7. Inspeção web
 
@@ -193,12 +193,13 @@ Núcleo testado não significa UI homologada.
 | E11-C02 | modelos externos | planejado | Demonstrar modelos externos com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C03 | agentes | planejado | Demonstrar agentes com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C04 | ferramentas | planejado | Demonstrar ferramentas com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
-| E11-C05 | RAG | planejado | Demonstrar RAG com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
-| E11-C06 | memória | planejado | Demonstrar memória com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C05 | RAG | experimental | Recuperação lexical com referências literais; geração por modelo não implementada. |
+| E11-C06 | memória | experimental | Memória documental local por sessão, importação/exportação explícitas; sem armazenamento automático. |
 | E11-C07 | avaliação | core_testado | Avaliar uma hipótese de poda em dois executores e bloquear resultados não comparáveis. |
 | E11-C08 | aprovação humana | experimental | Proposta de otimização depende de confirmação explícita, comparação e checkpoint; E2E de aprovação pendente. |
 | E11-C09 | regressão obrigatória para proposta protegida | core_testado | Validação antes/depois nos dois motores, rejeição de proposta obsoleta ou adulterada. |
 | E11-C10 | ciclo protegido com checkpoint e experiência | core_testado | Resultado transacional em memória, preservação do projeto original e rollback; UI pendente. |
+| E11-C11 | recuperação de contexto com origem | core_testado | Trechos literais com documento e posições UTF-16, score lexical, sem geração ou execução. |
 
 ## 12. Redes neurais
 
@@ -225,13 +226,14 @@ Núcleo testado não significa UI homologada.
 | E13-C05 | grafo cognitivo persistente | experimental | Memória de até 60 experiências exportável, reconstrução do grafo e persistência manual; não grafo geral de todos os domínios. |
 | E13-C06 | autovarredura | core_testado | Recalcular relações e resumo por topologia quando memória é analisada; não processo autônomo em background. |
 | E13-C07 | confiança | experimental | Proporção observada em casos comparáveis, sem interpretação probabilística ou confiança estatística. |
-| E13-C08 | índice vetorial | planejado | Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos. |
+| E13-C08 | índice vetorial | core_testado | TF-IDF esparso/cosseno lexical, limites, ordenação, offsets e rejeição sem evidências; não embeddings neurais. |
 | E13-C09 | memória local de métricas (opcional) | experimental | Persistir somente totais; apagar; teste UI pendente. |
 | E13-C10 | grafo de evidências por fluxo | core_testado | Entidades tipadas, relações íntegras, proveniência e hipótese restrita à entrada. |
 | E13-C11 | memória de evidências por topologia | core_testado | Serializar topologias indexadas e contagens, sem constantes; validar importação. |
 | E13-C12 | varredura de divergências e inconclusões | core_testado | Consolidar resultados e distinguir ausência de divergência de prova geral. |
 | E13-C13 | persistência local de conhecimento | experimental | Salvar/restaurar voluntariamente e apagar memória; E2E pendente. |
 | E13-C14 | bancada de hipóteses e proveniência | experimental | Memória, relatório de relações, exportação e aprovação manual; smoke pendente. |
+| E13-C15 | bancada de memória documental | experimental | Importar texto autorizado, pesquisar, excluir e exportar; smoke pendente. |
 
 ## 14. Dados
 

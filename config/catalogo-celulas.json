@@ -528,14 +528,14 @@
       {
         "id": "E06-C01",
         "name": "importar vídeo",
-        "status": "experimental",
-        "acceptance": "Fixture WebM VP8 real incorporada ao smoke; resultado de decodificação pendente."
+        "status": "core_testado",
+        "acceptance": "WebM VP8 real decodificado na CI Electron Alpha.25; MP4/OGV ainda não verificados."
       },
       {
         "id": "E06-C02",
         "name": "extrair frames",
-        "status": "experimental",
-        "acceptance": "Limpeza em finally e teste WebM real de quatro quadros configurado; CI pendente."
+        "status": "core_testado",
+        "acceptance": "Quatro quadros WebM reais e mudança visual comprovados no smoke Alpha.25."
       },
       {
         "id": "E06-C03",
@@ -583,7 +583,7 @@
         "id": "E06-C10",
         "name": "trajetórias e sobreposição gráfica",
         "status": "experimental",
-        "acceptance": "Quadros anotados e exportação de trajetórias; smoke pendente."
+        "acceptance": "Rastreamento sintético e sobreposição aprovados no smoke Alpha.25; exportação e robustez real pendentes."
       }
     ]
   },
@@ -888,14 +888,14 @@
       {
         "id": "E11-C05",
         "name": "RAG",
-        "status": "planejado",
-        "acceptance": "Demonstrar RAG com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais."
+        "status": "experimental",
+        "acceptance": "Recuperação lexical com referências literais; geração por modelo não implementada."
       },
       {
         "id": "E11-C06",
         "name": "memória",
-        "status": "planejado",
-        "acceptance": "Demonstrar memória com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais."
+        "status": "experimental",
+        "acceptance": "Memória documental local por sessão, importação/exportação explícitas; sem armazenamento automático."
       },
       {
         "id": "E11-C07",
@@ -920,6 +920,12 @@
         "name": "ciclo protegido com checkpoint e experiência",
         "status": "core_testado",
         "acceptance": "Resultado transacional em memória, preservação do projeto original e rollback; UI pendente."
+      },
+      {
+        "id": "E11-C11",
+        "name": "recuperação de contexto com origem",
+        "status": "core_testado",
+        "acceptance": "Trechos literais com documento e posições UTF-16, score lexical, sem geração ou execução."
       }
     ]
   },
@@ -1032,8 +1038,8 @@
       {
         "id": "E13-C08",
         "name": "índice vetorial",
-        "status": "planejado",
-        "acceptance": "Demonstrar índice vetorial com entrada válida, erro controlado e evidência reproduzível no estúdio Grafos."
+        "status": "core_testado",
+        "acceptance": "TF-IDF esparso/cosseno lexical, limites, ordenação, offsets e rejeição sem evidências; não embeddings neurais."
       },
       {
         "id": "E13-C09",
@@ -1070,6 +1076,12 @@
         "name": "bancada de hipóteses e proveniência",
         "status": "experimental",
         "acceptance": "Memória, relatório de relações, exportação e aprovação manual; smoke pendente."
+      },
+      {
+        "id": "E13-C15",
+        "name": "bancada de memória documental",
+        "status": "experimental",
+        "acceptance": "Importar texto autorizado, pesquisar, excluir e exportar; smoke pendente."
       }
     ]
   },

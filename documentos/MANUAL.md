@@ -76,3 +76,6 @@ Desempenho e carga: desktop executa benchmark em worker dedicado; prazo padrão 
 
 ## Alpha.25
 Vídeo e comparação → importe vídeo local ou demonstração. Rastrear regiões usa o limiar selecionado e associa caixas consecutivas por distância, cor e tamanho. Veja IDs desenhados nos quadros e eventos hipotéticos; oclusão e ambiguidades podem gerar novos IDs. Exporte JSON mediante confirmação. Não identifica objetos ou ações reais.
+
+## Alpha.26
+Memória documental · busca: adicione texto ou TXT/MD autorizado, pesquise e confira fonte, intervalo de caracteres e similaridade. Até 40 documentos, 40 mil caracteres por documento e 240 mil no total. Exporte/restaure JSON manualmente. Arquivos e exportações ficam em claro; não use segredos. Similaridade lexical não verifica fatos. Não há resposta gerativa nem leitura de PDF.

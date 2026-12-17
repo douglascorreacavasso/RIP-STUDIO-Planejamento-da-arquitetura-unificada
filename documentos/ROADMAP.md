@@ -83,3 +83,6 @@ Worker inicial de benchmark implementado; testes simulados aprovados, testes rea
 
 ## Alpha.25
 Mimetismo vídeo: associação geométrica/cromática, trajetórias e hipóteses de mudança; limites 2–12 quadros, 4 milhões de pixels, 80 regiões por quadro. Faltam rastreamento robusto a oclusão/câmera, OCR, semântica e reconstrução funcional. Alpha.24 aprovada; Alpha.25 pendente.
+
+## Alpha.26
+Recuperação local TF-IDF/cosseno, memória documental e contexto literal. Faltam embeddings neurais, geração RAG, integração Companion/LLM e persistência segura. Alpha.25 CI aprovada com WebM real. Alpha.26 pendente.

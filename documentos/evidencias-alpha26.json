@@ -1,0 +1,343 @@
+{
+  "base": "8be66f4c9877e8859cac1c2ce2961dab4fa03d5d",
+  "environment": "V8 isolado; documentos sintéticos",
+  "newTests": [
+    {
+      "name": "busca lexical",
+      "ok": true
+    },
+    {
+      "name": "acentuação",
+      "ok": true
+    },
+    {
+      "name": "caixa",
+      "ok": true
+    },
+    {
+      "name": "sem coincidência",
+      "ok": true
+    },
+    {
+      "name": "pontuação sem termos",
+      "ok": true
+    },
+    {
+      "name": "memória vazia",
+      "ok": true
+    },
+    {
+      "name": "citação literal e offsets",
+      "ok": true
+    },
+    {
+      "name": "preserva textos",
+      "ok": true
+    },
+    {
+      "name": "adiciona sem alterar original",
+      "ok": true
+    },
+    {
+      "name": "duplicidade",
+      "ok": true
+    },
+    {
+      "name": "remoção",
+      "ok": true
+    },
+    {
+      "name": "remoção ausente",
+      "ok": true
+    },
+    {
+      "name": "limite de documento",
+      "ok": true
+    },
+    {
+      "name": "limite agregado",
+      "ok": true
+    },
+    {
+      "name": "limite consulta",
+      "ok": true
+    },
+    {
+      "name": "limite resultados",
+      "ok": true
+    },
+    {
+      "name": "não aceita score zero",
+      "ok": true
+    },
+    {
+      "name": "offsets em texto longo",
+      "ok": true
+    },
+    {
+      "name": "ordem determinística",
+      "ok": true
+    },
+    {
+      "name": "desempate por ID",
+      "ok": true
+    },
+    {
+      "name": "instruções ficam como texto",
+      "ok": true
+    },
+    {
+      "name": "score limitado",
+      "ok": true
+    },
+    {
+      "name": "recuperação-0",
+      "ok": true
+    },
+    {
+      "name": "recuperação-1",
+      "ok": true
+    },
+    {
+      "name": "recuperação-2",
+      "ok": true
+    },
+    {
+      "name": "recuperação-3",
+      "ok": true
+    },
+    {
+      "name": "recuperação-4",
+      "ok": true
+    },
+    {
+      "name": "recuperação-5",
+      "ok": true
+    },
+    {
+      "name": "recuperação-6",
+      "ok": true
+    },
+    {
+      "name": "recuperação-7",
+      "ok": true
+    },
+    {
+      "name": "recuperação-8",
+      "ok": true
+    },
+    {
+      "name": "recuperação-9",
+      "ok": true
+    },
+    {
+      "name": "recuperação-10",
+      "ok": true
+    },
+    {
+      "name": "recuperação-11",
+      "ok": true
+    },
+    {
+      "name": "recuperação-12",
+      "ok": true
+    },
+    {
+      "name": "recuperação-13",
+      "ok": true
+    },
+    {
+      "name": "recuperação-14",
+      "ok": true
+    },
+    {
+      "name": "recuperação-15",
+      "ok": true
+    },
+    {
+      "name": "recuperação-16",
+      "ok": true
+    },
+    {
+      "name": "recuperação-17",
+      "ok": true
+    },
+    {
+      "name": "recuperação-18",
+      "ok": true
+    },
+    {
+      "name": "recuperação-19",
+      "ok": true
+    },
+    {
+      "name": "recuperação-20",
+      "ok": true
+    },
+    {
+      "name": "recuperação-21",
+      "ok": true
+    },
+    {
+      "name": "recuperação-22",
+      "ok": true
+    },
+    {
+      "name": "recuperação-23",
+      "ok": true
+    },
+    {
+      "name": "recuperação-24",
+      "ok": true
+    },
+    {
+      "name": "recuperação-25",
+      "ok": true
+    },
+    {
+      "name": "recuperação-26",
+      "ok": true
+    },
+    {
+      "name": "recuperação-27",
+      "ok": true
+    },
+    {
+      "name": "recuperação-28",
+      "ok": true
+    },
+    {
+      "name": "recuperação-29",
+      "ok": true
+    },
+    {
+      "name": "recuperação-30",
+      "ok": true
+    },
+    {
+      "name": "recuperação-31",
+      "ok": true
+    },
+    {
+      "name": "recuperação-32",
+      "ok": true
+    },
+    {
+      "name": "recuperação-33",
+      "ok": true
+    },
+    {
+      "name": "recuperação-34",
+      "ok": true
+    },
+    {
+      "name": "recuperação-35",
+      "ok": true
+    },
+    {
+      "name": "recuperação-36",
+      "ok": true
+    },
+    {
+      "name": "recuperação-37",
+      "ok": true
+    },
+    {
+      "name": "recuperação-38",
+      "ok": true
+    },
+    {
+      "name": "recuperação-39",
+      "ok": true
+    },
+    {
+      "name": "recuperação-40",
+      "ok": true
+    },
+    {
+      "name": "recuperação-41",
+      "ok": true
+    },
+    {
+      "name": "recuperação-42",
+      "ok": true
+    },
+    {
+      "name": "recuperação-43",
+      "ok": true
+    },
+    {
+      "name": "recuperação-44",
+      "ok": true
+    },
+    {
+      "name": "recuperação-45",
+      "ok": true
+    },
+    {
+      "name": "recuperação-46",
+      "ok": true
+    },
+    {
+      "name": "recuperação-47",
+      "ok": true
+    },
+    {
+      "name": "recuperação-48",
+      "ok": true
+    },
+    {
+      "name": "recuperação-49",
+      "ok": true
+    },
+    {
+      "name": "recuperação-50",
+      "ok": true
+    },
+    {
+      "name": "recuperação-51",
+      "ok": true
+    },
+    {
+      "name": "recuperação-52",
+      "ok": true
+    },
+    {
+      "name": "recuperação-53",
+      "ok": true
+    },
+    {
+      "name": "recuperação-54",
+      "ok": true
+    },
+    {
+      "name": "recuperação-55",
+      "ok": true
+    },
+    {
+      "name": "recuperação-56",
+      "ok": true
+    },
+    {
+      "name": "recuperação-57",
+      "ok": true
+    },
+    {
+      "name": "recuperação-58",
+      "ok": true
+    },
+    {
+      "name": "recuperação-59",
+      "ok": true
+    }
+  ],
+  "previousCI": {
+    "core": 50053873900,
+    "ui": 50053873950,
+    "installer": 50053873861,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50053873861/artifacts/17116775951"
+  },
+  "currentCI": "pendente",
+  "preservation": "arquivos de integração OTA existentes não alterados"
+}
