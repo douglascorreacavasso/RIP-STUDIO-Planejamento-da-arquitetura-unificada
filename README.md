@@ -1,4 +1,4 @@
-# RIP Studio — 0.1.25-alpha.26
+# RIP Studio — 0.1.26-alpha.27
 
 **Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
 
@@ -75,3 +75,6 @@ Rastreamento experimental de regiões de vídeo e teste real WebM configurado. [
 
 ## Alpha.26
 Memória documental e recuperação lexical com trechos rastreáveis, preparação para RAG. [Relatório](documentos/RODADA-ALPHA26.md). [Candidato Windows Alpha.25 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50053873861/artifacts/17116775951).
+
+## Alpha.27
+Ollama local e recuperação documental com revisão explícita de contexto. [Relatório](documentos/RODADA-ALPHA27.md). [Candidato Windows Alpha.26 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50090019902/artifacts/17133863233).

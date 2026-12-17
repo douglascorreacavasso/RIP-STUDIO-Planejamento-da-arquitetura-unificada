@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.26-alpha.27 — 17/12/2026
+- Integração Ollama loopback, RAG com revisão de contexto e referências. 60 testes de contrato V8 aprovados; 3 testes HTTP e smoke simulando modelo configurados. Alpha.26 CI aprovada.
+
+
 ## 0.1.25-alpha.26 — 17/12/2026
 - Memória documental e recuperação TF-IDF/cosseno com proveniência. 82 testes V8 aprovados. Alpha.25 CI aprovada, inclusive vídeo real WebM; Alpha.26 pendente.
 

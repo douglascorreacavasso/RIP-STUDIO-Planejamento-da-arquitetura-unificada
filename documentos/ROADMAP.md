@@ -86,3 +86,6 @@ Mimetismo vídeo: associação geométrica/cromática, trajetórias e hipóteses
 
 ## Alpha.26
 Recuperação local TF-IDF/cosseno, memória documental e contexto literal. Faltam embeddings neurais, geração RAG, integração Companion/LLM e persistência segura. Alpha.25 CI aprovada com WebM real. Alpha.26 pendente.
+
+## Alpha.27
+Ollama loopback e RAG lexical implementados com confirmação. Faltam validação com modelo real, embeddings neurais, streaming, cancelamento efetivo do servidor, modelos externos, agentes, REST genérico e auditoria de referências. Alpha.26 aprovada; Alpha.27 pendente.

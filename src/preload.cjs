@@ -7,3 +7,5 @@ contextBridge.exposeInMainWorld("RIPLocalAST",Object.freeze({analyze:(source,mod
 contextBridge.exposeInMainWorld("RIPLocalVault",Object.freeze({list:()=>ipcRenderer.invoke("rip:vault-list"),save:(id,secret,replace)=>ipcRenderer.invoke("rip:vault-save",id,secret,replace),remove:id=>ipcRenderer.invoke("rip:vault-remove",id)}));
 
 contextBridge.exposeInMainWorld("RIPLocalWorker",Object.freeze({benchmark:(graph,options)=>ipcRenderer.invoke("rip:benchmark-worker",graph,options),cancel:()=>ipcRenderer.invoke("rip:benchmark-cancel")}));
+
+contextBridge.exposeInMainWorld("RIPLocalOllama",Object.freeze({list:()=>ipcRenderer.invoke("rip:ollama-list"),chat:raw=>ipcRenderer.invoke("rip:ollama-chat",raw)}));

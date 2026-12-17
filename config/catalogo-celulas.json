@@ -864,8 +864,8 @@
       {
         "id": "E11-C01",
         "name": "modelos locais",
-        "status": "planejado",
-        "acceptance": "Demonstrar modelos locais com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais."
+        "status": "experimental",
+        "acceptance": "Ollama loopback, listagem e chat sem ferramentas; servidor real com modelo baixado ainda não validado."
       },
       {
         "id": "E11-C02",
@@ -889,7 +889,7 @@
         "id": "E11-C05",
         "name": "RAG",
         "status": "experimental",
-        "acceptance": "Recuperação lexical com referências literais; geração por modelo não implementada."
+        "acceptance": "Recuperação lexical, revisão de contexto e geração via Ollama; teste com modelo real pendente."
       },
       {
         "id": "E11-C06",
@@ -926,6 +926,12 @@
         "name": "recuperação de contexto com origem",
         "status": "core_testado",
         "acceptance": "Trechos literais com documento e posições UTF-16, score lexical, sem geração ou execução."
+      },
+      {
+        "id": "E11-C12",
+        "name": "contrato de contexto e referências RAG",
+        "status": "core_testado",
+        "acceptance": "Valida fontes e offsets, prepara mensagem sem ferramentas, sinaliza referências desconhecidas; testes simulados."
       }
     ]
   },
@@ -1194,8 +1200,8 @@
       {
         "id": "E15-C01",
         "name": "REST",
-        "status": "planejado",
-        "acceptance": "Demonstrar REST com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações."
+        "status": "experimental",
+        "acceptance": "Adaptador HTTP fixo para duas rotas Ollama; não conector REST genérico."
       },
       {
         "id": "E15-C02",
@@ -1244,6 +1250,12 @@
         "name": "adaptadores ecossistema",
         "status": "planejado",
         "acceptance": "Demonstrar adaptadores ecossistema com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações."
+      },
+      {
+        "id": "E15-C10",
+        "name": "transporte Ollama loopback restrito",
+        "status": "experimental",
+        "acceptance": "HTTP sem redirecionamento, limite de resposta, timeout e rotas fixas; teste HTTP real configurado."
       }
     ]
   },

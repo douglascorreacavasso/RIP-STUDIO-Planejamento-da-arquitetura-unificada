@@ -1,0 +1,256 @@
+{
+  "base": "e9e57da9f94cbe475272c73468fdec15ef30af53",
+  "environment": "V8 isolado; respostas simuladas",
+  "newTests": [
+    {
+      "name": "lista modelo permitido",
+      "ok": true
+    },
+    {
+      "name": "filtra modelos remotos e sem digest",
+      "ok": true
+    },
+    {
+      "name": "filtra duplicatas",
+      "ok": true
+    },
+    {
+      "name": "rejeita catálogo inválido",
+      "ok": true
+    },
+    {
+      "name": "rejeita URL como modelo",
+      "ok": true
+    },
+    {
+      "name": "rejeita modelo cloud",
+      "ok": true
+    },
+    {
+      "name": "rejeita pergunta vazia",
+      "ok": true
+    },
+    {
+      "name": "rejeita pergunta longa",
+      "ok": true
+    },
+    {
+      "name": "rejeita mais de cinco fontes",
+      "ok": true
+    },
+    {
+      "name": "rejeita offsets inválidos",
+      "ok": true
+    },
+    {
+      "name": "rejeita fonte duplicada",
+      "ok": true
+    },
+    {
+      "name": "contexto literal",
+      "ok": true
+    },
+    {
+      "name": "chat usa somente rotas previstas",
+      "ok": true
+    },
+    {
+      "name": "modelo ausente bloqueia POST",
+      "ok": true
+    },
+    {
+      "name": "referência inventada sinalizada",
+      "ok": true
+    },
+    {
+      "name": "tool calls rejeitadas",
+      "ok": true
+    },
+    {
+      "name": "resposta incompleta rejeitada",
+      "ok": true
+    },
+    {
+      "name": "resposta longa rejeitada",
+      "ok": true
+    },
+    {
+      "name": "consulta sem documentos permitida",
+      "ok": true
+    },
+    {
+      "name": "entrada não mutada",
+      "ok": true
+    },
+    {
+      "name": "referência-0",
+      "ok": true
+    },
+    {
+      "name": "referência-1",
+      "ok": true
+    },
+    {
+      "name": "referência-2",
+      "ok": true
+    },
+    {
+      "name": "referência-3",
+      "ok": true
+    },
+    {
+      "name": "referência-4",
+      "ok": true
+    },
+    {
+      "name": "referência-5",
+      "ok": true
+    },
+    {
+      "name": "referência-6",
+      "ok": true
+    },
+    {
+      "name": "referência-7",
+      "ok": true
+    },
+    {
+      "name": "referência-8",
+      "ok": true
+    },
+    {
+      "name": "referência-9",
+      "ok": true
+    },
+    {
+      "name": "referência-10",
+      "ok": true
+    },
+    {
+      "name": "referência-11",
+      "ok": true
+    },
+    {
+      "name": "referência-12",
+      "ok": true
+    },
+    {
+      "name": "referência-13",
+      "ok": true
+    },
+    {
+      "name": "referência-14",
+      "ok": true
+    },
+    {
+      "name": "referência-15",
+      "ok": true
+    },
+    {
+      "name": "referência-16",
+      "ok": true
+    },
+    {
+      "name": "referência-17",
+      "ok": true
+    },
+    {
+      "name": "referência-18",
+      "ok": true
+    },
+    {
+      "name": "referência-19",
+      "ok": true
+    },
+    {
+      "name": "referência-20",
+      "ok": true
+    },
+    {
+      "name": "referência-21",
+      "ok": true
+    },
+    {
+      "name": "referência-22",
+      "ok": true
+    },
+    {
+      "name": "referência-23",
+      "ok": true
+    },
+    {
+      "name": "referência-24",
+      "ok": true
+    },
+    {
+      "name": "referência-25",
+      "ok": true
+    },
+    {
+      "name": "referência-26",
+      "ok": true
+    },
+    {
+      "name": "referência-27",
+      "ok": true
+    },
+    {
+      "name": "referência-28",
+      "ok": true
+    },
+    {
+      "name": "referência-29",
+      "ok": true
+    },
+    {
+      "name": "referência-30",
+      "ok": true
+    },
+    {
+      "name": "referência-31",
+      "ok": true
+    },
+    {
+      "name": "referência-32",
+      "ok": true
+    },
+    {
+      "name": "referência-33",
+      "ok": true
+    },
+    {
+      "name": "referência-34",
+      "ok": true
+    },
+    {
+      "name": "referência-35",
+      "ok": true
+    },
+    {
+      "name": "referência-36",
+      "ok": true
+    },
+    {
+      "name": "referência-37",
+      "ok": true
+    },
+    {
+      "name": "referência-38",
+      "ok": true
+    },
+    {
+      "name": "referência-39",
+      "ok": true
+    }
+  ],
+  "httpTestsConfigured": 3,
+  "electronSmoke": "adaptador simulado; não inferência de modelo",
+  "previousCI": {
+    "core": 50090019728,
+    "ui": 50090019975,
+    "installer": 50090019902,
+    "conclusion": "success",
+    "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50090019902/artifacts/17133863233"
+  },
+  "currentCI": "pendente"
+}

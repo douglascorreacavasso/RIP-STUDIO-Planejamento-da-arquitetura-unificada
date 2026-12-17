@@ -79,3 +79,6 @@ Vídeo e comparação → importe vídeo local ou demonstração. Rastrear regi�
 
 ## Alpha.26
 Memória documental · busca: adicione texto ou TXT/MD autorizado, pesquise e confira fonte, intervalo de caracteres e similaridade. Até 40 documentos, 40 mil caracteres por documento e 240 mil no total. Exporte/restaure JSON manualmente. Arquivos e exportações ficam em claro; não use segredos. Similaridade lexical não verifica fatos. Não há resposta gerativa nem leitura de PDF.
+
+## Alpha.27
+IA local · Ollama: instale Ollama separadamente, mantenha serviço em 127.0.0.1:11434 e baixe um modelo local compatível. Liste modelos, selecione e escreva pergunta. Opcionalmente recupere trechos da memória, revise o JSON e confirme o envio. Resposta não é verificada; referências desconhecidas aparecem separadamente. Não envie segredos, pois RIP não controla a configuração do servidor Ollama nem garante ausência de encaminhamento externo. Prazo HTTP de 120 s por chamada, sem download automático nem ferramentas.

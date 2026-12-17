@@ -1,4 +1,4 @@
-# Inventário alpha.26
+# Inventário alpha.27
 
 Núcleo testado não significa UI homologada.
 
@@ -189,17 +189,18 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E11-C01 | modelos locais | planejado | Demonstrar modelos locais com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
+| E11-C01 | modelos locais | experimental | Ollama loopback, listagem e chat sem ferramentas; servidor real com modelo baixado ainda não validado. |
 | E11-C02 | modelos externos | planejado | Demonstrar modelos externos com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C03 | agentes | planejado | Demonstrar agentes com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
 | E11-C04 | ferramentas | planejado | Demonstrar ferramentas com entrada válida, erro controlado e evidência reproduzível no estúdio Inteligências artificiais. |
-| E11-C05 | RAG | experimental | Recuperação lexical com referências literais; geração por modelo não implementada. |
+| E11-C05 | RAG | experimental | Recuperação lexical, revisão de contexto e geração via Ollama; teste com modelo real pendente. |
 | E11-C06 | memória | experimental | Memória documental local por sessão, importação/exportação explícitas; sem armazenamento automático. |
 | E11-C07 | avaliação | core_testado | Avaliar uma hipótese de poda em dois executores e bloquear resultados não comparáveis. |
 | E11-C08 | aprovação humana | experimental | Proposta de otimização depende de confirmação explícita, comparação e checkpoint; E2E de aprovação pendente. |
 | E11-C09 | regressão obrigatória para proposta protegida | core_testado | Validação antes/depois nos dois motores, rejeição de proposta obsoleta ou adulterada. |
 | E11-C10 | ciclo protegido com checkpoint e experiência | core_testado | Resultado transacional em memória, preservação do projeto original e rollback; UI pendente. |
 | E11-C11 | recuperação de contexto com origem | core_testado | Trechos literais com documento e posições UTF-16, score lexical, sem geração ou execução. |
+| E11-C12 | contrato de contexto e referências RAG | core_testado | Valida fontes e offsets, prepara mensagem sem ferramentas, sinaliza referências desconhecidas; testes simulados. |
 
 ## 12. Redes neurais
 
@@ -260,7 +261,7 @@ Núcleo testado não significa UI homologada.
 
 | ID | Capacidade | Estado | Aceitação |
 |---|---|---|---|
-| E15-C01 | REST | planejado | Demonstrar REST com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C01 | REST | experimental | Adaptador HTTP fixo para duas rotas Ollama; não conector REST genérico. |
 | E15-C02 | OpenAPI | planejado | Demonstrar OpenAPI com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C03 | MCP | planejado | Demonstrar MCP com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C04 | OAuth | planejado | Demonstrar OAuth com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
@@ -269,6 +270,7 @@ Núcleo testado não significa UI homologada.
 | E15-C07 | MQTT | planejado | Demonstrar MQTT com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C08 | WebSocket | planejado | Demonstrar WebSocket com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C09 | adaptadores ecossistema | planejado | Demonstrar adaptadores ecossistema com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
+| E15-C10 | transporte Ollama loopback restrito | experimental | HTTP sem redirecionamento, limite de resposta, timeout e rotas fixas; teste HTTP real configurado. |
 
 ## 16. Matemática
 
