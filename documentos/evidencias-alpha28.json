@@ -176,6 +176,10 @@
         "ok": true
       },
       {
+        "name": "extensão herdada rejeitada",
+        "ok": true
+      },
+      {
         "name": "nome inválido",
         "ok": true
       },
@@ -199,6 +203,6 @@
   },
   "httpTestsConfigured": 2,
   "liveOllama": "não executado: Ollama ausente no ambiente; script separado",
-  "monaco": "build/GUI pendentes de CI; testes de estado de abas executados",
+  "monaco": "testes de estado aprovados; build e smoke reais de abertura, edição, realce, abas e salvamento configurados",
   "currentCI": "pendente"
 }
