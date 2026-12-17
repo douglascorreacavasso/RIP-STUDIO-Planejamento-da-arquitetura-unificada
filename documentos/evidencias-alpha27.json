@@ -252,5 +252,46 @@
     "conclusion": "success",
     "artifact": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50090019902/artifacts/17133863233"
   },
-  "currentCI": "pendente"
+  "currentCI": "pendente",
+  "revision": {
+    "base": "21d9ac54ad33a1260414d4e9d1bbf4d84a688ecc",
+    "initialCI": {
+      "core": 50114073316,
+      "coreConclusion": "success",
+      "ui": 50114073299,
+      "installer": 50114073362,
+      "windowsConclusion": "failure",
+      "job": 154518454451,
+      "error": "An object could not be cloned"
+    },
+    "newTests": [
+      {
+        "name": "URL de modelo sem query bloqueada",
+        "ok": true
+      },
+      {
+        "name": "tool_calls não array rejeitado",
+        "ok": true
+      },
+      {
+        "name": "cancelado antes da listagem",
+        "ok": true
+      },
+      {
+        "name": "cancelado durante listagem não envia POST",
+        "ok": true
+      },
+      {
+        "name": "cancelado durante chat descarta resposta",
+        "ok": true
+      },
+      {
+        "name": "signal encaminhado",
+        "ok": true
+      }
+    ],
+    "httpTestsConfigured": 2,
+    "smokeFix": "retorno clonável no executeJavaScript",
+    "currentCI": "pendente"
+  }
 }

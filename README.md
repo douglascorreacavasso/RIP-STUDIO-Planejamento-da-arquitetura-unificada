@@ -78,3 +78,6 @@ Memória documental e recuperação lexical com trechos rastreáveis, preparaç�
 
 ## Alpha.27
 Ollama local e recuperação documental com revisão explícita de contexto. [Relatório](documentos/RODADA-ALPHA27.md). [Candidato Windows Alpha.26 aprovado](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/actions/runs/50090019902/artifacts/17133863233).
+
+### Revisão Alpha.27
+Cancelamento de consulta Ollama via IPC/HTTP; não garante parada do servidor. Core inicial aprovado; teste gráfico inicial falhou, revisão pendente. Último instalador aprovado Alpha.26.

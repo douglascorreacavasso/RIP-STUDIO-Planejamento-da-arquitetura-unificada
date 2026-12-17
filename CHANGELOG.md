@@ -130,3 +130,5 @@
 - Núcleo DAG de sete tipos de nó, validação, células, exportação HTML, inventário, seletor web experimental, editor textual, catálogo de 56 programas.
 - 24 testes isolados aprovados. Interface, extensão e instaladores não homologados.
 - Identidade visual própria, documentação, receita de empacotamento; RIP anterior preservado.
+
+- Revisão Alpha.27: corrigido retorno não clonável do smoke, cancelamento de consulta local e validações adicionais. Seis testes V8 passaram; dois HTTP configurados. Core inicial aprovado, Windows inicial falhou, nova CI pendente.

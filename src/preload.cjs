@@ -8,4 +8,4 @@ contextBridge.exposeInMainWorld("RIPLocalVault",Object.freeze({list:()=>ipcRende
 
 contextBridge.exposeInMainWorld("RIPLocalWorker",Object.freeze({benchmark:(graph,options)=>ipcRenderer.invoke("rip:benchmark-worker",graph,options),cancel:()=>ipcRenderer.invoke("rip:benchmark-cancel")}));
 
-contextBridge.exposeInMainWorld("RIPLocalOllama",Object.freeze({list:()=>ipcRenderer.invoke("rip:ollama-list"),chat:raw=>ipcRenderer.invoke("rip:ollama-chat",raw)}));
+contextBridge.exposeInMainWorld("RIPLocalOllama",Object.freeze({list:()=>ipcRenderer.invoke("rip:ollama-list"),chat:raw=>ipcRenderer.invoke("rip:ollama-chat",raw),cancel:()=>ipcRenderer.invoke("rip:ollama-cancel")}));

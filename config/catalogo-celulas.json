@@ -1256,6 +1256,12 @@
         "name": "transporte Ollama loopback restrito",
         "status": "experimental",
         "acceptance": "HTTP sem redirecionamento, limite de resposta, timeout e rotas fixas; teste HTTP real configurado."
+      },
+      {
+        "id": "E15-C11",
+        "name": "cancelamento de consulta local",
+        "status": "experimental",
+        "acceptance": "AbortController, cancelamento HTTP pelo proprietário IPC, descarte de resposta atrasada; teste nativo pendente. Não garante parada da inferência no servidor."
       }
     ]
   },

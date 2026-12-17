@@ -1,6 +1,4 @@
-# Inventário alpha.27
-
-Núcleo testado não significa UI homologada.
+# Inventário alpha.27 — revisão de estabilidade
 
 ## 1. Automação
 
@@ -271,6 +269,7 @@ Núcleo testado não significa UI homologada.
 | E15-C08 | WebSocket | planejado | Demonstrar WebSocket com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C09 | adaptadores ecossistema | planejado | Demonstrar adaptadores ecossistema com entrada válida, erro controlado e evidência reproduzível no estúdio Integrações. |
 | E15-C10 | transporte Ollama loopback restrito | experimental | HTTP sem redirecionamento, limite de resposta, timeout e rotas fixas; teste HTTP real configurado. |
+| E15-C11 | cancelamento de consulta local | experimental | AbortController, cancelamento HTTP pelo proprietário IPC, descarte de resposta atrasada; teste nativo pendente. Não garante parada da inferência no servidor. |
 
 ## 16. Matemática
 
