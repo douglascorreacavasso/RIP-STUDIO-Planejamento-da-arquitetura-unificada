@@ -1,3 +1,15 @@
+## 0.2.0-alpha.2 — 20/12/2026
+- Clonador de código (mimetismo): análise de pasta/executável com detecção de plataforma (Unity Mono/IL2CPP, Electron, Node.js, Python, .NET, Java), extração de identificadores e textos de assemblies .NET (heaps #Strings e #US), rastreio de instalação e geração automática de Modo Aula (BepInEx/Harmony, dnSpy, AssetRipper, asar, VS Code).
+- Aba GitHub: conexão (git/gh do sistema), listagem, clone, pull, status/histórico, commit+push, publicação em branch nova e criação de repositório; cada comando é planejado, exibido e executado sem shell (execFile).
+- Novos módulos core/cloner.js e core/github.js com testes dedicados (testes/cloner.test.js, testes/github.test.js); IPC rip:clone-* e rip:github-* com guarda de origem, e exposições RIPLocalCloner/RIPLocalGitHub no preload.
+- Barreiras mantidas: nada é executado automaticamente, nenhuma credencial é armazenada pelo aplicativo e a rodada não declara homologação visual.
+
+## 0.2.0-alpha.1 — 20/12/2026
+- Modo Aula ampliado de 10 para 56 cursos detalhados, com 25 unidades por projeto e 1.400 unidades totais; cursos anteriores preservados e atualizados.
+- Grafo persistente rip-learning-graph/1, ativo por padrão, conectado à abertura de aulas, quizzes, exercícios, perguntas, arquivos e checkpoints do editor.
+- Testes adicionados para currículo completo e roundtrip/validação do grafo.
+- Mantidas as barreiras: nenhum código importado é executado automaticamente e a rodada não declara homologação prática por projeto.
+
 # Changelog
 
 ## 0.1.27-alpha.28 — 17/12/2026

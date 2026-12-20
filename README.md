@@ -1,6 +1,13 @@
-# RIP Studio — 0.1.27-alpha.28
+# RIP Studio — 0.2.0-alpha.1
 
-**Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
+**Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada. Esta rodada acrescenta a academia completa e o grafo local, mas a auditoria prática de cada projeto e o smoke visual continuam obrigatórios.
+
+## 0.2.0-alpha.1 — academia completa e grafo local
+
+- O Modo Aula agora materializa 56 cursos, com 25 unidades detalhadas por projeto (1.400 aulas), incluindo PLAYER, Marketron, CAIN_Lab, RIP, New-API e os demais itens do catálogo.
+- Os dez cursos anteriores foram preservados e estendidos com etapas de atualização, VS Code, testes, segurança, empacotamento e desafio final.
+- O grafo rip-learning-graph/1 fica habilitado por padrão e registra localmente relações entre projeto, curso, aula, tema, arquivo, pergunta e evidência. Ele não executa código importado, não coleta fora do aplicativo e não guarda o conteúdo do código.
+- O editor Monaco continua restrito a edição, cópia, checkpoint e exportação; execução arbitrária, LSP/DAP, terminal e Git permanecem explicitamente fora desta rodada.
 
 ## Executar como desenvolvedor
 
@@ -13,6 +20,11 @@ npm start
 ```
 
 Para gerar candidato de instalação na plataforma correspondente: `npm run dist`. A Alpha.16 possui candidato Windows aprovado em CI; a Alpha.17 aguarda seus próprios testes. Não executar código importado automaticamente. A extensão Chrome/Edge é experimental e deve ser carregada localmente conforme o manual.
+
+## Clonador de código e GitHub (alpha.2)
+
+- **Clonador de código**: na tela inicial, cartão "05 · Clonador de código". Analisa uma pasta selecionada (ou um caminho no disco, via processo principal), detecta a plataforma (Unity Mono/IL2CPP, Electron, Node.js, Python, .NET, Java), rastreia a instalação a partir do executável, extrai identificadores e textos de assemblies .NET e gera um Modo Aula com os caminhos de edição (BepInEx/Harmony, dnSpy, AssetRipper, asar, VS Code). Não executa nem altera o programa original.
+- **Aba GitHub**: cartão "06 · GitHub". Conexão, listagem, clone, atualização (pull), status/histórico, commit+push, publicação em branch nova e criação de repositório usando o `git` (e opcionalmente `gh`) do sistema com as credenciais do usuário. Nenhuma credencial é guardada no aplicativo; os comandos são exibidos antes da execução e rodam sem shell.
 
 ## Documentação
 - [Arquitetura detalhada](documentos/ARQUITETURA.md)

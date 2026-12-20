@@ -1,0 +1,35 @@
+function runTests(G){
+ const rows=[];const test=(name,fn)=>{try{if(fn()!==true)throw Error("resultado inesperado");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:String(e.message)});}};
+ const reject=fn=>{try{fn();return false;}catch{return true;}};
+ const clone=G.plan("clone",{owner:"douglascorreacavasso",repo:"Studio-Games",dir:"C:\\projetos\\sg"});
+ test("clone monta URL correta",()=>clone.steps[0].args.includes("https://github.com/douglascorreacavasso/Studio-Games.git"));
+ test("clone usa git",()=>clone.steps[0].cmd==="git");
+ test("usuário com espaço rejeitado",()=>reject(()=>G.plan("list",{owner:"a b"})));
+ test("usuário iniciando com hífen rejeitado",()=>reject(()=>G.plan("list",{owner:"-abc"})));
+ test("repositório com barra rejeitada",()=>reject(()=>G.plan("clone",{owner:"a",repo:"x/y",dir:"d"})));
+ test("repositório com .. rejeitado",()=>reject(()=>G.plan("clone",{owner:"a",repo:"..",dir:"d"})));
+ test("diretório vazio rejeitado",()=>reject(()=>G.plan("clone",{owner:"a",repo:"x",dir:""})));
+ test("diretório com .. rejeitado",()=>reject(()=>G.plan("clone",{owner:"a",repo:"x",dir:"C:\\a\\..\\b"})));
+ test("mensagem curta rejeitada",()=>reject(()=>G.plan("commitpush",{dir:"d",message:"ok"})));
+ test("mensagem com quebra de linha rejeitada",()=>reject(()=>G.plan("commitpush",{dir:"d",message:"linha um\nlinha dois"})));
+ test("mensagem longa rejeitada",()=>reject(()=>G.plan("commitpush",{dir:"d",message:"x".repeat(201)})));
+ const cp=G.plan("commitpush",{dir:"C:\\p",message:"Atualiza módulo"});
+ test("commitpush em quatro passos",()=>cp.steps.length===4&&cp.steps.every(s=>s.cmd==="git"));
+ test("commitpush passa mensagem como argv único",()=>cp.steps[1].args[3]==="-m"&&cp.steps[1].args[4]==="Atualiza módulo");
+ test("commitpush não usa shell",()=>cp.steps.every(s=>Array.isArray(s.args)));
+ const pb=G.plan("publishbranch",{dir:"C:\\p",message:"Rodada nova",branch:"rodada-x"});
+ test("publishbranch cria branch e envia",()=>pb.steps[0].args[2]==="checkout"&&pb.steps.at(-1).args.at(-1)==="rodada-x");
+ test("branch inválida rejeitada",()=>reject(()=>G.plan("publishbranch",{dir:"d",message:"mensagem",branch:"a b"})));
+ const pl=G.plan("pull",{dir:"C:\\p"});
+ test("pull com ff-only",()=>pl.steps[0].args.includes("--ff-only"));
+ const st=G.plan("status",{dir:"C:\\p"});
+ test("status e histórico",()=>st.steps.length===2);
+ const ls=G.plan("list",{owner:"douglascorreacavasso"});
+ test("listagem usa gh opcional",()=>ls.steps[0].cmd==="gh"&&ls.steps[0].optional===true);
+ test("criar repositório exige gh",()=>G.plan("create",{owner:"a",repo:"b"}).steps[0].cmd==="gh");
+ test("check lista git e gh",()=>G.plan("check").steps.length===2);
+ test("ação desconhecida rejeitada",()=>reject(()=>G.plan("hack",{})));
+ test("branch com .. rejeitada",()=>reject(()=>G.plan("publishbranch",{dir:"d",message:"mensagem",branch:"../x"})));
+ return rows;
+}
+const results=runTests(require("../src/core/github.js")());for(const r of results)console.log((r.ok?"PASS ":"FAIL ")+r.name+(r.error?": "+r.error:""));if(results.some(r=>!r.ok))process.exitCode=1;else console.log(results.length+" testes aprovados");

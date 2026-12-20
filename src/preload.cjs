@@ -9,3 +9,7 @@ contextBridge.exposeInMainWorld("RIPLocalVault",Object.freeze({list:()=>ipcRende
 contextBridge.exposeInMainWorld("RIPLocalWorker",Object.freeze({benchmark:(graph,options)=>ipcRenderer.invoke("rip:benchmark-worker",graph,options),cancel:()=>ipcRenderer.invoke("rip:benchmark-cancel")}));
 
 contextBridge.exposeInMainWorld("RIPLocalOllama",Object.freeze({list:()=>ipcRenderer.invoke("rip:ollama-list"),chat:raw=>ipcRenderer.invoke("rip:ollama-chat",raw),cancel:()=>ipcRenderer.invoke("rip:ollama-cancel"),buildIndex:(memory,model)=>ipcRenderer.invoke("rip:semantic-build",memory,model),searchIndex:query=>ipcRenderer.invoke("rip:semantic-search",query)}));
+
+contextBridge.exposeInMainWorld("RIPLocalCloner",Object.freeze({scan:dir=>ipcRenderer.invoke("rip:clone-scan",dir),assembly:p=>ipcRenderer.invoke("rip:clone-assembly",p)}));
+
+contextBridge.exposeInMainWorld("RIPLocalGitHub",Object.freeze({plan:(action,params)=>ipcRenderer.invoke("rip:github-plan",action,params),run:(plan,cwd)=>ipcRenderer.invoke("rip:github-run",plan,cwd)}));
