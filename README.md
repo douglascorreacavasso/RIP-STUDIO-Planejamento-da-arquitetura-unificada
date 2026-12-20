@@ -1,6 +1,13 @@
-# RIP Studio — 0.1.27-alpha.28
+# RIP Studio — 0.2.0-alpha.1
 
-**Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada.
+**Autor: Douglas Corrêa Cavasso.** Aplicação desktop local em desenvolvimento, separada do [RIP original](https://github.com/douglascorreacavasso/RIP---replica-imagem-programas), que permanece intacto. Não é uma versão homologada. Esta rodada acrescenta a academia completa e o grafo local, mas a auditoria prática de cada projeto e o smoke visual continuam obrigatórios.
+
+## 0.2.0-alpha.1 — academia completa e grafo local
+
+- O Modo Aula agora materializa 56 cursos, com 25 unidades detalhadas por projeto (1.400 aulas), incluindo PLAYER, Marketron, CAIN_Lab, RIP, New-API e os demais itens do catálogo.
+- Os dez cursos anteriores foram preservados e estendidos com etapas de atualização, VS Code, testes, segurança, empacotamento e desafio final.
+- O grafo rip-learning-graph/1 fica habilitado por padrão e registra localmente relações entre projeto, curso, aula, tema, arquivo, pergunta e evidência. Ele não executa código importado, não coleta fora do aplicativo e não guarda o conteúdo do código.
+- O editor Monaco continua restrito a edição, cópia, checkpoint e exportação; execução arbitrária, LSP/DAP, terminal e Git permanecem explicitamente fora desta rodada.
 
 ## Executar como desenvolvedor
 
