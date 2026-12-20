@@ -1,0 +1,232 @@
+
+> rip-studio@0.2.0-alpha.1 test
+> node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js && node testes/data.test.js && node testes/debug-formula.test.js && node testes/vision.test.js && node testes/web-history.test.js && node testes/n8n.test.js && node testes/neural.test.js && node testes/companion.test.js && node testes/academy-expansion.test.js && node testes/batch.test.js && node testes/sql-query.test.js && node testes/tables.test.js && node testes/ast.test.js && node testes/architecture.test.js && node testes/vault.test.js && node testes/qa.test.js && node testes/benchmark.test.js && node testes/jobs.test.js && node testes/guarded-change.test.js && node testes/tracking.test.js && node testes/retrieval.test.js && node testes/ollama.test.js && node testes/semantic.test.js && node testes/editor-tabs.test.js && node testes/curriculum.test.js && node testes/learning-graph.test.js && node testes/cloner.test.js && node testes/github.test.js
+
+PASS soma
+PASS multiplicação
+PASS concatenação
+PASS maiúsculas
+PASS igualdade estrita
+PASS tipagem
+PASS resultado finito
+PASS ordem topológica
+PASS nó repetido
+PASS nó inexistente
+PASS porta ocupada
+PASS entrada ausente
+PASS ciclo
+PASS operação desconhecida
+PASS limite
+PASS heurística órfão
+PASS célula
+PASS geometria inválida
+PASS cor inválida
+PASS HTML escapado
+PASS captura web
+PASS captura fora da tela
+PASS projeto roundtrip
+PASS rascunho incompleto preservado
+24 testes aprovados
+{
+  "total": 1048,
+  "failed": []
+}
+{
+  "total": 342,
+  "failed": []
+}
+{
+  "total": 262,
+  "failed": []
+}
+{
+  "total": 182,
+  "failed": []
+}
+{
+  "total": 56,
+  "failed": []
+}
+{
+  "total": 217,
+  "failed": []
+}
+{
+  "total": 369,
+  "failed": []
+}
+{
+  "total": 200,
+  "failed": []
+}
+{
+  "total": 31,
+  "failed": []
+}
+{
+  "total": 125,
+  "failed": []
+}
+{
+  "total": 65,
+  "failed": [],
+  "metrics": {
+    "baseline": {
+      "train": {
+        "loss": 0.8119173641991978,
+        "accuracy": 0.5,
+        "count": 32
+      },
+      "validation": {
+        "loss": 0.8025816974293661,
+        "accuracy": 0.5,
+        "count": 12
+      }
+    },
+    "final": {
+      "train": {
+        "loss": 0.0035229125199371983,
+        "accuracy": 1,
+        "count": 32
+      },
+      "validation": {
+        "loss": 0.0033437060452804097,
+        "accuracy": 1,
+        "count": 12
+      }
+    },
+    "epochs": 150,
+    "seed": 42
+  }
+}
+{
+  "total": 128,
+  "failed": []
+}
+{
+  "total": 62,
+  "failed": []
+}
+{
+  "total": 132,
+  "failed": []
+}
+{
+  "total": 24,
+  "failed": []
+}
+{
+  "total": 103,
+  "failed": []
+}
+{
+  "total": 114,
+  "failed": []
+}
+{
+  "total": 90,
+  "failed": []
+}
+{
+  "total": 24,
+  "failed": []
+}
+{
+  "total": 101,
+  "failed": []
+}
+{
+  "total": 79,
+  "failed": [],
+  "live": {
+    "schema": "rip-benchmark/1",
+    "requested": 50,
+    "completed": 50,
+    "warmup": 5,
+    "cancelled": false,
+    "nodes": 34,
+    "edges": 3,
+    "equivalent": 50,
+    "divergent": 0,
+    "inconclusive": 0,
+    "modes": {
+      "eager": {
+        "successes": 50,
+        "failures": 0,
+        "executedNodes": 34,
+        "lastError": null,
+        "timing": {
+          "count": 50,
+          "minMs": 0.026399999999995316,
+          "maxMs": 0.33270000000001687,
+          "meanMs": 0.05187400000000139,
+          "medianMs": 0.03155000000000996,
+          "p95Ms": 0.2734000000000094,
+          "totalMs": 2.5937000000000694
+        }
+      },
+      "demand": {
+        "successes": 50,
+        "failures": 0,
+        "executedNodes": 4,
+        "lastError": null,
+        "timing": {
+          "count": 50,
+          "minMs": 0.02960000000001628,
+          "maxMs": 0.9689000000000192,
+          "meanMs": 0.08255400000000207,
+          "medianMs": 0.03719999999999146,
+          "p95Ms": 0.3488000000000113,
+          "totalMs": 4.127700000000104
+        }
+      }
+    },
+    "scope": "tempo de parede local por execução, inclui validação; não mede CPU exclusiva, memória, n8n ou desempenho geral; aquecimento excluído, falhas excluídas das estatísticas de tempo"
+  }
+}
+{
+  "total": 34,
+  "failed": []
+}
+{
+  "total": 53,
+  "failed": []
+}
+{
+  "total": 56,
+  "failed": []
+}
+{
+  "total": 82,
+  "failed": []
+}
+{
+  "total": 71,
+  "failed": []
+}
+{
+  "total": 37,
+  "failed": []
+}
+{
+  "total": 12,
+  "failed": []
+}
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\Douglas\Documents\GitHub\RIP STUDIO — Planejamento da arquitetura unificada\testes\curriculum.test.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
