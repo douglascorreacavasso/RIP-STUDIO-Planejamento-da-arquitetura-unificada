@@ -7,5 +7,6 @@
     "*.exe"
   ],
   "prerelease": true,
-  "observacao": "Candidato Windows (Electron) gerado pelo workflow do repositório."
+  "observacao": "Candidato Windows (Electron) gerado pelo workflow do repositório.",
+  "revisao": 2
 }
