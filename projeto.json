@@ -1,6 +1,6 @@
 {
   "name": "RIP Studio",
-  "version": "0.1.27-alpha.28",
+  "version": "0.2.0-alpha.1",
   "author": "Douglas Corrêa Cavasso",
   "modality": "desktop local",
   "entry": "src/main.cjs",
@@ -42,5 +42,12 @@
     "versionamento",
     "otimização"
   ],
-  "license": "pendente de decisão do autor"
+  "license": "pendente de decisão do autor",
+  "academy": {
+    "catalogedProjects": 56,
+    "lessonsPerProject": 25,
+    "totalLessons": 1400,
+    "learningGraph": "rip-learning-graph/1",
+    "enabledByDefault": true
+  }
 }
