@@ -1,0 +1,11 @@
+{
+  "nome": "RIP — Réplica de Imagem de Programas",
+  "versao": "0.1.0",
+  "fonte": "build-windows.yml",
+  "artefato": "RIP-Studio-Windows-candidate",
+  "arquivos": [
+    "*.exe"
+  ],
+  "prerelease": true,
+  "observacao": "Candidato Windows (Electron) gerado pelo workflow do repositório."
+}
