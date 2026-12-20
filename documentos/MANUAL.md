@@ -85,3 +85,12 @@ IA local · Ollama: instale Ollama separadamente, mantenha serviço em 127.0.0.1
 
 ## Alpha.28
 RAG neural: carregue documentos em Memória documental, liste modelos, escolha embedding e chat separados, autorize indexação, busque e confira trechos, autorize resposta. Máximo 64 trechos. Monaco: abra fontes locais, edite e alterne até 12 abas; Salvar cópia baixa arquivo novo, não sobrescreve original. Copiar aba para projeto cria checkpoint. Abas só em sessão. Para teste real no Windows, instale Node 22 e Ollama; `ollama pull qwen2.5:0.5b`, `ollama pull nomic-embed-text`, `node testes/ollama-live.cjs qwen2.5:0.5b nomic-embed-text:latest`. Use serviço dedicado sem outras consultas. O relatório `ollama-live-evidencias.json` distingue falhas de sucesso; descarregamento via /api/ps não instrumenta scheduler interno.
+
+
+## 0.2.0-alpha.1 — Modo Aula completo e grafo de conhecimento
+
+O Modo Aula contém 56 projetos e 25 unidades por projeto. Pesquise o projeto, abra o curso completo e use o botão Exportar plano VS Code para obter um roteiro detalhado com objetivos, passos, exercício e verificação. O curso é material de estudo: ele não executa o repositório de origem automaticamente.
+
+O botão Grafo de aprendizado abre o grafo local habilitado por padrão. A abertura de aulas, respostas de quiz, exercícios, perguntas e operações no editor podem criar relações entre projeto, curso, aula, tema, arquivo e evidência. Exporte o JSON para preservar uma cópia; importar substitui o grafo após validação. O grafo registra metadados, não código nem segredos.
+
+Os cursos específicos são detalhados, mas a auditoria de cada tela, botão, comando e exercício ainda precisa ser feita no projeto de origem. Monaco permite editar cópias e criar checkpoints; não substitui o VS Code, não executa código arbitrário e não oferece LSP/DAP/terminal/Git nesta rodada.
