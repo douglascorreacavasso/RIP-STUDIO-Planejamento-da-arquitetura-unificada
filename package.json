@@ -1,7 +1,7 @@
 {
   "name": "rip-studio",
   "productName": "RIP Studio",
-  "version": "0.1.27-alpha.28",
+  "version": "0.2.0-alpha.1",
   "private": true,
   "description": "Engenharia visual e reconstrução de software",
   "author": "Douglas Corrêa Cavasso",
