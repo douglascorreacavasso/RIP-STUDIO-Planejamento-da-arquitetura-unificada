@@ -1,3 +1,9 @@
+## 0.2.0-alpha.1 — 20/12/2026
+- Modo Aula ampliado de 10 para 56 cursos detalhados, com 25 unidades por projeto e 1.400 unidades totais; cursos anteriores preservados e atualizados.
+- Grafo persistente rip-learning-graph/1, ativo por padrão, conectado à abertura de aulas, quizzes, exercícios, perguntas, arquivos e checkpoints do editor.
+- Testes adicionados para currículo completo e roundtrip/validação do grafo.
+- Mantidas as barreiras: nenhum código importado é executado automaticamente e a rodada não declara homologação prática por projeto.
+
 # Changelog
 
 ## 0.1.27-alpha.28 — 17/12/2026
