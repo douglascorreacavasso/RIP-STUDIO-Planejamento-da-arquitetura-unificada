@@ -75,11 +75,21 @@ module.exports=win=>{
   if(!alvo)throw Error('Pasta não registrada')
   return casos.revelar(shell,alvo)
  }
- if(key==='acaoCaso7'){
-  const nomes={gerar_bv:'Gerar o instalador do BAIXAR VIDEOS',gerar_cis:'Gerar o instalador do CIS',compilar_mod:'Compilar o mod do Dungeon Tycoon'}
-  if(!nomes[d.key])throw Error('Ação desconhecida')
-  if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Executar'],defaultId:1,cancelId:0,message:nomes[d.key]+'?',detail:'O RIP vai rodar o script do próprio projeto e mostrar o resultado no histórico. Pode levar alguns minutos.'})).response!==1)return null
-  return casos.acao(app,d.key)
+ if(key==='continuarCaso7'){
+  const o={httrack:'testar o espelho no CIS e gerar o instalador do CIS',videohunter:'testar o BAIXAR VIDEOS e gerar o instalador da versão total',dungeon:'compilar o mod, criar uma CÓPIA do jogo em Documentos\\RIP\\Clones, instalar nela o BepInEx e o mod, e abrir a cópia do jogo para conferir se o mod carregou (o jogo original não é alterado)'}
+  if(!o[d.id])throw Error('Caso desconhecido')
+  if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Continuar'],defaultId:1,cancelId:0,message:'Continuar até terminar?',detail:'O RIP vai '+o[d.id]+'. Só faz os passos que ainda faltam e mostra tudo no registro.'})).response!==1)return null
+  return casos.continuar(app,d.id,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t)})
+ }
+ if(key==='decidirCaso7'){
+  if(!['sim','nao'].includes(d.resp))throw Error('Resposta inválida')
+  if(d.resp==='sim'&&(await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Subir'],defaultId:1,cancelId:0,message:'Subir para o GitHub?',detail:'O RIP vai rodar "git push origin HEAD" no repositório deste caso.'})).response!==1)return null
+  return casos.decidir(app,d.id,d.resp,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t)})
+ }
+ if(key==='githubDesktop7'){
+  const L=casos.locais(app),repo={httrack:L.cis,videohunter:L.bv,dungeon:L.rip}[d.id]
+  if(!repo)throw Error('Caso desconhecido')
+  return shell.openExternal('x-github-client://openLocalRepo/'+encodeURIComponent(repo))
  }
  if(key==='history')return history()
  if(key==='doc'){const file=['documentos/dossies/httrack.md','documentos/dossies/video-hunter.md','mods/dungeon-tycoon/gerado/AULA.md'][d.i];return fs.readFileSync(p.join(__dirname,'..',file),'utf8')}

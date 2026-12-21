@@ -1,16 +1,20 @@
 'use strict'
-// Histórico detalhado dos 3 clones do desafio: cada passo é conferido no disco
-// (não é texto fixo) e cada pasta final tem um botão "Abrir pasta".
-const fs=require('fs'),p=require('path'),{execFile,spawn}=require('child_process')
+// Histórico dos 3 clones do desafio, passo a passo.
+// Cada passo é conferido no disco (nada de texto fixo), cada pasta tem botão
+// "Abrir", e "Continuar até terminar" faz o RIP executar sozinho os passos que faltam.
+const fs=require('fs'),p=require('path'),crypto=require('crypto'),{execFile,spawn}=require('child_process')
 const existe=f=>{try{return !!f&&fs.existsSync(f)}catch{return false}}
 const quando=f=>{try{return fs.statSync(f).mtimeMs}catch{return 0}}
 const data=ms=>ms?new Date(ms).toLocaleString('pt-BR'):''
+const BEP_SHA='41a089e5b1b1f0713b331346baf6677b1184c69eabebf51101097954e854c749'
+const BEP_ZIP='BepInEx_win_x64_5.4.23.3.zip'
+
 function achar(dir,re,prof=4){
  if(!existe(dir)||prof<0)return []
  let out=[]
  for(const e of fs.readdirSync(dir,{withFileTypes:true})){
   const f=p.join(dir,e.name)
-  if(e.isDirectory()&&!['obj','node_modules','.git'].includes(e.name))out=out.concat(achar(f,re,prof-1))
+  if(e.isDirectory()&&!['obj','node_modules','.git','lib'].includes(e.name))out=out.concat(achar(f,re,prof-1))
   else if(e.isFile()&&re.test(e.name))out.push(f)
  }
  return out.sort((a,b)=>quando(b)-quando(a))
@@ -19,11 +23,23 @@ function lerRef(repo,ref){
  try{return fs.readFileSync(p.join(repo,'.git',...ref.split('/')),'utf8').trim()}catch{}
  try{const l=fs.readFileSync(p.join(repo,'.git','packed-refs'),'utf8').split(/\r?\n/).find(x=>x.endsWith(' '+ref));return l?l.split(' ')[0]:''}catch{return ''}
 }
+function cabeca(repo){
+ try{const h=fs.readFileSync(p.join(repo,'.git','HEAD'),'utf8').trim();if(!h.startsWith('ref:'))return {sha:h,branch:''}
+  const ref=h.slice(4).trim();return {sha:lerRef(repo,ref),branch:ref.replace('refs/heads/','')}}catch{return {sha:'',branch:''}}
+}
+function gitExe(){
+ const local=process.env.LOCALAPPDATA||''
+ const desk=p.join(local,'GitHubDesktop')
+ let cands=[]
+ try{for(const d of fs.readdirSync(desk).filter(x=>/^app-/.test(x)).sort().reverse())cands.push(p.join(desk,d,'resources','app','git','cmd','git.exe'))}catch{}
+ cands=cands.concat([p.join(process.env.ProgramFiles||'C:\\Program Files','Git','cmd','git.exe')])
+ return cands.find(existe)||'git'
+}
 // 'sim' = o commit já está no GitHub; 'nao' = só no PC; '?' = não deu para conferir
 function noGitHub(repo,sha,branch){
  return new Promise(res=>{
-  if(!existe(p.join(repo,'.git')))return res('?')
-  execFile('git',['-C',repo,'branch','-r','--contains',sha],{windowsHide:true,timeout:15000},(err,out)=>{
+  if(!existe(p.join(repo,'.git'))||!sha)return res('?')
+  execFile(gitExe(),['-C',repo,'branch','-r','--contains',sha],{windowsHide:true,timeout:15000},(err,out)=>{
    if(!err)return res(/origin\//.test(String(out))?'sim':'nao')
    const ref='refs/remotes/origin/'+branch,head=lerRef(repo,ref)
    if(head&&head.startsWith(sha))return res('sim')
@@ -33,99 +49,203 @@ function noGitHub(repo,sha,branch){
  })
 }
 function locais(app){
- const gh=p.join(app.getPath('documents'),'GitHub'),repo=p.join(gh,'RIP STUDIO — Planejamento da arquitetura unificada'),rip=existe(p.join(repo,'.git'))?repo:p.join(__dirname,'..')
+ const docs=app.getPath('documents'),gh=p.join(docs,'GitHub')
+ const repo=p.join(gh,'RIP STUDIO — Planejamento da arquitetura unificada')
+ const rip=existe(p.join(repo,'.git'))?repo:p.join(__dirname,'..')
  const bv=p.join(gh,'BAIXAR-VIDEOS'),ext=p.join(bv,'extensao-navegadores'),cis=p.join(gh,'CIS')
- return {gh,rip,bv,ext,cis,
+ return {docs,gh,rip,bv,ext,cis,
   dossies:p.join(rip,'documentos','dossies'),
   httrack:p.join(process.env.ProgramFiles||'C:\\Program Files','WinHTTrack'),
   opera:p.join(app.getPath('appData'),'Opera Software','Opera Stable','Default','Extensions','bancimphigfbdkmbmhlpcbndafddppdb','1.0_0'),
   jogo:p.join(app.getPath('downloads'),'Dungeon-Tycoon-SteamRIP.com','Dungeon Tycoon'),
+  clone:p.join(docs,'RIP','Clones','Dungeon Tycoon - Caveirona e Porta do As'),
   pedido:p.join(rip,'mods','dungeon-tycoon','pedido'),
-  mod:p.join(rip,'mods','dungeon-tycoon','gerado')}
+  mod:p.join(rip,'mods','dungeon-tycoon','gerado'),
+  bepZip:p.join(rip,'mods','_terceiros',BEP_ZIP),
+  estado:p.join(app.getPath('userData'),'casos-estado.json')}
 }
-const ok=(c)=>c?'ok':'falta'
+function lerEstado(L){try{return JSON.parse(fs.readFileSync(L.estado,'utf8'))}catch{return {testes:{},decisoes:{}}}}
+function salvarEstado(L,e){fs.mkdirSync(p.dirname(L.estado),{recursive:true});fs.writeFileSync(L.estado,JSON.stringify(e,null,1))}
+const ok=c=>c?'ok':'pendente'
+function dllMod(L){return achar(L.mod,/^RipMod\..*\.dll$/i,5)[0]||null}
+function logJogo(L){try{return fs.readFileSync(p.join(L.clone,'BepInEx','LogOutput.log'),'utf8')}catch{return ''}}
+function passoGit(id,gh,decisao,sha,repo,branch='main'){
+ const t='Subir no GitHub?'
+ if(gh==='sim')return {titulo:t,estado:'ok',detalhe:'Sim — já está no GitHub.'}
+ if(decisao==='nao')return {titulo:t,estado:'ok',detalhe:'Você decidiu: não subir agora.',decisao:{caso:id,pode:true}}
+ return {titulo:t,estado:'decisao',detalhe:(gh==='nao'?'O commit '+sha.slice(0,7)+' está só no seu PC.':'Não deu para conferir pelo git.')+' Você decide: "Sim" envia o ramo '+branch+' de '+p.basename(repo)+' para o GitHub; "Não" deixa só no PC.',caminho:repo,decisao:{caso:id}}
+}
+
 async function listar(app){
- const L=locais(app),pastas=new Map()
- const pasta=(key,rotulo,caminho)=>{pastas.set(key,caminho);return {key,rotulo,caminho,existe:existe(caminho)}}
+ const L=locais(app),E=lerEstado(L),pastas=new Map()
+ const pasta=(key,rotulo,caminho,original=false)=>{pastas.set(key,caminho);return {key,rotulo,caminho,existe:existe(caminho),original}}
+ const teste=(k,reg)=>{const t=E.testes[k];return t?{estado:t.ok?'ok':'falha',detalhe:(t.ok?'Testado agora pelo RIP: ':'FALHOU no teste do RIP: ')+t.resumo+' ('+data(t.at)+')'}:{estado:'pendente',detalhe:'Resultado anterior: '+reg+'. O RIP vai testar de novo ao continuar.'}}
+
  // ---------- HTTrack → CIS
  const cisExe=achar(p.join(L.cis,'instalador_gerado'),/\.exe$/i,0)[0]
- const ghCis=await noGitHub(L.cis,'e2d1c6a3','main')
- const httrack={id:'httrack',nome:'HTTrack Website Copier',destino:'CIS (espelhamento de sites)',tag:'Estudo',doc:0,
+ const ghCis=await noGitHub(L.cis,'e2d1c6a3','main'),tc=teste('cis','44/44')
+ const httrack={id:'httrack',nome:'HTTrack Website Copier',destino:'CIS',tag:'Estudo',doc:0,
+  resumo:'O RIP estudou o HTTrack (sem copiar o código dele) e escreveu um módulo novo no CIS que copia um site inteiro para uso offline: espelho_site.py. A versão clonada é o próprio CIS com esse módulo.',
   passos:[
-   {titulo:'1. Clonado / estudado',estado:ok(existe(p.join(L.dossies,'httrack.md'))),detalhe:'Programa original analisado sem copiar código (GPL-3): comportamento reimplementado.',caminho:L.httrack,abrir:'httrack'},
-   {titulo:'2. Analisado',estado:ok(existe(p.join(L.dossies,'httrack-relatorio.json'))),detalhe:'Dossiê + relatório do que o HTTrack faz.',caminho:p.join(L.dossies,'httrack.md'),abrir:'dossies'},
-   {titulo:'3. Útil para o CIS?',estado:ok(existe(p.join(L.cis,'documentos','HTTRACK_PARA_CIS.md'))),detalhe:'SIM — espelhar o site inteiro (profundidade, escopo, regras +/-, robots, links offline, atualização 304).',caminho:p.join(L.cis,'documentos','HTTRACK_PARA_CIS.md'),abrir:'cisdocs'},
-   {titulo:'4. Acrescentado ao CIS',estado:ok(existe(p.join(L.cis,'espelho_site.py'))),detalhe:'Novo módulo espelho_site.py (commit e2d1c6a3).',caminho:p.join(L.cis,'espelho_site.py'),abrir:'cis'},
-   {titulo:'5. Testado',estado:ok(existe(p.join(L.cis,'testes','testar_espelho_site.py'))),detalhe:'Resultado registrado: 44/44 testes com servidor HTTP local real.',caminho:p.join(L.cis,'testes','testar_espelho_site.py'),abrir:'cistestes'},
-   {titulo:'6. Aprovado',estado:'ok',detalhe:'Aprovado nos testes do RIP. Sua aprovação final é o passo 7.'},
-   {titulo:'7. Subir no GitHub?',estado:ghCis==='sim'?'ok':'pendente',detalhe:ghCis==='sim'?'SIM — já está no GitHub (origin/main).':ghCis==='nao'?'NÃO — está só no seu PC. Suba pelo GitHub Desktop quando aprovar.':'Não deu para conferir (sem git).'},
-   {titulo:'8. Instalador do CIS',estado:cisExe?'ok':'pendente',detalhe:cisExe?'Gerado em '+data(quando(cisExe)):'Ainda não gerado. Clique em "Gerar instalador" (usa ferramentas_instalador\\gerar_instalador.ps1).',caminho:cisExe||p.join(L.cis,'instalador_gerado'),abrir:cisExe?'cisexe':null,acao:{key:'gerar_cis',rotulo:'Gerar instalador'}}],
-  pastas:[pasta('cis','Programa CIS (versão com o clone)',L.cis),pasta('cisexe','Instalador do CIS',cisExe||p.join(L.cis,'instalador_gerado')),pasta('httrack','Original HTTrack',L.httrack),pasta('dossies','Dossiês do RIP',L.dossies),pasta('cisdocs','Documentação no CIS',p.join(L.cis,'documentos')),pasta('cistestes','Testes no CIS',p.join(L.cis,'testes'))]}
+   {titulo:'Estudado',estado:ok(existe(p.join(L.dossies,'httrack.md'))),detalhe:'Dossiê do RIP sobre o HTTrack (original fica só como referência).',caminho:p.join(L.dossies,'httrack.md'),abrir:'dossies'},
+   {titulo:'Útil para o CIS?',estado:ok(existe(p.join(L.cis,'documentos','HTTRACK_PARA_CIS.md'))),detalhe:'Sim: profundidade, escopo, regras +/-, robots, links offline e atualização incremental.',caminho:p.join(L.cis,'documentos','HTTRACK_PARA_CIS.md'),abrir:'cisdocs'},
+   {titulo:'Acrescentado ao CIS',estado:ok(existe(p.join(L.cis,'espelho_site.py'))),detalhe:'Módulo espelho_site.py dentro do CIS.',caminho:p.join(L.cis,'espelho_site.py'),abrir:'cis'},
+   {titulo:'Testado',...tc,caminho:p.join(L.cis,'testes','testar_espelho_site.py'),abrir:'cistestes'},
+   {titulo:'Instalador do CIS',estado:cisExe?'ok':'pendente',detalhe:cisExe?'Gerado em '+data(quando(cisExe))+'.':'Ainda não gerado. O RIP gera ao continuar.',caminho:cisExe||p.join(L.cis,'instalador_gerado'),abrir:cisExe?'cisexe':null},
+   passoGit('httrack',ghCis,E.decisoes.httrack,'e2d1c6a3',L.cis)],
+  pastas:[pasta('cis','CIS — versão com o clone',L.cis),pasta('cisexe','Instalador do CIS',cisExe||p.join(L.cis,'instalador_gerado')),pasta('cisdocs','Documentação no CIS',p.join(L.cis,'documentos')),pasta('cistestes','Testes no CIS',p.join(L.cis,'testes')),pasta('dossies','Dossiês do RIP',L.dossies),pasta('httrack','HTTrack original (referência)',L.httrack,true)]}
  httrack.final=httrack.pastas[0]
+
  // ---------- Video Hunter → BAIXAR VIDEOS
- const bvNovo=p.join(L.ext,'instalador-unico','saida','INSTALAR_BAIXAR_VIDEOS.exe'),bvVelho=p.join(L.ext,'INSTALAR_BAIXAR_VIDEOS.exe')
- const bvExe=existe(bvNovo)?bvNovo:existe(bvVelho)?bvVelho:null,motor=p.join(L.ext,'streams.js')
- const bvAtual=bvExe&&quando(bvExe)>=quando(motor)
+ const bvNovo=p.join(L.ext,'instalador-unico','saida','INSTALAR_BAIXAR_VIDEOS.exe'),motor=p.join(L.ext,'streams.js')
+ const bvExe=existe(bvNovo)?bvNovo:null,bvAtual=bvExe&&quando(bvExe)>=quando(motor)
  let versao='?';try{versao=JSON.parse(fs.readFileSync(p.join(L.ext,'manifest.json'),'utf8').replace(/^\uFEFF/,'')).version}catch{}
- const ghBv=await noGitHub(L.bv,'8b29f1c','main')
- const vh={id:'videohunter',nome:'Video Hunter',destino:'BAIXAR VIDEOS '+versao+' (extensão)',tag:'Extensão',doc:1,
+ const ghBv=await noGitHub(L.bv,'8b29f1c','main'),tb=teste('bv','50/50 suítes')
+ const vh={id:'videohunter',nome:'Video Hunter',destino:'BAIXAR VIDEOS '+versao,tag:'Extensão',doc:1,
+  resumo:'O RIP clonou os motores da extensão Video Hunter (captura de vídeos HLS/DASH vistos na rede) e levou para dentro do BAIXAR VIDEOS. A versão clonada é o BAIXAR VIDEOS '+versao+'.',
   passos:[
-   {titulo:'1. Clonado',estado:ok(existe(p.join(L.dossies,'video-hunter.md'))),detalhe:'Extensão original lida do perfil do Opera; 9 peças de motor mapeadas.',caminho:L.opera,abrir:'opera'},
-   {titulo:'2. Teste do clone',estado:ok(existe(p.join(L.rip,'testes','browser-ext.test.js'))),detalhe:'Resultado registrado: 40 testes do leitor de extensões.',caminho:p.join(L.dossies,'video-hunter.md'),abrir:'dossies'},
-   {titulo:'3. Incrementado no BAIXAR VIDEOS',estado:ok(existe(motor)&&existe(p.join(L.ext,'streams-ui.js'))),detalhe:'streams.js (HLS/DASH vistos na rede) + streams-ui.js (painel). Descriptografia AES ficou de fora (regra do projeto).',caminho:motor,abrir:'ext'},
-   {titulo:'4. Testado',estado:ok(existe(p.join(L.ext,'testes','streams.test.cjs'))||existe(p.join(L.bv,'testes','streams.test.cjs'))),detalhe:'Resultado registrado: 35 testes do motor, 50/50 suítes.'},
-   {titulo:'5. Aprovado',estado:'ok',detalhe:'Aprovado nos testes do RIP.'},
-   {titulo:'6. Subir no GitHub?',estado:ghBv==='sim'?'ok':'pendente',detalhe:ghBv==='sim'?'SIM — já está no GitHub.':ghBv==='nao'?'NÃO — commit 8b29f1c está só no seu PC. Suba pelo GitHub Desktop quando aprovar.':'Não deu para conferir (sem git).'},
-   {titulo:'7. Instalador da versão total',estado:bvAtual?'ok':'pendente',detalhe:!bvExe?'Ainda não gerado. Clique em "Gerar instalador".':bvAtual?'Gerado em '+data(quando(bvExe))+' (já inclui o motor novo).':'O .exe existente é de '+data(quando(bvExe))+', ANTERIOR ao motor novo — gere de novo.',caminho:bvExe||p.join(L.ext,'instalador-unico','saida'),abrir:bvExe?'bvexe':null,acao:{key:'gerar_bv',rotulo:'Gerar instalador'}}],
-  pastas:[pasta('ext','BAIXAR VIDEOS — versão total (carregar sem compactação)',L.ext),pasta('bvexe','Instalador do BAIXAR VIDEOS',bvExe||p.join(L.ext,'instalador-unico','saida')),pasta('opera','Original Video Hunter (Opera)',L.opera),pasta('dossies','Dossiês do RIP',L.dossies)]}
- vh.final=vh.pastas[bvExe?1:0]
- // ---------- Dungeon Tycoon → mod
- const dll=achar(L.mod,/^RipMod\..*\.dll$/i,4).filter(f=>!/[\\/]lib[\\/]/.test(f))[0]
- const bep=existe(p.join(L.jogo,'BepInEx','core','BepInEx.dll'))
- const noJogo=achar(p.join(L.jogo,'BepInEx','plugins'),/^RipMod\..*\.dll$/i,2)[0]
- const ghRip=await noGitHub(L.rip,'fb01762','integracao-completa')
- const dt={id:'dungeon',nome:'Dungeon Tycoon',destino:'Mod Caveirona + Porta do Ás',tag:'Mod',doc:2,
+   {titulo:'Clonado',estado:ok(existe(p.join(L.dossies,'video-hunter.md'))),detalhe:'9 peças de motor mapeadas no dossiê do RIP.',caminho:p.join(L.dossies,'video-hunter.md'),abrir:'dossies'},
+   {titulo:'Levado ao BAIXAR VIDEOS',estado:ok(existe(motor)&&existe(p.join(L.ext,'streams-ui.js'))),detalhe:'streams.js (motor) + streams-ui.js (painel "Streams vistos na rede").',caminho:L.ext,abrir:'ext'},
+   {titulo:'Testado',...tb,caminho:p.join(L.ext,'testes'),abrir:'bvtestes'},
+   {titulo:'Instalador da versão total',estado:bvAtual?'ok':'pendente',detalhe:bvAtual?'Gerado em '+data(quando(bvExe))+', já com o motor novo.':bvExe?'O instalador é anterior ao motor novo. O RIP gera de novo ao continuar.':'Ainda não gerado. O RIP gera ao continuar.',caminho:bvExe||p.join(L.ext,'instalador-unico','saida'),abrir:bvExe?'bvexe':null},
+   passoGit('videohunter',ghBv,E.decisoes.videohunter,'8b29f1c',L.bv)],
+  pastas:[pasta('ext','BAIXAR VIDEOS — versão total',L.ext),pasta('bvexe','Instalador do BAIXAR VIDEOS',bvExe||p.join(L.ext,'instalador-unico','saida')),pasta('bvtestes','Testes',p.join(L.ext,'testes')),pasta('dossies','Dossiês do RIP',L.dossies),pasta('opera','Video Hunter original (referência)',L.opera,true)]}
+ vh.final=vh.pastas[0]
+
+ // ---------- Dungeon Tycoon → cópia do jogo com o mod
+ const dll=dllMod(L),compilado=dll&&quando(dll)>=quando(p.join(L.mod,'Plugin.cs'))
+ const temClone=existe(p.join(L.clone,'DungeonTycoon.exe'))
+ const bep=existe(p.join(L.clone,'BepInEx','core','BepInEx.dll'))&&existe(p.join(L.clone,'winhttp.dll'))
+ const modNoClone=existe(p.join(L.clone,'BepInEx','plugins','RipMod',dll?p.basename(dll):'_'))
+ const carregou=/RIP: mod carregado/.test(logJogo(L))
+ const H=cabeca(L.rip),ghRip=await noGitHub(L.rip,H.sha,H.branch)
+ const dt={id:'dungeon',nome:'Dungeon Tycoon',destino:'cópia do jogo com Caveirona e Porta do Ás',tag:'Mod',doc:2,
+  resumo:'O RIP cria uma CÓPIA do jogo (o original não é tocado) e põe nela um mod: um arquivo extra que o jogo carrega ao abrir e que acrescenta 2 itens novos à loja desde o início, por 2 moedas — a armadilha Caveirona e a Porta do Ás.',
   passos:[
-   {titulo:'1. Clonado / estudado',estado:ok(existe(L.jogo)),detalhe:'847 arquivos, Unity 2023.2.20f1 Mono; classes lidas pelo leitor .NET do RIP.',caminho:L.jogo,abrir:'jogo'},
-   {titulo:'2. Itens desenhados',estado:ok(existe(p.join(L.pedido,'mod.json'))),detalhe:'Caveirona (armadilha, preço 2) e Porta do Ás (porta, preço 2), pixel art.',caminho:L.pedido,abrir:'pedido'},
-   {titulo:'3. Mod gerado + aula',estado:ok(existe(p.join(L.mod,'Plugin.cs'))),detalhe:'Plugin.cs, AULA.md e grafo.json.',caminho:L.mod,abrir:'mod'},
-   {titulo:'4. Compilado',estado:dll?'ok':'pendente',detalhe:dll?'DLL gerada em '+data(quando(dll)):'Ainda não compilado. Clique em "Compilar mod" (usa o .NET SDK do PC).',caminho:dll||L.mod,abrir:dll?'dll':null,acao:{key:'compilar_mod',rotulo:'Compilar mod'}},
-   {titulo:'5. BepInEx no jogo',estado:bep?'ok':'pendente',detalhe:bep?'Instalado.':'NÃO instalado. Precisa da sua aprovação: é um carregador (winhttp.dll) dentro da pasta do jogo.'},
-   {titulo:'6. Mod instalado no jogo',estado:noJogo?'ok':'pendente',detalhe:noJogo?'Instalado em BepInEx\\plugins.':'Ainda não: depende dos passos 4 e 5.',caminho:noJogo||null,abrir:noJogo?'plugin':null},
-   {titulo:'7. Jogo com os 2 itens',estado:bep&&noJogo?'ok':'pendente',detalhe:bep&&noJogo?'Pronto: abra DungeonTycoon.exe.':'O jogo modificado AINDA NÃO EXISTE — faltam os passos acima.',caminho:L.jogo,abrir:'jogo'},
-   {titulo:'8. Subir no GitHub?',estado:ghRip==='sim'?'ok':'pendente',detalhe:ghRip==='sim'?'SIM — no GitHub.':ghRip==='nao'?'NÃO — commit fb01762 do RIP está só no seu PC.':'Não deu para conferir (sem git).'}],
-  pastas:[pasta('jogo','Jogo (Dungeon Tycoon)',L.jogo),pasta('mod','Mod gerado (código + aula)',L.mod),pasta('pedido','Desenhos dos itens',L.pedido)]}
- if(dll)dt.pastas.push(pasta('dll','DLL compilada',dll))
- if(noJogo)dt.pastas.push(pasta('plugin','DLL instalada no jogo',noJogo))
+   {titulo:'Itens desenhados',estado:ok(existe(p.join(L.pedido,'mod.json'))),detalhe:'Caveirona (crânio que morde quem demora) e Porta do Ás, em pixel art.',caminho:L.pedido,abrir:'pedido'},
+   {titulo:'Mod escrito + aula',estado:ok(existe(p.join(L.mod,'Plugin.cs'))),detalhe:'Código do mod (Plugin.cs) e a aula do passo a passo (AULA.md).',caminho:L.mod,abrir:'mod'},
+   {titulo:'Mod compilado',estado:ok(compilado),detalhe:compilado?'DLL pronta em '+data(quando(dll))+'.':'O RIP compila com o .NET do seu PC ao continuar.',caminho:dll||L.mod,abrir:dll?'dll':'mod'},
+   {titulo:'Cópia do jogo criada',estado:ok(temClone),detalhe:temClone?'Cópia separada; o jogo original continua intacto.':'O RIP copia o jogo (≈1,1 GB) ao continuar.',caminho:L.clone,abrir:temClone?'clone':null},
+   {titulo:'Carregador de mods (BepInEx) na cópia',estado:ok(bep),detalhe:bep?'Instalado na cópia.':'O RIP instala o BepInEx 5.4.23.3 oficial (conferido por SHA-256) só na cópia.'},
+   {titulo:'Mod instalado na cópia',estado:ok(modNoClone),detalhe:modNoClone?'Em BepInEx\\plugins\\RipMod.':'O RIP instala ao continuar.',caminho:p.join(L.clone,'BepInEx','plugins','RipMod'),abrir:modNoClone?'plugin':null},
+   {titulo:'Testado no jogo',estado:ok(carregou),detalhe:carregou?'O jogo abriu e registrou "RIP: mod carregado".':'O RIP abre a cópia do jogo e confere no registro se o mod carregou.',caminho:carregou?p.join(L.clone,'BepInEx','LogOutput.log'):null,abrir:carregou?'logjogo':null},
+   passoGit('dungeon',ghRip,E.decisoes.dungeon,H.sha||'',L.rip,H.branch||'atual')],
+  pastas:[pasta('clone','Jogo com o mod (cópia)',L.clone),pasta('plugin','Mod instalado na cópia',p.join(L.clone,'BepInEx','plugins','RipMod')),pasta('mod','Código do mod + aula',L.mod),pasta('pedido','Desenhos dos itens',L.pedido),pasta('jogo','Jogo original (referência)',L.jogo,true)]}
+ if(dll)pastas.set('dll',dll)
+ pastas.set('logjogo',p.join(L.clone,'BepInEx','LogOutput.log'))
  dt.final=dt.pastas[0]
- return {casos:[httrack,vh,dt],pastas}
+ for(const c of [httrack,vh,dt]){c.feitos=c.passos.filter(s=>s.estado==='ok').length;c.completo=c.feitos===c.passos.length}
+ return {casos:[httrack,vh,dt],pastas,L}
 }
+
 function revelar(shell,caminho){
- if(!existe(caminho))throw Error('Ainda não existe: '+caminho)
+ if(!existe(caminho))throw Error('Ainda não existe: '+caminho+'. Clique em "Continuar até terminar".')
  if(fs.statSync(caminho).isDirectory())return shell.openPath(caminho).then(e=>{if(e)throw Error(e);return true})
  shell.showItemInFolder(caminho);return true
 }
-function rodar(exe,args,cwd){
+function rodar(exe,args,cwd,log,env){
  return new Promise((yes,no)=>{
-  let log=''
-  const pr=spawn(exe,args,{cwd,windowsHide:true})
-  pr.stdout.on('data',d=>log+=d);pr.stderr.on('data',d=>log+=d)
-  pr.on('error',no)
-  pr.on('close',code=>yes({ok:code===0,code,log:log.slice(-6000)}))
+  let txt=''
+  const pr=spawn(exe,args,{cwd,windowsHide:true,env:env||process.env})
+  const add=d=>{txt+=d;if(log)log(String(d))}
+  pr.stdout.on('data',add);pr.stderr.on('data',add)
+  pr.on('error',e=>no(Error('Não consegui executar '+exe+': '+e.message)))
+  pr.on('close',code=>yes({ok:code===0,code,log:txt}))
  })
 }
-function acao(app,key){
- const L=locais(app),ps=f=>rodar('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',f],p.dirname(f))
- if(key==='gerar_bv')return ps(p.join(L.ext,'instalador-unico','GERAR_INSTALADOR.ps1'))
- if(key==='gerar_cis')return ps(p.join(L.cis,'ferramentas_instalador','gerar_instalador.ps1'))
- if(key==='compilar_mod'){
-  const lib=existe(p.join(L.mod,'lib','BepInEx.dll'))?p.join(L.mod,'lib'):p.join(L.jogo,'BepInEx','core')
-  if(!existe(p.join(lib,'BepInEx.dll')))throw Error('Faltam BepInEx.dll e 0Harmony.dll em '+p.join(L.mod,'lib'))
-  const dn=['C:\\Program Files\\dotnet\\dotnet.exe'].find(existe)||'dotnet'
-  const proj=achar(L.mod,/\.csproj$/i,0)[0]
-  if(!proj)throw Error('Projeto .csproj não encontrado em '+L.mod)
-  return rodar(dn,['build',proj,'-c','Release','-p:Jogo='+L.jogo,'-p:BepCore='+lib],L.mod)
- }
- throw Error('Ação desconhecida')
+const ps=(f,log)=>rodar('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',f],p.dirname(f),log)
+function exigir(r,o){if(!r.ok)throw Error(o+' falhou (código '+r.code+'). Veja o registro acima.');return r}
+
+async function testarBv(L,log){
+ const dir=p.join(L.ext,'testes'),arqs=fs.readdirSync(dir).filter(f=>/\.test\.cjs$/.test(f)).sort()
+ const env={...process.env,ELECTRON_RUN_AS_NODE:'1'};let bons=0,ruins=[]
+ let motor=process.execPath;try{if(!(await rodar(motor,['-e','process.exit(0)'],L.ext,null,env)).ok)motor='node'}catch{motor='node'}
+ for(const f of arqs){const r=await rodar(motor,[p.join(dir,f)],L.ext,null,env);if(r.ok)bons++;else ruins.push(f);log((r.ok?'✔ ':'✖ ')+f+'\n')}
+ return {ok:!ruins.length,resumo:bons+'/'+arqs.length+' suítes'+(ruins.length?' (falharam: '+ruins.join(', ')+')':''),at:Date.now()}
 }
-module.exports={listar,revelar,acao,noGitHub,locais}
+async function testarCis(L,log){
+ const f=p.join(L.cis,'testes','testar_espelho_site.py')
+ let r=null
+ for(const [exe,args] of [['py',['-3',f]],['python',[f]]]){try{r=await rodar(exe,args,L.cis,log);break}catch{}}
+ if(!r)throw Error('Python não encontrado no PC (py ou python).')
+ const m=/(\d+) testes aprovados, (\d+) falhas/.exec(r.log)
+ return {ok:r.ok,resumo:m?m[1]+'/'+(+m[1]+ +m[2])+' testes':'código '+r.code,at:Date.now()}
+}
+async function compilarMod(L,log){
+ const lib=existe(p.join(L.mod,'lib','BepInEx.dll'))?p.join(L.mod,'lib'):p.join(L.clone,'BepInEx','core')
+ if(!existe(p.join(lib,'BepInEx.dll')))throw Error('Faltam BepInEx.dll e 0Harmony.dll em '+p.join(L.mod,'lib'))
+ const proj=achar(L.mod,/\.csproj$/i,0)[0];if(!proj)throw Error('Projeto .csproj não encontrado em '+L.mod)
+ const dn=[p.join(process.env.ProgramFiles||'C:\\Program Files','dotnet','dotnet.exe')].find(existe)||'dotnet'
+ exigir(await rodar(dn,['build',proj,'-c','Release','-nologo','-p:Jogo='+L.jogo,'-p:BepCore='+lib],L.mod,log),'Compilar o mod')
+ const dll=dllMod(L);if(!dll)throw Error('A compilação terminou mas a DLL não apareceu em '+L.mod);return dll
+}
+async function copiarJogo(L,log){
+ if(!existe(p.join(L.jogo,'DungeonTycoon.exe')))throw Error('Jogo original não encontrado em '+L.jogo)
+ log('Copiando o jogo para '+L.clone+' …\n')
+ fs.mkdirSync(p.dirname(L.clone),{recursive:true})
+ await fs.promises.cp(L.jogo,L.clone,{recursive:true,errorOnExist:false,force:false,filter:src=>!/[\\/]BepInEx([\\/]|$)|[\\/]winhttp\.dll$|[\\/]doorstop_config\.ini$/i.test(src.slice(L.jogo.length))})
+ log('Cópia pronta.\n')
+}
+async function instalarBep(L,log){
+ if(!existe(L.bepZip))throw Error('Pacote do BepInEx não encontrado em '+L.bepZip)
+ const sha=crypto.createHash('sha256').update(fs.readFileSync(L.bepZip)).digest('hex')
+ if(sha!==BEP_SHA)throw Error('O pacote do BepInEx não confere (SHA-256 diferente). Não instalei.')
+ log('BepInEx conferido (SHA-256 ok). Extraindo na cópia…\n')
+ const cmd="Expand-Archive -LiteralPath $env:RIP_ZIP -DestinationPath $env:RIP_DEST -Force"
+ exigir(await rodar('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-Command',cmd],L.clone,log,{...process.env,RIP_ZIP:L.bepZip,RIP_DEST:L.clone}),'Extrair o BepInEx')
+}
+function instalarMod(L,dll,log){
+ const dest=p.join(L.clone,'BepInEx','plugins','RipMod');fs.mkdirSync(dest,{recursive:true})
+ for(const f of [dll,...fs.readdirSync(L.mod).filter(x=>/\.png$/i.test(x)).map(x=>p.join(L.mod,x))]){fs.copyFileSync(f,p.join(dest,p.basename(f)));log('copiado '+p.basename(f)+'\n')}
+}
+async function testarNoJogo(L,log){
+ const exe=p.join(L.clone,'DungeonTycoon.exe'),logf=p.join(L.clone,'BepInEx','LogOutput.log')
+ const antes=quando(logf)
+ log('Abrindo a cópia do jogo para conferir se o mod carrega…\n')
+ const pr=spawn(exe,[],{cwd:L.clone,detached:true,stdio:'ignore'});pr.unref()
+ for(let i=0;i<60;i++){
+  await new Promise(r=>setTimeout(r,2000))
+  if(quando(logf)>antes&&/RIP: mod carregado/.test(logJogo(L))){log('✔ O jogo registrou "RIP: mod carregado". O jogo ficou aberto para você jogar.\n');return true}
+ }
+ throw Error('Em 2 minutos o jogo não registrou o mod. Veja '+logf)
+}
+
+// Faz sozinho todos os passos que faltam de um caso, na ordem. Para só em erro
+// real ou quando falta uma decisão sua (subir no GitHub).
+async function continuar(app,id,log=()=>{}){
+ let {casos}=await listar(app),L=locais(app),c=casos.find(x=>x.id===id)
+ if(!c)throw Error('Caso desconhecido')
+ const E=lerEstado(L),feito=t=>c.passos.find(s=>s.titulo===t)?.estado==='ok'
+ log('▶ '+c.nome+': continuando de '+c.feitos+'/'+c.passos.length+' passos\n')
+ if(id==='httrack'){
+  log('\n— Testando o espelho no CIS\n');E.testes.cis=await testarCis(L,log);salvarEstado(L,E)
+  if(!E.testes.cis.ok)throw Error('Os testes do CIS falharam: '+E.testes.cis.resumo)
+  if(!feito('Instalador do CIS')){log('\n— Gerando o instalador do CIS\n');exigir(await ps(p.join(L.cis,'ferramentas_instalador','gerar_instalador.ps1'),log),'Gerar o instalador do CIS')}
+ }
+ if(id==='videohunter'){
+  log('\n— Testando o BAIXAR VIDEOS\n');E.testes.bv=await testarBv(L,log);salvarEstado(L,E)
+  if(!E.testes.bv.ok)throw Error('Os testes do BAIXAR VIDEOS falharam: '+E.testes.bv.resumo)
+  if(!feito('Instalador da versão total')){log('\n— Gerando o instalador\n');exigir(await ps(p.join(L.ext,'instalador-unico','GERAR_INSTALADOR.ps1'),log),'Gerar o instalador do BAIXAR VIDEOS')}
+ }
+ if(id==='dungeon'){
+  let dll=dllMod(L)
+  if(!feito('Mod compilado')){log('\n— Compilando o mod\n');dll=await compilarMod(L,log)}
+  if(!feito('Cópia do jogo criada')){log('\n— Criando a cópia do jogo\n');await copiarJogo(L,log)}
+  if(!feito('Carregador de mods (BepInEx) na cópia')){log('\n— Instalando o BepInEx na cópia\n');await instalarBep(L,log)}
+  log('\n— Instalando o mod na cópia\n');instalarMod(L,dll,log)
+  if(!feito('Testado no jogo')){log('\n— Testando no jogo\n');await testarNoJogo(L,log)}
+ }
+ ;({casos}=await listar(app));c=casos.find(x=>x.id===id)
+ const falta=c.passos.filter(s=>s.estado!=='ok')
+ log('\n'+(falta.length?'Falta: '+falta.map(s=>s.titulo).join(', '):'✔ Todos os passos concluídos.')+'\n')
+ return c
+}
+async function decidir(app,id,resp,log=()=>{}){
+ const L=locais(app),E=lerEstado(L),repos={httrack:L.cis,videohunter:L.bv,dungeon:L.rip}
+ if(!repos[id])throw Error('Caso desconhecido')
+ if(resp==='nao'){E.decisoes[id]='nao';salvarEstado(L,E);return {ok:true}}
+ const r=await rodar(gitExe(),['-C',repos[id],'push','origin','HEAD'],repos[id],log)
+ if(r.ok){delete E.decisoes[id];salvarEstado(L,E)}
+ return {...r,repo:repos[id]}
+}
+module.exports={listar,revelar,continuar,decidir,noGitHub,locais,BEP_SHA,_interno:{copiarJogo,instalarMod,instalarBep,dllMod}}

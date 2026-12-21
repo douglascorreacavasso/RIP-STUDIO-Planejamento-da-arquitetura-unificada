@@ -131,13 +131,31 @@ body .layout:has(#nav:is(:hover,:focus-within)){grid-template-columns:204px minm
 #workspace .source7{line-height:1.55;max-height:180px}
 #workspace .source7 mark{display:inline-block}
 body[data-page=programar] .edhost,body[data-page=replicar] .edhost{height:calc(100vh - 462px)}
-
-/* histórico detalhado dos clones */
-.caso5row{display:flex;gap:6px;align-items:stretch}.caso5row .entry5{flex:1}
-.caso5pasta{white-space:nowrap;padding:0 12px}
-.caso7{border:1px solid #2c5560;border-radius:10px;padding:8px 12px;margin:8px 0}
-.caso7 summary{cursor:pointer;font-weight:600}
-.caso7 ol{padding-left:18px}.passo7{margin:6px 0}
-.passo7.ok b{color:#50dfbd}.passo7.pendente b{color:#f2c14e}.passo7.falta b{color:#ff6b6b}
-.caso7 code{user-select:all;word-break:break-all;opacity:.85}
-.caso7log{max-height:260px;overflow:auto;white-space:pre-wrap}
+/* histórico dos clones — segue o padrão do painel (recent5/entry5/accent) */
+.caso5row{display:flex;align-items:stretch;border-top:1px solid #224151}.caso5row .entry5{flex:1;border-top:none!important}
+.recent5 .caso5row button.caso5pasta{display:flex;align-items:center;gap:7px;padding:0 14px;border:none;border-left:1px solid #224151;border-radius:0;background:transparent;color:#69decd;font-size:12px;white-space:nowrap}
+.recent5 .caso5row button.caso5pasta:hover{background:#163141}
+.caso5pasta svg,.link7 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
+.caso7{margin:0 0 16px;padding:14px 20px}
+.caso7head{display:flex;align-items:center;gap:14px}.caso7head>div{flex:1;min-width:0}
+.caso7head small{color:#8eacbe;font-size:11px;letter-spacing:.08em}.caso7head h2{margin:2px 0 0}
+.caso7head button.accent{display:flex;align-items:center;gap:8px}.caso7head button.accent svg{width:14px;height:14px;fill:currentColor}
+.chip7{border-radius:12px;padding:4px 12px;font-size:12px;white-space:nowrap;background:#183b4c;color:#a8daee}
+.chip7.ok{background:#174a43;color:#8df5df}.chip7.pendente{background:#4a3c1c;color:#ffd98a}
+.caso7resumo{color:#a8c4d7;margin:10px 0 6px;line-height:1.5}
+.caso7passos,.caso7pastas{display:grid;gap:0}
+.passo7,.pasta7{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 4px;border-top:1px solid #224151}
+.passo7 strong,.pasta7 strong{display:block;color:#dbeef8}.passo7 span:not(.num7){display:block;color:#a8c4d7;font-size:13px;margin-top:2px}
+.passo7 code,.pasta7 code{display:block;margin-top:4px;font-size:12px;color:#7fa3b8;word-break:break-all;user-select:all}
+.num7{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1px solid #34606f;color:#8eacbe}
+.passo7.ok .num7{background:#65decd;border-color:#78ecdd;color:#092f37}
+.passo7.decisao .num7{border-color:#f2c14e;color:#f2c14e}.passo7.falha .num7{background:#af3347;border-color:#af3347;color:#fff}
+.acts7{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.caso7 button.link7{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px;background:transparent;border:1px solid transparent;color:#69decd}
+.caso7 button.link7:hover{background:#163141;border-color:#2a5a66}
+.pasta7>svg{width:20px;height:20px;fill:none;stroke:#69decd;stroke-width:1.6;stroke-linejoin:round}
+.pasta7.original>svg{stroke:#6b8796}.pasta7.original strong{color:#8eacbe}
+.pasta7.falta code{color:#c9a75a}
+.caso7sub{font-size:14px;color:#8eacbe;margin:14px 0 4px;font-weight:600}
+.caso7log{max-height:280px;overflow:auto;white-space:pre-wrap;background:#0d1c26;border:1px solid #224151;border-radius:10px;padding:10px;margin:8px 0;font-size:12px}
+.caso7doc{max-height:360px;overflow:auto;white-space:pre-wrap}

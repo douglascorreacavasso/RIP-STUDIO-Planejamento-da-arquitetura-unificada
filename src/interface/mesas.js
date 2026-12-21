@@ -77,12 +77,11 @@ function start(){
  let row=b('',cb);row.className='entry5';row.append(glyph(tag==='Mod'?paths.programar:tag==='Extensão'?icons.clone:paths.foto),el('strong',name),el('span',sub),el('small',tag),el('span','›'));entries.append(row)}
  const studies=async()=>{
   let cs=null;try{cs=await call('casos7')}catch(e){}
-  if(!cs)return cases.forEach(([name,sub],i)=>entry(name,sub,['Estudo','Extensão','Mod'][i],()=>{casoFoco='';show('history')}))
+  if(!cs)return cases.forEach(([name,sub],i)=>entry(name,sub,['Estudo','Extensão','Mod'][i],()=>show('history')))
   for(const c of cs){
-   const feitos=c.passos.filter(s=>s.estado==='ok').length,row=el('div',undefined,'caso5row')
-   const main=b('',()=>{casoFoco=c.id;show('history')});main.className='entry5'
-   main.append(glyph(c.tag==='Mod'?paths.programar:c.tag==='Extensão'?icons.clone:paths.foto),el('strong',c.nome),el('span','→ '+c.destino+'  •  '+feitos+'/'+c.passos.length+' passos'),el('small',c.tag),el('span','›'))
-   const pasta=b('📂 Abrir pasta',()=>call('abrirCaso7',{key:c.final.key}));pasta.title=c.final.rotulo+'\n'+c.final.caminho;pasta.className='caso5pasta'
+   const row=el('div',undefined,'caso5row'),main=b('',()=>{casoFoco=c.id;show('history')});main.className='entry5'
+   main.append(glyph(c.tag==='Mod'?paths.programar:c.tag==='Extensão'?icons.clone:paths.foto),el('strong',c.nome),el('span','→ '+c.destino),el('small',c.completo?'Concluído':c.feitos+' de '+c.passos.length+' passos'),el('span','›'))
+   const pasta=b('Abrir pasta',()=>call('abrirCaso7',{key:c.final.key}));pasta.className='caso5pasta';pasta.prepend(glyph('M3 6H10L12 8H21V19H3Z'));pasta.title=c.final.rotulo+'\n'+c.final.caminho
    row.append(main,pasta);entries.append(row)
   }
  }
@@ -121,37 +120,60 @@ let lessonSession=null
 let doc,editor,dirty=false,dispose=()=>{},projects={},current='',prev=show
 function register(a,kind='project_open'){if(!a)return;learn({kind,projectId:'mesa'+LG.hash(a.root),projectLabel:a.root.split(/[\\/]/).pop(),file:doc?.name||a.list[0]||'projeto'})}
 let casoFoco=''
-const marca={ok:'✔',pendente:'⏳',falta:'✖'}
+const icPasta='M3 6H10L12 8H21V19H3Z',icCopiar='M9 9h11v11H9zM5 15H4V4h11v1',icPlay='M7 4L19 12L7 20Z',icDoc='M6 3H14L19 8V21H6ZM14 3V8H19'
+function link7(txt,d,fn,titulo){const x=b(txt,fn);x.className='link7';x.prepend(glyph(d));if(titulo)x.title=titulo;return x}
+function limpo(e){return String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,'')}
+if(window.Oficina&&Oficina.casoLog)Oficina.casoLog(t=>{const o=document.querySelector('.caso7log[data-ativo]');if(o){o.hidden=false;o.textContent+=t;o.scrollTop=o.scrollHeight}})
 async function casosPanel(host){
- host.append(el('h3','Clones do desafio — passo a passo'))
- let cs=[];try{cs=await call('casos7')}catch(e){host.append(el('p','Não foi possível conferir os clones: '+e.message));return}
+ let cs=[];try{cs=await call('casos7')}catch(e){host.append(el('p','Não foi possível conferir os clones: '+limpo(e)));return}
  for(const c of cs){
-  const card=el('details',undefined,'caso7');card.id='caso-'+c.id;card.open=!casoFoco||casoFoco===c.id
-  const feitos=c.passos.filter(s=>s.estado==='ok').length
-  card.append(el('summary',c.nome+'  →  '+c.destino+'   ('+feitos+'/'+c.passos.length+' passos)'))
+  const card=el('section',undefined,'recent5 caso7');card.id='caso-'+c.id
+  const head=el('div',undefined,'caso7head'),tit=el('div')
+  tit.append(el('small',c.tag.toUpperCase()),el('h2',c.nome+'  →  '+c.destino))
+  const chip=el('span',c.feitos+' de '+c.passos.length+' passos'+(c.completo?' · concluído':''),'chip7 '+(c.completo?'ok':'pendente'))
   const saida=el('pre',undefined,'caso7log');saida.hidden=true
-  const ol=el('ol')
-  for(const s of c.passos){
-   const li=el('li',undefined,'passo7 '+s.estado),linha=bar(el('b',(marca[s.estado]||'•')+' '+s.titulo),el('span',s.detalhe))
-   li.append(linha)
-   if(s.caminho){const r=bar(el('code',s.caminho));if(s.abrir)r.append(b('📂 Abrir pasta',()=>call('abrirCaso7',{key:s.abrir})));r.append(b('Copiar caminho',()=>navigator.clipboard.writeText(s.caminho)));li.append(r)}
-   if(s.acao){const go=b(s.acao.rotulo,async()=>{go.disabled=true;go.textContent='Executando…';saida.hidden=false;saida.textContent='Executando '+s.acao.rotulo+'…'
-    try{const r=await call('acaoCaso7',{key:s.acao.key});if(!r){saida.textContent='Cancelado.'}else{saida.textContent=(r.ok?'✔ Concluído':'✖ Falhou (código '+r.code+')')+'\n\n'+r.log}
-     if(r&&r.ok){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}
-    catch(e){saida.textContent='✖ '+String(e.message).replace(/^Error invoking remote method [^:]+: (Error: )?/,'')}
-    finally{go.disabled=false;go.textContent=s.acao.rotulo}});li.append(bar(go))}
-   ol.append(li)
+  const go=b(c.completo?'Conferir de novo':'Continuar até terminar',async()=>{
+   document.querySelectorAll('.caso7log[data-ativo]').forEach(x=>x.removeAttribute('data-ativo'))
+   saida.dataset.ativo='1';saida.hidden=false;saida.textContent='';go.disabled=true
+   try{const r=await call('continuarCaso7',{id:c.id});if(r===null){saida.textContent+='Cancelado.\n'}else{casoFoco=c.id;host.replaceChildren();historyPanel(host)}}
+   catch(e){saida.textContent+='\n✖ '+limpo(e)+'\n'}
+   finally{go.disabled=false}})
+  go.className='accent';go.prepend(glyph(icPlay))
+  head.append(tit,chip,go)
+  card.append(head,el('p',c.resumo,'caso7resumo'))
+  const lista=el('div',undefined,'caso7passos')
+  c.passos.forEach((s,i)=>{
+   const row=el('div',undefined,'passo7 '+s.estado),num=el('span',s.estado==='ok'?'✓':s.estado==='falha'?'!':String(i+1),'num7')
+   const txt=el('div');txt.append(el('strong',s.titulo),el('span',s.detalhe))
+   if(s.caminho)txt.append(el('code',s.caminho))
+   const acts=el('div',undefined,'acts7')
+   if(s.abrir)acts.append(link7('Abrir pasta',icPasta,()=>call('abrirCaso7',{key:s.abrir})))
+   if(s.caminho)acts.append(link7('Copiar',icCopiar,()=>navigator.clipboard.writeText(s.caminho)))
+   if(s.decisao&&!s.decisao.pode){
+    const sim=b('Sim, subir',async()=>{saida.dataset.ativo='1';saida.hidden=false;saida.textContent='';try{const r=await call('decidirCaso7',{id:c.id,resp:'sim'});if(r&&r.ok){casoFoco=c.id;host.replaceChildren();historyPanel(host)}else if(r)saida.textContent+='\n✖ O envio falhou. Use o GitHub Desktop (botão abaixo).\n'}catch(e){saida.textContent+='\n✖ '+limpo(e)}})
+    sim.className='accent'
+    acts.append(sim,link7('Não','M6 6L18 18M18 6L6 18',async()=>{await call('decidirCaso7',{id:c.id,resp:'nao'});casoFoco=c.id;host.replaceChildren();historyPanel(host)}),link7('GitHub Desktop','M6 3v13m0 0a3 3 0 1 0 .01 0M18 8a3 3 0 1 0-.01 0M18 8v2q0 4-6 4t-6 3',()=>call('githubDesktop7',{id:c.id})))
+   }
+   row.append(num,txt,acts);lista.append(row)
+  })
+  card.append(lista,saida)
+  card.append(el('h3','Pastas','caso7sub'))
+  const pl=el('div',undefined,'caso7pastas')
+  for(const f of c.pastas){
+   const row=el('div',undefined,'pasta7'+(f.original?' original':'')+(f.existe?'':' falta'))
+   const ic=glyph(icPasta),t=el('div');t.append(el('strong',f.rotulo),el('code',f.caminho+(f.existe?'':'   — ainda não existe')))
+   const acts=el('div',undefined,'acts7');acts.append(link7('Abrir',icPasta,()=>call('abrirCaso7',{key:f.key})),link7('Copiar',icCopiar,()=>navigator.clipboard.writeText(f.caminho)))
+   row.append(ic,t,acts);pl.append(row)
   }
-  card.append(ol,saida)
-  const fim=el('div',undefined,'caso7pastas');fim.append(el('h4','Pastas finais'))
-  for(const f of c.pastas)fim.append(bar(el('span',f.rotulo),el('code',f.caminho+(f.existe?'':'  (ainda não existe)')),b('📂 Abrir',()=>call('abrirCaso7',{key:f.key})),b('Copiar',()=>navigator.clipboard.writeText(f.caminho))))
-  const doc=el('pre');doc.hidden=true
-  fim.append(bar(b('Ver documento do RIP',async()=>{doc.hidden=!doc.hidden;if(!doc.textContent)doc.textContent=await call('doc',{i:c.doc})})),doc)
-  card.append(fim);host.append(card)
+  card.append(pl)
+  const doc=el('pre',undefined,'caso7doc');doc.hidden=true
+  const rodape=el('div',undefined,'acts7');rodape.append(link7('Documento do RIP',icDoc,async()=>{doc.hidden=!doc.hidden;if(!doc.textContent)doc.textContent=await call('doc',{i:c.doc})}))
+  card.append(rodape,doc)
+  host.append(card)
  }
- if(casoFoco)setTimeout(()=>document.getElementById('caso-'+casoFoco)?.scrollIntoView({block:'start'}),50)
+ if(casoFoco){const f=casoFoco;setTimeout(()=>document.getElementById('caso-'+f)?.scrollIntoView({block:'start'}),50)}
  casoFoco=''
- host.append(el('h3','Projetos abertos'))
+ host.append(el('h2','Projetos abertos','caso7sub'))
 }
 async function historyPanel(host){
  host.append(el('h2','Histórico de projetos'),el('p','Estudos anteriores • selecione uma origem para consultar a documentação.'))

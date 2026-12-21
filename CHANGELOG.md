@@ -1,3 +1,11 @@
+## Clones: continuar até terminar (21/12/2026)
+
+- Botão "Abrir pasta" sempre abre a VERSÃO CLONADA (CIS, BAIXAR VIDEOS, cópia do jogo com o mod); originais aparecem só como referência.
+- Cada caso explica em texto simples o que o RIP fez.
+- "Continuar até terminar": o RIP executa sozinho os passos que faltam (testes, instaladores, compilar o mod, criar a cópia do jogo em Documentos\RIP\Clones, instalar BepInEx 5.4.23.3 conferido por SHA-256 e o mod na cópia, abrir o jogo e conferir no registro).
+- "Subir no GitHub?" virou decisão Sim/Não (Sim roda git push; Não conta como resolvido).
+- Botões no padrão visual do painel (accent / link7 com ícone).
+
 ## Histórico dos clones passo a passo (21/12/2026)
 
 - Histórico mostra HTTrack→CIS, Video Hunter→BAIXAR VIDEOS e Dungeon Tycoon→mod com cada passo conferido no disco (clonado, analisado, acrescentado, testado, aprovado, GitHub sim/não, instalador).
