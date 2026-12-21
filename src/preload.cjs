@@ -13,3 +13,4 @@ contextBridge.exposeInMainWorld("RIPLocalOllama",Object.freeze({list:()=>ipcRend
 contextBridge.exposeInMainWorld("RIPLocalCloner",Object.freeze({scan:dir=>ipcRenderer.invoke("rip:clone-scan",dir),assembly:p=>ipcRenderer.invoke("rip:clone-assembly",p)}));
 
 contextBridge.exposeInMainWorld("RIPLocalGitHub",Object.freeze({plan:(action,params)=>ipcRenderer.invoke("rip:github-plan",action,params),run:(plan,cwd)=>ipcRenderer.invoke("rip:github-run",plan,cwd)}));
+contextBridge.exposeInMainWorld("RIPLocalBrowser",Object.freeze({scan:input=>ipcRenderer.invoke("rip:browser-scan",input),dossier:dir=>ipcRenderer.invoke("rip:extension-dossier",dir)}));

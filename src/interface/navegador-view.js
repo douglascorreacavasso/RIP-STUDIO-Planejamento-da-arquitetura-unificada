@@ -1,0 +1,56 @@
+"use strict";
+/* Clonador · modo navegador/plugin (pedido do Doug, 20/12/2026).
+   Cole o atalho do navegador → o RIP acha o navegador e os perfis → pergunta:
+   usar o NAVEGADOR ou um PLUGIN? → lista as extensões → dossiê, aula, receita e grafo da escolhida. */
+(function(){
+if(typeof show!=="function")return;
+const $=id=>document.getElementById(id);
+const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+const say=t=>{const s=$("status");if(s)s.textContent=t;};
+const act=(text,fn,cls)=>{const b=mk("button",text,cls);b.onclick=async()=>{try{await fn();}catch(e){say("Navegador/plugin: "+String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,""));}};return b;};
+let scan=null,modo=null,doss=null;
+
+function render(host){
+ host.replaceChildren();
+ host.append(mk("h2","Navegador ou plugin"),mk("p","Cole o atalho do navegador (ex.: C:\\Users\\Douglas\\Desktop\\Navegador Opera.lnk). O RIP acha o navegador, os perfis e as extensões sozinho."));
+ const inp=mk("input");inp.placeholder="Atalho .lnk ou opera.exe / chrome.exe / msedge.exe";inp.style.minWidth="460px";if(scan)inp.value=scan._input||"";
+ host.append(inp,act("Ler atalho",async()=>{if(!window.RIPLocalBrowser)throw Error("IPC indisponível nesta janela");scan=await RIPLocalBrowser.scan(inp.value.trim());scan._input=inp.value.trim();modo=null;doss=null;say("Navegador: "+scan.browser.name);render(host);}));
+ if(!scan)return;
+ const nExt=scan.profiles.reduce((s,p)=>s+p.extensions.length,0);
+ host.append(mk("p",scan.browser.name+" · "+scan.exe+" · "+scan.profiles.length+" perfil(is) · "+nExt+" extensão(ões)"));
+ if(scan.aviso)host.append(mk("p",scan.aviso));
+ const q=mk("div",undefined,"row");
+ q.append(mk("strong","Você deseja usar o navegador ou algum plugin específico dele?"),act("Navegador",async()=>{modo="navegador";doss=null;render(host);}),act("Plugin",async()=>{modo="plugin";doss=null;render(host);}));
+ host.append(q);
+ if(modo==="navegador"){
+  host.append(mk("p","Programa: "+scan.exe+" — analise a pasta dele no Clonador acima (Analisar caminho no disco) para o dossiê do executável."));
+  for(const p of scan.profiles)host.append(mk("p","Perfil "+p.name+" · "+p.path));
+ }
+ if(modo==="plugin"&&!doss){
+  for(const p of scan.profiles){
+   host.append(mk("h3","Perfil "+p.name));
+   const g=mk("div",undefined,"grid");
+   for(const x of p.extensions){
+    const c=mk("div",undefined,"card");
+    c.append(mk("strong",x.name),mk("p","v"+x.version+" · "+x.locationLabel+(x.enabled?"":" · desativada")),mk("p",x.id));
+    c.append(act("Clonar este plugin",async()=>{if(!x.dir)throw Error("Pasta da extensão não encontrada no disco");const r=await RIPLocalBrowser.dossier(x.dir);doss=r.dossie;try{if(typeof learn==="function")learn({kind:"evidence",topic:"extensao:"+(doss.curto||doss.nome).slice(0,60),evidence:doss.motor.length+" peças de motor"});}catch(_){}say("Dossiê pronto: "+doss.nome);render(host);}));
+    g.append(c);
+   }
+   host.append(g);
+  }
+ }
+ if(doss){
+  host.append(mk("h3","Dossiê · "+doss.nome+" v"+doss.versao),mk("p",doss.licenca));
+  host.append(mk("h3","Motor"));for(const m of doss.motor)host.append(mk("p","· "+m));
+  host.append(mk("h3","Aula"));for(const s of doss.aula.passos)host.append(mk("p",s));
+  host.append(mk("h3","Receita para reproduzir com código próprio"));
+  for(const r of doss.receita)host.append(mk("p",(r.presente?"✓ ":"· ")+r.peca+" — "+r.como));
+  host.append(act("Baixar dossiê (JSON)",async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(doss,null,1)],{type:"application/json"}));a.download="dossie-extensao.json";a.click();}),act("Voltar à lista",async()=>{doss=null;render(host);}));
+ }
+}
+const prev=show;
+show=function(v){
+ prev(v);
+ if(v==="clone"){const w=$("workspace");const host=mk("section",undefined,"card");host.id="navegador-plugin";w.append(host);render(host);}
+};
+})();

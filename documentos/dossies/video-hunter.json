@@ -1,0 +1,470 @@
+{
+ "schema": "rip-extension-dossier/1",
+ "nome": "Video Hunter Downloader – Download de vídeos",
+ "curto": "Video Hunter",
+ "versao": "1.0",
+ "manifestVersion": 3,
+ "origem": "loja oficial",
+ "licenca": "Extensão de loja, código minificado e sem licença aberta declarada: só estudo. Reproduzir o COMPORTAMENTO com código próprio; não copiar o código.",
+ "permissoes": [
+  {
+   "perm": "tabs",
+   "nota": "lê URL e título das abas"
+  },
+  {
+   "perm": "storage",
+   "nota": ""
+  },
+  {
+   "perm": "unlimitedStorage",
+   "nota": ""
+  },
+  {
+   "perm": "scripting",
+   "nota": "injeta código nas páginas"
+  },
+  {
+   "perm": "offscreen",
+   "nota": ""
+  },
+  {
+   "perm": "webRequest",
+   "nota": "vê todas as requisições de rede"
+  },
+  {
+   "perm": "notifications",
+   "nota": ""
+  },
+  {
+   "perm": "downloads",
+   "nota": "baixa arquivos"
+  }
+ ],
+ "todosOsSites": true,
+ "hosts": [
+  "<all_urls>"
+ ],
+ "entradas": {
+  "serviceWorker": "js/background.js",
+  "backgroundScripts": [],
+  "contentScripts": [
+   {
+    "js": [
+     "js/content.js"
+    ],
+    "matches": [
+     "<all_urls>"
+    ],
+    "allFrames": true,
+    "runAt": "document_idle"
+   }
+  ],
+  "popup": "html/popup.html?mode=static",
+  "sidebar": "html/popup.html?mode=responsive",
+  "optionsPage": null
+ },
+ "arquivos": {
+  "total": 156,
+  "bytes": 5306073,
+  "codigoLido": 3841570
+ },
+ "modulos": [
+  {
+   "arquivo": "js/video.js",
+   "bytes": 1727062,
+   "apis": [
+    "MediaSource (MSE)",
+    "Blob URL"
+   ],
+   "libs": [
+    "Video.js (player)",
+    "VHS http-streaming (Video.js)",
+    "m3u8-parser",
+    "mpd-parser",
+    "mux.js (TS→MP4)",
+    "dash.js",
+    "Chromecast SDK"
+   ],
+   "midia": [
+    "HLS (.m3u8)",
+    "HLS com variantes de qualidade",
+    "HLS por faixa de bytes",
+    "HLS cifrado AES-128",
+    "DASH (.mpd)",
+    "MP4 progressivo",
+    "WebM",
+    "Áudio MP4/AAC",
+    "DRM (Widevine/EME)"
+   ],
+   "papel": "módulo"
+  },
+  {
+   "arquivo": "js/background.js",
+   "bytes": 795512,
+   "apis": [
+    "rede · onHeadersReceived (fareja Content-Type)",
+    "rede · onBeforeRequest",
+    "rede · onBeforeSendHeaders (altera cabeçalhos)",
+    "rede · onCompleted",
+    "downloads do navegador",
+    "documento offscreen (blobs/áudio)",
+    "injeção de script (scripting)",
+    "notificações",
+    "Blob URL"
+   ],
+   "libs": [
+    "mime-db"
+   ],
+   "midia": [
+    "HLS (.m3u8)",
+    "HLS com variantes de qualidade",
+    "HLS por faixa de bytes",
+    "HLS cifrado AES-128",
+    "DASH (.mpd)",
+    "MP4 progressivo",
+    "WebM",
+    "Áudio MP4/AAC"
+   ],
+   "papel": "service worker (motor em segundo plano)"
+  },
+  {
+   "arquivo": "js/vendor.js",
+   "bytes": 404408,
+   "apis": [
+    "Blob URL"
+   ],
+   "libs": [
+    "mime-db"
+   ],
+   "midia": [
+    "HLS (.m3u8)",
+    "HLS com variantes de qualidade",
+    "HLS por faixa de bytes",
+    "HLS cifrado AES-128",
+    "DASH (.mpd)",
+    "MP4 progressivo",
+    "WebM",
+    "Áudio MP4/AAC",
+    "DRM (Widevine/EME)"
+   ],
+   "papel": "biblioteca empacotada"
+  },
+  {
+   "arquivo": "js/react.js",
+   "bytes": 258565,
+   "apis": [
+    "documento offscreen (blobs/áudio)"
+   ],
+   "libs": [
+    "React"
+   ],
+   "midia": [],
+   "papel": "biblioteca empacotada"
+  },
+  {
+   "arquivo": "js/content.js",
+   "bytes": 251911,
+   "apis": [],
+   "libs": [
+    "mime-db"
+   ],
+   "midia": [
+    "HLS (.m3u8)",
+    "DASH (.mpd)",
+    "MP4 progressivo",
+    "WebM",
+    "Áudio MP4/AAC"
+   ],
+   "papel": "script de conteúdo (roda dentro das páginas)"
+  },
+  {
+   "arquivo": "js/common.js",
+   "bytes": 104458,
+   "apis": [
+    "documento offscreen (blobs/áudio)"
+   ],
+   "libs": [
+    "Video.js (player)"
+   ],
+   "midia": [],
+   "papel": "módulo"
+  },
+  {
+   "arquivo": "js/popup.js",
+   "bytes": 103658,
+   "apis": [
+    "downloads do navegador"
+   ],
+   "libs": [],
+   "midia": [],
+   "papel": "janela do botão (popup)"
+  },
+  {
+   "arquivo": "js/shared.js",
+   "bytes": 91911,
+   "apis": [
+    "downloads do navegador",
+    "documento offscreen (blobs/áudio)",
+    "injeção de script (scripting)",
+    "Blob URL"
+   ],
+   "libs": [],
+   "midia": [
+    "MP4 progressivo"
+   ],
+   "papel": "módulo"
+  },
+  {
+   "arquivo": "vendor/chromecast/sender.js",
+   "bytes": 50343,
+   "apis": [],
+   "libs": [
+    "Chromecast SDK"
+   ],
+   "midia": [],
+   "papel": "biblioteca empacotada"
+  },
+  {
+   "arquivo": "js/player.js",
+   "bytes": 39325,
+   "apis": [],
+   "libs": [],
+   "midia": [],
+   "papel": "player de prévia"
+  },
+  {
+   "arquivo": "vendor/chromecast/framework.js",
+   "bytes": 36113,
+   "apis": [],
+   "libs": [
+    "Chromecast SDK"
+   ],
+   "midia": [],
+   "papel": "biblioteca empacotada"
+  },
+  {
+   "arquivo": "js/policy.js",
+   "bytes": 16286,
+   "apis": [],
+   "libs": [],
+   "midia": [],
+   "papel": "módulo"
+  },
+  {
+   "arquivo": "js/offscreen.js",
+   "bytes": 3233,
+   "apis": [
+    "documento offscreen (blobs/áudio)"
+   ],
+   "libs": [],
+   "midia": [],
+   "papel": "documento offscreen"
+  },
+  {
+   "arquivo": "html/player.html",
+   "bytes": 1076,
+   "apis": [],
+   "libs": [],
+   "midia": [],
+   "papel": "player de prévia"
+  },
+  {
+   "arquivo": "html/popup.html",
+   "bytes": 1073,
+   "apis": [],
+   "libs": [],
+   "midia": [],
+   "papel": "janela do botão (popup)"
+  },
+  {
+   "arquivo": "html/policy.html",
+   "bytes": 1024,
+   "apis": [],
+   "libs": [],
+   "midia": [],
+   "papel": "módulo"
+  },
+  {
+   "arquivo": "html/offscreen.html",
+   "bytes": 329,
+   "apis": [
+    "documento offscreen (blobs/áudio)"
+   ],
+   "libs": [],
+   "midia": [],
+   "papel": "documento offscreen"
+  }
+ ],
+ "apis": {
+  "MediaSource (MSE)": 56,
+  "Blob URL": 12,
+  "rede · onHeadersReceived (fareja Content-Type)": 1,
+  "rede · onBeforeRequest": 1,
+  "rede · onBeforeSendHeaders (altera cabeçalhos)": 1,
+  "rede · onCompleted": 1,
+  "downloads do navegador": 13,
+  "documento offscreen (blobs/áudio)": 12,
+  "injeção de script (scripting)": 11,
+  "notificações": 1
+ },
+ "bibliotecas": [
+  "Video.js (player)",
+  "VHS http-streaming (Video.js)",
+  "m3u8-parser",
+  "mpd-parser",
+  "mux.js (TS→MP4)",
+  "dash.js",
+  "Chromecast SDK",
+  "mime-db",
+  "React"
+ ],
+ "midia": [
+  "HLS (.m3u8)",
+  "HLS com variantes de qualidade",
+  "HLS por faixa de bytes",
+  "HLS cifrado AES-128",
+  "DASH (.mpd)",
+  "MP4 progressivo",
+  "WebM",
+  "Áudio MP4/AAC",
+  "DRM (Widevine/EME)"
+ ],
+ "sites": {
+  "youtube": 52,
+  "vimeo": 21,
+  "tiktok": 18,
+  "instagram": 27,
+  "facebook": 24,
+  "twitter": 38,
+  "twitch": 8,
+  "dailymotion": 4,
+  "soundcloud": 9,
+  "vk.com": 3,
+  "loom": 6,
+  "wistia": 5,
+  "ted.com": 3,
+  "coub": 3,
+  "youku": 5
+ },
+ "dominios": [
+  "api.soundcloud.com",
+  "api.twitter.com",
+  "api16-normal-c-useast1a.tiktokv.com",
+  "cdn.syndication.twimg.com",
+  "clips.twitch.tv",
+  "conformance.dashif.org",
+  "coub.com",
+  "dai.ly",
+  "dailymotion.com",
+  "dashif.org",
+  "data.getvideohunter.com",
+  "datatracker.ietf.org",
+  "embed.ted.com",
+  "example.com",
+  "facebook.com",
+  "fast.wistia.com",
+  "fb.me",
+  "fonts.googleapis.com",
+  "fonts.gstatic.com",
+  "git.io",
+  "github.com",
+  "i.ytimg.com",
+  "img.youtube.com",
+  "ip-api.com",
+  "loom.com",
+  "player.allocine.fr",
+  "player.canalplus.fr",
+  "player.twitch.tv",
+  "player.vimeo.com",
+  "player.youku.com",
+  "reactjs.org",
+  "schemas.xmlsoap.org",
+  "soundcloud.com",
+  "static.youku.com",
+  "ted.com",
+  "time.akamai.com",
+  "tools.ietf.org",
+  "twitch.tv",
+  "twitter.com",
+  "v.youku.com",
+  "vimeo.com",
+  "vjs.zencdn.net",
+  "vk.com",
+  "w.soundcloud.com",
+  "www.dailymotion.com",
+  "www.google-analytics.com",
+  "www.instagram.com",
+  "www.smpte-ra.org",
+  "www.teachertube.com",
+  "www.tiktok.com",
+  "www.twitch.tv",
+  "www.w3.org",
+  "www.youtube.com",
+  "youtu.be"
+ ],
+ "telemetria": [
+  "Google Analytics (2 ocorrências)"
+ ],
+ "motor": [
+  "Farejador de rede: todo cabeçalho de resposta passa por onHeadersReceived; o Content-Type/extensão decide se é mídia (MP4, WebM, HLS, DASH).",
+  "Reenvio com cabeçalhos da página (Referer/Origin) para o servidor de mídia aceitar o download.",
+  "Lê a playlist mestre HLS e lista as qualidades (#EXT-X-STREAM-INF).",
+  "Baixa a chave #EXT-X-KEY e decifra segmentos AES-128 (clear key, sem DRM).",
+  "Interpreta manifestos DASH (SegmentTemplate) e monta a lista de segmentos.",
+  "Junta os segmentos .ts e converte para MP4 dentro do navegador (mux.js).",
+  "Monta o arquivo final num documento offscreen (Blob) porque o service worker MV3 não cria Blob URL.",
+  "Extratores específicos por site: youtube, vimeo, tiktok, instagram, facebook, twitter, twitch, dailymotion, soundcloud, vk.com, loom, wistia.",
+  "Reconhece mídia com DRM para avisar que não baixa (não quebra DRM)."
+ ],
+ "aula": {
+  "titulo": "Como funciona: Video Hunter Downloader – Download de vídeos",
+  "passos": [
+   "1 · Identidade: Video Hunter Downloader – Download de vídeos (Video Hunter) v1.0, Manifest V3, origem loja oficial.",
+   "2 · Permissões: tabs, storage, unlimitedStorage, scripting, offscreen, webRequest, notifications, downloads + acesso a todos os sites. tabs = lê URL e título das abas; scripting = injeta código nas páginas; webRequest = vê todas as requisições de rede; downloads = baixa arquivos.",
+   "3 · Onde roda: service worker js/background.js · 1 script(s) de conteúdo · popup html/popup.html?mode=static · painel lateral html/popup.html?mode=responsive.",
+   "4 · Motor: Farejador de rede: todo cabeçalho de resposta passa por onHeadersReceived; o Content-Type/extensão decide se é mídia (MP4, WebM, HLS, DASH). Reenvio com cabeçalhos da página (Referer/Origin) para o servidor de mídia aceitar o download. Lê a playlist mestre HLS e lista as qualidades (#EXT-X-STREAM-INF). Baixa a chave #EXT-X-KEY e decifra segmentos AES-128 (clear key, sem DRM). Interpreta manifestos DASH (SegmentTemplate) e monta a lista de segmentos. Junta os segmentos .ts e converte para MP4 dentro do navegador (mux.js). Monta o arquivo final num documento offscreen (Blob) porque o service worker MV3 não cria Blob URL. Extratores específicos por site: youtube, vimeo, tiktok, instagram, facebook, twitter, twitch, dailymotion, soundcloud, vk.com, loom, wistia. Reconhece mídia com DRM para avisar que não baixa (não quebra DRM).",
+   "5 · Bibliotecas empacotadas: Video.js (player), VHS http-streaming (Video.js), m3u8-parser, mpd-parser, mux.js (TS→MP4), dash.js, Chromecast SDK, mime-db, React.",
+   "6 · O que sai do computador: Google Analytics (2 ocorrências).",
+   "7 · Para reproduzir com código próprio: farejador webRequest → classificador de mídia → parser HLS/DASH → baixador de segmentos com cabeçalhos da página → junção (TS/MP4) em offscreen → chrome.downloads.",
+   "8 · Limite ético e legal: sem quebra de DRM, respeitar termos dos sites; licença: Extensão de loja, código minificado e sem licença aberta declarada: só estudo. Reproduzir o COMPORTAMENTO com código próprio; não copiar o código."
+  ]
+ },
+ "receita": [
+  {
+   "peca": "Farejador de rede",
+   "como": "chrome.webRequest.onHeadersReceived com <all_urls>, classificar por Content-Type e extensão, guardar por aba",
+   "presente": true
+  },
+  {
+   "peca": "Contador no ícone",
+   "como": "chrome.action.setBadgeText por aba com o número de mídias achadas",
+   "presente": true
+  },
+  {
+   "peca": "Parser HLS",
+   "como": "ler #EXTM3U, variantes (#EXT-X-STREAM-INF: BANDWIDTH/RESOLUTION), segmentos (#EXTINF), chaves (#EXT-X-KEY)",
+   "presente": true
+  },
+  {
+   "peca": "Parser DASH",
+   "como": "ler MPD: Representation, SegmentTemplate (media/initialization/$Number$/$Time$)",
+   "presente": true
+  },
+  {
+   "peca": "Decifrar AES-128",
+   "como": "crypto.subtle.decrypt AES-CBC com IV do #EXT-X-KEY ou do número do segmento",
+   "presente": true
+  },
+  {
+   "peca": "Junção dos segmentos",
+   "como": "concatenar .ts (válido) ou remuxar para MP4; montar Blob em documento offscreen",
+   "presente": true
+  },
+  {
+   "peca": "Cabeçalhos da página",
+   "como": "declarativeNetRequest (MV3) para Referer/Origin nas requisições da extensão",
+   "presente": true
+  }
+ ],
+ "pasta": "/sessions/rcw-01hdez2vpjstvmcmupvey3hf/mnt/Opera Software/Opera Stable/Default/Extensions/bancimphigfbdkmbmhlpcbndafddppdb/1.0_0"
+}

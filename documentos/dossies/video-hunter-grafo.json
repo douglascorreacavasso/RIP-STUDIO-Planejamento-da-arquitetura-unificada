@@ -1,0 +1,253 @@
+{
+ "schema": "rip-learning-graph/1",
+ "version": 1,
+ "enabled": true,
+ "nodes": [
+  {
+   "id": "projeto:ext-video-hunter",
+   "type": "projeto",
+   "label": "Extensão · Video Hunter",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "aula:ext-video-hunter",
+   "type": "aula",
+   "label": "Como funciona: Video Hunter Downloader – Download de vídeos",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/hls-m3u8",
+   "type": "tema",
+   "label": "HLS (.m3u8)",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/hls-com-variantes-de-qualidade",
+   "type": "tema",
+   "label": "HLS com variantes de qualidade",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/hls-por-faixa-de-bytes",
+   "type": "tema",
+   "label": "HLS por faixa de bytes",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/hls-cifrado-aes-128",
+   "type": "tema",
+   "label": "HLS cifrado AES-128",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/dash-mpd",
+   "type": "tema",
+   "label": "DASH (.mpd)",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/mp4-progressivo",
+   "type": "tema",
+   "label": "MP4 progressivo",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/webm",
+   "type": "tema",
+   "label": "WebM",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/midia/audio-mp4-aac",
+   "type": "tema",
+   "label": "Áudio MP4/AAC",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/peca/farejador-de-rede",
+   "type": "tema",
+   "label": "Farejador de rede",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/peca/contador-no-icone",
+   "type": "tema",
+   "label": "Contador no ícone",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/peca/parser-hls",
+   "type": "tema",
+   "label": "Parser HLS",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/peca/parser-dash",
+   "type": "tema",
+   "label": "Parser DASH",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/peca/decifrar-aes-128",
+   "type": "tema",
+   "label": "Decifrar AES-128",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/peca/juncao-dos-segmentos",
+   "type": "tema",
+   "label": "Junção dos segmentos",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "id": "tema:ext-video-hunter/peca/cabecalhos-da-pagina",
+   "type": "tema",
+   "label": "Cabeçalhos da página",
+   "count": 1,
+   "last": 1797833288036
+  }
+ ],
+ "edges": [
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "aula:ext-video-hunter",
+   "type": "dossie",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/hls-m3u8",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/hls-com-variantes-de-qualidade",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/hls-por-faixa-de-bytes",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/hls-cifrado-aes-128",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/dash-mpd",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/mp4-progressivo",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/webm",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:ext-video-hunter/midia/audio-mp4-aac",
+   "type": "suporta",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "aula:ext-video-hunter",
+   "to": "tema:ext-video-hunter/peca/farejador-de-rede",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "aula:ext-video-hunter",
+   "to": "tema:ext-video-hunter/peca/contador-no-icone",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "aula:ext-video-hunter",
+   "to": "tema:ext-video-hunter/peca/parser-hls",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "aula:ext-video-hunter",
+   "to": "tema:ext-video-hunter/peca/parser-dash",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "aula:ext-video-hunter",
+   "to": "tema:ext-video-hunter/peca/decifrar-aes-128",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "aula:ext-video-hunter",
+   "to": "tema:ext-video-hunter/peca/juncao-dos-segmentos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797833288036
+  },
+  {
+   "from": "aula:ext-video-hunter",
+   "to": "tema:ext-video-hunter/peca/cabecalhos-da-pagina",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797833288036
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-ext-mxwvir8k",
+   "kind": "evidence",
+   "at": 1797833288036,
+   "nodes": [
+    "projeto:ext-video-hunter",
+    "aula:ext-video-hunter"
+   ],
+   "outcome": "dossiê de extensão gerado pelo RIP",
+   "source": "rip:extension-dossier"
+  }
+ ]
+}
