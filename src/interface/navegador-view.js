@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const say=t=>{const s=$("status");if(s)s.textContent=t;};
 const act=(text,fn,cls)=>{const b=mk("button",text,cls);b.onclick=async()=>{try{await fn();}catch(e){say("Navegador/plugin: "+String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,""));}};return b;};
-let scan=null,modo=null,doss=null;
+let scan=null,modo=null,doss=null,comp=null;
 
 function render(host){
  host.replaceChildren();
@@ -45,6 +45,18 @@ function render(host){
   host.append(mk("h3","Aula"));for(const s of doss.aula.passos)host.append(mk("p",s));
   host.append(mk("h3","Receita para reproduzir com código próprio"));
   for(const r of doss.receita)host.append(mk("p",(r.presente?"✓ ":"· ")+r.peca+" — "+r.como));
+  const outras=scan.profiles.flatMap(p=>p.extensions).filter(x=>x.dir&&x.dir!==doss.pasta);
+  if(outras.length){
+   const sel=mk("select");for(const x of outras){const o=mk("option",x.name+" v"+x.version);o.value=x.dir;sel.append(o);}
+   const mine=outras.find(x=>/baixar/i.test(x.name));if(mine)sel.value=mine.dir;
+   const row=mk("div",undefined,"row");row.append(mk("strong","Comparar com:"),sel,act("Comparar motores",async()=>{comp=await RIPLocalBrowser.compare(doss.pasta,sel.value);try{if(typeof learn==="function")learn({kind:"evidence",topic:"comparacao:"+(doss.curto||doss.nome).slice(0,40),evidence:comp.resumo.slice(0,180)});}catch(_){}say(comp.resumo);render(host);}));
+   host.append(row);
+  }
+  if(comp){
+   host.append(mk("h3","Por que um acha e o outro não"),mk("p",comp.resumo));
+   for(const l of comp.lacunas){const c=mk("div",undefined,"card");c.append(mk("strong",(l.regra?"Regra do projeto · ":"Peso "+l.peso+" · ")+l.aspecto),mk("p","Original: "+l.original),mk("p","Minha: "+l.meu),mk("p",l.efeito),mk("p","Correção: "+l.correcao));host.append(c);}
+   if(comp.iguais.length)host.append(mk("p","Iguais nos pontos medidos: "+comp.iguais.join(", ")));
+  }
   host.append(act("Baixar dossiê (JSON)",async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(doss,null,1)],{type:"application/json"}));a.download="dossie-extensao.json";a.click();}),act("Voltar à lista",async()=>{doss=null;render(host);}));
  }
 }

@@ -1,0 +1,791 @@
+{
+ "schema": "rip-learning-graph/1",
+ "version": 1,
+ "enabled": true,
+ "nodes": [
+  {
+   "id": "projeto:mesa3d",
+   "type": "projeto",
+   "label": "Mesa3D",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "type": "projeto",
+   "label": "Extensão · G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer v1.0.0",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "type": "projeto",
+   "label": "Extensão · 3MF G-code Preview v0.7.0",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "projeto:ext-g-code-genius-v0-1-6",
+   "type": "projeto",
+   "label": "Extensão · G-code Genius v0.1.6",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "projeto:ext-gcode-viewer-v1-3-0",
+   "type": "projeto",
+   "label": "Extensão · GCode Viewer v1.3.0",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "type": "projeto",
+   "label": "Extensão · GCode Viewer, CNC Viewer & 3D Print Preview v0.2.8",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/arcos",
+   "type": "tema",
+   "label": "Arcos G2/G3 (I/J/K, R, hélice)",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/ciclos",
+   "type": "tema",
+   "label": "Ciclos de furação G81–G89",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/fatiador",
+   "type": "tema",
+   "label": "Identificar o fatiador/CAM que gerou o arquivo",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/estimativa",
+   "type": "tema",
+   "label": "Ler a estimativa de tempo escrita pelo fatiador",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/miniaturas",
+   "type": "tema",
+   "label": "Miniaturas embutidas no G-code",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/3mf",
+   "type": "tema",
+   "label": "3MF fatiado (placas, G-code dentro do zip)",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/comparar",
+   "type": "tema",
+   "label": "Comparar dois arquivos de G-code",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/renumerar",
+   "type": "tema",
+   "label": "Renumerar / remover números de linha N",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/formatar",
+   "type": "tema",
+   "label": "Formatador seguro de G-code",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/validar",
+   "type": "tema",
+   "label": "Validação com correções rápidas",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/dicionario",
+   "type": "tema",
+   "label": "Explicação de comandos G/M (hover docs por firmware)",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/transformar",
+   "type": "tema",
+   "label": "Transformar trajetória (mover/escalar/girar/espelhar)",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/fluxo",
+   "type": "tema",
+   "label": "Pico de fluxo volumétrico por camada/tipo",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/peso",
+   "type": "tema",
+   "label": "Peso do filamento pela densidade",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/csv",
+   "type": "tema",
+   "label": "Resumo de pasta em CSV",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/estrutura",
+   "type": "tema",
+   "label": "Estrutura/outline (programas, ferramentas, operações, camadas)",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/ferramentas",
+   "type": "tema",
+   "label": "Tabela de ferramentas e rotação do fuso",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/cad",
+   "type": "tema",
+   "label": "Abrir STEP/IGES (OCCT)",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/vista3d",
+   "type": "tema",
+   "label": "Vista 3D da trajetória com régua de camadas",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "id": "tema:gcode/tempo",
+   "type": "tema",
+   "label": "Tempo de execução calculado",
+   "count": 1,
+   "last": 1797892290496
+  }
+ ],
+ "edges": [
+  {
+   "from": "projeto:mesa3d",
+   "to": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "type": "mimetismo",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "type": "mimetismo",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "projeto:ext-g-code-genius-v0-1-6",
+   "type": "mimetismo",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "projeto:ext-gcode-viewer-v1-3-0",
+   "type": "mimetismo",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "type": "mimetismo",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/arcos",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/arcos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/arcos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/arcos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/arcos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/arcos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/ciclos",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/ciclos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/ciclos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/ciclos",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/fatiador",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/fatiador",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/fatiador",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/fatiador",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/estimativa",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/estimativa",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/estimativa",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/estimativa",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/miniaturas",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/miniaturas",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/miniaturas",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/3mf",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/3mf",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/comparar",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/comparar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/comparar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/comparar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/renumerar",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/renumerar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/renumerar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/formatar",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/formatar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/formatar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/validar",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/validar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/validar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/validar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/validar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/dicionario",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/dicionario",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/dicionario",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/transformar",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/transformar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/transformar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/transformar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/transformar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/transformar",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/fluxo",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/fluxo",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/peso",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/peso",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/peso",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/peso",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/peso",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/csv",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/csv",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/estrutura",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/estrutura",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/estrutura",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/estrutura",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/estrutura",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/ferramentas",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/ferramentas",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/ferramentas",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/ferramentas",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/cad",
+   "type": "falta",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/cad",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/cad",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/vista3d",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/vista3d",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/vista3d",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-genius-v0-1-6",
+   "to": "tema:gcode/vista3d",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/vista3d",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/vista3d",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:gcode/tempo",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-g-code-viewer-editor-3d-toolpath-cnc-3d-",
+   "to": "tema:gcode/tempo",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-3mf-g-code-preview-v0-7-0",
+   "to": "tema:gcode/tempo",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-v1-3-0",
+   "to": "tema:gcode/tempo",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  },
+  {
+   "from": "projeto:ext-gcode-viewer-cnc-viewer-3d-print-preview",
+   "to": "tema:gcode/tempo",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797892290496
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-mim-mxxundts",
+   "kind": "evidence",
+   "at": 1797892290496,
+   "nodes": [
+    "projeto:mesa3d"
+   ],
+   "outcome": "O alvo não tem 1 de 20 funcionalidades: Abrir STEP/IGES (OCCT)",
+   "source": "rip:mimetismo"
+  }
+ ]
+}

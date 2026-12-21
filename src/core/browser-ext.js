@@ -123,6 +123,16 @@ function createBrowserExt(){
   "MP4 progressivo":["video/mp4"],"WebM":["video/webm"],"Áudio MP4/AAC":["audio/mp4"],"DRM (Widevine/EME)":["Widevine","requestMediaKeySystemAccess"]
  };
  const SITES=["youtube","vimeo","tiktok","instagram","facebook","twitter","twitch","dailymotion","soundcloud","vk.com","loom","wistia","ted.com","coub","youku"];
+/* Sinais que limitam o que o farejador enxerga (usados pelo comparador de motores). */
+ const FILTROS={
+  "só o quadro principal (frameId 0)":["frameId!==0","frameId===0","frameId!=0","frameId==0"],
+  "só a origem da página":[".origin!==s.origin","initiator!==s.origin","origin!==page"],
+  "pede permissão na hora (opcional)":["permissions.request","permissions.contains"],
+  "sessão de rede ligada pelo usuário":["networkSession","NET_TTL"],
+  "busca a playlist e mede qualidades":["BANDWIDTH"],
+  "lê duração dos segmentos":["#EXTINF","EXTINF"],
+  "recusa playlist com chave":["chave declarada","#EXT-X-KEY\")"]
+ };
  function count(t,needle){let n=0,i=0;while((i=t.indexOf(needle,i))!==-1){n++;i+=needle.length;}return n;}
 
  function extensionDossier(input){
@@ -136,6 +146,7 @@ function createBrowserExt(){
   const perms=[...(man.permissions||[])].map(String),hosts=[...(man.host_permissions||[]),...(man.manifest_version===2?(man.permissions||[]).filter(p=>/[:/*]/.test(p)):[])].map(String);
   const RISK={webRequest:"vê todas as requisições de rede",webRequestBlocking:"pode alterar requisições",downloads:"baixa arquivos",scripting:"injeta código nas páginas",tabs:"lê URL e título das abas",cookies:"lê cookies",history:"lê histórico",declarativeNetRequest:"altera cabeçalhos/bloqueia por regra",nativeMessaging:"fala com programa do Windows",debugger:"controle total de abas",management:"gerencia outras extensões"};
   const permissions=perms.map(p=>({perm:p,nota:RISK[p]||""}));
+  const opcionais={permissoes:[...(man.optional_permissions||[])].map(String),hosts:[...(man.optional_host_permissions||[])].map(String)};
   const allSites=hosts.some(h=>h==="<all_urls>"||h==="*://*/*");
   const entry={
    serviceWorker:man.background&&(man.background.service_worker||null),
@@ -146,7 +157,7 @@ function createBrowserExt(){
    optionsPage:man.options_page||(man.options_ui&&man.options_ui.page)||null
   };
   const code=files.filter(f=>/\.(js|mjs|html)$/i.test(f.path)&&!/^_metadata\//.test(f.path)).sort((a,b)=>b.size-a.size);
-  const modules=[];const apiAgg={},libAgg={},mediaAgg={},siteAgg={};const domains=new Set();let analytics=0,remoteConfig=[];
+  const modules=[];const apiAgg={},libAgg={},mediaAgg={},siteAgg={},filtroAgg={};const domains=new Set();let analytics=0,remoteConfig=[];
   let totalRead=0;
   for(const f of code.slice(0,40)){
    let t="";try{t=String(read(f.path)||"");}catch(e){t="";}
@@ -158,6 +169,7 @@ function createBrowserExt(){
    for(const s of SITES){const c=count(t.toLowerCase(),s);if(c)siteAgg[s]=(siteAgg[s]||0)+c;}
    for(const m of t.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi))if(domains.size<200)domains.add(m[1].toLowerCase());
    analytics+=count(t,"google-analytics")+count(t,"collect?v=")+count(t,"gtag(");
+   for(const [k,ns] of Object.entries(FILTROS)){const c=ns.reduce((n,x)=>n+count(t,x),0);if(c)filtroAgg[k]=(filtroAgg[k]||0)+c;}
    for(const m of t.matchAll(/https?:\/\/[^"'`\s]*config[^"'`\s]*\.json/gi))if(remoteConfig.length<5)remoteConfig.push(m[0].slice(0,140));
    const role=entry.serviceWorker===f.path?"service worker (motor em segundo plano)":entry.contentScripts.some(c=>c.js.includes(f.path))?"script de conteúdo (roda dentro das páginas)":/popup/i.test(f.path)?"janela do botão (popup)":/offscreen/i.test(f.path)?"documento offscreen":/player/i.test(f.path)?"player de prévia":/vendor|react|lib/i.test(f.path)?"biblioteca empacotada":"módulo";
    sig.papel=role;modules.push(sig);
@@ -204,7 +216,38 @@ function createBrowserExt(){
    permissoes:permissions,todosOsSites:allSites,hosts,entradas:entry,
    arquivos:{total:files.length,bytes:files.reduce((s,f)=>s+(f.size||0),0),codigoLido:totalRead},
    modulos:modules,apis:apiAgg,bibliotecas:Object.keys(libAgg),midia:Object.keys(mediaAgg),sites:siteAgg,dominios:[...domains].sort(),
-   telemetria:telemetry,motor:engine,aula,receita};
+   telemetria:telemetry,motor:engine,aula,receita,opcionais,filtros:filtroAgg};
+ }
+
+
+ /* ---- comparador de motores: o que a extensão A consegue e a B não ---- */
+ function compararMotores(a,b){
+  if(!a||a.schema!=="rip-extension-dossier/1"||!b||b.schema!=="rip-extension-dossier/1")throw Error("Dois dossiês de extensão são necessários");
+  const lac=[],ok=[];
+  const has=(d,p)=>(d.permissoes||[]).some(x=>x.perm===p);
+  const opt=(d,p)=>((d.opcionais||{}).permissoes||[]).includes(p);
+  const f=(d,k)=>(d.filtros||{})[k]||0;
+  const ap=(d,k)=>(d.apis||{})[k]||0;
+  const md=(d,k)=>(d.midia||[]).includes(k);
+  const add=(cond,item)=>{if(cond)lac.push(item);else ok.push(item.aspecto);};
+  add(a.todosOsSites&&!b.todosOsSites,{aspecto:"Acesso a todos os sites",original:"host_permissions <all_urls> desde a instalação",meu:b.todosOsSites?"todos":"só os sites liberados"+(((b.opcionais||{}).hosts||[]).length?" (opcional, pedido na hora)":""),
+   efeito:"No Manifest V3 o webRequest só mostra requisições para hosts com permissão. O vídeo quase sempre vem de outro domínio (CDN do player, ex.: *.pandavideo.com.br), então o meu não enxerga a playlist .m3u8.",
+   correcao:"Oferecer um modo que peça <all_urls> (opcional, com consentimento) e observe a CDN do player, não só o domínio da página.",peso:3});
+  add(has(a,"webRequest")&&!has(b,"webRequest"),{aspecto:"Farejador de rede sempre ligado",original:"webRequest obrigatório, ouvinte registrado no início do service worker",meu:opt(b,"webRequest")?"webRequest opcional; só liga quando o usuário ativa a análise":"sem webRequest",
+   efeito:"A playlist mestre é pedida quando a página carrega. Se o farejador só liga depois (ao abrir o popup), essa requisição já passou e nunca é vista.",
+   correcao:"Gravar por aba desde o carregamento (modo caçador persistente em storage.session) e limpar ao trocar de página.",peso:3});
+  add(!f(a,"sessão de rede ligada pelo usuário")&&f(b,"sessão de rede ligada pelo usuário"),{aspecto:"Sessão com prazo",original:"sem prazo",meu:"sessão de 10 min ligada à mão",efeito:"Depois do prazo ou ao recarregar, a lista some.",correcao:"Manter a gravação enquanto a aba existir no modo caçador.",peso:2});
+  add(!f(a,"só o quadro principal (frameId 0)")&&f(b,"só o quadro principal (frameId 0)"),{aspecto:"Players dentro de iframe",original:"aceita qualquer frameId",meu:"filtra frameId 0 / origem da página em parte do código",efeito:"Players embutidos (iframe de outra origem) ficam de fora da contagem.",correcao:"Aceitar todos os quadros da aba para manifestos; usar a origem só como rótulo.",peso:2});
+  const csA=((a.entradas||{}).contentScripts||[]).some(c=>c.allFrames),csB=((b.entradas||{}).contentScripts||[]).some(c=>c.allFrames);
+  add(csA&&!csB,{aspecto:"Script em todos os quadros",original:"content_scripts all_frames: true",meu:"só o documento principal",efeito:"Vídeos em iframes não aparecem na varredura da página.",correcao:"all_frames: true (ou injeção sob demanda em todos os quadros).",peso:1});
+  add(f(a,"busca a playlist e mede qualidades")&&f(a,"lê duração dos segmentos")&&!(f(b,"busca a playlist e mede qualidades")&&ap(b,"rede · onHeadersReceived (fareja Content-Type)")&&f(b,"lê duração dos segmentos")>1),{aspecto:"Qualidades com tamanho",original:"busca a playlist mestre e mostra cada qualidade (1080p, 720p…) com MB",meu:"mostra só que há transmissão",efeito:"O usuário não escolhe a qualidade nem sabe o tamanho.",correcao:"Buscar a mestre, cada variante, somar #EXTINF × BANDWIDTH/8.",peso:2});
+  add(ap(a,"documento offscreen (blobs/áudio)")&&!ap(b,"documento offscreen (blobs/áudio)")&&!ap(b,"Blob URL"),{aspecto:"Montar o arquivo no navegador",original:"offscreen + Blob",meu:"depende de programa externo",efeito:"Sem baixar direto pelo navegador.",correcao:"Página da extensão que baixa os segmentos e junta em .ts (Blob + downloads).",peso:2});
+  add(md(a,"HLS cifrado AES-128")&&!md(b,"HLS cifrado AES-128"),{aspecto:"HLS com chave AES-128",original:"decifra",meu:"recusa",efeito:"Vídeos com #EXT-X-KEY não são baixados.",correcao:"Decisão do dono do projeto: a regra atual é não usar chaves. Só mostrar o aviso.",peso:0,regra:true});
+  add(md(a,"DASH (.mpd)")&&!md(b,"DASH (.mpd)"),{aspecto:"DASH",original:"lê MPD",meu:"não lê",efeito:"Sites com DASH ficam de fora.",correcao:"Parser MPD (SegmentTemplate).",peso:1});
+  lac.sort((x,y)=>y.peso-x.peso);
+  const aula=["Por que a "+(a.curto||a.nome)+" acha o vídeo e a "+(b.curto||b.nome)+" não:",...lac.filter(x=>!x.regra).map((x,i)=>(i+1)+" · "+x.aspecto+": "+x.efeito+" Correção: "+x.correcao)];
+  return {schema:"rip-extension-compare/1",original:a.nome+" v"+a.versao,meu:b.nome+" v"+b.versao,lacunas:lac,iguais:ok,aula,
+   resumo:lac.filter(x=>!x.regra).length?"Diferenças que explicam a falha: "+lac.filter(x=>x.peso>=3).map(x=>x.aspecto).join(" + "):"Os motores equivalem nos pontos medidos."};
  }
 
  function graphFrom(d,at){
@@ -220,6 +263,6 @@ function createBrowserExt(){
   return {schema:"rip-learning-graph/1",version:1,enabled:true,nodes,edges,events:[{id:"ev-ext-"+t.toString(36),kind:"evidence",at:t,nodes:[P,A],outcome:"dossiê de extensão gerado pelo RIP",source:"rip:extension-dossier"}]};
  }
 
- return {BROWSERS,parseLnk,browserFromExe,profileRoots,profilesFromLocalState,listExtensions,extensionDir,msg,extensionDossier,graphFrom};
+ return {BROWSERS,parseLnk,browserFromExe,profileRoots,profilesFromLocalState,listExtensions,extensionDir,msg,extensionDossier,compararMotores,graphFrom};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports=createBrowserExt;else globalThis.RIPBrowserExt=createBrowserExt;

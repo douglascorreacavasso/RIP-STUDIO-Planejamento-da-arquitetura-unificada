@@ -1,0 +1,429 @@
+{
+ "resultado": {
+  "schema": "rip-mimetismo/1",
+  "pacote": "gcode",
+  "extensoes": [
+   "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer v1.0.0",
+   "3MF G-code Preview v0.7.0",
+   "G-code Genius v0.1.6",
+   "GCode Viewer v1.3.0",
+   "GCode Viewer, CNC Viewer & 3D Print Preview v0.2.8"
+  ],
+  "total": 20,
+  "alvoTem": 19,
+  "faltam": [
+   {
+    "id": "cad",
+    "funcionalidade": "Abrir STEP/IGES (OCCT)",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "GCode Viewer"
+    ],
+    "alvoTem": false
+   }
+  ],
+  "matriz": [
+   {
+    "id": "arcos",
+    "funcionalidade": "Arcos G2/G3 (I/J/K, R, hélice)",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "3MF G-code Preview",
+     "G-code Genius",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "ciclos",
+    "funcionalidade": "Ciclos de furação G81–G89",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "G-code Genius",
+     "GCode Viewer"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "fatiador",
+    "funcionalidade": "Identificar o fatiador/CAM que gerou o arquivo",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "3MF G-code Preview",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "estimativa",
+    "funcionalidade": "Ler a estimativa de tempo escrita pelo fatiador",
+    "extensoes": [
+     "3MF G-code Preview",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "miniaturas",
+    "funcionalidade": "Miniaturas embutidas no G-code",
+    "extensoes": [
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "3mf",
+    "funcionalidade": "3MF fatiado (placas, G-code dentro do zip)",
+    "extensoes": [
+     "3MF G-code Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "comparar",
+    "funcionalidade": "Comparar dois arquivos de G-code",
+    "extensoes": [
+     "3MF G-code Preview",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "renumerar",
+    "funcionalidade": "Renumerar / remover números de linha N",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "GCode Viewer"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "formatar",
+    "funcionalidade": "Formatador seguro de G-code",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "G-code Genius"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "validar",
+    "funcionalidade": "Validação com correções rápidas",
+    "extensoes": [
+     "3MF G-code Preview",
+     "G-code Genius",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "dicionario",
+    "funcionalidade": "Explicação de comandos G/M (hover docs por firmware)",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "G-code Genius"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "transformar",
+    "funcionalidade": "Transformar trajetória (mover/escalar/girar/espelhar)",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "3MF G-code Preview",
+     "G-code Genius",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "fluxo",
+    "funcionalidade": "Pico de fluxo volumétrico por camada/tipo",
+    "extensoes": [
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "peso",
+    "funcionalidade": "Peso do filamento pela densidade",
+    "extensoes": [
+     "3MF G-code Preview",
+     "G-code Genius",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "csv",
+    "funcionalidade": "Resumo de pasta em CSV",
+    "extensoes": [
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "estrutura",
+    "funcionalidade": "Estrutura/outline (programas, ferramentas, operações, camadas)",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "3MF G-code Preview",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "ferramentas",
+    "funcionalidade": "Tabela de ferramentas e rotação do fuso",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "G-code Genius",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "cad",
+    "funcionalidade": "Abrir STEP/IGES (OCCT)",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "GCode Viewer"
+    ],
+    "alvoTem": false
+   },
+   {
+    "id": "vista3d",
+    "funcionalidade": "Vista 3D da trajetória com régua de camadas",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "3MF G-code Preview",
+     "G-code Genius",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "tempo",
+    "funcionalidade": "Tempo de execução calculado",
+    "extensoes": [
+     "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "3MF G-code Preview",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   }
+  ],
+  "resumo": "O alvo não tem 1 de 20 funcionalidades: Abrir STEP/IGES (OCCT)"
+ },
+ "dossies": [
+  {
+   "schema": "rip-vscode-dossier/1",
+   "id": "LakesideDigital.gcode-toolpath-viewer",
+   "nome": "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+   "versao": "1.0.0",
+   "descricao": "G-code viewer and editor for CNC and 3D printers: syntax highlighting, G/M code hover docs, outline, 2D and 3D toolpath preview with playback, run time estimate, feed heatmap and line renumbering. Fanuc, Haas, LinuxCNC, Marlin, Klipper.",
+   "comandos": [
+    "Open Toolpath Viewer",
+    "Renumber Lines (N)",
+    "Remove Line Numbers (N)",
+    "Format G-Code (Safe)",
+    "Show Statistics and Run Time",
+    "Upgrade to Pro",
+    "Remove Pro License from This Editor"
+   ],
+   "editores": [],
+   "linguagens": [
+    "gcode"
+   ],
+   "configuracoes": [
+    "gcodeViewer.rapidRate",
+    "gcodeViewer.renumberStart",
+    "gcodeViewer.renumberStep",
+    "gcodeViewer.showRapids",
+    "gcodeViewer.syncEditor"
+   ],
+   "arquivosLidos": 7,
+   "bytesLidos": 86953,
+   "funcionalidades": [
+    "arcos",
+    "ciclos",
+    "fatiador",
+    "renumerar",
+    "formatar",
+    "dicionario",
+    "transformar",
+    "estrutura",
+    "ferramentas",
+    "cad",
+    "vista3d",
+    "tempo"
+   ]
+  },
+  {
+   "schema": "rip-vscode-dossier/1",
+   "id": "mm-lab.3mf-gcode-preview",
+   "nome": "3MF G-code Preview",
+   "versao": "0.7.0",
+   "descricao": "%extension.description%",
+   "comandos": [
+    "%command.open.title%",
+    "%command.compare.title%"
+   ],
+   "editores": [
+    "3mfGcodePreview.editor"
+   ],
+   "linguagens": [],
+   "configuracoes": [],
+   "arquivosLidos": 12,
+   "bytesLidos": 3048282,
+   "funcionalidades": [
+    "arcos",
+    "fatiador",
+    "estimativa",
+    "3mf",
+    "comparar",
+    "validar",
+    "transformar",
+    "peso",
+    "estrutura",
+    "vista3d",
+    "tempo"
+   ]
+  },
+  {
+   "schema": "rip-vscode-dossier/1",
+   "id": "pavver.gcode-genius",
+   "nome": "G-code Genius",
+   "versao": "0.1.6",
+   "descricao": "Visualize, format, and edit G-code (CNC, 3D printing) with syntax highlighting, transformations, and an interactive 3D viewer.",
+   "comandos": [
+    "Show G-code Visualization",
+    "Format G-code"
+   ],
+   "editores": [],
+   "linguagens": [
+    "gcode"
+   ],
+   "configuracoes": [],
+   "arquivosLidos": 22,
+   "bytesLidos": 905563,
+   "funcionalidades": [
+    "arcos",
+    "ciclos",
+    "formatar",
+    "validar",
+    "dicionario",
+    "transformar",
+    "peso",
+    "ferramentas",
+    "vista3d"
+   ]
+  },
+  {
+   "schema": "rip-vscode-dossier/1",
+   "id": "Thingraph.gcode-viewer",
+   "nome": "GCode Viewer",
+   "versao": "1.3.0",
+   "descricao": "A high-performance viewer for 3D printing. Preview sliced GCode toolpaths and print-ready models such as STL, 3MF, STEP, and IGES.",
+   "comandos": [],
+   "editores": [
+    "gcodeViewer.viewer"
+   ],
+   "linguagens": [],
+   "configuracoes": [],
+   "arquivosLidos": 11,
+   "bytesLidos": 4780248,
+   "funcionalidades": [
+    "arcos",
+    "ciclos",
+    "estimativa",
+    "miniaturas",
+    "comparar",
+    "renumerar",
+    "validar",
+    "transformar",
+    "peso",
+    "estrutura",
+    "cad",
+    "vista3d",
+    "tempo"
+   ]
+  },
+  {
+   "schema": "rip-vscode-dossier/1",
+   "id": "zovo.zovo-gcode-viewer",
+   "nome": "GCode Viewer, CNC Viewer & 3D Print Preview",
+   "versao": "0.2.8",
+   "descricao": "GCode viewer and G-code preview for 3D printing and CNC milling in VS Code, also a CNC viewer. See the toolpath in 3D by feature or speed, step through layers, play the print, check print time and filament, and jump to the line.",
+   "comandos": [
+    "Get Started",
+    "Open in GCode Viewer",
+    "Support the developer",
+    "More free viewers",
+    "Job Report: Layers, Time and Filament (Pro)",
+    "Compare Two G-code Files (Pro)",
+    "Folder Summary of G-code Files, CSV (Pro)",
+    "Resume Print from a Layer (Pro)",
+    "Flow Check: Peak Flow per Layer and Feature (Pro)",
+    "Get Zovo Pro (USD 19 once, all 22 Zovo extensions)",
+    "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+    "I already paid: activate with GitHub Sponsors",
+    "Enter Zovo Pro license key",
+    "Remove Zovo Pro from this editor",
+    "Pay for Zovo Pro by card (USD 19)",
+    "Zovo Pro: Job report",
+    "Zovo Pro: Compare two G-code files",
+    "Zovo Pro: Folder summary",
+    "Zovo Pro: Resume from a layer",
+    "Zovo Pro: Flow check",
+    "Enter a key"
+   ],
+   "editores": [
+    "gcodeViewer.preview",
+    "gcodeViewer.previewOption"
+   ],
+   "linguagens": [],
+   "configuracoes": [
+    "gcodeViewer.maxFileMB",
+    "gcodeViewer.maxMoves",
+    "gcodeViewer.mode",
+    "gcodeViewer.filamentDiameter",
+    "gcodeViewer.filamentDensity",
+    "gcodeViewer.rapidFeed",
+    "gcodeViewer.flowLimit",
+    "gcodeViewer.showProFeatures",
+    "gcodeViewer.askForRating",
+    "gcodeViewer.showSupportLinks",
+    "zovo.gcode.trial.enabled"
+   ],
+   "arquivosLidos": 11,
+   "bytesLidos": 842152,
+   "funcionalidades": [
+    "arcos",
+    "fatiador",
+    "estimativa",
+    "miniaturas",
+    "comparar",
+    "validar",
+    "transformar",
+    "fluxo",
+    "peso",
+    "csv",
+    "estrutura",
+    "ferramentas",
+    "vista3d",
+    "tempo"
+   ]
+  }
+ ]
+}

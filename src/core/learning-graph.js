@@ -24,7 +24,7 @@ function createLearningGraph(){
  function record(raw,event){
   const s=restore(raw),at=Number.isSafeInteger(event?.at)&&event.at>=0?event.at:Date.now(),kind=event?.kind;
   if(!["lesson_open","quiz_answer","editor_open","editor_edit","question","evidence","flow_edit","exercise","project_open"].includes(kind))throw Error("Tipo de aprendizado inválido");
-  const nodeIds=[], project=event.projectId!=null?addNode(s,"project:"+event.projectId,"projeto",String(event.projectLabel||event.projectId),at):null, course=event.courseId!=null?addNode(s,"course:"+event.courseId,"curso",String(event.courseLabel||("Curso "+event.courseId)),at):null, lesson=event.lesson!=null?addNode(s,"lesson:"+event.courseId+":"+event.lesson,"aula","Aula "+event.courseId+"."+event.lesson,at):null, topic=event.topic?addNode(s,"topic:"+hash(event.topic),"tema","Tema "+hash(event.topic),at):null, file=event.file?addNode(s,"file:"+hash(event.file),"arquivo","Arquivo "+hash(event.file),at):null, question=event.question?addNode(s,"question:"+hash(event.question),"pergunta","Pergunta "+hash(event.question),at):null;
+  const nodeIds=[], project=event.projectId!=null?addNode(s,"project:"+event.projectId,"projeto",String(event.projectLabel||event.projectId),at):null, course=event.courseId!=null?addNode(s,"course:"+event.courseId,"curso",String(event.courseLabel||("Curso "+event.courseId)),at):null, lesson=event.lesson!=null?addNode(s,"lesson:"+event.courseId+":"+event.lesson,"aula","Aula "+event.courseId+"."+event.lesson,at):null, topic=event.topic?addNode(s,"topic:"+hash(event.topic),"tema",String(event.topic).slice(0,90),at):null, file=event.file?addNode(s,"file:"+hash(event.file),"arquivo",String(event.file).split(/[\\/]/).pop().slice(0,90),at):null, question=event.question?addNode(s,"question:"+hash(event.question),"pergunta","Pergunta "+hash(event.question),at):null;
   for(const x of [project,course,lesson,topic,file,question])if(x)nodeIds.push(x);
   if(course&&project)addEdge(s,course,project,"curso-do-projeto",at);if(lesson&&course)addEdge(s,lesson,course,"parte-de",at);if(topic&&course)addEdge(s,course,topic,"ensina",at);if(question&&topic)addEdge(s,question,topic,"pergunta-sobre",at);if(file&&project)addEdge(s,file,project,"arquivo-do-projeto",at);if(lesson&&file)addEdge(s,lesson,file,"usa-arquivo",at);
   if(event.evidence){const ev=addNode(s,"evidence:"+hash(event.evidence),"evidencia","Evidência "+hash(event.evidence),at);nodeIds.push(ev);if(course)addEdge(s,course,ev,"fundamenta-se-em",at);}
@@ -33,8 +33,19 @@ function createLearningGraph(){
  }
  function summary(raw){const s=restore(raw);const by={};for(const n of s.nodes)by[n.type]=(by[n.type]||0)+1;return {enabled:s.enabled,nodes:s.nodes.length,edges:s.edges.length,events:s.events.length,types:by,lastEvent:s.events.at(-1)?.kind||null};}
  function graph(raw){const s=restore(raw);return {schema:"rip-learning-graph-view/1",enabled:true,vertices:s.nodes.map(n=>({...n})),edges:s.edges.map(e=>({...e})),events:s.events.map(e=>({...e}))};}
+ /* Junta outro grafo (dossiês, mimetismo, mods, repositórios) sem duplicar: nós por id, arestas por (de,para,tipo), eventos por id. */
+ function merge(raw,other){
+  const s=restore(raw),o=restore(other);let novos=0;
+  const ids=new Map(s.nodes.map(n=>[n.id,n]));
+  for(const n of o.nodes){const a=ids.get(n.id);if(a){a.last=Math.max(a.last,n.last);continue;}if(s.nodes.length>=MAX_NODES)break;const c={...n};s.nodes.push(c);ids.set(c.id,c);novos++;}
+  const ek=new Set(s.edges.map(e=>e.from+"|"+e.to+"|"+e.type));
+  for(const e of o.edges){const k=e.from+"|"+e.to+"|"+e.type;if(ek.has(k)||!ids.has(e.from)||!ids.has(e.to)||s.edges.length>=MAX_EDGES)continue;s.edges.push({...e});ek.add(k);}
+  const ev=new Set(s.events.map(e=>e.id));
+  for(const e of o.events){if(ev.has(e.id)||s.events.length>=MAX_EVENTS||e.nodes.some(x=>!ids.has(x)))continue;s.events.push({...e,nodes:[...e.nodes]});ev.add(e.id);}
+  return {grafo:restore(s),novos};
+ }
  function clear(){return empty();}
- return {empty,restore,record,summary,graph,hash};
+ return {empty,restore,record,summary,graph,hash,merge};
 }
 const RIPLearningGraph=createLearningGraph();
 if(typeof module!=="undefined"&&module.exports)module.exports=createLearningGraph;else globalThis.RIPLearningGraph=RIPLearningGraph;

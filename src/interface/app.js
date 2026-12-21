@@ -3,6 +3,9 @@ const C=globalThis.RIPCore,T=globalThis.RIPTools,A=globalThis.RIPAdvanced,R=glob
 let state={schema:"rip-project/1",graph:{nodes:[],edges:[]},cells:[],code:"",layout:{}},imageUrl=null,events=[],view="home",seq=0,selected=-1,folder=[];
 function loadLearningGraph(){try{return LG.restore(JSON.parse(localStorage.getItem("rip-learning-graph-v1")||"null"));}catch{return LG.empty();}}
 let learningGraph=loadLearningGraph();
+/* Conhecimento que o RIP já produziu em disco (dossiês, mimetismo, mods, repositórios) entra no grafo ao abrir. */
+async function sincronizarGrafo(){try{if(!window.RIPGrafo)return 0;const r=await RIPGrafo.fontes();let novos=0;for(const g of [...r.fontes.map(x=>x.grafo),r.repos]){try{const m=LG.merge(learningGraph,g);learningGraph=m.grafo;novos+=m.novos;}catch(e){console.warn("grafo ignorado",e);}}localStorage.setItem("rip-learning-graph-v1",JSON.stringify(learningGraph));return novos;}catch(e){console.warn("sincronizar grafo",e);return 0;}}
+sincronizarGrafo();
 function learn(event){try{learningGraph=LG.record(learningGraph,event);localStorage.setItem("rip-learning-graph-v1",JSON.stringify(learningGraph));}catch(e){console.warn("Grafo de aprendizado:",e.message);}}
 const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(text,fn)=>{const b=elem("button",text);b.onclick=()=>{try{const r=fn();if(r&&typeof r.then==="function")r.catch(e=>status(String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,"")));}catch(e){status(e.message);}};return b;};
@@ -77,7 +80,7 @@ function openCourse(id,index){
 }
 function learningGraphView(){
  const s=LG.summary(learningGraph),g=LG.graph(learningGraph);
- W.append(elem("h1","Grafo de aprendizado e conhecimento"),elem("p","Ativo por padrão. Relaciona projetos, cursos, aulas, temas, arquivos, perguntas e evidências; registra somente metadados locais, nunca código ou segredos."),elem("p",s.nodes+" nós · "+s.edges+" relações · "+s.events+" eventos"),button("Exportar grafo JSON",()=>download("rip-learning-graph.json",JSON.stringify(g,null,2))),button("Limpar grafo",()=>{if(confirm("Apagar o grafo local de aprendizado?")){learningGraph=LG.empty();localStorage.setItem("rip-learning-graph-v1",JSON.stringify(learningGraph));show("learning-graph");}}));
+ W.append(elem("h1","Grafo de aprendizado e conhecimento"),elem("p","Ativo por padrão. Relaciona projetos, cursos, aulas, temas, arquivos, perguntas e evidências; registra somente metadados locais, nunca código ou segredos."),elem("p",s.nodes+" nós · "+s.edges+" relações · "+s.events+" eventos"),button("Exportar grafo JSON",()=>download("rip-learning-graph.json",JSON.stringify(g,null,2))),button("Importar conhecimento do RIP",async()=>{const n=await sincronizarGrafo();status(n+" nó(s) novo(s) do que o RIP estudou (dossiês, mimetismo, mods e repositórios).");show("learning-graph");}),button("Espelhar no NERAEL",async()=>{const r=await RIPGrafo.nerael(learningGraph);if(r)status("Pacote para o NERAEL: "+r.contagem.nos+" nós, "+r.contagem.arestas+" arestas → "+r.arquivo);}),button("Limpar grafo",()=>{if(confirm("Apagar o grafo local de aprendizado?")){learningGraph=LG.empty();localStorage.setItem("rip-learning-graph-v1",JSON.stringify(learningGraph));show("learning-graph");}}));
  const by=elem("div",undefined,"grid");function forget(n,link){
  if(!confirm(link?'Esquecer esta relação?':'Esquecer este nó e seus vínculos?'))return;
  const next=structuredClone(learningGraph);

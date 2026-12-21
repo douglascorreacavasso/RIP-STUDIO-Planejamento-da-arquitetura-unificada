@@ -1,0 +1,62 @@
+{
+ "schema": "rip-extension-compare/1",
+ "original": "Video Hunter Downloader – Download de vídeos v1.0",
+ "meu": "BAIXAR VIDEOS - Navegador v0.6.0",
+ "lacunas": [
+  {
+   "aspecto": "Acesso a todos os sites",
+   "original": "host_permissions <all_urls> desde a instalação",
+   "meu": "só os sites liberados (opcional, pedido na hora)",
+   "efeito": "No Manifest V3 o webRequest só mostra requisições para hosts com permissão. O vídeo quase sempre vem de outro domínio (CDN do player, ex.: *.pandavideo.com.br), então o meu não enxerga a playlist .m3u8.",
+   "correcao": "Oferecer um modo que peça <all_urls> (opcional, com consentimento) e observe a CDN do player, não só o domínio da página.",
+   "peso": 3
+  },
+  {
+   "aspecto": "Farejador de rede sempre ligado",
+   "original": "webRequest obrigatório, ouvinte registrado no início do service worker",
+   "meu": "webRequest opcional; só liga quando o usuário ativa a análise",
+   "efeito": "A playlist mestre é pedida quando a página carrega. Se o farejador só liga depois (ao abrir o popup), essa requisição já passou e nunca é vista.",
+   "correcao": "Gravar por aba desde o carregamento (modo caçador persistente em storage.session) e limpar ao trocar de página.",
+   "peso": 3
+  },
+  {
+   "aspecto": "Sessão com prazo",
+   "original": "sem prazo",
+   "meu": "sessão de 10 min ligada à mão",
+   "efeito": "Depois do prazo ou ao recarregar, a lista some.",
+   "correcao": "Manter a gravação enquanto a aba existir no modo caçador.",
+   "peso": 2
+  },
+  {
+   "aspecto": "Players dentro de iframe",
+   "original": "aceita qualquer frameId",
+   "meu": "filtra frameId 0 / origem da página em parte do código",
+   "efeito": "Players embutidos (iframe de outra origem) ficam de fora da contagem.",
+   "correcao": "Aceitar todos os quadros da aba para manifestos; usar a origem só como rótulo.",
+   "peso": 2
+  },
+  {
+   "aspecto": "Script em todos os quadros",
+   "original": "content_scripts all_frames: true",
+   "meu": "só o documento principal",
+   "efeito": "Vídeos em iframes não aparecem na varredura da página.",
+   "correcao": "all_frames: true (ou injeção sob demanda em todos os quadros).",
+   "peso": 1
+  }
+ ],
+ "iguais": [
+  "Qualidades com tamanho",
+  "Montar o arquivo no navegador",
+  "HLS com chave AES-128",
+  "DASH"
+ ],
+ "aula": [
+  "Por que a Video Hunter acha o vídeo e a BAIXAR VIDEOS - Navegador não:",
+  "1 · Acesso a todos os sites: No Manifest V3 o webRequest só mostra requisições para hosts com permissão. O vídeo quase sempre vem de outro domínio (CDN do player, ex.: *.pandavideo.com.br), então o meu não enxerga a playlist .m3u8. Correção: Oferecer um modo que peça <all_urls> (opcional, com consentimento) e observe a CDN do player, não só o domínio da página.",
+  "2 · Farejador de rede sempre ligado: A playlist mestre é pedida quando a página carrega. Se o farejador só liga depois (ao abrir o popup), essa requisição já passou e nunca é vista. Correção: Gravar por aba desde o carregamento (modo caçador persistente em storage.session) e limpar ao trocar de página.",
+  "3 · Sessão com prazo: Depois do prazo ou ao recarregar, a lista some. Correção: Manter a gravação enquanto a aba existir no modo caçador.",
+  "4 · Players dentro de iframe: Players embutidos (iframe de outra origem) ficam de fora da contagem. Correção: Aceitar todos os quadros da aba para manifestos; usar a origem só como rótulo.",
+  "5 · Script em todos os quadros: Vídeos em iframes não aparecem na varredura da página. Correção: all_frames: true (ou injeção sob demanda em todos os quadros)."
+ ],
+ "resumo": "Diferenças que explicam a falha: Acesso a todos os sites + Farejador de rede sempre ligado"
+}

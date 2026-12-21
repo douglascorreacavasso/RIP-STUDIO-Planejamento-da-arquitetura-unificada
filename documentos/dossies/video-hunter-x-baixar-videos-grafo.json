@@ -1,0 +1,148 @@
+{
+ "schema": "rip-learning-graph/1",
+ "version": 1,
+ "enabled": true,
+ "nodes": [
+  {
+   "id": "projeto:ext-video-hunter-downloader-download-de",
+   "type": "projeto",
+   "label": "Extensão · Video Hunter Downloader – Download de vídeos v1.0",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "id": "projeto:ext-baixar-videos-navegador",
+   "type": "projeto",
+   "label": "Extensão · BAIXAR VIDEOS - Navegador v0.6.0",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "id": "tema:comparacao/acesso-a-todos-os-sites",
+   "type": "tema",
+   "label": "Acesso a todos os sites — Oferecer um modo que peça <all_urls> (opcional, com consenti",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "id": "tema:comparacao/farejador-de-rede-sempre-ligado",
+   "type": "tema",
+   "label": "Farejador de rede sempre ligado — Gravar por aba desde o carregamento (modo caçador persistent",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "id": "tema:comparacao/sessao-com-prazo",
+   "type": "tema",
+   "label": "Sessão com prazo — Manter a gravação enquanto a aba existir no modo caçador.",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "id": "tema:comparacao/players-dentro-de-iframe",
+   "type": "tema",
+   "label": "Players dentro de iframe — Aceitar todos os quadros da aba para manifestos; usar a orig",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "id": "tema:comparacao/script-em-todos-os-quadros",
+   "type": "tema",
+   "label": "Script em todos os quadros — all_frames: true (ou injeção sob demanda em todos os quadros",
+   "count": 1,
+   "last": 1797892288963
+  }
+ ],
+ "edges": [
+  {
+   "from": "projeto:ext-video-hunter-downloader-download-de",
+   "to": "projeto:ext-baixar-videos-navegador",
+   "type": "comparado-com",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-video-hunter-downloader-download-de",
+   "to": "tema:comparacao/acesso-a-todos-os-sites",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-baixar-videos-navegador",
+   "to": "tema:comparacao/acesso-a-todos-os-sites",
+   "type": "faltava",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-video-hunter-downloader-download-de",
+   "to": "tema:comparacao/farejador-de-rede-sempre-ligado",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-baixar-videos-navegador",
+   "to": "tema:comparacao/farejador-de-rede-sempre-ligado",
+   "type": "faltava",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-video-hunter-downloader-download-de",
+   "to": "tema:comparacao/sessao-com-prazo",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-baixar-videos-navegador",
+   "to": "tema:comparacao/sessao-com-prazo",
+   "type": "faltava",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-video-hunter-downloader-download-de",
+   "to": "tema:comparacao/players-dentro-de-iframe",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-baixar-videos-navegador",
+   "to": "tema:comparacao/players-dentro-de-iframe",
+   "type": "faltava",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-video-hunter-downloader-download-de",
+   "to": "tema:comparacao/script-em-todos-os-quadros",
+   "type": "tem",
+   "count": 1,
+   "last": 1797892288963
+  },
+  {
+   "from": "projeto:ext-baixar-videos-navegador",
+   "to": "tema:comparacao/script-em-todos-os-quadros",
+   "type": "faltava",
+   "count": 1,
+   "last": 1797892288963
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-cmp-mxxuncn7",
+   "kind": "evidence",
+   "at": 1797892288963,
+   "nodes": [
+    "projeto:ext-video-hunter-downloader-download-de",
+    "projeto:ext-baixar-videos-navegador"
+   ],
+   "outcome": "Diferenças que explicam a falha: Acesso a todos os sites + Farejador de rede sempre ligado",
+   "source": "rip:comparacao"
+  }
+ ]
+}
