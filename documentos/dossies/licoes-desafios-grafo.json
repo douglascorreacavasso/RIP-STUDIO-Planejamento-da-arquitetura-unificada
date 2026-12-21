@@ -1,0 +1,203 @@
+{
+ "schema": "rip-learning-graph/1",
+ "version": 1,
+ "enabled": true,
+ "nodes": [
+  {
+   "id": "projeto:licoes-desafios",
+   "type": "projeto",
+   "label": "Lições dos desafios (erros meus e do RIP)",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/arena",
+   "type": "tema",
+   "label": "Comparar código não prova nada: testar na arena com o gabarito gravado pela original",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/permissoes",
+   "type": "tema",
+   "label": "Permissão de rede e acesso aos sites desde a instalação, sem o usuário ativar",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/segundo-plano",
+   "type": "tema",
+   "label": "Ler a playlist no service worker, com prazo; o popup só mostra",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/referer",
+   "type": "tema",
+   "label": "Não forçar Referer: o player é outro domínio (iframe)",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/contador",
+   "type": "tema",
+   "label": "O que a rede achou tem que subir o contador da categoria",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/acoes-item",
+   "type": "tema",
+   "label": "Copiar as ações de cada item da original (reproduzir, link, QR, abrir, TV) e o equivalente nos outros tipos",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/httrack-opcoes",
+   "type": "tema",
+   "label": "Conferir opção por opção do original (HTTrack -i -F -A -T -R -%L -%q) e não só o motor principal",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/vscode-tecnicas",
+   "type": "tema",
+   "label": "Além das funções, copiar técnicas e bibliotecas (Worker, InstancedMesh, ZIP) e as ações da tela (reproduzir, captura, clique→linha)",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "projeto:ext-video-hunter",
+   "type": "projeto",
+   "label": "ext-video-hunter",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "id": "projeto:mesa3d",
+   "type": "projeto",
+   "label": "mesa3d",
+   "count": 1,
+   "last": 1797896820202
+  }
+ ],
+ "edges": [
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/arena",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/permissoes",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/segundo-plano",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/referer",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/contador",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/acoes-item",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/httrack-opcoes",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/vscode-tecnicas",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/arena",
+   "type": "licao",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/permissoes",
+   "type": "licao",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/segundo-plano",
+   "type": "licao",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/referer",
+   "type": "licao",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/contador",
+   "type": "licao",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/acoes-item",
+   "type": "licao",
+   "count": 1,
+   "last": 1797896820202
+  },
+  {
+   "from": "projeto:mesa3d",
+   "to": "tema:licao/vscode-tecnicas",
+   "type": "licao",
+   "count": 1,
+   "last": 1797896820202
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-licoes-mxxxcgyy",
+   "kind": "evidence",
+   "at": 1797896820202,
+   "nodes": [
+    "projeto:licoes-desafios"
+   ],
+   "outcome": "8 lições dos testes reais do Doug (21/12)",
+   "source": "rip:licoes"
+  }
+ ]
+}
