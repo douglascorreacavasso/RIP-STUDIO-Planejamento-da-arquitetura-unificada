@@ -74,8 +74,8 @@ const prev=show;
 show=function(v){
  window.RIP_VIEW=v;
  if(!["home","perguntas","ajuda"].includes(v)){const as=document.querySelector("aside");if(as)as.querySelectorAll(":scope > .sidepanel").forEach(x=>x.remove());}
- if(v==="ferramentas"){ferramentas();}
- else prev(v);
+ prev(v); /* sempre passa pela cadeia: restaura o trilho padrão e limpa a área */
+ if(v==="ferramentas"){ferramentas();const vn=$("viewname");if(vn)vn.textContent="Ferramentas";document.title="RIP — Réplica de Imagem de Programas — Ferramentas";}
  railExtras(v);
 };
 

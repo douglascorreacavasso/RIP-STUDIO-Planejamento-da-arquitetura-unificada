@@ -16,12 +16,12 @@ function walk(root,out,depth){
 function registerCloner(){
  const CL=createCloner();
  const expected=pathToFileURL(path.join(__dirname,"interface/app.html")).href;
- const guard=e=>{if(!e.senderFrame||e.senderFrame!==e.sender.mainFrame||e.senderFrame.url!==expected)throw Error("Origem não autorizada");};
+ const guard=e=>{if(!e.senderFrame||e.senderFrame!==e.sender.mainFrame||e.senderFrame.url.split("#")[0]!==expected)throw Error("Origem não autorizada");};
  ipcMain.handle("rip:clone-scan",(e,dir)=>{
   guard(e);
   const root=path.resolve(String(dir||""));
   if(!root||root.length>240)throw Error("Caminho inválido");
-  const files=[];walk(root,[],0);
+  const files=[];walk(root,files,0);
   if(!files.length)throw Error("Nenhum arquivo localizado na pasta informada");
   return CL.report(files);
  });

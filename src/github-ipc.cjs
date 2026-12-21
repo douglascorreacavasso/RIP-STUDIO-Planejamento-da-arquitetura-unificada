@@ -12,7 +12,7 @@ function runStep(step,cwd){
 function registerGitHub(){
  const G=createGitHub();
  const expected=pathToFileURL(path.join(__dirname,"interface/app.html")).href;
- const guard=e=>{if(!e.senderFrame||e.senderFrame!==e.sender.mainFrame||e.senderFrame.url!==expected)throw Error("Origem não autorizada");};
+ const guard=e=>{if(!e.senderFrame||e.senderFrame!==e.sender.mainFrame||e.senderFrame.url.split("#")[0]!==expected)throw Error("Origem não autorizada");};
  ipcMain.handle("rip:github-plan",(e,action,params)=>{guard(e);return G.plan(action,params||{});});
  ipcMain.handle("rip:github-run",(e,planObj,opts)=>{
   guard(e);

@@ -10,7 +10,7 @@ function createOSVault(dir){
 }
 function registerVault(dir=path.join(app.getPath("userData"),"credentials")){
  const vault=createOSVault(dir),expected=pathToFileURL(path.join(__dirname,"interface/app.html")).href;
- const guard=e=>{if(!e.senderFrame||e.senderFrame!==e.sender.mainFrame||e.senderFrame.url!==expected)throw Error("Origem não autorizada");};
+ const guard=e=>{if(!e.senderFrame||e.senderFrame!==e.sender.mainFrame||e.senderFrame.url.split("#")[0]!==expected)throw Error("Origem não autorizada");};
  ipcMain.handle("rip:vault-list",e=>{guard(e);return vault.metadata();});
  ipcMain.handle("rip:vault-save",(e,id,secret,replace)=>{guard(e);return vault.save(id,secret,Date.now(),replace);});
  ipcMain.handle("rip:vault-remove",(e,id)=>{guard(e);return vault.remove(id);});

@@ -8,6 +8,9 @@
 - Nome conforme inventário 19/12: "RIP — Réplica de Imagem de Programas".
 - Testes que eram citados mas não existiam: testes/observacao.test.js (27) e testes/deepclone.test.js (21). npm test: 36 suítes.
 - electron.zip fora do git (136 MB passaria do limite do GitHub).
+- Clonador dentro do programa: rip:clone-scan percorria a pasta num array descartável e sempre respondia "Nenhum arquivo"; corrigido e conferido no Dungeon Tycoon (847 arquivos, Unity Mono 95%).
+- Botões assíncronos mostram o erro na barra de status (antes o erro sumia). Guardas de origem do IPC aceitam a URL com #tela.
+- Ícone oficial 08·RIP no cabeçalho (o logo largo ficava espremido); trilho volta ao padrão ao sair do Modo instrução; ABRIR-RIP.bat abre a versão da pasta.
 
 ## 0.2.0-alpha.2 — 20/12/2026
 - Clonador de código (mimetismo): análise de pasta/executável com detecção de plataforma (Unity Mono/IL2CPP, Electron, Node.js, Python, .NET, Java), extração de identificadores e textos de assemblies .NET (heaps #Strings e #US), rastreio de instalação e geração automática de Modo Aula (BepInEx/Harmony, dnSpy, AssetRipper, asar, VS Code).

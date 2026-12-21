@@ -5,7 +5,7 @@ function loadLearningGraph(){try{return LG.restore(JSON.parse(localStorage.getIt
 let learningGraph=loadLearningGraph();
 function learn(event){try{learningGraph=LG.record(learningGraph,event);localStorage.setItem("rip-learning-graph-v1",JSON.stringify(learningGraph));}catch(e){console.warn("Grafo de aprendizado:",e.message);}}
 const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
-const button=(text,fn)=>{const b=elem("button",text);b.onclick=()=>{try{fn();}catch(e){status(e.message);}};return b;};
+const button=(text,fn)=>{const b=elem("button",text);b.onclick=()=>{try{const r=fn();if(r&&typeof r.then==="function")r.catch(e=>status(String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,"")));}catch(e){status(e.message);}};return b;};
 const status=t=>$("status").textContent=t;
 function log(t){if(!$("observe").checked)return;events.push(t);if(events.length>100)events.shift();$("events").textContent=events.join("\n");}
 function download(name,data,type="application/json"){const url=URL.createObjectURL(new Blob([data],{type}));const a=elem("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
