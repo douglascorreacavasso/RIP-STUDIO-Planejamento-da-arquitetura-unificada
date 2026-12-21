@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const say=t=>{const s=$("status");if(s)s.textContent=t;};
 const act=(text,fn,cls)=>{const b=mk("button",text,cls);b.onclick=async()=>{try{await fn();}catch(e){say("Navegador/plugin: "+String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,""));}};return b;};
-let scan=null,modo=null,doss=null,comp=null;
+let scan=null,modo=null,doss=null,comp=null,arenaR=null,origem=null;
 
 function render(host){
  host.replaceChildren();
@@ -33,7 +33,7 @@ function render(host){
    for(const x of p.extensions){
     const c=mk("div",undefined,"card");
     c.append(mk("strong",x.name),mk("p","v"+x.version+" · "+x.locationLabel+(x.enabled?"":" · desativada")),mk("p",x.id));
-    c.append(act("Clonar este plugin",async()=>{if(!x.dir)throw Error("Pasta da extensão não encontrada no disco");const r=await RIPLocalBrowser.dossier(x.dir);doss=r.dossie;try{if(typeof learn==="function")learn({kind:"evidence",topic:"extensao:"+(doss.curto||doss.nome).slice(0,60),evidence:doss.motor.length+" peças de motor"});}catch(_){}say("Dossiê pronto: "+doss.nome);render(host);}));
+    c.append(act("Clonar este plugin",async()=>{if(!x.dir)throw Error("Pasta da extensão não encontrada no disco");origem={id:x.id,perfil:p.path};const r=await RIPLocalBrowser.dossier(x.dir);doss=r.dossie;try{if(typeof learn==="function")learn({kind:"evidence",topic:"extensao:"+(doss.curto||doss.nome).slice(0,60),evidence:doss.motor.length+" peças de motor"});}catch(_){}say("Dossiê pronto: "+doss.nome);render(host);}));
     g.append(c);
    }
    host.append(g);
@@ -49,9 +49,10 @@ function render(host){
   if(outras.length){
    const sel=mk("select");for(const x of outras){const o=mk("option",x.name+" v"+x.version);o.value=x.dir;sel.append(o);}
    const mine=outras.find(x=>/baixar/i.test(x.name));if(mine)sel.value=mine.dir;
-   const row=mk("div",undefined,"row");row.append(mk("strong","Comparar com:"),sel,act("Comparar motores",async()=>{comp=await RIPLocalBrowser.compare(doss.pasta,sel.value);try{if(typeof learn==="function")learn({kind:"evidence",topic:"comparacao:"+(doss.curto||doss.nome).slice(0,40),evidence:comp.resumo.slice(0,180)});}catch(_){}say(comp.resumo);render(host);}));
+   const row=mk("div",undefined,"row");row.append(mk("strong","Comparar com:"),sel,act("Arena (prova real)",async()=>{if(!origem)throw Error("Escolha a extensão original na lista");const st=origem.perfil+(origem.perfil.includes("\\")?"\\":"/")+"Local Extension Settings"+(origem.perfil.includes("\\")?"\\":"/")+origem.id;arenaR=await RIPLocalBrowser.arena(sel.value,st);try{if(typeof learn==="function")learn({kind:"evidence",topic:"arena:"+(doss.curto||doss.nome).slice(0,40),evidence:(arenaR.aprovado?"APROVADO":"REPROVADO")+" "+arenaR.passos.filter(p=>!p.ok).map(p=>p.nome).join("; ").slice(0,150)});}catch(_){}say("Arena: "+(arenaR.aprovado?"APROVADO":"REPROVADO"));render(host);}),act("Comparar motores",async()=>{comp=await RIPLocalBrowser.compare(doss.pasta,sel.value);try{if(typeof learn==="function")learn({kind:"evidence",topic:"comparacao:"+(doss.curto||doss.nome).slice(0,40),evidence:comp.resumo.slice(0,180)});}catch(_){}say(comp.resumo);render(host);}));
    host.append(row);
   }
+  if(arenaR){host.append(mk("h3","Arena — "+(arenaR.aprovado?"APROVADO":"REPROVADO")),mk("p","Gabarito gravado pela original: "+arenaR.gabarito.titulo+" · "+arenaR.gabarito.cdn+" · "+arenaR.gabarito.itens+" qualidades"));for(const p of arenaR.passos)host.append(mk("p",(p.ok?"✔ ":"✖ ")+p.nome+(p.detalhe?" — "+p.detalhe:"")));}
   if(comp){
    host.append(mk("h3","Por que um acha e o outro não"),mk("p",comp.resumo));
    for(const l of comp.lacunas){const c=mk("div",undefined,"card");c.append(mk("strong",(l.regra?"Regra do projeto · ":"Peso "+l.peso+" · ")+l.aspecto),mk("p","Original: "+l.original),mk("p","Minha: "+l.meu),mk("p",l.efeito),mk("p","Correção: "+l.correcao));host.append(c);}

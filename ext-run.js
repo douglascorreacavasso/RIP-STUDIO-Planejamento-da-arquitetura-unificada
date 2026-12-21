@@ -21,6 +21,21 @@ function write(d,prefix){
  fs.writeFileSync(prefix+".md",md.join("\n"));
  console.log("OK "+prefix+".md | "+d.nome+" | motor: "+d.motor.length+" peças | grafo "+g.nodes.length+" nós");
 }
+if(input==="arena"){
+ /* node ext-run.js arena <pasta-da-minha-extensao> <pasta Local Extension Settings\<id-da-original>> [trecho-do-host] [--saida p] */
+ const args=process.argv.slice(3),i=args.indexOf("--saida"),out=i>=0?args.splice(i,2)[1]:path.join(__dirname,"rip-arena");
+ const [minha,storage,host]=args;if(!minha||!storage){console.error("uso: node ext-run.js arena <minha> <storage-da-original> [host]");process.exit(1);}
+ const A=require("./src/arena-extensao.cjs"),gab=A.lerGabarito(storage,host);
+ if(!gab.itens.length){console.error("A original não tem capturas gravadas"+(host?" de "+host:"")+" no perfil.");process.exit(2);}
+ A.arena({pastaMinha:minha,gabarito:gab}).then(r=>{
+  const md=["# Arena RIP — "+path.basename(path.resolve(minha)),"","Gabarito (gravado pela extensão original no navegador): **"+gab.titulo+"** · CDN "+gab.cdn+" · "+gab.itens.length+" qualidades","",
+   "| qualidade | frame | tipo | duração | tamanho original |","|---|---|---|---|---|",...gab.itens.map(x=>"| "+(x.height||"?")+"p | "+x.frameId+" | "+x.type+" | "+(x.duration?Math.round(x.duration)+" s":"—")+" | "+(x.filesize?(x.filesize/1048576).toFixed(1)+" MB":"—")+" |"),"",
+   "## Resultado: "+(r.aprovado?"APROVADO":"REPROVADO"),"",...r.passos.map(p=>"- "+(p.ok?"✔":"✖")+" "+p.nome+(p.detalhe?" — "+p.detalhe:""))].join("\n");
+  fs.writeFileSync(out+".md",md);fs.writeFileSync(out+".json",JSON.stringify({gabarito:gab,resultado:{aprovado:r.aprovado,passos:r.passos,ms:r.ms}},null,1));
+  console.log((r.aprovado?"APROVADO":"REPROVADO")+" | "+out+".md");for(const p of r.passos)console.log((p.ok?"  ok  ":"  FALHA ")+p.nome+(p.detalhe?" — "+p.detalhe:""));process.exit(r.aprovado?0:3);
+ }).catch(e=>{console.error(e);process.exit(4);});
+ return;
+}
 if(input==="mimetismo"){
  /* node ext-run.js mimetismo <pasta-alvo> <ext1> [ext2 ...] [--saida prefixo] */
  const args=process.argv.slice(3),i=args.indexOf("--saida"),out=i>=0?args.splice(i,2)[1]:path.join(__dirname,"rip-mimetismo");
@@ -33,7 +48,7 @@ if(input==="mimetismo"){
  const base=path.basename(path.resolve(alvo)),nomeAlvo=/^(programa|src|web|app)$/i.test(base)?path.basename(path.dirname(path.resolve(alvo))):base;
  const r=M.comparar(dossies,alvoTexto),g=M.grafo(r,nomeAlvo);
  fs.writeFileSync(out+".json",JSON.stringify({resultado:r,dossies},null,1));fs.writeFileSync(out+"-grafo.json",JSON.stringify(g,null,1));
- fs.writeFileSync(out+".md",["# Mimetismo RIP — "+path.basename(path.resolve(alvo)),"","Extensões estudadas: "+r.extensoes.join(", "),"","**"+r.resumo+"**","","| funcionalidade | quem tem | alvo tem? |","|---|---|---|",...r.matriz.map(l=>"| "+l.funcionalidade+" | "+l.extensoes.join(", ")+" | "+(l.alvoTem?"sim":"**não**")+" |"),"","## Por extensão",...dossies.map(d=>"- **"+d.nome+"** v"+d.versao+" — "+d.arquivosLidos+" arquivos lidos ("+(d.bytesLidos/1048576).toFixed(1)+" MB) · comandos: "+(d.comandos.join(", ")||"—")+" · funcionalidades: "+d.funcionalidades.join(", ")),"","Grafo: "+g.nodes.length+" nós · "+g.edges.length+" arestas"].join("\n"));
+ fs.writeFileSync(out+".md",["# Mimetismo RIP — "+path.basename(path.resolve(alvo)),"","Extensões estudadas: "+r.extensoes.join(", "),"","**"+r.resumo+"**","","| funcionalidade | quem tem | alvo tem? |","|---|---|---|",...r.matriz.map(l=>"| "+l.funcionalidade+" | "+l.extensoes.join(", ")+" | "+(l.alvoTem?"sim":"**não**")+" |"),"","## Por extensão",...dossies.map(d=>"- **"+d.nome+"** v"+d.versao+" — "+d.arquivosLidos+" arquivos lidos ("+(d.bytesLidos/1048576).toFixed(1)+" MB) · comandos: "+(d.comandos.join(", ")||"—")+" · funcionalidades: "+d.funcionalidades.join(", ")+" · bibliotecas: "+(d.bibliotecas||[]).join(", ")),"","Grafo: "+g.nodes.length+" nós · "+g.edges.length+" arestas"].join("\n"));
  console.log("OK "+out+".md | "+r.resumo.slice(0,160));process.exit(0);
 }
 if(input==="comparar"){

@@ -18,3 +18,11 @@ Base: alpha 9 (Mimetismo, VSIX, bancada A/B, Hub n8n). Ramo `rip-desafios-alpha1
 ## Validação
 `npm test` (inclui `testes/desafios10.test.cjs`, 13 testes) passou na VM. `testes/ui-smoke.cjs` precisa do Electron no Windows.
 Histórico dos clones trazido para este ramo: Atividade recente no formato da tela de referência (barra %, linguagem, GitHub, tipo e **Abrir pasta** da versão clonada), Histórico passo a passo e *Continuar até terminar*. Conferido na tela real: o botão do Video Hunter abriu `BAIXAR-VIDEOS\extensao-navegadores`; grafo subiu de 12 para 124 nós.
+
+## Arena de extensões (prova real) — depois do teste da Rocketseat
+O comparador só lia código; o teste real mostrou o BAIXAR VIDEOS 0.6.0 parado em "lendo playlist…".
+Agora: `node ext-run.js arena <minha-extensão> <perfil\Local Extension Settings\<id-da-original>> [host]` (ou Clone → Navegador ou plugin → *Arena (prova real)*).
+O RIP lê o que a extensão ORIGINAL gravou no navegador naquela página (gabarito: CDN, iframe, tipo, duração, tamanho de cada qualidade),
+liga a minha extensão do zero num chrome.* falso, reproduz o tráfego e confere passo a passo.
+Resultado: BAIXAR VIDEOS 0.6.0 **REPROVADO** (`dossies/arena-baixar-videos-0.6.0-REPROVADO.md`), 0.6.1 **APROVADO** 5/5 (`dossies/arena-baixar-videos-rocketseat.md`).
+Mimetismo VS Code ganhou técnicas e bibliotecas (Worker, InstancedMesh, ZIP, linhas grossas, WASM; three.js r180, fflate, JSZip, pako, OCCT).

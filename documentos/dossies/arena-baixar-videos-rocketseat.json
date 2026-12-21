@@ -1,0 +1,119 @@
+{
+ "gabarito": {
+  "itens": [
+   {
+    "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/240p/video.m3u8",
+    "frameId": 274,
+    "type": "other",
+    "duration": 434.933333,
+    "filesize": 12991928,
+    "width": 426,
+    "height": 240,
+    "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
+    "groupId": 1797895397352,
+    "provider": "hls"
+   },
+   {
+    "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/1080p/video.m3u8",
+    "frameId": 274,
+    "type": "other",
+    "duration": 434.933333,
+    "filesize": 58217772,
+    "width": 1920,
+    "height": 1080,
+    "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
+    "groupId": 1797895397352,
+    "provider": "hls"
+   },
+   {
+    "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/360p/video.m3u8",
+    "frameId": 274,
+    "type": "other",
+    "duration": 434.933333,
+    "filesize": 18975592,
+    "width": 640,
+    "height": 360,
+    "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
+    "groupId": 1797895397352,
+    "provider": "hls"
+   },
+   {
+    "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/720p/video.m3u8",
+    "frameId": 274,
+    "type": "other",
+    "duration": 434.933333,
+    "filesize": 40963508,
+    "width": 1280,
+    "height": 720,
+    "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
+    "groupId": 1797895397352,
+    "provider": "hls"
+   },
+   {
+    "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/480p/video.m3u8",
+    "frameId": 274,
+    "type": "other",
+    "duration": 434.933333,
+    "filesize": 27315836,
+    "width": 854,
+    "height": 480,
+    "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
+    "groupId": 1797895397352,
+    "provider": "hls"
+   }
+  ],
+  "titulo": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
+  "cdn": "vz-dc851587-83d.b-cdn.net"
+ },
+ "resultado": {
+  "aprovado": true,
+  "passos": [
+   {
+    "nome": "service worker liga sem erro",
+    "ok": true,
+    "detalhe": ""
+   },
+   {
+    "nome": "permissão de rede desde a instalação (sem pedir nada)",
+    "ok": true,
+    "detalhe": ""
+   },
+   {
+    "nome": "acesso ao domínio do vídeo (vz-dc851587-83d.b-cdn.net)",
+    "ok": true,
+    "detalhe": ""
+   },
+   {
+    "nome": "farejador ligado ao iniciar, sem popup e sem clique",
+    "ok": true,
+    "detalhe": ""
+   },
+   {
+    "nome": "achou as 5 qualidades da página",
+    "ok": true,
+    "detalhe": "5/5"
+   },
+   {
+    "nome": "leu cada qualidade e o tamanho bate com o original (±12%)",
+    "ok": true,
+    "detalhe": ""
+   },
+   {
+    "nome": "terminou dentro do prazo",
+    "ok": true,
+    "detalhe": "42 ms"
+   },
+   {
+    "nome": "número no ícone",
+    "ok": true,
+    "detalhe": "1"
+   },
+   {
+    "nome": "não forçou Referer de outro site",
+    "ok": true,
+    "detalhe": ""
+   }
+  ],
+  "ms": 42
+ }
+}

@@ -25,8 +25,16 @@ function createMimetismo(){
   {id:"ferramentas",nome:"Tabela de ferramentas e rotação do fuso",ext:/tool table|spindle/i,alvo:/ferramentas\[|fuso/},
   {id:"cad",nome:"Abrir STEP/IGES (OCCT)",ext:/occt|\.iges|\.step\b/i,alvo:/occt-import|ReadStepFile|STEPControl|\.(stp|step|iges|igs)["']\s*[:,)]/i},
   {id:"vista3d",nome:"Vista 3D da trajetória com régua de camadas",ext:/three|WebGL|OrbitControls/i,alvo:/three|WebGL/},
-  {id:"tempo",nome:"Tempo de execução calculado",ext:/run ?time|print time|cycle time/i,alvo:/tempo|planejar/}
+  {id:"tempo",nome:"Tempo de execução calculado",ext:/run ?time|print time|cycle time/i,alvo:/tempo|planejar/},
+  {id:"tec-worker",nome:"Técnica: análise em Web Worker (tela não trava)",ext:/new Worker\(/,alvo:/new Worker\([^)]*gcode/i},
+  {id:"tec-instanced",nome:"Técnica: InstancedMesh para milhões de segmentos",ext:/InstancedMesh/,alvo:/InstancedMesh/},
+  {id:"tec-zip",nome:"Técnica: ler ZIP (3MF) — fflate/JSZip/pako",ext:/fflate|JSZip|pako/,alvo:/fflate|JSZip|pako|DecompressionStream/},
+  {id:"tec-linhas",nome:"Técnica: linhas grossas (LineSegments2/LineMaterial)",ext:/LineSegments2|LineMaterial/,alvo:/LineSegments2|LineMaterial/},
+  {id:"tec-wasm",nome:"Técnica: WebAssembly (OCCT para CAD)",ext:/occt-import-js|\.wasm/,alvo:/\.wasm|occt/}
  ]};
+ /* bibliotecas reconhecidas no código empacotado, com versão quando o código diz */
+ const BIBLIOTECAS=[["three.js",/three\.module|REVISION ?= ?"(\d+)"/],["OrbitControls",/OrbitControls/],["fflate",/fflate/],["JSZip",/JSZip/],["pako",/\bpako\b/],["occt-import-js (WASM)",/occt-import-js/],["React",/react\.production|__SECRET_INTERNALS/],["Vite",/vite\/modulepreload|__vite__/],["web-tree-sitter",/tree-sitter/]];
+ function bibliotecas(t){const out=[];for(const [n,re] of BIBLIOTECAS){const m=re.exec(t);if(m)out.push(n+(n==="three.js"&&/REVISION ?= ?"(\d+)"/.exec(t)?" r"+/REVISION ?= ?"(\d+)"/.exec(t)[1]:""));}return out;}
  function textoDe(files,read,max){let t="",lidos=0;for(const f of files){if(!/\.(js|cjs|mjs|ts|json|md|html)$/i.test(f.path)||/node_modules|\.map$|LICENSE/i.test(f.path))continue;let s="";try{s=String(read(f.path)||"");}catch{}t+="\n/*"+f.path+"*/\n"+s;lidos++;if(t.length>max)break;}return {t,lidos};}
  function dossie(input,pacote){
   const pkg=input.pkg||{};const c=pkg.contributes||{};
@@ -36,7 +44,7 @@ function createMimetismo(){
   return {schema:"rip-vscode-dossier/1",id:(pkg.publisher||"?")+"."+(pkg.name||"?"),nome:pkg.displayName||pkg.name||"?",versao:pkg.version||"",descricao:pkg.description||"",
    comandos:(c.commands||[]).map(x=>x.title),editores:(c.customEditors||[]).map(x=>x.viewType),linguagens:(c.languages||[]).map(x=>x.id),
    configuracoes:Object.keys(Object.assign({},...[].concat(c.configuration||[]).map(x=>x.properties||{}))),
-   arquivosLidos:lidos,bytesLidos:t.length,funcionalidades:achou};
+   arquivosLidos:lidos,bytesLidos:t.length,funcionalidades:achou,bibliotecas:bibliotecas(t)};
  }
  function comparar(dossies,alvoTexto,pacote){
   const cat=PACOTES[pacote||"gcode"],linhas=[];

@@ -9,14 +9,30 @@
    "GCode Viewer v1.3.0",
    "GCode Viewer, CNC Viewer & 3D Print Preview v0.2.8"
   ],
-  "total": 20,
-  "alvoTem": 19,
+  "total": 25,
+  "alvoTem": 22,
   "faltam": [
    {
     "id": "cad",
     "funcionalidade": "Abrir STEP/IGES (OCCT)",
     "extensoes": [
      "G-Code Viewer & Editor: 3D Toolpath, CNC, 3D Printer",
+     "GCode Viewer"
+    ],
+    "alvoTem": false
+   },
+   {
+    "id": "tec-linhas",
+    "funcionalidade": "Técnica: linhas grossas (LineSegments2/LineMaterial)",
+    "extensoes": [
+     "GCode Viewer"
+    ],
+    "alvoTem": false
+   },
+   {
+    "id": "tec-wasm",
+    "funcionalidade": "Técnica: WebAssembly (OCCT para CAD)",
+    "extensoes": [
      "GCode Viewer"
     ],
     "alvoTem": false
@@ -221,9 +237,54 @@
      "GCode Viewer, CNC Viewer & 3D Print Preview"
     ],
     "alvoTem": true
+   },
+   {
+    "id": "tec-worker",
+    "funcionalidade": "Técnica: análise em Web Worker (tela não trava)",
+    "extensoes": [
+     "3MF G-code Preview",
+     "GCode Viewer"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "tec-instanced",
+    "funcionalidade": "Técnica: InstancedMesh para milhões de segmentos",
+    "extensoes": [
+     "3MF G-code Preview",
+     "G-code Genius",
+     "GCode Viewer",
+     "GCode Viewer, CNC Viewer & 3D Print Preview"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "tec-zip",
+    "funcionalidade": "Técnica: ler ZIP (3MF) — fflate/JSZip/pako",
+    "extensoes": [
+     "3MF G-code Preview",
+     "GCode Viewer"
+    ],
+    "alvoTem": true
+   },
+   {
+    "id": "tec-linhas",
+    "funcionalidade": "Técnica: linhas grossas (LineSegments2/LineMaterial)",
+    "extensoes": [
+     "GCode Viewer"
+    ],
+    "alvoTem": false
+   },
+   {
+    "id": "tec-wasm",
+    "funcionalidade": "Técnica: WebAssembly (OCCT para CAD)",
+    "extensoes": [
+     "GCode Viewer"
+    ],
+    "alvoTem": false
    }
   ],
-  "resumo": "O alvo não tem 1 de 20 funcionalidades: Abrir STEP/IGES (OCCT)"
+  "resumo": "O alvo não tem 3 de 25 funcionalidades: Abrir STEP/IGES (OCCT); Técnica: linhas grossas (LineSegments2/LineMaterial); Técnica: WebAssembly (OCCT para CAD)"
  },
  "dossies": [
   {
@@ -267,7 +328,8 @@
     "cad",
     "vista3d",
     "tempo"
-   ]
+   ],
+   "bibliotecas": []
   },
   {
    "schema": "rip-vscode-dossier/1",
@@ -297,7 +359,15 @@
     "peso",
     "estrutura",
     "vista3d",
-    "tempo"
+    "tempo",
+    "tec-worker",
+    "tec-instanced",
+    "tec-zip"
+   ],
+   "bibliotecas": [
+    "three.js r180",
+    "OrbitControls",
+    "fflate"
    ]
   },
   {
@@ -326,7 +396,12 @@
     "transformar",
     "peso",
     "ferramentas",
-    "vista3d"
+    "vista3d",
+    "tec-instanced"
+   ],
+   "bibliotecas": [
+    "three.js",
+    "OrbitControls"
    ]
   },
   {
@@ -356,7 +431,17 @@
     "estrutura",
     "cad",
     "vista3d",
-    "tempo"
+    "tempo",
+    "tec-worker",
+    "tec-instanced",
+    "tec-zip",
+    "tec-linhas",
+    "tec-wasm"
+   ],
+   "bibliotecas": [
+    "JSZip",
+    "pako",
+    "occt-import-js (WASM)"
    ]
   },
   {
@@ -422,7 +507,11 @@
     "estrutura",
     "ferramentas",
     "vista3d",
-    "tempo"
+    "tempo",
+    "tec-instanced"
+   ],
+   "bibliotecas": [
+    "OrbitControls"
    ]
   }
  ]
