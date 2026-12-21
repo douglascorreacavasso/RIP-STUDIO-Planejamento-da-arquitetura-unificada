@@ -33,7 +33,7 @@ function noGitHub(repo,sha,branch){
  })
 }
 function locais(app){
- const gh=p.join(app.getPath('documents'),'GitHub'),rip=p.join(__dirname,'..')
+ const gh=p.join(app.getPath('documents'),'GitHub'),repo=p.join(gh,'RIP STUDIO — Planejamento da arquitetura unificada'),rip=existe(p.join(repo,'.git'))?repo:p.join(__dirname,'..')
  const bv=p.join(gh,'BAIXAR-VIDEOS'),ext=p.join(bv,'extensao-navegadores'),cis=p.join(gh,'CIS')
  return {gh,rip,bv,ext,cis,
   dossies:p.join(rip,'documentos','dossies'),
