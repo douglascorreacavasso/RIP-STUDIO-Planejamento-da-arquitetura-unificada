@@ -3,11 +3,21 @@ const {ipcMain,dialog,app,shell,Menu}=require('electron'),fs=require('fs'),p=req
 const study=require("./estudo.cjs")
 module.exports=win=>{
  const logoSessions=new Map(),sessions=new Map(),events=p.join(app.getPath('userData'),'oficina.json')
+ const vault8=p.join(app.getPath('userData'),'biblioteca8.json')
+ const index8=require('./biblioteca.cjs')
+ const load8=()=>fs.existsSync(vault8)?JSON.parse(fs.readFileSync(vault8,'utf8')):[]
+ function persist8(items){const tmp=vault8+'.tmp';fs.writeFileSync(tmp,JSON.stringify(items));fs.renameSync(tmp,vault8)}
+ function gather8(root,map){
+  const items=index8.catalog(root,map)
+  persist8([...items,...load8().filter(x=>x.root!==root)].slice(0,4000))
+  return items
+ }
+
  function history(){return fs.existsSync(events)?JSON.parse(fs.readFileSync(events,'utf8')):[]}
  function record(root,op){fs.writeFileSync(events,JSON.stringify([{root,op,at:Date.now()},...history()].slice(0,200)))}
  const choose=async title=>(await dialog.showOpenDialog(win,{title,properties:['openDirectory','createDirectory']})).filePaths[0]
  const target=async name=>(await dialog.showSaveDialog(win,{title:'Escolha o nome da NOVA pasta',defaultPath:name,buttonLabel:'Criar pasta'})).filePath
- const open=(root,op)=>{const list=o.list(root),id=require('crypto').randomUUID();sessions.set(id,{root,undo:[]});record(root,op);return {root,list,id}}
+ const open=(root,op)=>{const list=o.list(root),id=require('crypto').randomUUID();sessions.set(id,{root,undo:[]});try{gather8(root,study.inspect(root))}catch{}record(root,op);return {root,list,id}}
  ipcMain.handle('rip:mesa',async(e,key,d={})=>{
  if(e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame||!e.senderFrame.url.startsWith('file:'))throw Error('Origem inválida')
  if(key==='min')return win.minimize()
@@ -49,12 +59,71 @@ module.exports=win=>{
  }
  const base=p.join(app.getPath('documents'),'GitHub')
  const library=()=>fs.existsSync(base)?fs.readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.isSymbolicLink()&&!e.name.startsWith('.')).map(e=>e.name):[]
+ if(key==='acervo'){
+  if(!fs.existsSync(vault8))gather8(__dirname,{files:['interface/mesas.css','interface/mesas.js','biblioteca.cjs','oficina.cjs']})
+  return load8()
+ }
+ if(key==='forget8'){persist8(load8().filter(x=>x.id!==d.token));return true}
+ if(key==='origem8'){
+  const item=load8().find(x=>x.id===d.token)
+  if(!item)throw Error('Origem não encontrada')
+  const id=require('crypto').randomUUID()
+  sessions.set(id,{root:item.root,readOnly:true,map:{files:[item.file]}})
+  const file8=o.resolve(item.root,item.file)
+  if(fs.statSync(file8).size>18000000)throw Error('Arquivo acima do limite de leitura')
+  const data=fs.readFileSync(file8,'utf8').split(/\r?\n/).slice(item.line-1,item.line+4).map(x=>x.slice(0,300))
+  return {id,data}
+ }
+ if(key==='index8'){
+  const root=await choose('Estudar uma pasta de fontes ou extensão descompactada')
+  if(!root)return
+  return gather8(root,study.inspect(root)).length
+ }
+ if(key==='export8'){
+  const files=index8.generate(d.target,d.items)
+  const dir=await target('RIP-'+d.target);if(!dir)return
+  fs.mkdirSync(dir)
+  for(const [name,source] of Object.entries(files))fs.writeFileSync(p.join(dir,name),source,{flag:'wx'})
+  record(dir,'Exportação • '+d.target);return dir
+ }
+ if(key==='n8n8'){
+  const url='http://127.0.0.1:5678'
+  if(d.action==='docs')return shell.openExternal('https://docs.n8n.io/hosting/installation/npm/')
+  if(d.action==='connect'){
+   const res=await fetch(url+'/healthz',{redirect:'error',signal:AbortSignal.timeout(3000)})
+   if(!res.ok)throw Error('Serviço local indisponível')
+   await shell.openExternal(url);return 'Serviço local aberto na porta 5678.'
+  }
+  const bin=p.join(process.env.ProgramFiles,'nodejs','node.exe')
+  const cli=p.join(p.dirname(bin),'node_modules','npm','bin','npm-cli.js')
+  const dir=p.join(app.getPath('userData'),'n8n-local'),entry=p.join(dir,'node_modules','n8n','bin','n8n')
+  if(!fs.existsSync(bin)||!fs.existsSync(cli))throw Error('Instale Node.js com npm em Arquivos de Programas.')
+  if(d.action==='install'){
+   if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Instalar'],message:'Instalar n8n com npm para este perfil do RIP?',detail:dir+' • Requer internet e executa a instalação dos pacotes do n8n.'})).response!==1)return 'Cancelado'
+   fs.mkdirSync(dir,{recursive:true})
+   await new Promise((ok,no)=>{const child=spawn(bin,[cli,'install','--prefix',dir,'--no-audit','--no-fund','n8n'],{windowsHide:true,cwd:dir,stdio:'ignore',timeout:600000});child.once('error',no);child.once('exit',code=>code===0?ok():no(Error('Falha do npm. Confira a rede e a versão do Node.')))})
+   return 'Instalado. Clique em Iniciar.'
+  }
+  if(d.action==='start'){
+   if(!fs.existsSync(entry))throw Error('Instale o n8n local primeiro.')
+   const child=spawn(bin,[entry,'start'],{windowsHide:true,cwd:dir,env:{...process.env,N8N_LISTEN_ADDRESS:'127.0.0.1',N8N_PORT:'5678'},stdio:'ignore'})
+   await new Promise((ok,no)=>{child.once('spawn',ok);child.once('error',no)})
+   win.once('closed',()=>child.kill());return 'Inicialização solicitada. Use Conectar para verificar.'
+  }
+ }
+
+ if(key==='meta8'){
+  if(!history().some(x=>x.root===d.root)||!fs.statSync(d.root).isDirectory())return
+  const files=fs.readdirSync(d.root).slice(0,2000)
+  const lang=files.map(f=>({'.cs':'C#','.vb':'VB','.py':'Python','.js':'JS','.html':'HTML','.ts':'TS','.java':'Java'})[p.extname(f).toLowerCase()]).find(Boolean)
+  return {lang:lang||'—',git:files.includes('.git'),count:1+Number(!!lang)+Number(files.some(f=>/\.exe$/i.test(f)))}
+ }
  if(key==='library7')return library()
  if(key==='study7'){
   const root=d.project?(library().includes(d.project)?p.join(base,d.project):null):d.session?sessions.get(d.session)?.root:await choose('Escolha o programa para estudar')
   if(!root)return
   const map=study.inspect(root),id=require('crypto').randomUUID()
-  sessions.set(id,{root,map,readOnly:true})
+  sessions.set(id,{root,map,readOnly:true});gather8(root,map)
   return {root,id,...map}
  }
  if(key==='docs7'||key==='vscode7'){
@@ -83,9 +152,13 @@ module.exports=win=>{
  const a=d.file?(await dialog.showOpenDialog(win,{properties:['openFile']})).filePaths[0]:await choose(key==='video'?'BAIXAR-VIDEOS • selecione extensao-navegadores':'Origem autorizada')
  if(!a)return
  const profile=d.file?{files:[p.basename(a)],screens:[],symbols:[]}:study.inspect(a)
+ if(!d.file){
+  const records=gather8(a,profile)
+  if(d.extension&&!records.some(x=>x.type==='Extensões'))throw Error('Escolha a pasta raiz com manifest.json ou package.json de extensão VS Code.')
+ }
  const dest=await target(key==='video'?'BAIXAR-VIDEOS-051':'Replica')
  if(!dest)return
- if(key==='video')require('./transferir.cjs')(a,dest);else o.replicate(a,dest)
+ if(key==='video')require('./transferir.cjs')(a,dest);else o.replicate(a,dest,!!d.extension)
  const result=open(dest,key==='video'?'Video Hunter → BAIXAR-VIDEOS 0.5.1':'Réplica local');return {...result,profile}
  }
  if(key==='scan'){

@@ -56,20 +56,195 @@ function asidePopup(){
  popup('RIP Companion',pane)
  pane.parentNode.addEventListener('close',()=>as.append(...original))
 }
-const how=b('Como fazer passo a passo',guide);how.className='guide';how.prepend(glyph('M5 4H19V20H5ZM8 9H16M8 13H16M8 17H13'));menu.append(how)
+const names8={home:'Projetos',foto:'Por foto',replicar:'Clone',programar:'Do zero',logo:'Ícone',lessons:'Aula',acervo:'Biblioteca'}
+paths.acervo='M3 4H8V20H3ZM10 4H14V20H10ZM16 5L20 4L23 19L19 20Z'
+const arts8={
+ Tudo:'M3 8L12 3L21 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16',
+ Ferramentas:icons.ferramentas,Motores:'M8 3L16 3L21 8V16L16 21H8L3 16V8ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12',
+ Skills:paths.lessons,Efeitos:icons.melhorias,Técnicas:'M4 20L8 7L20 4L17 16ZM4 20L11 13M14 11A2 2 0 1 0 10 11A2 2 0 1 0 14 11',
+ Receitas:paths.acervo,Extensões:icons.clone,Favoritos:'M12 2L15 9L22 10L17 15L18 22L12 19L5 22L7 15L2 10L9 9Z'}
+function n8nPanel(){
+ const p=el('section'),note=el('p','Conexão local em 127.0.0.1 na porta 5678. A instalação usa npm em uma pasta do perfil.')
+ const actions=bar()
+ for(const [key,label] of Object.entries({connect:'Conectar',install:'Instalar n8n',start:'Iniciar',docs:'Documentação'})){
+  const action=b(label,async()=>{action.disabled=true;note.textContent='Aguarde…';try{note.textContent=await call('n8n8',{action:key})||'Documentação aberta'}catch(e){note.textContent=e.message}finally{action.disabled=false}})
+  actions.append(action)
+ }
+ p.append(note,actions);popup('n8n • integração local',p)
+}
+let query8='',target8={foto:'desktop',programar:'desktop',replicar:'desktop'}
+function search8(host){
+ const q=el('input',undefined,'search8');q.placeholder='Pesquisar   ⌕';q.type='search';q.value=query8;host.append(q)
+ q.oninput=()=>{query8=q.value;const term=query8.toLowerCase()
+ for(const x of W.querySelectorAll('.entry8,.tree button,.entry5'))x.hidden=!x.textContent.toLowerCase().includes(term)
+ if(current==='acervo')W.dispatchEvent(new Event('filter8'))}
+ q.onkeydown=e=>{if(e.key==='Enter'){
+ const v=Object.keys(names8).find(k=>names8[k].toLowerCase()===q.value.toLowerCase())
+ if(v)query8='';show(v||'acervo')
+ }}
+}
+async function collection8(){
+ let all=await call('acervo');if(current!=='acervo')return
+ let filter='Tudo',token=0,selected,limit=36
+ const favorites=new Set(JSON.parse(localStorage.getItem('ripFav8')||'[]'))
+ const frame=el('div',undefined,'collection8'),nav=el('section'),main=el('section'),side=el('section',undefined,'side8'),cards=el('div',undefined,'cards8'),count=el('span'),line=bar(),buttons=bar()
+ nav.append(el('h2','Coleções'));frame.append(nav,main,side);W.append(frame)
+ const index=b('Estudar pasta',async()=>{const n=await call('index8');if(n==null)return;all=await call('acervo');filter='Tudo';query8='';$('tabs').querySelector('input').value='';trace7('acervo',null,'Estudar pasta',n+' referências','inventário');render()})
+ index.className='accent'
+ const order=el('select');for(const opt of ['Recentes','Nome','Origem'])order.append(el('option',opt))
+ order.onchange=render
+ buttons.append(b('n8n',n8nPanel),b('Observação',()=>show('novaobs')),index)
+ line.append(el('h2','Biblioteca de recursos'),buttons);main.append(line,bar(count,order),cards)
+ for(const type of Object.keys(arts8)){const x=b(type,()=>{filter=type;limit=36;render()});x.prepend(glyph(arts8[type]));x.dataset.type=type;nav.append(x)}
+ async function peek(n){
+  selected=n.id;const turn=++token
+  for(const x of cards.children)x.classList.toggle('chosen8',x.dataset.id===n.id)
+  const star=b(favorites.has(n.id)?'★':'☆',()=>{if(favorites.has(n.id))favorites.delete(n.id);else favorites.add(n.id);localStorage.setItem('ripFav8',JSON.stringify([...favorites]));render()})
+  const snippet=el('pre','Lendo origem…')
+  side.replaceChildren(bar(el('h2',n.name),star),el('small',n.type+'  /  ANÁLISE ESTÁTICA'),el('p',n.origin),el('code',n.file+' • L'+n.line),el('p',n.why),snippet)
+  const remove=b('Remover registro',async()=>{await call('forget8',{token:n.id});all=all.filter(x=>x.id!==n.id);render()})
+  try{
+   const res=await call('origem8',{token:n.id});if(turn!==token)return
+   snippet.textContent=res.data.map((s,i)=>(n.line+i)+'   '+s).join('\n')
+   const study=b('Estudar origem',()=>{lessonSession=res.id;lessonFile8=n.file;show('lessons')});study.className='accent'
+   side.append(study,b('Abrir no VS Code',()=>call('vscode7',{name:n.file,line:n.line,id:res.id})),b('Copiar trecho',()=>navigator.clipboard.writeText(res.data.join('\n'))))
+  }catch{snippet.textContent='Origem indisponível. Estude a pasta novamente.'}
+  if(turn===token)side.append(remove)
+ }
+ function render(){
+  for(const x of nav.querySelectorAll('button'))x.classList.toggle('chosen8',x.dataset.type===filter)
+  const rows=all.filter(n=>(filter==='Tudo'||n.type===filter||filter==='Favoritos'&&favorites.has(n.id))&&[n.name,n.type,n.file,n.origin].join(' ').toLowerCase().includes(query8.toLowerCase()))
+  if(order.selectedIndex)rows.sort((a,b)=>(order.selectedIndex===1?a.name.localeCompare(b.name):a.origin.localeCompare(b.origin)))
+  cards.replaceChildren();count.textContent=rows.length+' referências'
+  for(const n of rows.slice(0,limit)){
+   const c=b('',()=>peek(n));c.dataset.id=n.id
+   c.append(glyph(arts8[n.type]),el('strong',n.name),el('span',n.origin),el('small',n.type+' • L'+n.line));cards.append(c)
+  }
+  if(rows.length>limit)cards.append(b('Mostrar mais',()=>{limit+=36;render()}))
+  if(!rows.length){token++;side.replaceChildren(el('h2','Origem'),el('p','Selecione um item para ver o código.'));cards.append(el('p','Nenhuma referência neste filtro. Use Estudar pasta para analisar um programa ou uma extensão descompactada.'));return}
+  peek(rows.slice(0,limit).find(x=>x.id===selected)||rows[0])
+ }
+ W.addEventListener('filter8',render);dispose=()=>W.removeEventListener('filter8',render);render()
+}
+let lessonFile8
+function tools8(v,api,row){
+ const target=el('select');target.title='Alvo de desenvolvimento'
+ for(const [value,title] of Object.entries({desktop:'Desktop • EXE',browser:'Navegador • MV3',mobile:'Mobile • Web',vscode:'Extensão VS Code'})){
+  const opt=el('option',title);opt.value=value;target.append(opt)
+ }
+ target.value=target8[v]
+ const exp=b('Exportar base',async()=>{
+  const items=api.items().filter(n=>n.event!=='Definição').map(n=>({label:n.label,action:n.effect,kind:n.kind}))
+  if(!items.length)return status('Abra um fonte com componentes ou marque uma região.')
+  const dest=await call('export8',{target:target.value,items})
+  if(dest){trace7(v,projects[v],'Exportação',target.value);popup('Projeto criado',bar(el('code',dest),b('Abrir pasta',()=>call('revealRoot',{root:dest}))))}
+ })
+ function sync(){queueMicrotask(()=>{for(const node of W.querySelectorAll('button'))if(/^(Gerar \.exe|Compilar C#)/.test(node.textContent))node.hidden=target.value!=='desktop'});target8[v]=target.value;document.body.dataset.target=target.value;exp.hidden=target.value==='desktop';exp.textContent=({vscode:'Gerar comandos',browser:'Gerar popup',mobile:'Gerar web app'})[target.value]||'Exportar base'}
+ target.onchange=sync;sync();row.append(target,exp)
+}
+function photo8(c,preview,pair,refresh,draw,raw){
+ const tools=bar(),left=el('div',undefined,'rack8'),right=el('div',undefined,'rack8'),frame=el('div',undefined,'photos8')
+ let zoom=1,selection=0,grid=false,fx=''
+ function redraw(){
+  refresh();preview.style.filter=fx
+  for(const canvas of [c,preview]){canvas.style.width=(zoom*100)+'%';canvas.style.maxWidth='none'}
+ }
+ function changeZoom(k){zoom=Math.max(.25,Math.min(3,k));redraw()}
+ const guides=()=>{grid=!grid;frame.classList.toggle('lines8',grid)}
+ tools.append(el('small','NAVEGAÇÃO'),b('−',()=>changeZoom(zoom-.25)),b('100%',()=>changeZoom(1)),b('+',()=>changeZoom(zoom+.25)),b('Grade',guides),b('Excluir área',()=>{boxes.splice(selection,1);redraw()}),el('small','COMPONENTES'))
+ for(const label of ['Botão','Campo','Chave','Tabela','Menu']){
+  tools.append(b(label,()=>{if(!img)return status('Importe uma imagem primeiro')
+   if(boxes.length>=100)return status('Limite de 100 áreas')
+   const w=Math.min(128,img.width),h=Math.min(34,img.height)
+   boxes.push({kind:label==='Campo'?'TextBox':'Button',text:label,action:'Abrir '+label,rect:[Math.floor((img.width-w)/2),Math.floor((img.height-h)/2),w,h]});selection=boxes.length-1;redraw()}))
+ }
+ c.addEventListener('pointerdown',e=>{if(!img)return
+ const x=e.offsetX*c.width/c.clientWidth,y=e.offsetY*c.height/c.clientHeight
+ const k=boxes.findIndex(({rect:[l,t,w,h]})=>x>=l&&x<=l+w&&y>=t&&y<=t+h);if(k>=0)selection=k})
+ left.append(el('small','PRÉVIA'))
+ for(const [effect,filter] of Object.entries({'Normal':'none','Vidro':'blur(2px)','Brilho':'brightness(1.3)','Contraste':'contrast(1.3)','Cinza':'grayscale(1)','Sombra':'drop-shadow(3px 4px 5px black)','Inverter':'invert(1)'}))left.append(b(effect,()=>{fx=filter;preview.style.filter=filter}))
+ right.append(el('small','AJUSTES'))
+ for(const [label,dx,dy,dw,dh] of [['←',-4,0,0,0],['→',4,0,0,0],['↑',0,-4,0,0],['↓',0,4,0,0],['Largura +',0,0,4,0],['Largura −',0,0,-4,0],['Altura +',0,0,0,4],['Altura −',0,0,0,-4]]){
+ right.append(b(label,()=>{const n=boxes[selection];if(!n)return status('Selecione uma área')
+ const [x,y,w,h]=n.rect;n.rect=[Math.max(0,Math.min(img.width-w,x+dx)),Math.max(0,Math.min(img.height-h,y+dy)),Math.max(1,Math.min(img.width-x,w+dw)),Math.max(1,Math.min(img.height-y,h+dh))];redraw()}))}
+ pair.before(tools,frame);frame.append(left,pair,right)
+}
+
+function live8(a,editor,model,host){
+ const split=el('div',undefined,'split8'),stage=el('div',undefined,'live8'),visual=el('div'),heading=el('strong','Layout ao vivo')
+ host.before(split);visual.append(heading,stage);split.append(visual,host)
+ function render(){
+  stage.replaceChildren()
+  if(model.isDisposed())return
+  let data
+  try{data=JSON.parse(model.getLineContent(1).slice('// RIP • layout '.length))}catch{}
+  if(!Array.isArray(data)||!data.every(n=>n&&/^item\d+$/.test(n.id)&&[n.x,n.y,n.w,n.h].every(Number.isFinite))){stage.textContent='Revise o layout da primeira linha.';return}
+  for(const [i,n] of data.slice(0,500)){
+   const item=el('div',String(n.text),'piece8')
+   if(n.kind==='Button')item.classList.add('action8')
+   item.title=n.id+' • Arraste para reposicionar. Clique para ir ao evento.'
+   const place=()=>Object.assign(item.style,{left:n.x/7.6+'%',top:n.y/4.4+'%',width:n.w/7.6+'%',height:n.h/4.4+'%'})
+   place();stage.append(item)
+   item.onpointerdown=e=>{
+    const x=n.x,y=n.y,startX=e.clientX,startY=e.clientY,version=model.getVersionId(),old=n.id+'.SetBounds('+[x,y,n.w,n.h].join(', ')+');'
+    item.setPointerCapture(e.pointerId)
+    item.onpointermove=m=>{n.x=Math.max(0,Math.min(760-n.w,Math.round((x+(m.clientX-startX)*760/stage.clientWidth)/4)*4));n.y=Math.max(0,Math.min(440-n.h,Math.round((y+(m.clientY-startY)*440/stage.clientHeight)/4)*4));place()}
+    item.onpointercancel=render
+    item.onpointerup=()=>{
+     item.onpointermove=null
+     if(version!==model.getVersionId())return render()
+     if(n.x===x&&n.y===y){
+      const pos=model.findMatches('void Ao_'+n.id+'(',false,false,true,null,false,1)[0]?.range
+      if(pos){editor.setPosition(pos.getStartPosition());editor.revealLineInCenter(pos.startLineNumber);editor.focus()}
+      return
+     }
+     const hits=model.findMatches(old,false,false,true,null,false,2)
+     if(hits.length!==1){status('Posição alterada manualmente. Confira SetBounds.');return render()}
+     editor.pushUndoStop();editor.executeEdits('layout',[{range:new RIPMonaco.Range(1,1,1,model.getLineMaxColumn(1)),text:'// RIP • layout '+JSON.stringify(data)},{range:hits[0].range,text:n.id+'.SetBounds('+[n.x,n.y,n.w,n.h].join(', ')+');'}]);editor.pushUndoStop()
+     trace7(current,a,'Mover componente','ajuste de posição','Tela.cs','editor_edit')
+    }
+   }
+  }
+ }
+ render();model.onDidChangeContent(render)
+}
+function compare8(original,edited){
+ const box=el('div',undefined,'compare8'),a=original.split('\n'),z=edited.split('\n')
+ for(const [t,rows] of [['Original salvo',a],['Em edição',z]]){
+  const col=el('div'),pre=el('pre')
+  for(let i=0;i<Math.min(2000,Math.max(a.length,z.length));i++){
+   const line=el('div',(i+1)+'   '+(rows[i]||'').slice(0,600));if(a[i]!==z[i])line.className='diff8';pre.append(line)
+  }
+  col.append(el('h3',t),pre);box.append(col)
+ }
+ for(const x of box.querySelectorAll('pre'))x.onscroll=()=>{for(const y of box.querySelectorAll('pre'))if(y!==x)y.scrollTop=x.scrollTop}
+ popup('Comparar por linha • até 2.000 linhas',box)
+}
+function previewIcons8(stamp){
+ const panel=el('div',undefined,'icons8');panel.append(el('strong','Prévia de tamanhos'))
+ for(const size of [16,24,32,48,64,128,256]){
+  const c=el('canvas');c.width=c.height=size
+  const r=bar(el('small',size+' px'),c);panel.append(r)
+ }
+ function update(){for(const c of panel.querySelectorAll('canvas')){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(stamp,0,0,c.width,c.height)}}
+ return {panel,update}
+}
+
+const how=b('Como funciona?',guide);how.className='guide';how.prepend(glyph('M5 4H19V20H5ZM8 9H16M8 13H16M8 17H13'));top.insertBefore(how,controls)
 function tabs(v){
  const host=$('tabs');host.replaceChildren()
- for(const [key,name] of Object.entries({home:'Início',...desks,lessons:'Modo aula'})){
+ for(const [key,name] of Object.entries(names8)){
  const x=b(name,()=>show(key));x.prepend(glyph(paths[key]));x.dataset.view=key
  if(key===v||key==='replicar'&&v==='melhorias'){x.className='on';x.setAttribute('aria-current','page')}
  host.append(x)
  }
+ search8(host)
 }
 function start(){
  const pane=el('section',undefined,'hub5'),head=el('div',undefined,'hubHead'),intro=el('div')
  intro.append(el('small','RIP STUDIO    /    PAINEL'),el('h1','Seus projetos'),el('p','Abra uma pasta para continuar ou escolha uma mesa na barra superior.'))
  const btn=b('Abrir pasta',async()=>{const a=await call('open');if(a){projects.replicar=a;register(a);show('replicar')}})
- btn.className='accent';btn.prepend(glyph(icons.clone));head.append(intro,btn)
+ btn.className='accent';btn.prepend(glyph(icons.clone));head.append(intro,bar(btn,b('Importar do GitHub',()=>show('github'))))
  const list=el('section',undefined,'recent5'),title=bar(el('h2','Atividade recente'),b('Ver histórico',()=>show('history')))
  list.append(title)
  const entries=el('div');list.append(entries)
@@ -79,7 +254,12 @@ function start(){
  call('history').then(rows=>{
  const roots=new Set()
  for(const item of rows){if(roots.has(item.root)||roots.size>=4)continue;roots.add(item.root)
- entry(item.root.split(/[\\/]/).pop(),item.op,'Projeto',async()=>{const a=await call('resume',{root:item.root});if(a){projects.replicar=a;register(a);show('replicar')}})}
+ const row=el('div',undefined,'entry8'),open=b('',async()=>{const a=await call('resume',{root:item.root});if(a){projects.replicar=a;register(a);show('replicar')}})
+ open.append(el('strong',item.root.split(/[\\/]/).pop()),el('small',item.op))
+ open.title=item.root
+ const progress=el('progress'),lang=el('span','…')
+ row.append(open,progress,lang,b('Abrir pasta',()=>call('revealRoot',{root:item.root})));entries.append(row)
+ call('meta8',{root:item.root}).then(x=>{if(!x)return;lang.textContent=x.lang;progress.max=3;progress.value=x.count;progress.title=x.count+'/3 verificações • pasta, fontes, executável';open.append(el('small',progress.title+(x.git?' • Git':''))) }).catch(()=>lang.textContent='—')}
  studies()
  }).catch(studies)
  const stats=LG.summary(learningGraph),strip=el('div',undefined,'quick5')
@@ -124,7 +304,8 @@ window.addEventListener('beforeunload',e=>{if((dirty||photoDraft)&&!confirm('Fec
 show=function(v){
  if(!ok())return
  dispose();dispose=()=>{};dirty=false;doc=null;editor=null;current=v
- if(desks[v]){
+ if(v==='acervo'){prev('home');W.replaceChildren();document.title='RIP Studio • Biblioteca';$('viewname').textContent='Biblioteca';window.RIP_VIEW=v;collection8().catch(e=>status(e.message))}
+ else if(desks[v]){
  prev('home');W.replaceChildren();document.title='RIP Studio • '+desks[v];$('viewname').textContent=desks[v];window.RIP_VIEW=v
  W.append(el('h1',desks[v]));if(v==='foto')photo();else if(v==='logo')logo();else workspace(v)
  }else prev(v)
@@ -133,8 +314,12 @@ show=function(v){
  if(v==='lessons'){$('viewname').textContent='Modo aula';classRoom(lessonSession).catch(e=>status(e.message));lessonSession=null}
  if(v==='melhorias'){$('viewname').textContent='Programa existente • Melhorias';W.prepend(b('Voltar ao programa existente',()=>show('replicar')))}
  if(v==='home')start()
+ if(names8[v]){$('viewname').textContent=names8[v];document.title='RIP Studio • '+names8[v]}
+ if(v==='ferramentas')W.prepend(bar(b('n8n',n8nPanel),b('Biblioteca',()=>show('acervo')),b('Salvar projeto',()=>$('save').click()),b('Abrir projeto',()=>$('load').click())))
+ if(v==='lessons')W.prepend(bar(b('Estudar projeto',()=>W.querySelector('.class7')?.scrollIntoView()),b('Cursos anteriores',()=>{const d=W.querySelector('details:not(.tree details)');if(d){d.open=true;d.scrollIntoView()}})))
+
  if(['history','learning-graph'].includes(v)){let panel=el('section',undefined,'archive');if(v==='home')W.firstChild.after(panel);else W.prepend(panel);if(v==='learning-graph')graph(panel);else historyPanel(panel).catch(e=>status(e.message))}
- if(v==='novaobs')W.prepend(bar(b('Observar imagem',()=>show('foto'))))
+ if(v==='novaobs')W.prepend(bar(b('Mimetismo • quadro',()=>show('image')),b('Analisar demonstração',()=>show('video')),b('Observar imagem',()=>show('foto'))))
  if(v==='clone')W.prepend(bar(b('Editar projeto',()=>show('programar')),b('Criar réplica',()=>show('replicar'))))
 }
 function trace7(v,a,action,outcome='observado',file=doc?.name,kind='evidence'){
@@ -227,7 +412,7 @@ function deck7(v,a,api){
   filter.oninput=draw;draw()
  }
  for(const t of ['Visual','Código','Fluxograma','Sugestões'])row.append(b(t,()=>showTab(t)))
- row.append(exit)
+ tools8(v,api,row);row.append(exit)
  const cleanup=dispose
  dispose=()=>{close();cleanup()}
 }
@@ -401,7 +586,7 @@ async function classRoom(session){
   for(const file of map.screens)pages.append(el('option',file))
   if(!map.files.length){middle.textContent='Sem fontes compatíveis nesta pasta.';return}
   learn({kind:'project_open',projectId:'mesa'+LG.hash(map.root),projectLabel:map.root.split(/[\\/]/).pop(),file:map.files[0]})
-  await screen(map.files.includes('index.html')?'index.html':map.screens[0]||map.files[0])
+  const first=lessonFile8;lessonFile8=null;await screen(map.files.includes(first)?first:map.files.includes('index.html')?'index.html':map.screens[0]||map.files[0])
  }
  async function screen(name){
   const rev=++revision,docs=await call('docs7',{id:map.id,name});if(rev!==revision)return
@@ -445,6 +630,22 @@ async function classRoom(session){
   const label=n=>(n.getAttribute('aria-label')||n.textContent.trim()||n.placeholder||n.id||n.tagName).slice(0,40)
   for(const [i,n] of targets.entries()){const opt=el('option',(i+1)+'  '+label(n));opt.value=i;select.append(opt)}
   let current=-1
+  const audit=b('Testar controles',()=>{
+   const panel=el('dialog'),rows=el('div')
+   let visible=0,enabled=0,named=0
+   for(const [i,n] of targets.entries()){
+    const seen=!!n.getClientRects().length&&d.defaultView.getComputedStyle(n).visibility!=='hidden'
+    const active=seen&&!n.matches(':disabled')
+    const title=!!(n.textContent.trim()||n.placeholder||n.getAttribute('aria-label')||n.labels?.length)
+    visible+=Number(seen);enabled+=Number(active);named+=Number(title)
+    const item=b('L'+lineAt[n.dataset.rip7][0]+'  ·  '+label(n)+'  ·  '+(!seen?'oculto':active?'visível':'desativado')+(title?'':'  ·  conferir rótulo'),()=>{panel.close();focus(i)})
+    item.style.cssText='display:block;width:100%;text-align:left;margin:5px 0';rows.append(item)
+   }
+   panel.style.cssText='width:min(600px,80vw);max-height:75vh;overflow:auto;color:#d6edf7;background:#102732;border:1px solid #449b99;border-radius:12px'
+   panel.append(b('Fechar',()=>panel.close()),el('h2','Verificação da prévia'),el('p',visible+' visíveis  ·  '+enabled+' visíveis e habilitados  ·  '+named+' com texto ou rótulo entre '+targets.length+' elementos. Selecione uma linha para estudar o código. Sem executar scripts.'),rows)
+   W.append(panel);panel.onclose=()=>panel.remove();panel.showModal()
+  })
+  tools.append(audit)
   function focus(index){
    if(!targets.length){detail.textContent='Sem controles estáticos mapeados.';return}
    const n=targets[(index+targets.length)%targets.length];targets[current]?.style.removeProperty('outline');targets[current]?.removeAttribute('data-active7')
@@ -477,7 +678,9 @@ async function classRoom(session){
    learn({kind:'evidence',projectId:'mesa'+LG.hash(map.root),projectLabel:map.root.split(/[\\/]/).pop(),file:name,evidence:'L'+line+' '+label(n),topic:'aula visual'})
   }
   select.onchange=()=>focus(+select.value)
-  tools.append(b('‹',()=>focus(current-1)),select,b('›',()=>focus(current+1)),count)
+  let zoom=.665
+  const setZoom=k=>{zoom=Math.min(2,Math.max(.35,k));frame.style.zoom=zoom}
+  tools.append(b('‹',()=>focus(current-1)),select,b('›',()=>focus(current+1)),count,b('−',()=>setZoom(zoom-.1)),b('+',()=>setZoom(zoom+.1)),b('Foco',()=>{const n=targets[current];if(n)n.style.filter=n.style.filter?'':'drop-shadow(0 0 6px orange)'}))
   d.addEventListener('click',e=>{e.preventDefault();const n=e.target.closest('[data-rip7]');if(targets.includes(n))focus(targets.indexOf(n))},true)
   focus(0)
  }
@@ -493,7 +696,7 @@ function workspace(v){
  dirty=false;projects[v]=next;register(next);show(v)
  }
  controls.append(b('Abrir pasta',()=>pick('open')));controls.firstChild.className='accent'
- if(v==='replicar')controls.append(b('Replicar arquivo',()=>pick('replica',{file:true})),b('Replicar fontes da pasta',()=>pick('replica')),b('Video Hunter → BAIXAR-VIDEOS',()=>pick('video')),b('Inspecionar alvo',()=>show('clone')),b('Melhorias',()=>show('melhorias')))
+ if(v==='replicar')controls.append(b('GitHub',()=>show('github')),b('Extensão descompactada',()=>pick('replica',{extension:true})),b('Replicar arquivo',()=>pick('replica',{file:true})),b('Replicar fontes da pasta',()=>pick('replica')),b('Video Hunter → BAIXAR-VIDEOS',()=>pick('video')),b('Inspecionar alvo',()=>show('clone')),b('Melhorias',()=>show('melhorias')))
  if(!a&&v==='programar'){
  const items=[{id:'item1',kind:'Label',x:36,y:40,w:240,h:32,text:'Meu programa'},{id:'item2',kind:'Button',x:36,y:88,w:145,h:36,text:'Iniciar'}]
  call('scratch7',{source:formCode(items)}).then(r=>{if(r?.id&&current===v&&!projects[v]){projects[v]=r;show(v)}}).catch(e=>status(e.message))
@@ -524,6 +727,8 @@ function workspace(v){
  trace7(v,a,'Abrir fonte','lido',name,'editor_open')
  const lang=({js:'javascript',mjs:'javascript',cjs:'javascript',ts:'typescript',py:'python',cs:'csharp',md:'markdown'})[name.split('.').pop()]||name.split('.').pop()
  model=RIPMonaco.editor.createModel(res.text,lang);editor.setModel(model);editor.updateOptions({readOnly:false});dirty=false
+ if(host.parentElement.classList.contains('split8')){const split=host.parentElement;split.before(host);split.remove()}
+ if(name==='Tela.cs'&&res.text.startsWith('// RIP • layout '))live8(a,editor,model,host)
  model.onDidChangeContent(()=>{if(doc?.name==='Tela.cs')a.design=null;dirty=true;panel.replaceChildren();editor.deltaDecorations(marks,[]);marks=[]})
  title.textContent=a.root+'   /   '+name
  }
@@ -565,7 +770,7 @@ function workspace(v){
  let r=await invoke(key);if(!r)return
  if(doc)await load(doc.name);report('Relatório e backup • '+r.dir);register(a,'editor_edit')
  }
- tools.append(b('Salvar',save));if(v==='replicar')tools.append(b('Analisar código',lint),b('Melhorar projeto',batch));tools.append(b('Reverter',()=>apply('undo')))
+ tools.append(b('Salvar',save),b('Comparar',()=>{if(doc)compare8(doc.text,editor.getValue())}),b('Autoindentar',()=>editor.getAction('editor.action.reindentlines')?.run()),b('GitHub',()=>show('github')));if(v==='replicar')tools.append(b('Analisar código',lint),b('Melhorar projeto',batch));tools.append(b('Reverter',()=>apply('undo')))
  tools.firstChild.dataset.save="1";editor.addCommand(RIPMonaco.KeyMod.CtrlCmd|RIPMonaco.KeyCode.KeyS,save)
  deck7(v,a,{
  name:()=>doc?.name||'Selecione um arquivo',
@@ -582,12 +787,13 @@ const stamp=el('canvas');stamp.width=stamp.height=256
 const ctx=stamp.getContext('2d')
 ctx.fillStyle='#0c3042';ctx.fillRect(0,0,256,256);ctx.fillStyle='#40dbbf';ctx.font='bold 104px Segoe UI';ctx.font='bold 88px Segoe UI';ctx.fillText('RIP',53,158)
 function logo(){
+ const multi=previewIcons8(stamp)
  const color=field('#36d7c7',()=>{},'color'),size=field('10',()=>{},'range'),mode=el('select'),text=field('RIP',()=>{}),preview=el('canvas')
  preview.width=preview.height=64
  for(let name of ['Pincel','Linha','Retângulo','Círculo','Elipse','Triângulo','Estrela','Hexágono','Losango','Pentágono','Texto','Borracha'])mode.append(el('option',name))
  let down=false,from,stack=[];let initial=ctx.getImageData(0,0,256,256)
  function save(){trace7('logo',null,'Ferramenta • '+mode.value,'uso','ícone','editor_edit');redo.length=0;stack.push(ctx.getImageData(0,0,256,256));if(stack.length>40)stack.shift()}
- function refresh(){const p=preview.getContext('2d');p.clearRect(0,0,64,64);p.drawImage(stamp,0,0,64,64);try{localStorage.setItem('rip-logo',stamp.toDataURL())}catch{}}
+ function refresh(){multi.update();const p=preview.getContext('2d');p.clearRect(0,0,64,64);p.drawImage(stamp,0,0,64,64);try{localStorage.setItem('rip-logo',stamp.toDataURL())}catch{}}
  function point(e){return [e.offsetX*256/stamp.clientWidth,e.offsetY*256/stamp.clientHeight]}
  const redo=[]
  function step(a,z){if(a.length){z.push(ctx.getImageData(0,0,256,256));ctx.putImageData(a.pop(),0,0);refresh()}}
@@ -684,7 +890,7 @@ function logo(){
 
 
  stamp.className='stamp'
- W.append(el('p','Ícone do programa • 256 × 256 px • prévia em 64 px'),bar(mode,color,size,text,fill,el('span','Preencher')),effects,palette,bar(stamp,preview),bar(b('Restaurar original',()=>{save();ctx.putImageData(initial,0,0);refresh()}),b('Fundo',()=>{save();ctx.fillStyle=color.value;ctx.fillRect(0,0,256,256);refresh()}),b('Salvar PNG',()=>call('logo',{img:stamp.toDataURL()})),b('Usar na foto',()=>show('foto'))))
+ W.append(el('p','Ícone do programa • 256 × 256 px • prévia em 64 px'),bar(mode,color,size,text,fill,el('span','Preencher')),effects,palette,bar(stamp,preview,multi.panel),bar(b('Restaurar original',()=>{save();ctx.putImageData(initial,0,0);refresh()}),b('Fundo',()=>{save();ctx.fillStyle=color.value;ctx.fillRect(0,0,256,256);refresh()}),b('Salvar PNG',()=>call('logo',{img:stamp.toDataURL()})),b('Usar na foto',()=>show('foto'))))
  refresh()
 }
 if(localStorage.getItem('rip-logo')){let image=new Image();image.onload=()=>{ctx.clearRect(0,0,256,256);ctx.drawImage(image,0,0)};image.src=localStorage.getItem('rip-logo')}
@@ -721,7 +927,7 @@ function photo(){
  }
  deck7('foto',null,{
   name:()=>lang==='VB'?'Replica.vb':'Replica.cs',
-  items:()=>boxes.map((o,i)=>({i,label:o.text,event:'Clique',effect:o.action})),
+  items:()=>boxes.map((o,i)=>({i,kind:o.kind,label:o.text,event:'Clique',effect:o.action})),
   visual:()=>pair.scrollIntoView({block:'nearest'}),
   goto(n,j){const row=flow.children[n.i+1];row?.querySelectorAll('input')[j===2?1:0]?.focus();row?.scrollIntoView({block:'nearest'});draw();g.strokeStyle='#ffb22e';g.lineWidth=4;g.strokeRect(...boxes[n.i].rect)},
   suggest:reviewPhoto,
@@ -783,7 +989,7 @@ function photo(){
  if(item)info.textContent=item.text+' → '+item.action}
  for(const [name,canvas] of [['Original • desenhe as áreas',c],['Programa • teste os cliques',preview]]){let panel=el('section');panel.append(el('h3',name),canvas);pair.append(panel)}
  W.append(drop,bar(fileInput('Escolher imagem','image/png,image/jpeg,image/webp',files=>load(files[0])),b('Analisar',scan),select,b('Ícone',()=>show('logo')),b('Gerar .exe',build)),info,pair,flow,code)
- code.hidden=true;c.className='reference';if(img)refresh();else update()
+ photo8(c,preview,pair,refresh,draw,raw);code.hidden=true;c.className='reference';if(img)refresh();else update()
 }
 const startPage=location.hash.slice(1)
 show(startPage==='guia'?'home':startPage||'home')

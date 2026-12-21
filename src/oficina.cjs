@@ -14,7 +14,7 @@ function resolve(root,name){
  }
  return file
 }
-function list(root){
+function list(root,assets=false){
  let out=[],count=0
  function walk(dir){
   for(const e of fs.readdirSync(dir,{withFileTypes:true})){
@@ -24,7 +24,7 @@ function list(root){
    let path
    try{path=resolve(root,name)}catch{continue}
    if(e.isDirectory())walk(path)
-   else if(e.isFile()&&source.test(name)&&fs.statSync(path).size<=2000000)out.push(name)
+   else if(e.isFile()&&(source.test(name)||assets&&/\.(png|ico|jpe?g|gif|webp|woff2?|ttf|webmanifest)$/i.test(name))&&fs.statSync(path).size<=2000000)out.push(name)
   }
  }
  walk(root);return out.sort()
@@ -84,10 +84,10 @@ function undo(root,{dir,log}){
   return {name,before:after,text}
  }))
 }
-function replicate(input,dest){
+function replicate(input,dest,extension=false){
  const dir=fs.statSync(input).isDirectory(),base=dir?input:p.dirname(input)
  if(fs.lstatSync(input).isSymbolicLink()||fs.existsSync(dest)||dir&&!p.relative(input,dest).startsWith('..'))throw Error('Escolha um novo destino fora do original')
- const names=dir?list(input):[p.basename(input)]
+ const names=dir?list(input,extension):[p.basename(input)]
  if(!names.length)throw Error('Nenhum fonte compatível')
  fs.mkdirSync(dest)
  let report=[]
@@ -96,7 +96,7 @@ function replicate(input,dest){
   fs.mkdirSync(p.dirname(b),{recursive:true});fs.copyFileSync(a,b,fs.constants.COPYFILE_EXCL)
   report.push(n+' • '+fs.statSync(b).size+' bytes')
  }
- fs.writeFileSync(p.join(dest,'RIP-'+Date.now()+'.md'),'# Réplica local\n\n'+(dir?'Fontes selecionados, sem dependências, pastas ocultas ou binários.':'Cópia do arquivo selecionado, sem reconstrução de fontes ou dependências.')+'\n\n'+report.join('\n\n'))
+ fs.writeFileSync(p.join(dest,'RIP-'+Date.now()+'.md'),'# Réplica local\n\n'+(extension?'Fontes e recursos gráficos compatíveis de até 2 MB por arquivo. Confira os caminhos do manifesto e reconstrua as dependências.':dir?'Fontes selecionados, sem dependências, pastas ocultas ou binários.':'Cópia do arquivo selecionado, sem reconstrução de fontes ou dependências.')+'\n\n'+report.join('\n\n'))
  return report
 }
 module.exports={resolve,list,read,hash,analyze,plan,transaction,undo,replicate,source}

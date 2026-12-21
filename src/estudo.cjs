@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('fs'),p=require('path'),o=require('./oficina.cjs')
-const code=/\.(html?|[mc]?js|tsx?|jsx|css|cs|vb|py|java|go|rs|cpp|vue)$/i
+const code=/\.(rb|html?|[mc]?js|tsx?|jsx|css|cs|vb|py|java|go|rs|cpp|vue)$/i
 function inspect(root){
  const files=[],todo=[''],types={},screens=[],symbols=[]
  let visited=0,skipped=0,budget=14e6
