@@ -1,0 +1,199 @@
+{
+ "counts": {
+  "types": 833,
+  "fields": 4671,
+  "methods": 5187,
+  "typeRefs": 416
+ },
+ "descoberta": {
+  "registro": {
+   "classe": "GridObjects",
+   "item": "GridObject",
+   "byId": "byID",
+   "principal": "all",
+   "listas": [
+    "all",
+    "baseContent",
+    "availableContent"
+   ],
+   "load": "Load"
+  },
+  "ficha": {
+   "campo": "info",
+   "classe": "Info",
+   "id": "id",
+   "preco": "price",
+   "liberado": "unlocked",
+   "icone": "icon",
+   "categoria": "category",
+   "categorias": [
+    "Wall",
+    "Door",
+    "Room",
+    "Spawner",
+    "Chest",
+    "Trap",
+    "Light",
+    "Vendor",
+    "Decoration",
+    "Misc"
+   ],
+   "dlc": "unlockedByDLC",
+   "descricao": true
+  },
+  "candidatos": [
+   {
+    "classe": "ResearchNodes",
+    "item": "ResearchNode",
+    "ficha": false
+   },
+   {
+    "classe": "Monsters",
+    "item": "MonsterScriptableObject",
+    "ficha": false
+   },
+   {
+    "classe": "Realms",
+    "item": "RealmScriptableObject",
+    "ficha": false
+   },
+   {
+    "classe": "Enchantments",
+    "item": "Enchantment",
+    "ficha": false
+   },
+   {
+    "classe": "GridObjects",
+    "item": "GridObject",
+    "ficha": true
+   },
+   {
+    "classe": "LegendaryHeroes",
+    "item": "LegendaryHero",
+    "ficha": false
+   },
+   {
+    "classe": "Themes",
+    "item": "RoomThemeScriptableObject",
+    "ficha": false
+   },
+   {
+    "classe": "QuestRewards",
+    "item": "QuestReward",
+    "ficha": false
+   },
+   {
+    "classe": "OverseerAbilities",
+    "item": "OverseerAbility",
+    "ficha": false
+   },
+   {
+    "classe": "Wall",
+    "item": "Texture2DScriptableObject",
+    "ficha": false
+   },
+   {
+    "classe": "Floor",
+    "item": "Texture2DScriptableObject",
+    "ficha": false
+   }
+  ],
+  "desbloqueio": {
+   "classe": "PlayerResearch",
+   "lista": "unlockedGridObjects",
+   "ids": "unlockedGridObjectIDs",
+   "ganchos": [
+    "CheckUnlockedGridObjects",
+    "Load",
+    "Init"
+   ]
+  },
+  "menu": {
+   "classe": "BuildMenu",
+   "lista": "allGridObjects",
+   "acesso": "private"
+  },
+  "subtipos": [
+   {
+    "classe": "Door",
+    "enums": [],
+    "flags": [
+     "isEntranceDoor",
+     "oneWayable"
+    ]
+   },
+   {
+    "classe": "LootContainer",
+    "enums": [],
+    "flags": [
+     "healHeroesForGoldExtracted",
+     "damageHeroesForGoldExtracted",
+     "IsLockable"
+    ]
+   },
+   {
+    "classe": "RespawnPedestal",
+    "enums": [],
+    "flags": [
+     "isInsideDungeon",
+     "unlimited",
+     "isAvailable"
+    ]
+   },
+   {
+    "classe": "Room",
+    "enums": [],
+    "flags": [
+     "updatedFloorTexture",
+     "isInitialRoom",
+     "isRenamed",
+     "checkedForConnection"
+    ]
+   },
+   {
+    "classe": "Wall",
+    "enums": [],
+    "flags": [
+     "revalidateWalls",
+     "isCornerWall",
+     "isCommonWall"
+    ]
+   },
+   {
+    "classe": "Spawner",
+    "enums": [
+     {
+      "campo": "spawnerSize",
+      "tipo": "SpawnerSize",
+      "valores": [
+       "S",
+       "M",
+       "L"
+      ]
+     }
+    ],
+    "flags": [
+     "isBossSpawner",
+     "shouldRoam"
+    ]
+   },
+   {
+    "classe": "Trap",
+    "enums": [
+     {
+      "campo": "trapType",
+      "tipo": "TrapType",
+      "valores": [
+       "Spike",
+       "Slow",
+       "Fire",
+       "Poison",
+       "Polymorph"
+      ]
+     }
+    ],
+    "flags": []
+   }
+  ]
+ }
+}

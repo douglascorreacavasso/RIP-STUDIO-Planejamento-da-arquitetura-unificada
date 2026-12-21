@@ -1,0 +1,1 @@
+BepInEx.dll (BepInEx 5.4.23.3) - licenca MIT, https://github.com/BepInEx/BepInEx - so amostra de assembly .NET para os testes do leitor de metadados (dotnet-meta).

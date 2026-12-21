@@ -1,0 +1,127 @@
+{
+ "schema": "rip-learning-graph/1",
+ "version": 1,
+ "enabled": true,
+ "nodes": [
+  {
+   "id": "projeto:mod-dungeon-tycoon-caveira-as",
+   "type": "projeto",
+   "label": "Mod · Caveirona e Porta do Ás (RIP)",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "id": "aula:mod-dungeon-tycoon-caveira-as",
+   "type": "aula",
+   "label": "Como o RIP editou: Caveirona e Porta do Ás (RIP)",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "id": "tema:mod-dungeon-tycoon-caveira-as/banco",
+   "type": "tema",
+   "label": "banco: GridObjects",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "id": "tema:mod-dungeon-tycoon-caveira-as/ficha",
+   "type": "tema",
+   "label": "ficha: Info",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "id": "tema:mod-dungeon-tycoon-caveira-as/desbloqueio",
+   "type": "tema",
+   "label": "desbloqueio: PlayerResearch",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "id": "tema:mod-dungeon-tycoon-caveira-as/menu",
+   "type": "tema",
+   "label": "menu: BuildMenu",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910001",
+   "type": "evidencia",
+   "label": "Caveirona · preço 2",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910002",
+   "type": "evidencia",
+   "label": "Porta do Ás · preço 2",
+   "count": 1,
+   "last": 1797854450467
+  }
+ ],
+ "edges": [
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "aula:mod-dungeon-tycoon-caveira-as",
+   "type": "ensina",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "from": "aula:mod-dungeon-tycoon-caveira-as",
+   "to": "tema:mod-dungeon-tycoon-caveira-as/banco",
+   "type": "usa",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "from": "aula:mod-dungeon-tycoon-caveira-as",
+   "to": "tema:mod-dungeon-tycoon-caveira-as/ficha",
+   "type": "usa",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "from": "aula:mod-dungeon-tycoon-caveira-as",
+   "to": "tema:mod-dungeon-tycoon-caveira-as/desbloqueio",
+   "type": "usa",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "from": "aula:mod-dungeon-tycoon-caveira-as",
+   "to": "tema:mod-dungeon-tycoon-caveira-as/menu",
+   "type": "usa",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910001",
+   "type": "cria",
+   "count": 1,
+   "last": 1797854450467
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910002",
+   "type": "cria",
+   "count": 1,
+   "last": 1797854450467
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-mod-mxx84c9v",
+   "kind": "evidence",
+   "at": 1797854450467,
+   "nodes": [
+    "projeto:mod-dungeon-tycoon-caveira-as",
+    "aula:mod-dungeon-tycoon-caveira-as"
+   ],
+   "outcome": "mod gerado pelo RIP",
+   "source": "rip:mod-unity"
+  }
+ ]
+}

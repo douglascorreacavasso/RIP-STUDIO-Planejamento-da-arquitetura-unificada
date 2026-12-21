@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>netstandard2.1</TargetFramework>
+  <AssemblyName>RipMod.dungeon-tycoon-caveira-as</AssemblyName>
+  <LangVersion>latest</LangVersion>
+  <Nullable>disable</Nullable>
+  <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  <Jogo>C:\Users\Douglas\Downloads\Dungeon-Tycoon-SteamRIP.com\Dungeon Tycoon</Jogo>
+  <BepCore Condition="'$(BepCore)'==''">$(Jogo)\BepInEx\core</BepCore>
+ </PropertyGroup>
+ <ItemGroup>
+  <Reference Include="Assembly-CSharp"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.CoreModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="BepInEx"><HintPath>$(BepCore)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="0Harmony"><HintPath>$(BepCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+ </ItemGroup>
+</Project>

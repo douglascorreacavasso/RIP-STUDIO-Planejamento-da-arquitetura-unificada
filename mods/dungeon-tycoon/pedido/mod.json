@@ -1,0 +1,48 @@
+{
+ "slug": "dungeon-tycoon-caveira-as",
+ "titulo": "Caveirona e Porta do Ás (RIP)",
+ "versao": "1.1.0",
+ "itens": [
+  {
+   "id": 910001,
+   "nome": "Caveirona",
+   "descricao": "Crânio gigante de olhos flamejantes. Abre a boca e encara quem chega; quem demora a passar leva a mordida. Criada pelo RIP.",
+   "preco": 2,
+   "icone": "caveirona.png",
+   "visual": "caveira-boca",
+   "categoria": "Trap",
+   "base": {
+    "tipo": "Trap",
+    "campo": "trapType",
+    "valor": "Spike"
+   },
+   "mundo": "caveira_fechada.png",
+   "mundoAberta": "caveira_aberta.png",
+   "comportamento": {
+    "tipo": "morder-se-demorar",
+    "tempoLimite": 2.5,
+    "recarga": 3,
+    "multiplicadorDano": 3,
+    "alvo": {
+     "classe": "Hero",
+     "tag": "Hero"
+    }
+   }
+  },
+  {
+   "id": 910002,
+   "nome": "Porta do Ás",
+   "descricao": "Porta em forma de carta: o Ás de espadas. Quando abre, a carta gira. Criada pelo RIP.",
+   "preco": 2,
+   "icone": "as_porta.png",
+   "visual": "carta-porta",
+   "categoria": "Door",
+   "base": {
+    "tipo": "Door",
+    "excluirSeVerdadeiro": [
+     "isEntranceDoor"
+    ]
+   }
+  }
+ ]
+}
