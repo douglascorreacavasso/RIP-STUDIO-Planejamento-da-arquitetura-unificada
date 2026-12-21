@@ -18,7 +18,7 @@ const SVG={
 const ic=(n,cls)=>{const s=document.createElement("span");s.className="ic "+(cls||"");s.innerHTML=SVG[n];return s;};
 
 /* ---- abas do topo (fiel à foto) ---- */
-const ABAS=[["Início","home"],["Gravar","novaobs"],["Quadro","folder"],["Ação → efeito","flow"],["Perguntas","companion"],["Regras","knowledge"],["Réplica","code"],["Teste","qa"],["Melhorias","melhorias"],["Grafo","learning-graph"],["Exportar","library"],["Config.","vault"],["Ajuda","docs"]];
+const ABAS=[["Início","home"],["Gravar","novaobs"],["Quadro","folder"],["Ação → efeito","flow"],["Perguntas","perguntas"],["Regras","knowledge"],["Réplica","code"],["Teste","qa"],["Melhorias","melhorias"],["Grafo","learning-graph"],["Exportar","library"],["Config.","vault"],["Ajuda","ajuda"]];
 function buildTabs(){
  if(typeof TABS!=="undefined"){TABS.length=0;for(const [l,v] of ABAS)TABS.push([l,v]);}
  const t=$("tabs");if(!t)return;
@@ -28,7 +28,7 @@ function buildTabs(){
 function buildRail(){
  const nv=$("nav");if(!nv)return;
  nv.replaceChildren();
- const itens=[[ic("pasta"),"Projetos","home",""],[ic("mais"),"Nova","novaobs","Ctrl+N"],[ic("relogio"),"Fila","queue",""],[ic("grafo"),"Grafo","learning-graph",""],[ic("engrenagem"),"Config.","vault",""],[ic("ajuda"),"Ajuda","docs","F1"]];
+ const itens=[[ic("pasta"),"Projetos","home",""],[ic("mais"),"Nova","novaobs","Ctrl+N"],[ic("relogio"),"Fila","queue",""],[ic("grafo"),"Grafo","learning-graph",""],[ic("engrenagem"),"Config.","vault",""],[ic("ajuda"),"Ajuda","ajuda","F1"]];
  for(const [glyph,label,target,key] of itens){
   const b=mk("button",undefined,"railitem");b.dataset.view=target;
   b.append(glyph,mk("span",label,"raillabel"));
@@ -42,14 +42,20 @@ chrome=function(v){
  for(const b of document.querySelectorAll("#tabs button"))b.classList.toggle("on",b.dataset.view===v);
  for(const b of document.querySelectorAll("#nav .railitem"))b.classList.toggle("on",b.dataset.view===v);
  const ab=ABAS.find(x=>x[1]===v);
- document.title="RIP · Réplica de Programas — "+(ab?ab[0]:(typeof v==="string"?v:"Início"));
+ document.title="RIP — Réplica de Imagem de Programas — "+(ab?ab[0]:(typeof v==="string"?v:"Início"));
  const vn=$("viewname");if(vn)vn.textContent=ab?ab[0]:(v||"Início");
 };
 
 /* ---- painéis do aside (fiel à foto) ---- */
 function sidePanels(){
  const aside=document.querySelector("aside");if(!aside)return;
- aside.replaceChildren();
+ /* não apagar o RIP Companion: #observe/#persist/#events são usados por log() em todas as telas */
+ aside.querySelectorAll(":scope > .sidepanel").forEach(e=>e.remove());
+ if(!aside.querySelector(":scope > details.companion-box")){
+  const box=mk("details",undefined,"companion-box");box.append(mk("summary","RIP Companion · observador local"));
+  for(const n of [...aside.childNodes])box.append(n);
+  aside.append(box);
+ }
  const fila=mk("div",undefined,"sidepanel");
  const fh=mk("div",undefined,"panelhead");
  fh.append(mk("span","FILA DE TRABALHO","paneltitle"),mk("span","um pesado por vez","panelsub"));
@@ -85,7 +91,7 @@ function sidePanels(){
  const rows=[["Programas","4 (cada um por versão)"],["Regras confirmadas","54 de 74"],["Calibração geral","regras de 90% acertam 91%"],["Receitas para o executor","9 (3 com ação sem volta)"]];
  for(const [k,v] of rows){const tr=mk("tr");tr.append(mk("td",k),mk("td",v));tb.append(tr);}
  gp.append(tb,btn("Abrir o grafo",()=>show("learning-graph"),"wide"));
- aside.append(fila,gp);
+ aside.prepend(fila,gp);
 }
 
 /* ---- tela Início (fiel à foto) ---- */
@@ -125,7 +131,7 @@ home=function(){
   ["Bloco de Notas 11.2410","app do Windows 11","Termos Microsoft · só estudo","tag-yellow",
    "1 demonstração","19 elementos · 8 regras",
    [["3 certas","green"],["3 conferir","yellow"],["2 chute","red"]],
-   "6 perguntas esperando sua resposta","Responder","companion"],
+   "6 perguntas esperando sua resposta","Responder","perguntas"],
   ["Central do Vendedor","site no navegador (loja)","Termos proíbem robôs · só guia","tag-red",
    "2 demonstrações","27 elementos · 14 regras",
    [["9 certas","green"],["4 conferir","yellow"],["1 chute","red"]],

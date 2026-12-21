@@ -110,7 +110,7 @@ const css=`
 const st=document.createElement("style");st.textContent=css;document.head.append(st);
 
 /* ---- trilho esquerdo (estilo das fotos: ícone + rótulo + tecla) ---- */
-const RAILPADRAO=[["pasta","Projetos","home",""],["mais","Nova","novaobs","Ctrl+N"],["relogio","Fila","queue",""],["grafo","Grafo","learning-graph",""],["engrenagem","Config.","vault",""],["ajuda","Ajuda","docs","F1"]];
+const RAILPADRAO=[["pasta","Projetos","home",""],["mais","Nova","novaobs","Ctrl+N"],["relogio","Fila","queue",""],["grafo","Grafo","learning-graph",""],["engrenagem","Config.","vault",""],["ajuda","Ajuda","ajuda","F1"]];
 function rail(itens){
  const nv=$("nav");if(!nv)return;nv.replaceChildren();
  for(const it of itens){
@@ -231,7 +231,7 @@ function renderPerguntas(){
  const c2=mk("div",undefined,"qcard");c2.append(mk("h3","⊙  Quem manda"),mk("p","Sua resposta fica acima da observação automática. Se um vídeo novo contradisser, eu pergunto de novo — nunca troco sozinho. Cada resposta guarda a versão do programa (Pinta 2.1.2)."));dois.append(c2);
  W.append(dois);
  asidePerguntas();
- if(typeof chrome==="function")chrome("companion");
+ if(typeof chrome==="function")chrome("perguntas");
  document.title="RIP · Réplica de Programas — Perguntas · passo 2 de 3";
 }
 const FILA=[
@@ -244,7 +244,7 @@ const FILA=[
 ];
 function asidePerguntas(){
  const aside=document.querySelector("aside");if(!aside)return;
- aside.replaceChildren();
+ aside.querySelectorAll(":scope > .sidepanel").forEach(x=>x.remove()); /* preserva o RIP Companion */
  const f=mk("div",undefined,"sidepanel");
  const fh=mk("div",undefined,"panelhead");
  fh.append(mk("span","FILA DE PERGUNTAS","paneltitle"),mk("span","mais impacto primeiro","panelsub"));
@@ -262,7 +262,7 @@ function asidePerguntas(){
  const bar=mk("div",undefined,"limbar");bar.append(mk("i"));l.append(bar,mk("div","80% de confiança","panelsub"));
  l.append(mk("div","Durante a gravação nunca interromper; no fim: no máximo 12 por sessão","fila-line"));
  l.append(btn("Ir para as regras",()=>show("knowledge"),"wide"));
- aside.append(f,l);
+ aside.prepend(f,l);
 }
 
 /* ================= TELA AJUDA · MODO INSTRUÇÃO F1 (image85) ================= */
@@ -312,12 +312,12 @@ function renderInstrucao(){
  tl.append(bar);
  W.append(tl);
  asideInstr();
- if(typeof chrome==="function")chrome("docs");
- document.title="RIP · Réplica de Programas — Modo instrução (F1)";
+ if(typeof chrome==="function")chrome("ajuda");
+ document.title="RIP — Réplica de Imagem de Programas — Modo instrução (F1)";
 }
 function asideInstr(){
  const aside=document.querySelector("aside");if(!aside)return;
- aside.replaceChildren();
+ aside.querySelectorAll(":scope > .sidepanel").forEach(x=>x.remove()); /* preserva o RIP Companion */
  const e=mk("div",undefined,"sidepanel");
  const eh=mk("div",undefined,"panelhead");
  eh.append(mk("span","ELEMENTOS ACHADOS","paneltitle"),mk("span","41 · 14 nesta tela","panelsub"));
@@ -331,14 +331,15 @@ function asideInstr(){
  m.append(mk("div","MODO INSTRUÇÃO","paneltitle"));
  m.append(mk("div","Cada balão explica uma ferramenta desta tela. Em qualquer tela, F1 liga e desliga os balões.","fila-line"));
  const bs=mk("div",undefined,"instrbtns");
- for(const [lbl,v] of [["Gravar","novaobs"],["Ação→efeito","flow"],["Perguntas","companion"],["Réplica","code"],["Teste","qa"],["Regras","knowledge"]])bs.append(btn(lbl,()=>show(v)));
+ for(const [lbl,v] of [["Gravar","novaobs"],["Ação→efeito","flow"],["Perguntas","perguntas"],["Réplica","code"],["Teste","qa"],["Regras","knowledge"]])bs.append(btn(lbl,()=>show(v)));
  m.append(bs);
  m.append(btn("Fechar ajuda",()=>{balOn=true;show("home");},"wide"));
- aside.append(e,m);
+ aside.prepend(e,m);
 }
 window.addEventListener("keydown",ev=>{
  if(ev.key==="F1"){
   ev.preventDefault();
+  if(window.RIP_VIEW!=="ajuda"){balOn=true;show("ajuda");return;}
   balOn=!balOn;
   document.querySelectorAll(".balloon").forEach(b=>b.style.display=balOn?"":"none");
   const s=$("status");
@@ -349,8 +350,8 @@ window.addEventListener("keydown",ev=>{
 /* ---- intercepta as abas Perguntas (companion) e Ajuda (docs); resto segue como estava ---- */
 const prevShow=show;
 show=function(v){
- if(v==="companion"){renderPerguntas();return;}
- if(v==="docs"){renderInstrucao();return;}
+ if(v==="perguntas"){renderPerguntas();return;}
+ if(v==="ajuda"){renderInstrucao();return;}
  railPadrao();
  prevShow(v);
 };

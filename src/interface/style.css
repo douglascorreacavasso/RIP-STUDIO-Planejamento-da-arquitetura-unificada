@@ -200,3 +200,11 @@ aside .sidepanel{border:1px solid #22384a;background:#122430;border-radius:12px;
 .row.spread{justify-content:space-between}
 button.danger{background:#b3261e;border-color:#d33a30;color:#fff;font-weight:600}
 button.danger:hover{background:#c92f26}
+/* === integracao-view: botões da tela Ferramentas e tema claro (inventário 19/12) === */
+.toolbtn{text-align:left;padding:10px 12px;min-height:44px}
+.railextra .raillabel{font-size:10.5px}
+body.tema-claro{filter:invert(1) hue-rotate(180deg);background:#fff}
+body.tema-claro img,body.tema-claro video,body.tema-claro canvas,body.tema-claro .pinta{filter:invert(1) hue-rotate(180deg)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0ea5e9;outline-offset:2px}
+aside details.companion-box{border:1px solid #22384a;border-radius:12px;padding:8px 12px;background:#0f1d28}
+aside details.companion-box summary{cursor:pointer;color:#9db4c4;font-size:12.5px}

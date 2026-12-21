@@ -1,3 +1,14 @@
+## 0.2.0-alpha.3 — 20/12/2026 · integração da versão completa
+- Junta o main (Academia com 56 cursos, currículo detalhado, grafo de aprendizado persistente) com a rodada de clonador, GitHub, ficha de observação, melhorias e telas do protótipo do documento. O branch anterior referenciava src/core/curriculum.js e src/core/learning-graph.js sem tê-los: a interface abria vazia.
+- Corrige a quebra na carga do app.js (#nav sem botão) e a Tela 01 que apagava o RIP Companion (todo show() seguinte quebrava em #observe).
+- Inclui no app.html os módulos core/observacao.js e core/melhorias.js: Nova observação (Tela 02) e Melhorias abriam em branco.
+- Perguntas (Tela 06) e Modo instrução (Tela 14) usam ids próprios (perguntas/ajuda); o Companion de hipóteses e a Documentação automática voltam a abrir. F1 abre o Modo instrução.
+- Trilho lateral com Melhorias, Clonador, GitHub e Ferramentas (tela com todas as bancadas da versão completa e os 14 estúdios do catálogo); Ctrl+N abre Nova observação.
+- Acessibilidade (inventário 19/12): tema claro/escuro, texto maior/menor (Ctrl+ / Ctrl−) salvos localmente, foco visível no teclado.
+- Nome conforme inventário 19/12: "RIP — Réplica de Imagem de Programas".
+- Testes que eram citados mas não existiam: testes/observacao.test.js (27) e testes/deepclone.test.js (21). npm test: 36 suítes.
+- electron.zip fora do git (136 MB passaria do limite do GitHub).
+
 ## 0.2.0-alpha.2 — 20/12/2026
 - Clonador de código (mimetismo): análise de pasta/executável com detecção de plataforma (Unity Mono/IL2CPP, Electron, Node.js, Python, .NET, Java), extração de identificadores e textos de assemblies .NET (heaps #Strings e #US), rastreio de instalação e geração automática de Modo Aula (BepInEx/Harmony, dnSpy, AssetRipper, asar, VS Code).
 - Aba GitHub: conexão (git/gh do sistema), listagem, clone, pull, status/histórico, commit+push, publicação em branch nova e criação de repositório; cada comando é planejado, exibido e executado sem shell (execFile).

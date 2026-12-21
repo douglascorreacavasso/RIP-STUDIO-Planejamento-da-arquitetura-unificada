@@ -92,3 +92,10 @@ Ollama loopback e RAG lexical implementados com confirmação. Faltam validaçã
 
 ## Alpha.28
 RAG embeddings e Monaco integrados em código; CI pendente. Inferência local e interrupção real ainda precisam de evidências. Próxima prioridade: Blockly, OCR, LSP, DAP e integrações restantes.
+
+
+## 0.2.0-alpha.1 — avanço real
+
+A5 avançou de 10 cursos/50 unidades para 56 cursos/1.400 unidades geradas a partir do catálogo oficial, com trilhas específicas, exercício e avaliação em cada unidade. A6 recebeu rip-learning-graph/1, persistência local habilitada por padrão e integração inicial com estudo, perguntas, evidências e edição. A auditoria prática por commit, tela, botão, comando e projeto continua sendo um portão separado; a existência do currículo não é homologação do programa de origem.
+
+Permanecem pendentes no escopo profissional: execução segura de projetos importados, LSP/DAP, terminal isolado, Git integrado, OCR completo, paridade ampla de n8n, E2E visual e homologação de instaladores.

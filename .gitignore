@@ -5,3 +5,5 @@ dist/
 !.env.example
 
 capturas-ci/
+electron.zip
+NVIDIA Corporation/

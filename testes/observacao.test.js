@@ -1,0 +1,43 @@
+"use strict";
+/* Testes da ficha de observação (tela 02 · core/observacao.js). */
+const createObservacoes=require("../src/core/observacao.js");
+const rows=[];const test=(name,fn)=>{try{if(fn()!==true)throw Error("resultado inesperado");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:String(e.message)});}};
+const reject=fn=>{try{fn();return false;}catch{return true;}};
+const mem=init=>{let d=init===undefined?null:init;return {io:{read:()=>d,write:x=>{d=JSON.parse(JSON.stringify(x));}},get:()=>d};};
+const base={programa:"Pinta",versao:"2.1.2",janela:"Pinta — sem título",escala:"125%",licenca:"distribuir",tipo:"aprendizado",objetivo:"camadas",privacidade:{pausar_senha:true,borrar_janelas:true}};
+
+const m=mem(),O=createObservacoes(m.io);
+test("estado vazio sem dados",()=>O.list().length===0&&O.load().schema==="rip-observacoes/1");
+const e1=O.save(base,1000);
+test("salvar cria entrada com id derivado da data",()=>e1.id==="obs-"+(1000).toString(36)&&e1.createdAt===1000);
+test("salvar grava esquema rip-observacoes/1",()=>m.get().schema==="rip-observacoes/1"&&m.get().entries.length===1);
+test("campos aparados",()=>O.save({...base,programa:"  Calc  "},1001).programa==="Calc");
+test("privacidade normalizada para booleanos",()=>e1.privacidade.pausar_senha===true&&e1.privacidade.descartar_outro_autor===false);
+test("privacidade aceita só true literal",()=>O.validateFicha({...base,privacidade:{pausar_senha:"sim"}}).privacidade.pausar_senha===false);
+test("flags desconhecidas descartadas",()=>!("x" in O.validateFicha({...base,privacidade:{x:true}}).privacidade));
+const e2=O.save({...base,versao:"2.1.3"},2000,e1.id);
+test("editar preserva createdAt e atualiza updatedAt",()=>e2.createdAt===1000&&e2.updatedAt===2000&&e2.versao==="2.1.3");
+test("editar não duplica",()=>O.list().filter(e=>e.id===e1.id).length===1);
+test("lista ordenada do mais recente",()=>O.list()[0].id===e1.id);
+test("excluir remove",()=>{O.remove(e1.id);return !O.list().some(e=>e.id===e1.id);});
+test("excluir inexistente rejeitado",()=>reject(()=>O.remove("nao-existe")));
+test("id com caractere inválido rejeitado no excluir",()=>reject(()=>O.remove("../x")));
+test("programa vazio rejeitado",()=>reject(()=>O.validateFicha({...base,programa:"  "})));
+test("programa longo rejeitado",()=>reject(()=>O.validateFicha({...base,programa:"x".repeat(81)})));
+test("escala fora da lista rejeitada",()=>reject(()=>O.validateFicha({...base,escala:"175%"})));
+test("licença fora da lista rejeitada",()=>reject(()=>O.validateFicha({...base,licenca:"livre"})));
+test("tipo fora da lista rejeitado",()=>reject(()=>O.validateFicha({...base,tipo:"outro"})));
+test("objetivo longo rejeitado",()=>reject(()=>O.validateFicha({...base,objetivo:"x".repeat(201)})));
+test("data negativa rejeitada",()=>reject(()=>O.save(base,-1)));
+test("data não inteira rejeitada",()=>reject(()=>O.save(base,1.5)));
+test("ficha ausente rejeitada",()=>reject(()=>O.validateFicha(null)));
+test("estado corrompido vira vazio",()=>createObservacoes(mem({schema:"outro",entries:[]}).io).list().length===0);
+test("leitura que lança vira vazio",()=>createObservacoes({read:()=>{throw Error("x");},write:()=>{}}).list().length===0);
+test("entrada inválida no armazenamento descarta o estado",()=>createObservacoes(mem({schema:"rip-observacoes/1",entries:[{id:"a",createdAt:1,...base,escala:"9%"}]}).io).list().length===0);
+test("limite de 40 fichas",()=>{const k=mem(),Q=createObservacoes(k.io);for(let i=0;i<40;i++)Q.save(base,10+i);return reject(()=>Q.save(base,999))&&Q.list().length===40;});
+test("no limite, editar existente continua permitido",()=>{const k=mem(),Q=createObservacoes(k.io);let id;for(let i=0;i<40;i++)id=Q.save(base,10+i).id;return Q.save({...base,versao:"9"},5000,id).versao==="9";});
+
+const fails=rows.filter(r=>!r.ok);
+for(const r of rows)console.log((r.ok?"PASS ":"FAIL ")+r.name+(r.ok?"":" :: "+r.error));
+console.log(rows.length-fails.length+" testes aprovados");
+if(fails.length)process.exit(1);

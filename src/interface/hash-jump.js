@@ -4,6 +4,6 @@
 (function(){
 if(typeof show!=="function")return;
 const t=(location.hash||"").replace("#","");
-if(t==="perguntas")show("companion");
-else if(t==="ajuda")show("docs");
+if(t==="perguntas")show("perguntas");
+else if(t==="ajuda")show("ajuda");
 })();
