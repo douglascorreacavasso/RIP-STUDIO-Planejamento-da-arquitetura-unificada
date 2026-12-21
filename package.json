@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "rip-studio",
   "productName": "RIP Studio",
   "version": "0.2.0-alpha.1",
@@ -8,7 +8,7 @@
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js && node testes/data.test.js && node testes/debug-formula.test.js && node testes/vision.test.js && node testes/web-history.test.js && node testes/n8n.test.js && node testes/neural.test.js && node testes/companion.test.js && node testes/academy-expansion.test.js && node testes/batch.test.js && node testes/sql-query.test.js && node testes/tables.test.js && node testes/ast.test.js && node testes/architecture.test.js && node testes/vault.test.js && node testes/qa.test.js && node testes/benchmark.test.js && node testes/jobs.test.js && node testes/guarded-change.test.js && node testes/tracking.test.js && node testes/retrieval.test.js && node testes/ollama.test.js && node testes/semantic.test.js && node testes/editor-tabs.test.js && node testes/curriculum.test.js && node testes/learning-graph.test.js && node testes/cloner.test.js && node testes/github.test.js",
+    "test": "node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js && node testes/data.test.js && node testes/debug-formula.test.js && node testes/vision.test.js && node testes/web-history.test.js && node testes/n8n.test.js && node testes/neural.test.js && node testes/companion.test.js && node testes/academy-expansion.test.js && node testes/batch.test.js && node testes/sql-query.test.js && node testes/tables.test.js && node testes/ast.test.js && node testes/architecture.test.js && node testes/vault.test.js && node testes/qa.test.js && node testes/benchmark.test.js && node testes/jobs.test.js && node testes/guarded-change.test.js && node testes/tracking.test.js && node testes/retrieval.test.js && node testes/ollama.test.js && node testes/semantic.test.js && node testes/editor-tabs.test.js && node testes/curriculum.test.js && node testes/learning-graph.test.js && node testes/cloner.test.js && node testes/github.test.js && node testes/observacao.test.js",
     "dist": "electron-builder --config instaladores/builder.json",
     "test:ui": "electron testes/ui-smoke.cjs",
     "build:editor": "node scripts/build-editor.cjs",

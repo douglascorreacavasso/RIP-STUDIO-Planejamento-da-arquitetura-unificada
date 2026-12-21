@@ -452,5 +452,34 @@ $("nav").querySelector("button").onclick=()=>show("home");for(const [label,targe
 const TABS=[["In\u00edcio","home"],["Gravar","folder"],["Quadro","image"],["A\u00e7\u00e3o\u2192efeito","flow"],["Perguntas","companion"],["Regras","knowledge"],["R\u00e9plica","code"],["Teste","qa"],["Melhorias","benchmark"],["Grafo","learning-graph"],["Exportar","library"],["Clonador","clone"],["GitHub","github"],["Config.","vault"],["Ajuda","docs"]];
 (function(){const tb=$("tabs");for(const [label,target] of TABS){const b=elem("button",label);b.dataset.view=target;b.onclick=()=>show(target);tb.append(b);}})();
 function chrome(v){for(const b of document.querySelectorAll("#tabs button"))b.classList.toggle("on",b.dataset.view===v);const t=TABS.find(x=>x[1]===v);document.title="RIP Studio \u2014 "+(t?t[0]:v);}
+function home(){
+ W.append(elem("h1","Programas observados"),elem("p","O RIP aprende um programa vendo vocÃª usar: grava a janela, prop\u00f5e o que cada botÃ£o faz, vocÃª confirma, ele gera a rÃ©plica e testa."));
+ const bar=elem("div",undefined,"row");
+ bar.append(button("Nova observaÃ§Ã£o",()=>show("folder")),button("Importar vÃ­deo ou prints",()=>show("image")));
+ W.append(bar);
+ const steps=elem("div",undefined,"grid");
+ for(const [n,t,d] of [["1","Gravar","SÃ³ a janela escolhida, com mouse e teclado no mesmo relÃ³gio. Pausa sozinha em senha ou troca de janela."],["2","Responder sim ou nÃ£o","O RIP pergunta \"este botÃ£o faz isto?\" no fim da gravaÃ§Ã£o, mostrando o trecho exato."],["3","Gerar e testar","RÃ©plica fiel primeiro, testada numa demonstraÃ§Ã£o que ele nunca viu. Melhorias depois, uma por uma."]]){const c=elem("div",undefined,"card stepcard");c.append(elem("h3",n+" Â· "+t),elem("p",d));steps.append(c);}
+ W.append(steps);
+ W.append(elem("h2","Programas"),elem("p","Dados de exemplo do protÃ³tipo do caderno nÂº 43 â€” os seus programas aparecem aqui conforme vocÃª observa e confirma."));
+ const grid=elem("div",undefined,"grid");
+ const progs=[["Pinta 2.1.2","editor de imagem livre","MIT Â· pode replicar; distribuir","ok","3 demonstraÃ§\u00f5es + 1 separada para teste","41 elementos Â· 23 regras","17 certas Â· 4 conferir Â· 2 chute","RÃ©plica v3 passou 88% no teste cego (meta 85%)","Abrir quadro","image"],["Calculadora 11.2409","app do Windows 11","Termos Microsoft Â· sÃ³ estudo","warn","2 demonstraÃ§\u00f5es","34 elementos Â· 29 regras","25 certas Â· 3 conferir Â· 1 chute","RÃ©plica bloqueada pela licenÃ§a Â· receita de uso pronta","Ver regras","knowledge"],["Bloco de Notas 11.2410","app do Windows 11","Termos Microsoft Â· sÃ³ estudo","warn","1 demonstraÃ§Ã£o","19 elementos Â· 8 regras","3 certas Â· 3 conferir Â· 2 chute","6 perguntas esperando sua resposta","Responder","companion"],["Central do Vendedor","site no navegador (loja)","Termos proÃ­bem robÃ´s Â· sÃ³ guia","bad","2 demonstraÃ§\u00f5es","27 elementos Â· 14 regras","9 certas Â· 4 conferir Â· 1 chute","Vira guia passo a passo para vocÃª fazer \u00e0 mÃ£o","Ver guia","docs"]];
+ for(const [name,desc,lic,licCls,demos,rules,stats,line,btn,target] of progs){
+  const c=elem("div",undefined,"card progcard");
+  c.append(elem("h3",name),elem("p",desc),Object.assign(elem("span",lic),{className:"badge "+licCls}),elem("p",demos),elem("p",rules),elem("p",stats),elem("p",line,"statline"),button(btn,()=>show(target)));
+  grid.append(c);
+ }
+ W.append(grid);
+ (function(){
+  const aside=document.querySelector("aside");if(!aside)return;
+  let s={nodes:0,edges:0,events:0,types:{}};
+  try{s=LG.summary(learningGraph);}catch(e){}
+  const fila=elem("div",undefined,"sidepanel");
+  fila.append(elem("h2","Fila de trabalho"),elem("p","um pesado por vez"),elem("p","Nenhuma gravaÃ§Ã£o em execuÃ§Ã£o. Use \"Nova observaÃ§Ã£o\" para comeÃ§ar."));
+  const gp=elem("div",undefined,"sidepanel");
+  gp.append(elem("h2","O que o grafo j\u00e1 sabe"),elem("p","Projetos: "+(s.types.projeto||0)+" Â· Temas: "+(s.types.tema||0)+" Â· Aulas abertas: "+(s.types.aula||0)),elem("p","grafo: "+s.nodes+" nÃ³s Â· "+s.edges+" arestas Â· "+s.events+" eventos"),button("Abrir o grafo",()=>show("learning-graph")));
+  aside.insertBefore(fila,aside.firstChild);
+  aside.insertBefore(gp,fila.nextSibling);
+ })();
+}
 $("save").onclick=()=>{try{download("projeto.rip.json",JSON.stringify(C.project(state),null,2));status("Projeto exportado; imagem de referência não incorporada.");}catch(e){status(e.message);}};
 $("load").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>3000000)throw Error("Projeto muito grande");state=C.project(JSON.parse(await f.text()));linkSource=null;if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=null;selected=-1;show("home");status("Projeto carregado");}catch(err){status(err.message);}};show("home");
