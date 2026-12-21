@@ -1,13 +1,13 @@
 [Setup]
 AppId=br.com.ripstudio.desktop
 AppName=RIP Studio
-AppVersion=0.2.0-alpha.4
+AppVersion=0.2.0-alpha.7
 AppPublisher=Douglas Corrêa Cavasso
 DefaultDirName={localappdata}\Programs\RIP Studio
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 OutputDir=..\dist
-OutputBaseFilename=RIP_Studio_0.2.0-alpha.4_Windows_x64
+OutputBaseFilename=RIP_Studio_0.2.0-alpha.7_Windows_x64
 SetupIconFile=..\assets\rip.ico
 UninstallDisplayIcon={app}\RIP Studio.exe
 Compression=lzma2/fast

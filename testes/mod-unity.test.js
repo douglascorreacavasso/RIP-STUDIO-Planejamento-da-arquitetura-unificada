@@ -45,7 +45,7 @@ test("subtipo com enum lido",()=>d.subtipos.find(s=>s.classe==="Armadilha").enum
 const spec={slug:"teste-mod",titulo:"Teste",itens:[{id:910001,nome:"Caveirona",descricao:"armadilha",preco:2,icone:"c.png",visual:"caveira-tochas",categoria:"Armadilha",base:{tipo:"Armadilha",campo:"modo",valor:"Espinho",excluirSeVerdadeiro:["especial"]}}]};
 const g=Mod.gerar(map,spec,{jogo:"C:\\Jogos\\X",dataDir:"X_Data",data:"2026-12-21",at:1700000000000});
 const cs=g.arquivos["Plugin.cs"];
-test("C# usa os nomes descobertos",()=>cs.includes("Catalogo.porId[it.Id]=g")&&cs.includes("g.ficha.cost=it.Preco")&&cs.includes("g.ficha.unlocked=true"));
+test("C# usa os nomes descobertos",()=>cs.includes("Catalogo.porId.Add(it.Id,g)")&&cs.includes("Catalogo.porId.ContainsKey(item.Id)")&&!cs.includes("Catalogo.porId[it.Id]=g")&&cs.includes("g.ficha.cost=it.Preco")&&cs.includes("g.ficha.unlocked=true"));
 test("C# usa a lista principal descoberta (tudo), nunca 'all' fixo",()=>d.registro.principal==="tudo"&&cs.includes("Catalogo.tudo.Add(g)")&&cs.includes("foreach(var g in Catalogo.tudo)")&&!cs.includes("Catalogo.all"));
 test("C# registra nas outras listas do banco",()=>cs.includes("if(!Catalogo.base.Contains(g)) Catalogo.base.Add(g);"));
 test("C# entra depois do Load do banco",()=>cs.includes('[HarmonyPatch(typeof(Catalogo),"Load")]'));

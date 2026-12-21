@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
+const src=fs.readFileSync(path.resolve(__dirname,'../src/interface/mesas.js'),'utf8')
+const formCode=new Function(src.slice(src.indexOf('function formCode('),src.indexOf('function designer('))+';return formCode')()
+const items='Button Label TextBox CheckBox RadioButton ComboBox GroupBox ProgressBar DateTimePicker ListBox Panel TrackBar'.split(' ').map((kind,i)=>({kind,id:'item'+(i+1),x:i%4*160,y:Math.floor(i/4)*75,w:130,h:35,text:'Ícone "A" \\ teste'}))
+const code=formCode(items),edited=code.replace('// Escreva aqui o que deve acontecer com item1.','MessageBox.Show("Olá");')
+items[0].x=25
+const final=formCode(items,edited)
+assert(final.includes('item1.SetBounds(25, 0, 130, 35)'))
+assert(final.includes('MessageBox.Show("Olá");'))
+assert.equal((final.match(/private void Ao_/g)||[]).length,12)
+assert.deepEqual(JSON.parse(final.split('\n')[0].slice('// RIP • layout '.length)),items)
+if(process.argv[2])fs.writeFileSync(process.argv[2],'\ufeff'+final)
+console.log('12 controles, 12 eventos, nova posição, código preservado e layout recuperado.')

@@ -20,7 +20,9 @@ function source({boxes,lang}){
  'using System;using System.Drawing;using System.Windows.Forms;\nclass Replica{[STAThread] static void Main(){var f=new Form();f.Text="RIP • Réplica";f.BackgroundImage=Image.FromStream(typeof(Replica).Assembly.GetManifestResourceStream("tela"));f.ClientSize=f.BackgroundImage.Size;f.FormBorderStyle=FormBorderStyle.FixedSingle;f.MaximizeBox=false;f.MouseClick+=(s,e)=>{\n'+lines+'\n};Application.Run(f);}}'
 }
 function build(dir,data){
- const code=source(data),vb=data.lang==='VB',file=vb?'Replica.vb':'Replica.cs',b=png(data.logo),ico=Buffer.alloc(22)
+ const original=source(data)
+ if(data.edited!==undefined&&(typeof data.edited!=='string'||Buffer.byteLength(data.edited)>1000000))throw Error('Código inválido')
+ const code=data.edited??original,vb=data.lang==='VB',file=vb?'Replica.vb':'Replica.cs',b=png(data.logo),ico=Buffer.alloc(22)
  if(b.readUInt32BE(16)!==256||b.readUInt32BE(20)!==256)throw Error('Ícone 256 px')
  ico.writeUInt16LE(1,2);ico.writeUInt16LE(1,4);ico.writeUInt16LE(1,10);ico.writeUInt16LE(32,12);ico.writeUInt32LE(b.length,14);ico.writeUInt32LE(22,18)
  fs.mkdirSync(dir)

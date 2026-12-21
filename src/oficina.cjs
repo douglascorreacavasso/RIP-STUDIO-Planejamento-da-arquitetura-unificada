@@ -2,7 +2,7 @@
 const fs=require('node:fs'), p=require('node:path'), crypto=require('node:crypto'), acorn=require('acorn')
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex')
 const skip=/^(?:\.|node_modules$|dist$|build$|__pycache__$|vendor$|credentials|secrets?|id_rsa|desktop.ini$)|\.(key|pem|pfx|p12|kdbx)$/i
-const source=/\.(?:js|cjs|mjs|ts|tsx|jsx|json|css|html|md|txt|py|cs|xml|svg|java|cpp|c|h|rs|go|sql)$/i
+const source=/\.(?:js|cjs|mjs|ts|tsx|jsx|json|css|html|md|txt|py|cs|vb|xml|svg|java|cpp|c|h|rs|go|sql)$/i
 function resolve(root,name){
  if(typeof name!=='string'||!name||name.length>220)throw Error('Nome inválido')
  let file=root

@@ -21,7 +21,8 @@ function runExtra(C,T,compile){
  test("conexão substitui só uma porta",()=>{const x=g("add",2,3);return T.connect(x,"b","f","a").edges.length===x.edges.length&&out(T.connect(x,"b","f","a"))===6;});
  test("layout preservado",()=>T.layout(g("add",2,3),{a:{x:100,y:200}}).a.y===200);
  test("layout roundtrip",()=>C.project({schema:"rip-project/1",graph:g("add",2,3),cells:[],code:"",layout:{a:{x:12,y:20},ghost:{x:1,y:1}}}).layout.a.y===20);
- test("layout malicioso descartado",()=>Object.keys(C.project({schema:"rip-project/1",graph:g("add",2,3),cells:[],code:"",layout:{a:{x:-1,y:20},ghost:{x:1,y:1}}}).layout).length===0);
+ test("layout negativo dentro do canvas",()=>C.project({schema:"rip-project/1",graph:g("add",2,3),cells:[],code:"",layout:{a:{x:-1,y:20}}}).layout.a.x===-1);
+ test("layout malicioso descartado",()=>Object.keys(C.project({schema:"rip-project/1",graph:g("add",2,3),cells:[],code:"",layout:{a:{x:-1000001,y:20},ghost:{x:1,y:1}}}).layout).length===0);
  test("auditoria erro",()=>T.audit(g("divide",1,0))[0].rule==="invalid");
  test("journal sem dados de entrada",()=>!Object.hasOwn(T.journal([],{kind:"execution",pass:1,fail:0,secret:"x"})[0],"secret"));
  test("journal limitado",()=>T.journal(Array(300).fill({kind:"execution",pass:1,fail:0}),{kind:"scenario",pass:2,fail:1}).length===200);

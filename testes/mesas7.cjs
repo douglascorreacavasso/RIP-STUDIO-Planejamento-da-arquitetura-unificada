@@ -1,0 +1,25 @@
+const fs=require('fs'),p=require('path'),assert=require('assert/strict'),vm=require('vm')
+const folder=p.resolve(__dirname,'../src/interface')
+const src=fs.readFileSync(p.join(folder,'mesas.js'),'utf8')
+const get=(begin,end)=>src.slice(src.indexOf(begin),src.indexOf(end,src.indexOf(begin)))
+const parse=vm.runInNewContext('('+get('function parse7','function deck7')+')')
+const input=['item1.Text = "Iniciar";','item1.Click += Ao_item1;','private void Ao_item1() {}'].join('\n')
+assert.equal(parse(input)[0].jump,3)
+assert.equal(parse('<button>Salvar</button>')[0].start,8)
+const graph=require('../src/core/learning-graph.js')()
+let current=graph.empty()
+const mock={LG:graph,doc:{name:'Tela.cs'},learn:e=>current=graph.record(current,e)}
+vm.runInNewContext(get('function trace7','function parse7'),mock)
+for(const outcome of ['reprovada','aprovada'])mock.trace7('programar',{root:'MeuPrograma'},'Teste',outcome)
+assert.deepEqual(current.events.map(x=>x.outcome),['reprovada','aprovada'])
+assert(!JSON.stringify(current).includes(input))
+let result
+const lines=['using System;','public class Exemplo','{','}']
+const model={getLineContent:i=>lines[i-1],getLineCount:()=>lines.length,getVersionId:()=>1,getLineMaxColumn:i=>lines[i-1].length+1}
+Object.assign(mock,{editor:{getModel:()=>model,executeEdits:(_,edits)=>{const edit=edits[0];lines[edit.range.i-1]=edit.text},setSelection(){},revealLineInCenter(){}},RIPMonaco:{Range:class {constructor(i){this.i=i}}},suggest7:(_,v,a,options)=>{result=options}})
+vm.runInNewContext(get('function sourceSuggestions7','function formCode'),mock)
+mock.sourceSuggestions7('programar',{},null)
+assert(result.length>=2);assert.equal(lines[1],'public class Exemplo')
+result[0].apply()
+assert.equal(lines[0],'using System;');assert.equal(lines[2],'{');assert(lines[1].includes('// Define'))
+console.log('Vínculos, feedback persistível e alteração de uma linha aprovados.')

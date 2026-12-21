@@ -90,6 +90,7 @@ function learningGraphView(){
  const labels=new Map(g.vertices.map(n=>[n.id,n.label]));
  for(const n of [...g.vertices].reverse()){const card=elem("div",undefined,"card");card.append(elem("h3",n.label),elem("p",n.type+" · "+n.count+" ocorrências"));const detail=elem("details");detail.append(elem("summary","Relações"));for(const edge of g.edges.filter(e=>e.from===n.id||e.to===n.id))detail.append(button(edge.type+" · "+labels.get(edge.from===n.id?edge.to:edge.from)+" ×",()=>forget(n,edge)));card.append(detail,button("Esquecer",()=>forget(n)));by.append(card);}W.append(by);
 }
+
 function studio(id){const s=RIP_CATALOG.find(x=>x.id===id);if(!s)return;learn({kind:"project_open",projectId:id,projectLabel:s.name,topic:"catalogo"});W.append(elem("h1",s.name),elem("p","Inventário funcional por célula — estados técnicos, não homologação."));const targets={1:"flow",2:"flow",3:"monaco",4:"image",5:"image",6:"video",7:"web",8:"folder",9:"library",10:"history",11:"companion",12:"neural",13:"cognitive",14:"data",15:"vault",16:"math",17:"sim",18:"qa",19:"debug",20:"architecture",21:"vault",22:"benchmark",23:"docs",24:"lessons"};if(targets[id])W.append(button("Abrir ferramenta disponível",()=>show(targets[id])));const g=elem("div",undefined,"grid");for(const c of s.cells){const box=elem("div",undefined,"card");box.append(elem("h3",c.name),elem("span",c.id+" · "+c.status,"badge"),elem("p",c.acceptance));g.append(box);}W.append(g);}
 
 let linkSource=null;
@@ -104,7 +105,7 @@ function flowCanvas(){
  const ids=new Set(),past=[],future=[],pos=e=>{const r=stage.getBoundingClientRect();return {x:(e.clientX-r.left-x)/scale,y:(e.clientY-r.top-y)/scale}};
  state.layout=T.layout(state.graph,state.layout);
  const snap=()=>structuredClone({graph:state.graph,layout:state.layout});
- function save(before=snap()){past.push(before);if(past.length>60)past.shift();future.length=0}
+ function save(before=snap()){if(typeof learn==="function"&&typeof learningGraph!=="undefined")learn({kind:"flow_edit",topic:"automacao",projectId:"flow",projectLabel:"Automação",outcome:"edição"});past.push(before);if(past.length>60)past.shift();future.length=0}
  function step(a,b){if(!a.length)return;b.push(snap());Object.assign(state,a.pop());ids.clear();edge=source=null;draw()}
  function choose(k){mode=k;source=null;edge=null;hint.textContent=k==='wire'?'Clique na origem e no destino':k==='select'?'Arraste para selecionar • Espaço para navegar':'Clique na grade para inserir';for(const b of tools.children)b.classList.toggle('picked',k===b.dataset.tool);draw()}
  function transform(){world.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';stage.style.backgroundPosition=x+'px '+y+'px';stage.style.backgroundSize=22*scale+'px '+22*scale+'px';pct.textContent=Math.round(scale*100)+'%'}
@@ -162,6 +163,7 @@ function flowCanvas(){
  actions.append(button("Executar",()=>{try{const r=C.execute(state.graph);out.textContent=JSON.stringify(r,null,2);record("execution",1,0);$("suggestions").textContent=JSON.stringify(T.audit(state.graph),null,2);log("Execução concluída");}catch(e){record("execution",0,1);$("suggestions").textContent=JSON.stringify(T.audit(state.graph),null,2);throw e;}}),button("Executar sob demanda",()=>{const r=A.executeDemand(state.graph);out.textContent=JSON.stringify(r,null,2);record("execution",1,0);status("Execução sob demanda concluída");}),button("Comparar modos",()=>{out.textContent=JSON.stringify(A.compareModes(state.graph),null,2);}),button("Auditar fluxo",()=>{$("suggestions").textContent=JSON.stringify(T.audit(state.graph),null,2);}),button("Reorganizar",()=>{save();state.layout=T.layout(state.graph);draw();fit();}),button("Cancelar ligação",()=>{choose('select');}));
  root.append(actions,out);
 }
+
 
 
 function detectVisual(){

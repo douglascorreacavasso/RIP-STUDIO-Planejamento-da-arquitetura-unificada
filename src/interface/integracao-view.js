@@ -34,7 +34,7 @@ const GRUPOS=[
  ["Sistema",["github","vault"]]
 ];
 const EXTRA=[["Clonador de código · Modo Pasta","clone"],["GitHub · conectar e publicar","github"],["Melhorias de código · pontos","melhorias"]];
-function todas(){const l=(typeof RIP_FERRAMENTAS!=="undefined"?RIP_FERRAMENTAS.slice():[]);for(const e of EXTRA)if(!l.some(x=>x[1]===e[1]))l.push(e);return l;}
+function todas(){const l=(typeof RIP_FERRAMENTAS!=="undefined"?RIP_FERRAMENTAS.slice():[]);for(const e of EXTRA)if(!l.some(x=>x[1]===e[1]))l.push(e);return l.filter(x=>!["melhorias","github","lessons","history","queue","qa","flow","learning-graph","vault"].includes(x[1]));}
 
 function ferramentas(){
  W.replaceChildren();
