@@ -20,7 +20,8 @@ function createCloner(){
   else if(names.has("gameassembly.dll")){platform="Unity (IL2CPP)";confidence=0.9;engine.push("código nativo IL2CPP","global-metadata.dat permite recuperar nomes com Il2CppDumper");}
   else if(names.has("resources.pak")||names.has("app.asar")){platform="Electron";confidence=0.9;engine.push("JavaScript/HTML em app.asar (extraível com npx asar extract)","renderer Chromium");}
   else if(paths.some(p=>p.endsWith(".py"))){platform="Python";confidence=0.75;engine.push("fontes .py de texto editáveis no VS Code","dependências em requirements.txt");}
-  else if(paths.some(p=>p.endsWith(".csproj")||p.endsWith(".sln"))){platform=".NET";confidence=0.8;engine.push("projeto C# com fonte disponível");}
+  else if(paths.some(p=>p.endsWith(".csproj"))||(paths.some(p=>p.endsWith(".sln"))&&paths.some(p=>p.endsWith(".cs")))){platform=".NET";confidence=0.8;engine.push("projeto C# com fonte disponível");}
+  else if(paths.filter(p=>/\.(c|cc|cpp|cxx|h|hpp)$/.test(p)).length>=5||[...names].some(n=>/^(mfc\d+u?|msvcr\d+|msvcp\d+|vcruntime\d+)\.dll$/.test(n))){const src=paths.filter(p=>/\.(c|cc|cpp|cxx|h|hpp)$/.test(p)).length;platform="Nativo C/C++ (Win32)";confidence=src>=5?0.85:0.6;engine.push(src?"fontes C/C++ incluídas ("+src+" arquivos .c/.cpp/.h) — leia e recompile":"binário nativo sem fonte: dossiê por imports, strings e recursos (Ghidra/x64dbg para estudo)",[...names].some(n=>/^mfc/.test(n))?"interface MFC (Microsoft Foundation Classes)":"interface Win32");}
   else if(paths.some(p=>p.endsWith(".jar"))||names.has("manifest.mf")){platform="Java";confidence=0.65;engine.push("bytecode .jar (decompilável com ferramentas Java)");}
   else if(names.has("package.json")){platform="Node.js";confidence=0.8;engine.push("fontes JavaScript de texto editáveis no VS Code");}
   const entry=files.filter(f=>/\.(exe|bat|cmd|sh|py|jar)$/i.test(f.path.split("/").pop())).slice(0,10).map(f=>f.path);

@@ -1,0 +1,30 @@
+{
+ "schema": "rip-clone-report/1",
+ "platform": "Nativo C/C++ (Win32)",
+ "confidence": 0.85,
+ "engine": [
+  "fontes C/C++ incluídas (246 arquivos .c/.cpp/.h) — leia e recompile",
+  "interface MFC (Microsoft Foundation Classes)"
+ ],
+ "entryPoints": [
+  "WinHTTrack.exe",
+  "html/div/search.sh",
+  "httrack.exe",
+  "proxytrack.exe",
+  "src/htsbasiccharsets.sh",
+  "src/htsentities.sh",
+  "unins000.exe",
+  "webhttrack.exe"
+ ],
+ "totalFiles": 539,
+ "totalBytes": 14598943,
+ "dataFiles": 9,
+ "lesson": {
+  "title": "Modo Aula — Nativo C/C++ (Win32)",
+  "steps": [
+   "1. Plataforma genérica: examine o executável e os arquivos de dados com um editor hex; documente os formatos antes de editar.",
+   "2. Nenhum decompilador confiável identificado para esta plataforma nesta rodada — registre a limitação."
+  ]
+ },
+ "generatedAt": 1797850012116
+}

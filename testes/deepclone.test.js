@@ -41,6 +41,9 @@ test("grafo tem nó projeto e aula",()=>g.nodes.some(n=>n.type==="projeto")&&g.n
 test("grafo liga cenas ao projeto",()=>g.edges.filter(e=>e.type==="cena").length===3);
 test("grafo aceito pelo restore do grafo de aprendizado",()=>{const r=LG.restore(g);return r.nodes.length===g.nodes.length;});
 test("graphFrom exige dossiê v2",()=>reject(()=>C.graphFrom({schema:"x"},"a",1)));
+test("nativo C/C++ com .sln não vira .NET",()=>C.detect([{path:"httrack.exe",size:1},{path:"mfc90.dll",size:1},{path:"src_win/WinHTTrack.sln",size:1},...["a","b","c","d","e"].map(x=>({path:"src/"+x+".c",size:1}))]).platform==="Nativo C/C++ (Win32)");
+test(".sln com .cs continua .NET",()=>C.detect([{path:"App.sln",size:1},{path:"Program.cs",size:1}]).platform===".NET");
+test("binário MFC sem fonte é nativo",()=>C.detect([{path:"app.exe",size:1},{path:"mfc140u.dll",size:1}]).platform==="Nativo C/C++ (Win32)");
 const fails=rows.filter(r=>!r.ok);
 for(const r of rows)console.log((r.ok?"PASS ":"FAIL ")+r.name+(r.ok?"":" :: "+r.error));
 console.log(rows.length-fails.length+" testes aprovados");
