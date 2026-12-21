@@ -114,6 +114,7 @@ using System; using System.Collections.Generic; using System.IO; using System.Li
 using BepInEx; using BepInEx.Logging; using HarmonyLib; using UnityEngine;
 
 namespace RipMod {
+${R.classe==="GridObjects"&&X==="GridObject"&&F.classe==="Info"?"using GridObjects = Pooling.GridObjects;\nusing Info = GridObject.Info;":""}
 [BepInPlugin(${cs("rip.mod."+spec.slug)}, ${cs(spec.titulo)}, ${cs(spec.versao||"1.0.0")})]
 public class Plugin : BaseUnityPlugin {
  internal static ManualLogSource Log; internal static string Pasta;
@@ -360,3 +361,4 @@ echo [RIP] COMPILOU OK >> verificar.log
  return {discover,gerar};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports=createModUnity;else globalThis.RIPModUnity=createModUnity;
+

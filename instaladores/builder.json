@@ -8,7 +8,12 @@
   "files": [
     "src/**",
     "assets/**",
-    "package.json"
+    "package.json",
+    "vision-bin/**",
+    "receitas/**",
+    "documentos/dossies/**",
+    "documentos/RIP-ALPHA4.md",
+    "mods/dungeon-tycoon/gerado/AULA.md"
   ],
   "win": {
     "target": "nsis",
@@ -32,5 +37,6 @@
     "icon": "assets/icone.png",
     "category": "public.app-category.developer-tools",
     "artifactName": "Instalar_macOS.${ext}"
-  }
+  },
+  "asar": false
 }

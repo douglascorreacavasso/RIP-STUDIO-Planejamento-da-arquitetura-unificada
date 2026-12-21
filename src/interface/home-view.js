@@ -158,7 +158,7 @@ home=function(){
   c.append(bwrap);
   grid.append(c);
  }
- W.append(grid);
+ const examples=mk("details");examples.append(mk("summary","Exemplos de demonstração"),grid);W.append(examples);
  sidePanels();
  const f=$("status");
  if(f){f.replaceChildren();

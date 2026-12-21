@@ -1,0 +1,29 @@
+{
+  "manifest.json": [
+    "db53617a0561b16b02880abf3df8728957565714bbb19cc5ec719471abc5be7c",
+    "5d955988ebc32b34825b80e7daf94f0a1254174491527709bb26b33b3477767c"
+  ],
+  "background.js": [
+    "2bcbbd890bdbab31a34962cf0f7d2590cd2d28b09f3b4b3c95c1b9777acd6a63",
+    "d10626a32af86715956268113b96d07746418c5394e8346a7ab4f5a2f4a800b4"
+  ],
+  "popup.html": [
+    "230d07684edcce1a19fb552dbaa70c586aa88866b5c5f6ae2fe0767957a1cfcc",
+    "d30b705f5ff79d98bed38f94f62c8e133f2d319d423bb54fc148b022f18d1c3f"
+  ],
+  "streams-ui.js": [
+    "917575cc7a193d6b0059a00139d11fd0850767386556f9016948e73454353758"
+  ],
+  "streams.js": [
+    "fcb52cc66cba1309907330cbe90656a90e21d757bf50ac3164dcd4d16330d09c"
+  ],
+  "testes/streams.test.cjs": [
+    "b7e8df8b48d88e0ce60ed60895e5c85583fa6d692fd8b4f36a1e21473500151e"
+  ],
+  "instalador-unico/Instalador.cs": [
+    "d532e87139ece7537eddc5b4031bdb1433434cb32902f93b31a4843d2aae7fa0"
+  ],
+  "instalador-unico/GERAR_INSTALADOR.ps1": [
+    "0a7a34c0782137b2e8b989721d2f8db0d08c360948644677963376eb6d17a29b"
+  ]
+}

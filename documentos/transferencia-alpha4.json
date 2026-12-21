@@ -1,0 +1,23 @@
+{
+  "origem": "Video Hunter",
+  "versao": "1.0",
+  "destino": "BAIXAR VIDEOS • extensão 0.5.1",
+  "recursos": [
+    "detecção por tipo e URL",
+    "HLS • variantes, áudio e legendas",
+    "DASH • representações",
+    "diagnóstico e Central HLS",
+    "dois módulos incluídos no instalador"
+  ],
+  "limites": "Sem copiar código do Video Hunter, sem DRM, chaves ou extração por site. Não altera o app Python.",
+  "arquivos": {
+    "manifest.json": "2d68011a08d690564cc96669881233e1bab362e43f0284c8eba393198c97b2ad",
+    "background.js": "d10626a32af86715956268113b96d07746418c5394e8346a7ab4f5a2f4a800b4",
+    "popup.html": "c2de99e85b38edfc776fdd4d518a7a2a63912011cc9178488676182ac8c5fc29",
+    "streams-ui.js": "292ffdef51d929b7be9d89d0010f69fd7c8d0fe006ac3d38ada3b87c2de9edc0",
+    "streams.js": "fcb52cc66cba1309907330cbe90656a90e21d757bf50ac3164dcd4d16330d09c",
+    "testes/streams.test.cjs": "b7e8df8b48d88e0ce60ed60895e5c85583fa6d692fd8b4f36a1e21473500151e",
+    "instalador-unico/Instalador.cs": "c07aaeaef0d43a0184e928603c6f5eb930a33155778724c8a4e11842a85f043d",
+    "instalador-unico/GERAR_INSTALADOR.ps1": "b9ff595c4065dbe422e56cad3f72ba2ecb39cfbf56c8161e4556e4c22a2b8bc8"
+  }
+}

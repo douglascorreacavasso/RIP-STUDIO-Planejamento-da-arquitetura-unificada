@@ -4,6 +4,8 @@ using System; using System.Collections.Generic; using System.IO; using System.Li
 using BepInEx; using BepInEx.Logging; using HarmonyLib; using UnityEngine;
 
 namespace RipMod {
+using GridObjects = Pooling.GridObjects;
+using Info = GridObject.Info;
 [BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona e Porta do Ás (RIP)", "1.1.0")]
 public class Plugin : BaseUnityPlugin {
  internal static ManualLogSource Log; internal static string Pasta;

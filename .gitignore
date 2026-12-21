@@ -7,3 +7,15 @@ dist/
 capturas-ci/
 electron.zip
 NVIDIA Corporation/
+mods/*/gerado/lib/
+mods/*/gerado/saida/
+mods/*/gerado/saida-teste/
+mods/*/gerado/obj/
+mods/*/gerado/bin/
+mods/*/gerado/*.log
+
+vision-bin/
+build/
+*.spec
+__pycache__/
+.rip-*/
