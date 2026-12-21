@@ -4,7 +4,8 @@ if(!window.Oficina)return
 const call=Oficina.call,el=elem,b=button,bar=(...items)=>{let r=el('div',undefined,'mrow');r.append(...items);return r}
 const desks={foto:'Por foto',replicar:'Programa existente',programar:'Do zero',logo:'Logotipo'}
 const cases=[['HTTrack','CIS • espelhamento de sites','e2d1c6a3'],['Video Hunter','BAIXAR-VIDEOS • extensão','8b29f1c'],['Dungeon Tycoon','Mod • Caveirona e Porta do Ás','fb01762']]
-for(const [i,[title,label,ref]] of cases.entries())if(!learningGraph.nodes.some(n=>n.id==='project:desafio'+i))learn({kind:'evidence',projectId:'desafio'+i,projectLabel:title,courseId:'estudo'+i,courseLabel:label,evidence:ref,file:label})
+if(!localStorage.getItem("rip-cases-reviewed")){for(const [i,[title,label,ref]] of cases.entries())if(!learningGraph.nodes.some(n=>n.id==='project:desafio'+i))learn({kind:'evidence',projectId:'desafio'+i,projectLabel:title,courseId:'estudo'+i,courseLabel:label,evidence:ref,file:label})
+localStorage.setItem("rip-cases-reviewed","1")}
 const top=document.querySelector('.topbar'),menu=bar(),controls=bar()
 top.querySelector('.pill')?.remove();controls.className='controls'
 for(const [key,title,icon] of [['min','Minimizar','─'],['max','Maximizar ou restaurar','□'],['close','Fechar','×']]){let x=b(icon,()=>call(key));x.title=title;controls.append(x)}
@@ -15,9 +16,9 @@ const icons={melhorias:'M4 20L16 8M12 4h8v8M4 5v6M1 8h6M16 15v6M13 18h6',clone:'
 function decorate(){
  const rail=$('nav');if(!rail||current==='perguntas')return
  const groups=[
- ['PROJETOS',[['home','Início','M3 11L12 3L21 11V21H14V14H10V21H3Z'],['history','Histórico','M4 5V11H10 M4 11A8 8 0 1 1 5 17M12 7V12L15 14']]],
+ ['PROJETOS',[['history','Histórico','M4 5V11H10 M4 11A8 8 0 1 1 5 17M12 7V12L15 14']]],
  ['CRIAR PROGRAMA',[['foto','Por foto','M3 4H21V20H3ZM3 17L10 10L15 15L18 12L21 16M16 8H17'],['replicar','Programa existente',icons.clone],['programar','Do zero','M7 6L2 12L7 18M17 6L22 12L17 18M14 3L10 21'],['logo','Logotipo','M3 21L5 12L15 2L22 9L12 19ZM5 12L12 19M4 20L10 14']]],
- ['INVESTIGAR',[['novaobs','Observação','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],['clone','Clonador','M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M2 12H22'],['melhorias','Melhorias',icons.melhorias],['learning-graph','Grafo','M5 5L19 9L12 20ZM3 3H7V7H3ZM17 7H21V11H17ZM10 18H14V22H10Z']]],
+ ['INVESTIGAR',[['novaobs','Observação','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],['flow','Automação',icons.melhorias],['learning-graph','Grafo','M5 5L19 9L12 20ZM3 3H7V7H3ZM17 7H21V11H17ZM10 18H14V22H10Z']]],
  ['AMBIENTE',[['queue','Fila','M3 6H5M9 6H21M3 12H5M9 12H21M3 18H5M9 18H21'],['github','GitHub',icons.github],['ferramentas','Ferramentas',icons.ferramentas],['vault','Configurações','M2 7H9M15 7H22M9 4H15V10H9ZM2 17H5M11 17H22M5 14H11V20H5Z'],['ajuda','Ajuda','M8 7A4 4 0 1 1 14 11L12 13V15M12 19V20']]]]
  rail.replaceChildren()
  for(const [name,items] of groups){
@@ -55,10 +56,10 @@ function register(a,kind='project_open'){if(!a)return;learn({kind,projectId:'mes
 async function historyPanel(host){
  host.append(el('h2','Histórico de projetos'),el('p','Estudos anteriores • selecione uma origem para consultar a documentação.'))
  const details=el('pre')
- for(const [i,[title,label,ref]] of cases.entries())host.append(bar(b(title,async()=>details.textContent=await call('doc',{i})),el('span','→  '+label),el('small',ref)))
- host.append(details)
+ for(const [i,[title,label,ref]] of cases.entries())host.append(bar(b(title,async()=>{details.textContent=await call('doc',{i});report.showModal()}),el('span','→  '+label),el('small',ref)))
+ const report=el("dialog");report.append(b("Fechar",()=>report.close()),details);host.append(report)
  const entries=await call('history')
- for(let a of entries.slice(0,25))host.append(el('p',new Date(a.at).toLocaleString()+' • '+a.op+' • '+a.root))
+ for(let a of entries.slice(0,25))host.append(bar(el('span',new Date(a.at).toLocaleString()+' • '+a.op),el('code',a.root),b('Abrir pasta',()=>call('revealRoot',{root:a.root})),b('Copiar caminho',()=>navigator.clipboard.writeText(a.root))))
 }
 window.addEventListener('keydown',ev=>{if(editor&&ev.ctrlKey&&ev.key.toLowerCase()==='s'){ev.preventDefault();ev.stopImmediatePropagation();W.querySelector('.edgrid button[data-save]')?.click()}},true)
 const ok=()=>!dirty||confirm('Descartar as alterações não salvas?')
@@ -70,13 +71,17 @@ show=function(v){
  prev('home');W.replaceChildren();document.title='RIP Studio • '+desks[v];$('viewname').textContent=desks[v];window.RIP_VIEW=v
  W.append(el('h1',desks[v]));if(v==='foto')photo();else if(v==='logo')logo();else workspace(v)
  }else prev(v)
- decorate();if(v==='home')start()
- if(['history','learning-graph','home'].includes(v)){let panel=el('section',undefined,'archive');if(v==='home')W.firstChild.after(panel);else W.prepend(panel);if(v==='learning-graph')graph(panel);historyPanel(panel).catch(e=>status(e.message))}
+ decorate();for(const x of $('tabs').children)x.classList.toggle('on',x.dataset.view===v)
+ if(['history','learning-graph','home'].includes(v)){let panel=el('section',undefined,'archive');W.prepend(panel);if(v==='learning-graph')graph(panel);else historyPanel(panel).catch(e=>status(e.message))}
  if(v==='novaobs')W.prepend(bar(b('Observar imagem • OTA + OCROTA',()=>show('foto'))))
  if(v==='melhorias'||v==='clone')W.prepend(bar(b('Editar projeto',()=>show('programar')),b('Criar réplica',()=>show('replicar'))))
  for(let x of menu.querySelectorAll('[data-desk]'))x.classList.toggle('sel',x.dataset.desk===v)
 }
-for(let [key,label] of Object.entries({...desks,history:'Histórico'})){let x=b(label,()=>show(key));x.dataset.desk=key;menu.append(x)}
+$('tabs').replaceChildren()
+for(let [key,label] of Object.entries({home:'Início',...desks,lessons:'Modo aula'})){let x=b(label,()=>show(key));x.dataset.view=key;$('tabs').append(x)}
+const guide=el('dialog');document.body.append(guide)
+guide.append(el('h2','Como fazer passo a passo'),el('p','1. Escolha Por foto, Programa existente ou Do zero.'),el('p','2. Selecione a imagem ou a pasta. Para criar uma réplica, escolha uma nova pasta de destino.'),el('p','3. Em Automação, escolha Constante e clique na grade. Use Conector para ligar dois nós e Executar para conferir.'),el('p','4. Confira o caminho no Histórico e teste o resultado antes de distribuir.'),b('Fechar',()=>guide.close()))
+menu.append(b('Como fazer passo a passo',()=>guide.showModal()))
 function workspace(v){
  let a=projects[v],tree=el('div',undefined,'tree'),host=el('div',undefined,'edhost'),panel=el('div',undefined,'issues'),title=el('p',a?.root||'Abra uma pasta local para editar seus arquivos.'),controls=bar(),grid=el('div',undefined,'edgrid'),tools=bar(),right=el('div')
  async function pick(key,d){
@@ -85,7 +90,7 @@ function workspace(v){
  dirty=false;projects[v]=next;register(next);show(v)
  }
  controls.append(b('Abrir pasta',()=>pick('open')))
- if(v==='replicar')controls.append(b('Replicar arquivo',()=>pick('replica',{file:true})),b('Replicar fontes da pasta',()=>pick('replica')),b('Video Hunter → BAIXAR-VIDEOS',()=>pick('video')),b('Inspecionar alvo',()=>show('clone')))
+ if(v==='replicar')controls.append(b('Replicar arquivo',()=>pick('replica',{file:true})),b('Replicar fontes da pasta',()=>pick('replica')),b('Video Hunter → BAIXAR-VIDEOS',()=>pick('video')),b('Inspecionar alvo',()=>show('clone')),b('Melhorias',()=>show('melhorias')),b('Comparar versões',()=>show('benchmark')))
  W.append(controls,title)
  if(!a){W.append(el('p',v==='replicar'?'Arquivo avulso • cópia exata. Pasta • fontes UTF-8 compatíveis de até 2 MB por arquivo. Escolha uma pasta nova para o resultado.':'Use Abrir pasta para escolher ou criar a raiz do projeto.'));return}
  right.style.minWidth='0';grid.append(tree,right);right.append(tools,host,panel);W.append(grid)
@@ -140,7 +145,7 @@ function workspace(v){
  let r=await invoke(key);if(!r)return
  if(doc)await load(doc.name);report('Relatório e backup • '+r.dir);register(a,'editor_edit')
  }
- tools.append(b('Salvar',save),b('Analisar código',lint),b('Melhorar projeto',batch),b('Reverter',()=>apply('undo')))
+ tools.append(b('Salvar',save));if(v==='replicar')tools.append(b('Analisar código',lint),b('Melhorar projeto',batch),b('Reverter',()=>apply('undo')))
  tools.firstChild.dataset.save="1";editor.addCommand(RIPMonaco.KeyMod.CtrlCmd|RIPMonaco.KeyCode.KeyS,save)
  if(a.last||a.list[0])load(a.last||a.list[0]).catch(e=>status(e.message))
 }
@@ -151,11 +156,15 @@ ctx.fillStyle='#0c3042';ctx.fillRect(0,0,256,256);ctx.fillStyle='#40dbbf';ctx.fo
 function logo(){
  const color=field('#36d7c7',()=>{},'color'),size=field('10',()=>{},'range'),mode=el('select'),text=field('RIP',()=>{}),preview=el('canvas')
  preview.width=preview.height=64
- for(let name of ['Pincel','Linha','Retângulo','Círculo','Texto','Borracha'])mode.append(el('option',name))
- let down=false,from,stack=[]
- function save(){stack.push(ctx.getImageData(0,0,256,256));if(stack.length>40)stack.shift()}
+ for(let name of ['Pincel','Linha','Retângulo','Círculo','Elipse','Triângulo','Estrela','Hexágono','Losango','Texto','Borracha'])mode.append(el('option',name))
+ let down=false,from,stack=[],redo=[]
+ function save(){redo.length=0;stack.push(ctx.getImageData(0,0,256,256));if(stack.length>40)stack.shift()}
  function refresh(){const p=preview.getContext('2d');p.clearRect(0,0,64,64);p.drawImage(stamp,0,0,64,64);try{localStorage.setItem('rip-logo',stamp.toDataURL())}catch{}}
  function point(e){return [e.offsetX*256/stamp.clientWidth,e.offsetY*256/stamp.clientHeight]}
+ function change(a,b){if(!a.length)return;b.push(ctx.getImageData(0,0,256,256));ctx.putImageData(a.pop(),0,0);refresh()}
+ function key(e){if(!e.ctrlKey||e.target.closest('input,textarea')||!['z','y'].includes(e.key.toLowerCase()))return;e.preventDefault();e.stopImmediatePropagation();if(e.key.toLowerCase()==='z')change(stack,redo);else change(redo,stack)}
+ window.addEventListener('keydown',key,true);dispose=()=>window.removeEventListener('keydown',key,true)
+ function transform(angle,sx,sy){save();const copy=el('canvas');copy.width=copy.height=256;copy.getContext('2d').drawImage(stamp,0,0);ctx.clearRect(0,0,256,256);ctx.save();ctx.translate(128,128);ctx.rotate(angle);ctx.scale(sx,sy);ctx.drawImage(copy,-128,-128);ctx.restore();refresh()}
  stamp.onpointerdown=e=>{save();down=true;from=point(e);stamp.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...from);draw(e)}
  function draw(e){
  if(!down)return
@@ -167,13 +176,16 @@ function logo(){
  if(mode.value==='Texto'){ctx.font='bold '+Math.max(10,+size.value)+'px Segoe UI';ctx.fillText(text.value,x,y);return}
  if(mode.value==='Retângulo')ctx.rect(u,v,x-u,y-v)
  if(mode.value==='Círculo')ctx.arc(u,v,Math.hypot(x-u,y-v),0,Math.PI*2)
+ if(mode.value==='Elipse')ctx.ellipse(u,v,Math.abs(x-u),Math.abs(y-v),0,0,Math.PI*2)
+ const sides={'Triângulo':3,'Estrela':10,'Hexágono':6,'Losango':4}[mode.value]
+ if(sides){for(let i=0;i<sides;i++){let angle=i*2*Math.PI/sides,r=Math.hypot(x-u,y-v)*(sides===10&&i%2?.46:1);ctx.lineTo(u+r*Math.sin(angle),v-r*Math.cos(angle))}ctx.closePath()}
  if(mode.value==='Linha'){ctx.moveTo(u,v);ctx.lineTo(x,y)}
  ctx.stroke()
  }
  stamp.onpointermove=draw
  stamp.onpointerup=stamp.onpointercancel=()=>{down=false;refresh()}
  stamp.className='stamp'
- W.append(el('p','Ícone do programa • 256 × 256 px • prévia em 64 px'),bar(mode,color,size,text),bar(stamp,preview),bar(b('Desfazer',()=>{if(stack.length){ctx.putImageData(stack.pop(),0,0);refresh()}}),b('Limpar',()=>{save();ctx.clearRect(0,0,256,256);refresh()}),b('Fundo',()=>{save();ctx.fillStyle=color.value;ctx.fillRect(0,0,256,256);refresh()}),b('Salvar PNG',()=>call('logo',{img:stamp.toDataURL()})),b('Usar na foto',()=>show('foto'))))
+ W.append(el('p','Ícone do programa • 256 × 256 px • prévia em 64 px'),bar(mode,color,size,text),bar(stamp,preview),bar(b('Desfazer',()=>change(stack,redo)),b('Refazer',()=>change(redo,stack)),b('Girar 90°',()=>transform(Math.PI/2,1,1)),b('Espelhar',()=>transform(0,-1,1)),b('Inverter vertical',()=>transform(0,1,-1)),b('Limpar',()=>{save();ctx.clearRect(0,0,256,256);refresh()}),b('Fundo',()=>{save();ctx.fillStyle=color.value;ctx.fillRect(0,0,256,256);refresh()}),b('Salvar PNG',()=>call('logo',{img:stamp.toDataURL()})),b('Usar na foto',()=>show('foto'))))
  refresh()
 }
 if(localStorage.getItem('rip-logo')){let image=new Image();image.onload=()=>{ctx.clearRect(0,0,256,256);ctx.drawImage(image,0,0)};image.src=localStorage.getItem('rip-logo')}

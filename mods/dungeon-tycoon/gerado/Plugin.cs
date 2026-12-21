@@ -18,7 +18,7 @@ public static class Itens {
    new ItemNovo{Id=910001,Nome="Caveirona",Descricao="Crânio gigante de olhos flamejantes. Abre a boca e encara quem chega; quem demora a passar leva a mordida. Criada pelo RIP.",Preco=2,Icone="caveirona.png",Mundo="caveira_fechada.png",Visual="caveira-boca",Categoria="Trap",BaseTipo="Trap",BaseCampo="trapType",BaseValor="Spike",Excluir=new string[]{},MundoAberta="caveira_aberta.png",Comportamento="morder-se-demorar",TempoLimite=2.5f,Recarga=3f,MultDano=3f,Tag="Hero"},
    new ItemNovo{Id=910002,Nome="Porta do Ás",Descricao="Porta em forma de carta: o Ás de espadas. Quando abre, a carta gira. Criada pelo RIP.",Preco=2,Icone="as_porta.png",Mundo="as_porta.png",Visual="carta-porta",Categoria="Door",BaseTipo="Door",BaseCampo="",BaseValor="",Excluir=new string[]{"isEntranceDoor"},MundoAberta="",Comportamento=""}
  };
- public static readonly Dictionary<int,ItemNovo> PorId = Lista.ToDictionary(x=>x.Id);
+ public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
  public static readonly List<GridObject> Criados = new List<GridObject>();
  static GameObject guarda;
  public static Texture2D Textura(string arq){
@@ -41,16 +41,29 @@ public static class Itens {
  }
  public static void Registrar(){
   if(Criados.Count>0||GridObjects.all==null||GridObjects.all.Count==0) return;
+  if(GridObjects.byID==null) return;
+  var ids=new HashSet<int>();
+  foreach(var item in Lista){
+   if(!ids.Add(item.Id)||GridObjects.byID.ContainsKey(item.Id)||GridObjects.all.Any(existing=>existing!=null&&existing.info!=null&&existing.info.id==item.Id)){
+    Plugin.Log.LogError("RIP: conflito no ID "+item.Id+". Nenhum item adicionado.");
+    return;
+   }
+  }
   guarda=new GameObject("RIP_ItensNovos"); guarda.SetActive(false); UnityEngine.Object.DontDestroyOnLoad(guarda);
   foreach(var it in Lista){
    var b=Base(it);
    if(b==null){ Plugin.Log.LogError("RIP: não achei objeto-base "+it.BaseTipo+" para "+it.Nome); continue; }
    var go=UnityEngine.Object.Instantiate(b.gameObject,guarda.transform); go.name="RIP_"+it.Id;
    var g=go.GetComponent<GridObject>();
+   if(g==null||g.info==null||object.ReferenceEquals(g.info,b.info)){
+    UnityEngine.Object.Destroy(go);
+    Plugin.Log.LogError("RIP: dados não isolados para "+it.Nome);
+    continue;
+   }
    g.info.id=it.Id; g.info.price=it.Preco; g.info.unlocked=true; g.info.unlockedByDLC=null;
    var tx=Textura(it.Icone); if(tx!=null) g.info.icon=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
-   GridObjects.all.Add(g); if(!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID[it.Id]=g; Criados.Add(g);
+   GridObjects.all.Add(g); if(!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
   }
  }

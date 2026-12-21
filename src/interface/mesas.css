@@ -24,3 +24,18 @@ nav.rail .railitem{flex-direction:row;gap:10px;text-align:left;padding:7px 8px;f
 .stamp{width:min(380px,70%);background:repeating-conic-gradient(#23394a 0 25%,#132430 0 50%) 0/24px 24px;cursor:crosshair;touch-action:none}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair section{background:#0b141e;min-height:220px;padding:12px;border-radius:10px;border:1px solid #2a4356}.pair canvas{width:100%;height:auto}.pair h3{margin-top:0}.pair .preview{cursor:pointer}
 @media(max-width:1160px){.layout{grid-template-columns:185px minmax(0,1fr) 220px}.starts button{padding:9px}.starts strong{font-size:14px}}
+
+.forge{display:grid;grid-template-columns:148px minmax(0,1fr);grid-template-rows:auto minmax(380px,1fr) auto auto;gap:10px;height:calc(100vh - 204px);outline:0}
+.forge.expanded{position:fixed;inset:0;z-index:10000;height:100vh;background:#161d27;padding:18px;box-sizing:border-box}
+.forge>.row,.forge>pre{grid-column:1/-1;margin:0}.forge>pre{max-height:112px;overflow:auto}
+.ftools{overflow:auto;display:flex;flex-direction:column;gap:6px}.ftools button{text-align:left;flex-shrink:0}
+.fstage{position:relative;overflow:hidden;touch-action:none;user-select:none;background:#141b25 radial-gradient(#39465a 1px,transparent 1.5px);border-radius:12px}
+.fworld,.fworld>svg{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;overflow:visible}
+.fworld>svg{pointer-events:none;max-width:none}.fworld path{fill:none;cursor:pointer}
+.fcard{position:absolute;width:176px;background:#242f40;border-radius:12px;box-shadow:0 6px 18px #040b153d;padding-bottom:8px}
+.fcard strong{display:block;height:36px;line-height:36px;padding-left:10px;background:#304666;cursor:grab;border-radius:12px 12px 0 0;margin-bottom:3px}
+.fcard strong:after{content:'●';float:right;color:#65d5ca;margin-right:5px}
+.fcard button,.fcard input{display:block;width:100%;height:30px;text-align:left;padding:3px 6px;box-sizing:border-box}
+.forge .picked{outline:2px solid #5ecbf7;outline-offset:-2px;background:#214363}
+.fbox{position:absolute;border:1px solid #6ed1ff;background:#468fff24;pointer-events:none}
+dialog{background:#192635;color:#e7f1ff;border:1px solid #3e5870;border-radius:16px;max-width:min(780px,85vw);max-height:80vh}dialog::backdrop{background:#060912aa}.archive code{overflow-wrap:anywhere}.archive dialog pre{white-space:pre-wrap}.tabs button.on{background:#214363;color:white}.topbar img{object-fit:contain;padding:2px;box-sizing:border-box}

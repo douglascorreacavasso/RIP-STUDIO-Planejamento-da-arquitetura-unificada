@@ -16,6 +16,10 @@ module.exports=win=>{
  const menus={File:[['Abrir pasta','programar'],['Réplica','replicar'],['Histórico','history'],{role:'close'}],Editar:[{role:'undo'},{role:'redo'},{role:'cut'},{role:'copy'},{role:'paste'}],View:[['Foto','foto'],['Logotipo','logo'],['Grafo','learning-graph'],{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'}],Windows:[{role:'minimize'},{role:'togglefullscreen'}],Help:[['Ajuda','ajuda'],['Perguntas','perguntas']]}
  Menu.buildFromTemplate(menus[d.name].map(x=>Array.isArray(x)?{label:x[0],click:()=>win.webContents.send('rip:tela',x[1])}:x)).popup({window:win});return
  }
+ if(key==='revealRoot'){
+ if(typeof d.root!=='string'||!history().some(a=>a.root===d.root)||!p.isAbsolute(d.root)||!fs.statSync(d.root).isDirectory())throw Error('Pasta indisponível')
+ const message=await shell.openPath(d.root);if(message)throw Error(message);return true
+ }
  if(key==='history')return history()
  if(key==='doc'){const file=['documentos/dossies/httrack.md','documentos/dossies/video-hunter.md','mods/dungeon-tycoon/gerado/AULA.md'][d.i];return fs.readFileSync(p.join(__dirname,'..',file),'utf8')}
  if(key==='open'){let a=await choose('Abrir ou criar projeto');return a&&open(fs.realpathSync(a),'Projeto aberto')}

@@ -74,7 +74,7 @@ function createCore(){
   const nodes=raw.graph.nodes.map(n=>{if(!n||typeof n.id!=="string"||! /^[a-zA-Z0-9_-]{1,64}$/.test(n.id)||ids.has(n.id)||!own(kinds,n.kind)||n.kind==="constant"&&!scalar(n.value))throw Error("Nó inválido");ids.add(n.id);return {id:n.id,kind:n.kind,...(n.kind==="constant"?{value:n.value}:{})};});
   const ports=new Set();
   const edges=raw.graph.edges.map(e=>{if(!e||!ids.has(e.from)||!ids.has(e.to)||!kinds[nodes.find(n=>n.id===e.to).kind].includes(e.port)||ports.has(e.to+"."+e.port))throw Error("Conexão inválida");ports.add(e.to+"."+e.port);return {from:e.from,to:e.to,port:e.port};});
-  const layout={};for(const n of nodes){const p=raw.layout?.[n.id];if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<=10000&&p.y<=10000)Object.defineProperty(layout,n.id,{value:{x:p.x,y:p.y},enumerable:true,writable:true,configurable:true});}
+  const layout={};for(const n of nodes){const p=raw.layout?.[n.id];if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.abs(p.x)<=1000000&&Math.abs(p.y)<=1000000)Object.defineProperty(layout,n.id,{value:{x:p.x,y:p.y},enumerable:true,writable:true,configurable:true});}
   return {schema:"rip-project/1",graph:{nodes,edges},cells:raw.cells.map(cell),code:raw.code,layout};
  }
  return {kinds,validate,execute,inspect,cell,exportHtml,importCell,project};

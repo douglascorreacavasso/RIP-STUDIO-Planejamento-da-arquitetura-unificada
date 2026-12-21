@@ -2,7 +2,7 @@
 function createTools(C){
  function layout(graph,previous={}){
   const result=Object.create(null);
-  graph.nodes.forEach((n,i)=>{const p=Object.hasOwn(previous,n.id)?previous[n.id]:null;result[n.id]=p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<=10000&&p.y<=10000?{x:p.x,y:p.y}:{x:24+(i%4)*230,y:24+Math.floor(i/4)*180};});
+  graph.nodes.forEach((n,i)=>{const p=Object.hasOwn(previous,n.id)?previous[n.id]:null;result[n.id]=p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.abs(p.x)<=1000000&&Math.abs(p.y)<=1000000?{x:p.x,y:p.y}:{x:24+(i%4)*230,y:24+Math.floor(i/4)*180};});
   return result;
  }
  function connect(graph,from,to,port){

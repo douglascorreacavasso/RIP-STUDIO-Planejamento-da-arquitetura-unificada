@@ -126,7 +126,7 @@ public static class Itens {
  public static readonly ItemNovo[] Lista = new ItemNovo[]{
    ${itens}
  };
- public static readonly Dictionary<int,ItemNovo> PorId = Lista.ToDictionary(x=>x.Id);
+ public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
  public static readonly List<${X}> Criados = new List<${X}>();
  static GameObject guarda;
  public static Texture2D Textura(string arq){
@@ -149,16 +149,29 @@ public static class Itens {
  }
  public static void Registrar(){
   if(Criados.Count>0||${R.classe}.${R.principal}==null||${R.classe}.${R.principal}.Count==0) return;
+  if(${R.classe}.${R.byId}==null) return;
+  var ids=new HashSet<int>();
+  foreach(var item in Lista){
+   if(!ids.Add(item.Id)||${R.classe}.${R.byId}.ContainsKey(item.Id)||${R.classe}.${R.principal}.Any(existing=>existing!=null&&existing.${F.campo}!=null&&existing.${F.campo}.id==item.Id)){
+    Plugin.Log.LogError("RIP: conflito no ID "+item.Id+". Nenhum item adicionado.");
+    return;
+   }
+  }
   guarda=new GameObject("RIP_ItensNovos"); guarda.SetActive(false); UnityEngine.Object.DontDestroyOnLoad(guarda);
   foreach(var it in Lista){
    var b=Base(it);
    if(b==null){ Plugin.Log.LogError("RIP: não achei objeto-base "+it.BaseTipo+" para "+it.Nome); continue; }
    var go=UnityEngine.Object.Instantiate(b.gameObject,guarda.transform); go.name="RIP_"+it.Id;
    var g=go.GetComponent<${X}>();
+   if(g==null||g.${F.campo}==null||object.ReferenceEquals(g.${F.campo},b.${F.campo})){
+    UnityEngine.Object.Destroy(go);
+    Plugin.Log.LogError("RIP: dados não isolados para "+it.Nome);
+    continue;
+   }
    g.${F.campo}.id=it.Id; g.${F.campo}.${F.preco}=it.Preco; g.${F.campo}.${F.liberado}=true;${F.dlc?` g.${F.campo}.${F.dlc}=null;`:""}
    var tx=Textura(it.Icone); if(tx!=null) g.${F.campo}.${F.icone}=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
-   ${R.classe}.${R.principal}.Add(g); ${adds} ${R.classe}.${R.byId}[it.Id]=g; Criados.Add(g);
+   ${R.classe}.${R.principal}.Add(g); ${adds} ${R.classe}.${R.byId}.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
   }
  }
