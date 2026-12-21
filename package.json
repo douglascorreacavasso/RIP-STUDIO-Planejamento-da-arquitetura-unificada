@@ -1,7 +1,7 @@
 {
   "name": "rip-studio",
   "productName": "RIP Studio",
-  "version": "0.2.0-alpha.8",
+  "version": "0.2.0-alpha.9",
   "private": true,
   "description": "Engenharia visual e reconstrução de software",
   "author": "Douglas Corrêa Cavasso",
@@ -24,7 +24,8 @@
     "esbuild": "0.25.12"
   },
   "dependencies": {
-    "acorn": "8.15.0"
+    "acorn": "8.15.0",
+    "yauzl": "2.10.0",
+    "buffer-crc32": "0.2.13"
   }
 }
-

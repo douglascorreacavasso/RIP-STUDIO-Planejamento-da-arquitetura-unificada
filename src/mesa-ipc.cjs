@@ -3,6 +3,9 @@ const {ipcMain,dialog,app,shell,Menu}=require('electron'),fs=require('fs'),p=req
 const study=require("./estudo.cjs")
 module.exports=win=>{
  const logoSessions=new Map(),sessions=new Map(),events=p.join(app.getPath('userData'),'oficina.json')
+ const lab=require('./lab9.cjs'),scores=new Map(),config9=p.join(app.getPath('userData'),'modulos9.json')
+ const active=fs.existsSync(config9)?JSON.parse(fs.readFileSync(config9,'utf8')):{}
+ let service=null
  const vault8=p.join(app.getPath('userData'),'biblioteca8.json')
  const index8=require('./biblioteca.cjs')
  const load8=()=>fs.existsSync(vault8)?JSON.parse(fs.readFileSync(vault8,'utf8')):[]
@@ -86,6 +89,31 @@ module.exports=win=>{
   for(const [name,source] of Object.entries(files))fs.writeFileSync(p.join(dir,name),source,{flag:'wx'})
   record(dir,'Exportação • '+d.target);return dir
  }
+ if(key==='modules9')return Object.entries(lab.modules).map(([key,m])=>({key,title:m.title,io:m.io,a:lab.code(key,'a'),b:lab.code(key,'b'),active:active[key]||'a'}))
+ if(key==='duel9'){
+  const r=lab.compare(d.key,d.count);scores.set(d.key,r);return r
+ }
+ if(key==='promote9'){
+  lab.code(d.key,d.version)
+  if(d.version==='b'&&!scores.get(d.key)?.canPromote)throw Error('Execute um duelo com ganho e sem divergências.')
+  active[d.key]=d.version;fs.writeFileSync(config9,JSON.stringify(active));return true
+ }
+ if(key==='use9'){
+  const v=active[d.key]||'a',src=lab.code(d.key,v),root=await choose('Escolha o projeto que receberá um novo módulo JavaScript')
+  if(!root)return
+  const path=o.resolve(root,'rip-'+d.key+'-'+v+'.mjs')
+  fs.writeFileSync(path,src,{flag:'wx'});return path
+ }
+ if(key==='workflow9')return lab.workflow(d.graph)
+ if(key==='vsix9'){
+  const a=(await dialog.showOpenDialog(win,{properties:['openFile'],filters:[{name:'Extensão VS Code',extensions:['vsix']}]})).filePaths[0]
+  if(!a)return
+  const dest=await target('Fontes-VSCode')
+  if(!dest)return
+  await lab.vsix(a,dest)
+  return {...open(dest,'VSIX • fontes'),profile:study.inspect(dest)}
+ }
+
  if(key==='n8n8'){
   const url='http://127.0.0.1:5678'
   if(d.action==='docs')return shell.openExternal('https://docs.n8n.io/hosting/installation/npm/')
@@ -97,6 +125,13 @@ module.exports=win=>{
   const bin=p.join(process.env.ProgramFiles,'nodejs','node.exe')
   const cli=p.join(p.dirname(bin),'node_modules','npm','bin','npm-cli.js')
   const dir=p.join(app.getPath('userData'),'n8n-local'),entry=p.join(dir,'node_modules','n8n','bin','n8n')
+  if(d.action==='check')return 'Node/npm '+(fs.existsSync(bin)&&fs.existsSync(cli)?'detectados':'ausentes')+' • n8n '+(fs.existsSync(entry)?'instalado':'ausente')+' • processo RIP '+(service?'iniciado':'parado')
+  if(d.action==='stop'||d.action==='restart'){
+   const old=service
+   if(old)await new Promise((ok,no)=>{const timer=setTimeout(()=>no(Error('Tempo esgotado ao parar')),5000);old.once('exit',()=>{clearTimeout(timer);ok()});old.kill()})
+   if(d.action==='stop')return old?'Processo encerrado.':'Nenhum serviço iniciado pelo RIP.'
+  }
+  if(service)throw Error('Pare a instância atual primeiro.')
   if(!fs.existsSync(bin)||!fs.existsSync(cli))throw Error('Instale Node.js com npm em Arquivos de Programas.')
   if(d.action==='install'){
    if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Instalar'],message:'Instalar n8n com npm para este perfil do RIP?',detail:dir+' • Requer internet e executa a instalação dos pacotes do n8n.'})).response!==1)return 'Cancelado'
@@ -104,9 +139,12 @@ module.exports=win=>{
    await new Promise((ok,no)=>{const child=spawn(bin,[cli,'install','--prefix',dir,'--no-audit','--no-fund','n8n'],{windowsHide:true,cwd:dir,stdio:'ignore',timeout:600000});child.once('error',no);child.once('exit',code=>code===0?ok():no(Error('Falha do npm. Confira a rede e a versão do Node.')))})
    return 'Instalado. Clique em Iniciar.'
   }
-  if(d.action==='start'){
+  if(['start','restart'].includes(d.action)){
    if(!fs.existsSync(entry))throw Error('Instale o n8n local primeiro.')
    const child=spawn(bin,[entry,'start'],{windowsHide:true,cwd:dir,env:{...process.env,N8N_LISTEN_ADDRESS:'127.0.0.1',N8N_PORT:'5678'},stdio:'ignore'})
+   service=child
+   const clear=()=>{if(service===child)service=null}
+   child.once('exit',clear);child.once('error',clear)
    await new Promise((ok,no)=>{child.once('spawn',ok);child.once('error',no)})
    win.once('closed',()=>child.kill());return 'Inicialização solicitada. Use Conectar para verificar.'
   }

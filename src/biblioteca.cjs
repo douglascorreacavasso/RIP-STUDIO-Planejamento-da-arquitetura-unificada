@@ -10,10 +10,23 @@ function catalog(root,map){
  for(const f of ['manifest.json','package.json']){
   try{const a=JSON.parse(o.read(root,f))
    if(f==='manifest.json'&&a.manifest_version)record('Extensões',String(a.name||'Navegador'),f,1,'Manifest V'+a.manifest_version+' • '+(a.permissions||[]).length+' permissões • '+(a.content_scripts||[]).length+' scripts de conteúdo')
+   if(a.engines?.vscode){
+    const c=a.contributes||{}
+    for(const [kind,entries] of Object.entries({Comando:c.commands,Atalho:c.keybindings,Tema:c.themes,Snippet:c.snippets,Painel:Object.values(c.views||{}).flat(),Menu:Object.values(c.menus||{}).flat()})){
+     if(!Array.isArray(entries))continue
+     const src=o.read(root,f)
+     for(const item of entries.slice(0,30)){
+      const label=String(item.title||item.label||item.name||item.command||item.path||item.id||'').slice(0,100)
+      const index=src.indexOf(JSON.stringify(item.command||item.path||item.id||label))
+      if(label)record('Extensões',kind+' · '+label,f,index<0?1:src.slice(0,index).split('\n').length,[item.command,item.key,item.path,item.when].filter(Boolean).join('  ·  ').slice(0,350)||'Contribuição no manifesto.')
+     }
+    }
+   }
    if(a.engines?.vscode)record('Extensões',String(a.displayName||a.name),f,1,'VS Code '+a.engines.vscode+' • '+(a.contributes?.commands||[]).length+' comandos')
   }catch{}
  }
  const rules=[
+ ['Extensões','Webview VS Code',/createWebviewPanel\(|resolveWebviewView\(/,'Painel localizado no Extension Host.'],
  ['Ferramentas','Mapa de eventos',/\.onclick\s*=|addEventListener\s*\(/,'Associa uma ação da interface ao código que responde a ela.'],
  ['Efeitos','Sombra',/(?:box-shadow|text-shadow)\s*:|drop-shadow\(/,'Sombra aplicada ao componente.'],
  ['Efeitos','Gradiente',/(?:radial|linear)-gradient\(|createLinearGradient\(/,'Transição de cor identificada no desenho.'],

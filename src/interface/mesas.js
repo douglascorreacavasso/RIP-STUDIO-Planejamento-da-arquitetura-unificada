@@ -17,7 +17,7 @@ function decorate(){
  const rail=$('nav');if(!rail)return;if(['perguntas','ajuda'].includes(current)){rail.querySelectorAll('.railextra').forEach(x=>x.remove());return}
  const groups=[
  ['ACERVO',[['history','Histórico','M4 5V11H10 M4 11A8 8 0 1 1 5 17M12 7V12L15 14'],['queue','Fila de trabalho','M3 6H5M9 6H21M3 12H5M9 12H21M3 18H5M9 18H21']]],
- ['ANÁLISE',[['novaobs','Observação','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],['perguntas','Perguntas','M3 4H21V17H10L4 21V17H3ZM7 9H17M7 13H13'],['learning-graph','Grafo','M5 5L19 9L12 20ZM3 3H7V7H3ZM17 7H21V11H17ZM10 18H14V22H10Z'],['flow','Fluxograma','M3 3H9V9H3ZM15 15H21V21H15ZM9 6H18V15'],['qa','Testes','M9 3H15M10 3V10L4 20H20L14 10V3M8 14H16']]],
+ ['ANÁLISE',[['n8n','Hub n8n','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],['perguntas','Perguntas','M3 4H21V17H10L4 21V17H3ZM7 9H17M7 13H13'],['learning-graph','Grafo','M5 5L19 9L12 20ZM3 3H7V7H3ZM17 7H21V11H17ZM10 18H14V22H10Z'],['flow','Fluxograma','M3 3H9V9H3ZM15 15H21V21H15ZM9 6H18V15'],['qa','Testes','M9 3H15M10 3V10L4 20H20L14 10V3M8 14H16']]],
  ['AMBIENTE',[['github','GitHub',paths.github],['ferramentas','Ferramentas',icons.ferramentas],['vault','Configurações','M2 7H9M15 7H22M9 4H15V10H9ZM2 17H5M11 17H22M5 14H11V20H5Z'],['ajuda','Ajuda','M8 7A4 4 0 1 1 14 11L12 13V15M12 19V20']]]]
  rail.replaceChildren()
  for(const [name,items] of groups){
@@ -56,20 +56,157 @@ function asidePopup(){
  popup('RIP Companion',pane)
  pane.parentNode.addEventListener('close',()=>as.append(...original))
 }
-const names8={home:'Projetos',foto:'Por foto',replicar:'Clone',programar:'Do zero',logo:'Ícone',lessons:'Aula',acervo:'Biblioteca'}
+const names8={home:'Projetos',foto:'Por foto',replicar:'Clone',programar:'Do zero',logo:'Ícone',lessons:'Aula',acervo:'Biblioteca',novaobs:'Mimetismo'}
+paths.novaobs='M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'
 paths.acervo='M3 4H8V20H3ZM10 4H14V20H10ZM16 5L20 4L23 19L19 20Z'
 const arts8={
  Tudo:'M3 8L12 3L21 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16',
  Ferramentas:icons.ferramentas,Motores:'M8 3L16 3L21 8V16L16 21H8L3 16V8ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12',
  Skills:paths.lessons,Efeitos:icons.melhorias,Técnicas:'M4 20L8 7L20 4L17 16ZM4 20L11 13M14 11A2 2 0 1 0 10 11A2 2 0 1 0 14 11',
  Receitas:paths.acervo,Extensões:icons.clone,Favoritos:'M12 2L15 9L22 10L17 15L18 22L12 19L5 22L7 15L2 10L9 9Z'}
+function recipes9(){
+ const host=el('section'),items=JSON.parse(localStorage.getItem('ripRecipes9')||'[]')
+ function draw(){
+  host.replaceChildren(el('p','Fluxos convertidos de Manual Trigger → Edit Fields. Guarde apenas valores sem segredos. Os campos ficam neste perfil.'))
+  for(const r of items){
+   const fields=[],panel=el('section',undefined,'mimic9'),result=el('pre')
+   panel.append(el('h3',r.name))
+   const project=C.project(r.project)
+   for(const [i,m] of r.mapping.entries()){
+    const node=project.graph.nodes.find(x=>x.id==='v'+(i+1))
+    const input=el('input');input.value=String(node.value)
+    if(typeof node.value==='boolean'){input.type='checkbox';input.checked=node.value}
+    if(typeof node.value==='number')input.type='number'
+    const row=el('label',m.field+'  ');row.append(input);panel.append(row,el('br'));fields.push(()=>{node.value=input.type==='checkbox'?input.checked:input.type==='number'?input.valueAsNumber:input.value})
+   }
+   function run(){
+    fields.forEach(f=>f())
+    const out=C.execute(project.graph).outputs
+    result.textContent=JSON.stringify(Object.fromEntries(r.mapping.map(m=>[m.field,out.find(x=>x.id===m.output).value])),null,2)
+   }
+   panel.append(bar(b('Simular localmente',run),b('Abrir no fluxo',()=>{
+    run();if(!confirm('Trocar o fluxo atual e criar um ponto de restauração em memória?'))return
+    projectHistory=H.save(projectHistory,state,'Antes da receita',Date.now())
+    state=C.project({...state,graph:project.graph,layout:project.layout});linkSource=null;debugSession=null;host.closest('dialog').close();show('flow')
+   }),b('Remover',()=>{items.splice(items.indexOf(r),1);localStorage.setItem('ripRecipes9',JSON.stringify(items));draw()})),result)
+   host.append(panel)
+  }
+  host.append(b('Importar via Hub',()=>{host.closest('dialog').close();show('n8n')}))
+ }
+ draw();popup('Receitas n8n • '+items.length,host)
+}
+function saveRecipe9(){
+ const r=N.convert(n8nRaw)
+ if(!r.supported)throw Error(r.reason)
+ const input=el('input'),host=el('section')
+ input.placeholder='Nome da receita'
+ host.append(el('p','Apenas os campos convertidos e seus valores ficam salvos no perfil. Confira se não há dados confidenciais.'),input,b('Salvar receita',()=>{
+  if(!input.value.trim()){input.focus();return}
+  const items=JSON.parse(localStorage.getItem('ripRecipes9')||'[]')
+  items.unshift({name:input.value.trim().slice(0,80),project:r.project,mapping:r.mapping})
+  localStorage.setItem('ripRecipes9',JSON.stringify(items))
+  host.closest('dialog').close();recipes9()
+ }));popup('Guardar na Biblioteca',host)
+}
+
+async function labPanel9(n,source){
+ const pane=el('section'),mod=el('select'),amount=el('select'),versions=el('div'),result=el('div'),out=el('p'),toolbar=bar()
+ const items=await call('modules9')
+ if(n){
+  pane.append(el('h3',n.name+' • '+n.origin),el('p',n.file+'  ·  L'+n.line+'  ·  '+n.file.split('.').pop().toUpperCase()),el('p',n.why),el('pre',source),el('p','A referência acima é para estudo. Os testes abaixo executam apenas os módulos nativos escolhidos.'))
+ }
+ for(const x of items){const opt=el('option',x.title);opt.value=x.key;mod.append(opt)}
+ for(const count of [100,500,2000])amount.append(el('option',String(count)))
+ amount.value='500'
+ const promote=b('Promover v2',()=>change('b')),reset=b('Restaurar v1',()=>change('a'))
+ async function change(version){
+  await call('promote9',{key:mod.value,version})
+  items.find(x=>x.key===mod.value).active=version;refresh();out.textContent='Versão ativa atualizada. Os arquivos já exportados foram preservados.'
+ }
+ function refresh(){
+  const x=items.find(x=>x.key===mod.value)
+  versions.replaceChildren(el('p',x.io+'  ·  JavaScript sem dependências  ·  Ativa '+(x.active==='b'?'v2':'v1')),el('pre',x.a+'\n'+x.b))
+  result.replaceChildren();promote.disabled=true;reset.disabled=x.active==='a';out.textContent=''
+ }
+ mod.onchange=amount.onchange=refresh;refresh()
+ const duel=b('Executar A/B',async()=>{
+  const key=mod.value,rounds=Number(amount.value)
+  duel.disabled=true
+  try{
+   const r=await call('duel9',{key,count:rounds})
+   if(mod.value!==key||Number(amount.value)!==rounds)return
+   const table=el('table');table.style.width='100%'
+   for(const row of [['Versão','Tempo (ms)','CPU (ms)','Δ heap (KiB)','Divergências'],...[r.before,r.after].map((v,i)=>['v'+(i+1),v.ms.toFixed(3),v.cpu.toFixed(2),v.heap.toFixed(1),v.errors])]){
+    const tr=el('tr');for(const value of row)tr.append(el('td',String(value)));table.append(tr)
+   }
+   result.replaceChildren(table,el('p','Mediana de 5 lotes de '+rounds+' execuções com textos sintéticos. A variação de heap pode incluir coleta de lixo. '+(r.canPromote?'v2 mais rápida e equivalente nesta amostra.':'Sem ganho comprovado para v2.')))
+   promote.disabled=!r.canPromote
+   trace7('acervo',null,'Comparar '+key,r.canPromote?'v2 mais rápida':'manter v1','teste')
+  }finally{duel.disabled=false}
+ });duel.className='accent'
+ toolbar.append(duel,promote,reset,b('Usar no projeto…',async()=>{out.textContent=await call('use9',{key:mod.value})||'Cancelado'}))
+ pane.append(el('h3','Arena de módulos nativos'),bar(mod,amount,el('span','casos por lote')),versions,toolbar,result,out)
+ popup('Bancada de evolução',pane)
+}
+function mimic9(){
+ const panel=el('div',undefined,'mimic9'),info=el('p','Selecione uma pasta para explorar uma prévia HTML sem executar os scripts do projeto.')
+ const open=b('Explorar prévia',async()=>{const r=await call('study7',{});if(!r)return
+  if(!r.screens.length){info.textContent='Nenhuma página HTML compatível. Use a análise de imagem ou vídeo.';return}
+  lessonSession=r.id;lessonFile8=r.screens[0];auto9=true;show('lessons')
+ });open.className='accent'
+ panel.append(el('h2','Mimetismo'),bar(b('Observar quadro',()=>show('image')),b('Analisar demonstração',()=>show('video')),b('Observar imagem',()=>show('foto')),open),info)
+ W.prepend(panel)
+}
+let auto9=false
+function walkthrough9(frame,tools,targets,focus,label,name,lines){
+ let cursor=0,timer,records=[],mode='idle'
+ const report=el('span'),history=b('Ver percurso',()=>{
+  const panel=el('section')
+  panel.append(el('p',name+'  ·  '+records.length+' ações locais. Scripts do projeto desligados.'))
+  for(const r of records)panel.append(b(r.before+' → '+r.label+' → '+r.after+'  ·  L'+r.line,()=>{panel.closest('dialog').close();focus(r.i)}))
+  panel.append(b('Salvar relatório',()=>download('percurso.json',JSON.stringify(records,null,2),'application/json')))
+  popup('Fluxo da prévia',panel)
+ })
+ const status=n=>n.matches('input[type=checkbox],input[type=radio]')?(n.checked?'marcado':'desmarcado'):n.matches('summary')?(n.parentElement.open?'aberto':'fechado'):n.matches('input,textarea,select')?(n.validity.valid?'válido':'inválido'):n.getClientRects().length?'visível':'oculto'
+ function record(i,before){
+  const n=targets[i];if(!n||records.length>=1000)return
+  records.push({i,label:label(n),before,after:status(n),line:lines[n.dataset.rip7][0]})
+  report.textContent=records.length+' ações • '+new Set(records.map(x=>x.i)).size+'/'+targets.length+' elementos'
+ }
+ function stop(){
+  clearTimeout(timer);mode='idle';run.textContent='Explorar';observe.textContent='Observar cliques'
+  if(records.length)trace7('lessons',null,'Percurso da prévia',name+' • '+records.length+' ações','estudo')
+ }
+ const observe=b('Observar cliques',()=>{if(mode==='observe')return stop();stop();mode='observe';observe.textContent='Parar observação'})
+ frame.contentDocument.addEventListener('click',e=>{
+  if(mode!=='observe'||!e.isTrusted)return
+  const n=e.target.closest('[data-rip7]'),i=targets.indexOf(n)
+  if(i>=0){const before=status(n);setTimeout(()=>record(i,before),0)}
+ },true)
+ function step(){
+  if(!frame.isConnected||cursor>=Math.min(1000,targets.length)){stop();cursor=0;return}
+  const i=cursor++,n=targets[i],before=status(n)
+  focus(i)
+  if(n.matches('input[type=checkbox],input[type=radio]'))n.checked=!n.checked
+  if(n.matches('summary')&&n.parentElement.matches('details'))n.parentElement.open=!n.parentElement.open
+  if(n.matches('input[type=text],input[type=email],input[type=number],textarea')){
+   const old=n.value;n.value='';record(i,before);n.value=n.type==='email'?'teste@example.invalid':n.type==='number'?'2':'RIP';record(i,'teste');n.value=old
+  }else record(i,before)
+  timer=setTimeout(step,380)
+ }
+ const run=b('Explorar',()=>{if(mode==='run')return stop();stop();mode='run';run.textContent='Pausar';step()})
+ tools.append(observe,run,history,report)
+ if(auto9){auto9=false;setTimeout(()=>{if(frame.isConnected)run.click()},250)}
+}
+
 function n8nPanel(){
  const p=el('section'),note=el('p','Conexão local em 127.0.0.1 na porta 5678. A instalação usa npm em uma pasta do perfil.')
  const actions=bar()
- for(const [key,label] of Object.entries({connect:'Conectar',install:'Instalar n8n',start:'Iniciar',docs:'Documentação'})){
+ for(const [key,label] of Object.entries({check:'Verificar ambiente',stop:'Parar',restart:'Reiniciar',connect:'Conectar',install:'Instalar n8n',start:'Iniciar',docs:'Documentação'})){
   const action=b(label,async()=>{action.disabled=true;note.textContent='Aguarde…';try{note.textContent=await call('n8n8',{action:key})||'Documentação aberta'}catch(e){note.textContent=e.message}finally{action.disabled=false}})
   actions.append(action)
  }
+ actions.append(b('Importar JSON',()=>{p.closest('dialog').close();show('n8n')}),b('Exportar fluxo RIP',async()=>{const flow=await call('workflow9',{graph:state.graph});download('rip-n8n.json',JSON.stringify(flow,null,2),'application/json')}))
  p.append(note,actions);popup('n8n • integração local',p)
 }
 let query8='',target8={foto:'desktop',programar:'desktop',replicar:'desktop'}
@@ -88,12 +225,12 @@ async function collection8(){
  let filter='Tudo',token=0,selected,limit=36
  const favorites=new Set(JSON.parse(localStorage.getItem('ripFav8')||'[]'))
  const frame=el('div',undefined,'collection8'),nav=el('section'),main=el('section'),side=el('section',undefined,'side8'),cards=el('div',undefined,'cards8'),count=el('span'),line=bar(),buttons=bar()
- nav.append(el('h2','Coleções'));frame.append(nav,main,side);W.append(frame)
+ nav.append(el('h2','Coleções'),b('Receitas n8n',recipes9));frame.append(nav,main,side);W.append(frame)
  const index=b('Estudar pasta',async()=>{const n=await call('index8');if(n==null)return;all=await call('acervo');filter='Tudo';query8='';$('tabs').querySelector('input').value='';trace7('acervo',null,'Estudar pasta',n+' referências','inventário');render()})
  index.className='accent'
  const order=el('select');for(const opt of ['Recentes','Nome','Origem'])order.append(el('option',opt))
  order.onchange=render
- buttons.append(b('n8n',n8nPanel),b('Observação',()=>show('novaobs')),index)
+ buttons.append(b('Arena A/B',()=>labPanel9()),b('n8n',n8nPanel),b('Observação',()=>show('novaobs')),index)
  line.append(el('h2','Biblioteca de recursos'),buttons);main.append(line,bar(count,order),cards)
  for(const type of Object.keys(arts8)){const x=b(type,()=>{filter=type;limit=36;render()});x.prepend(glyph(arts8[type]));x.dataset.type=type;nav.append(x)}
  async function peek(n){
@@ -109,7 +246,7 @@ async function collection8(){
    const study=b('Estudar origem',()=>{lessonSession=res.id;lessonFile8=n.file;show('lessons')});study.className='accent'
    side.append(study,b('Abrir no VS Code',()=>call('vscode7',{name:n.file,line:n.line,id:res.id})),b('Copiar trecho',()=>navigator.clipboard.writeText(res.data.join('\n'))))
   }catch{snippet.textContent='Origem indisponível. Estude a pasta novamente.'}
-  if(turn===token)side.append(remove)
+  if(turn===token)side.append(b('Bancada de evolução',()=>labPanel9(n,snippet.textContent)),remove)
  }
  function render(){
   for(const x of nav.querySelectorAll('button'))x.classList.toggle('chosen8',x.dataset.type===filter)
@@ -140,7 +277,7 @@ function tools8(v,api,row){
   if(dest){trace7(v,projects[v],'Exportação',target.value);popup('Projeto criado',bar(el('code',dest),b('Abrir pasta',()=>call('revealRoot',{root:dest}))))}
  })
  function sync(){queueMicrotask(()=>{for(const node of W.querySelectorAll('button'))if(/^(Gerar \.exe|Compilar C#)/.test(node.textContent))node.hidden=target.value!=='desktop'});target8[v]=target.value;document.body.dataset.target=target.value;exp.hidden=target.value==='desktop';exp.textContent=({vscode:'Gerar comandos',browser:'Gerar popup',mobile:'Gerar web app'})[target.value]||'Exportar base'}
- target.onchange=sync;sync();row.append(target,exp)
+ target.onchange=sync;sync();row.append(target,exp,b('Hub n8n',n8nPanel))
 }
 function photo8(c,preview,pair,refresh,draw,raw){
  const tools=bar(),left=el('div',undefined,'rack8'),right=el('div',undefined,'rack8'),frame=el('div',undefined,'photos8')
@@ -319,7 +456,12 @@ show=function(v){
  if(v==='lessons')W.prepend(bar(b('Estudar projeto',()=>W.querySelector('.class7')?.scrollIntoView()),b('Cursos anteriores',()=>{const d=W.querySelector('details:not(.tree details)');if(d){d.open=true;d.scrollIntoView()}})))
 
  if(['history','learning-graph'].includes(v)){let panel=el('section',undefined,'archive');if(v==='home')W.firstChild.after(panel);else W.prepend(panel);if(v==='learning-graph')graph(panel);else historyPanel(panel).catch(e=>status(e.message))}
- if(v==='novaobs')W.prepend(bar(b('Mimetismo • quadro',()=>show('image')),b('Analisar demonstração',()=>show('video')),b('Observar imagem',()=>show('foto'))))
+ if(v==='novaobs')mimic9()
+ if(['flow','n8n'].includes(v)){
+  const actions=bar(b('Hub n8n',n8nPanel),b('Receitas n8n',recipes9))
+  if(v==='n8n'&&typeof n8nRaw!=='undefined'&&n8nRaw&&N.convert(n8nRaw).supported)actions.append(b('Guardar receita',saveRecipe9))
+  W.prepend(actions)
+ }
  if(v==='clone')W.prepend(bar(b('Editar projeto',()=>show('programar')),b('Criar réplica',()=>show('replicar'))))
 }
 function trace7(v,a,action,outcome='observado',file=doc?.name,kind='evidence'){
@@ -645,7 +787,7 @@ async function classRoom(session){
    panel.append(b('Fechar',()=>panel.close()),el('h2','Verificação da prévia'),el('p',visible+' visíveis  ·  '+enabled+' visíveis e habilitados  ·  '+named+' com texto ou rótulo entre '+targets.length+' elementos. Selecione uma linha para estudar o código. Sem executar scripts.'),rows)
    W.append(panel);panel.onclose=()=>panel.remove();panel.showModal()
   })
-  tools.append(audit)
+  tools.append(audit);walkthrough9(frame,tools,targets,focus,label,name,lineAt)
   function focus(index){
    if(!targets.length){detail.textContent='Sem controles estáticos mapeados.';return}
    const n=targets[(index+targets.length)%targets.length];targets[current]?.style.removeProperty('outline');targets[current]?.removeAttribute('data-active7')
@@ -696,7 +838,7 @@ function workspace(v){
  dirty=false;projects[v]=next;register(next);show(v)
  }
  controls.append(b('Abrir pasta',()=>pick('open')));controls.firstChild.className='accent'
- if(v==='replicar')controls.append(b('GitHub',()=>show('github')),b('Extensão descompactada',()=>pick('replica',{extension:true})),b('Replicar arquivo',()=>pick('replica',{file:true})),b('Replicar fontes da pasta',()=>pick('replica')),b('Video Hunter → BAIXAR-VIDEOS',()=>pick('video')),b('Inspecionar alvo',()=>show('clone')),b('Melhorias',()=>show('melhorias')))
+ if(v==='replicar')controls.append(b('GitHub',()=>show('github')),b('Abrir VSIX',()=>pick('vsix9')),b('Extensão descompactada',()=>pick('replica',{extension:true})),b('Replicar arquivo',()=>pick('replica',{file:true})),b('Replicar fontes da pasta',()=>pick('replica')),b('Video Hunter → BAIXAR-VIDEOS',()=>pick('video')),b('Inspecionar alvo',()=>show('clone')),b('Melhorias',()=>show('melhorias')))
  if(!a&&v==='programar'){
  const items=[{id:'item1',kind:'Label',x:36,y:40,w:240,h:32,text:'Meu programa'},{id:'item2',kind:'Button',x:36,y:88,w:145,h:36,text:'Iniciar'}]
  call('scratch7',{source:formCode(items)}).then(r=>{if(r?.id&&current===v&&!projects[v]){projects[v]=r;show(v)}}).catch(e=>status(e.message))

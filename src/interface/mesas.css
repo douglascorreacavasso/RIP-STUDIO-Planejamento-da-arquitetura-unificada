@@ -171,3 +171,7 @@ body .layout #workspace:has(.desk7){padding-top:0}
 .forge .ftools [data-tool]{border-left:4px solid #63b3f9}.forge .ftools [data-tool=choose]{border-color:#ff9955}.forge .ftools [data-tool=constant]{border-color:#b292ff}.forge .ftools [data-tool=output]{border-color:#69d3b2}
 .forge .ftools [data-tool=wire]{border-color:#ffce62}
 @media(max-width:1150px){#tabs{padding-left:10px}#tabs button{padding:4px 7px;min-width:78px}.collection8{grid-template-columns:165px minmax(285px,1fr) 220px}.collection8 section{padding:9px}.split8{grid-template-columns:1fr}.entry8{grid-template-columns:1fr 95px 65px 100px}}
+.mimic9{background:linear-gradient(110deg,#163345,#0c202b);border:1px solid #26485a;border-radius:14px;padding:16px 22px;margin:10px 0}
+.mimic9 h2{margin:0 0 8px}.ripdialog td{padding:9px;border-bottom:1px solid #294550}.ripdialog tr:first-child{color:#60dfce}
+.ripdialog button:disabled{opacity:.44}#tabs{overflow-x:auto}#tabs button{flex-shrink:0}
+@media(max-width:1210px){#tabs button{padding-inline:9px!important;min-width:auto!important}#tabs input{max-width:150px}}

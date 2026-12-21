@@ -24,7 +24,7 @@ function list(root,assets=false){
    let path
    try{path=resolve(root,name)}catch{continue}
    if(e.isDirectory())walk(path)
-   else if(e.isFile()&&(source.test(name)||assets&&/\.(png|ico|jpe?g|gif|webp|woff2?|ttf|webmanifest)$/i.test(name))&&fs.statSync(path).size<=2000000)out.push(name)
+   else if(e.isFile()&&(source.test(name)||assets&&/\.(png|ico|jpe?g|gif|webp|woff2?|ttf|code-snippets|webmanifest)$/i.test(name))&&fs.statSync(path).size<=2000000)out.push(name)
   }
  }
  walk(root);return out.sort()
