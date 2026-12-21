@@ -75,7 +75,7 @@ function servidor(gab,registro){
 }
 
 /* ---------- 4. arena ---------- */
-async function arena({pastaMinha,gabarito,tolerancia=0.12,prazoMs=30000}){
+async function arena({pastaMinha,gabarito,tolerancia=0.12,prazoMs=30000,acoes=[]}){const opcoes={acoes};
  const manifest=JSON.parse(fs.readFileSync(path.join(pastaMinha,"manifest.json"),"utf8").replace(/^\uFEFF/,""));
  const nav=criarNavegador(pastaMinha,manifest);
  const registro=[],srv=servidor(gabarito,registro);
@@ -111,6 +111,33 @@ async function arena({pastaMinha,gabarito,tolerancia=0.12,prazoMs=30000}){
  const contador=nav.badges.filter(b=>b.tabId===tab&&b.text).pop();
  ok("número no ícone",!!contador,contador?contador.text:"sem número no ícone");
  ok("não forçou Referer de outro site",!registro.some(r=>r.referer),"");
+ // a tela: abre o popup da minha extensão com o que ela guardou e confere o contador e as ações de cada item
+ let JSDOM=null;try{({JSDOM}=require("jsdom"));}catch{}
+ const popupArq=manifest.action&&manifest.action.default_popup;
+ if(JSDOM&&popupArq&&fs.existsSync(path.join(pastaMinha,popupArq))){
+  try{
+   const html=fs.readFileSync(path.join(pastaMinha,popupArq),"utf8").replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g,"");
+   const dom=new JSDOM(html,{runScripts:"outside-only",url:"chrome-extension://minha/"+popupArq}),w=dom.window;
+   w.HTMLMediaElement.prototype.play=function(){return Promise.resolve();};w.HTMLMediaElement.prototype.pause=function(){};
+   const nav2=criarNavegador(pastaMinha,manifest);nav2.armaz.session=JSON.parse(JSON.stringify(nav.armaz.session));nav2.armaz.local=JSON.parse(JSON.stringify(nav.armaz.local));
+   const ch=nav2.chromeFalso;ch.tabs.query=async()=>[{id:tab,title:gabarito.titulo||"Vídeo",url:"https://pagina/"}];ch.tabs.get=async id=>({id,title:gabarito.titulo,url:"https://pagina/"});
+   // o popup conversa com o service worker por mensagem: entrega aos ouvintes do worker já carregado
+   ch.runtime.sendMessage=m=>new Promise(res=>{let respondeu=false;for(const fn of nav.ouvintes["runtime.onMessage"]||[]){const r=fn(m,{id:"minha",url:"chrome-extension://minha/"+popupArq,tab:{id:tab}},v=>{respondeu=true;res(v);});if(r===true||respondeu)return;}if(!respondeu)res(undefined);});
+   w.chrome=ch;
+   const scripts=[...fs.readFileSync(path.join(pastaMinha,popupArq),"utf8").matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]);
+   const erros=[];for(const sc of scripts){try{w.eval(fs.readFileSync(path.join(pastaMinha,sc),"utf8"));}catch(e){erros.push(sc+": "+String(e.message||e).slice(0,80));}}
+   await new Promise(r=>setTimeout(r,1500));
+   const txt=w.document.body.textContent||"";
+   const qtdVideos=gabarito.itens.length?1:0;
+   const cont=/v[ií]deos?\s*([1-9]\d*)/i.exec(txt);
+   ok("popup: contador de vídeos subiu",!!cont,cont?cont[0]:"o contador continua 0 (ou não aparece)");
+   const titulos=[...w.document.querySelectorAll("button")].map(b=>(b.title||b.getAttribute("aria-label")||b.textContent||"").trim().toLowerCase());
+   const precisa=(opcoes.acoes||[]);
+   const falta=precisa.filter(a=>!titulos.some(t=>t.includes(a.toLowerCase())));
+   if(precisa.length)ok("popup: ações de cada item ("+precisa.join(", ")+")",!falta.length,falta.length?"faltam: "+falta.join(", "):"");
+   if(erros.length)ok("popup carrega sem erro de script",false,erros.join(" | "));
+  }catch(e){ok("popup abre",false,String(e.message||e));}
+ }
  return {aprovado:passos.every(p=>p.ok),passos,ms,requisicoes:registro.length,armazenamento:nav.armaz};
 }
 module.exports={lerGabarito,arena,criarNavegador,servidor};

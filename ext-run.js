@@ -27,7 +27,9 @@ if(input==="arena"){
  const [minha,storage,host]=args;if(!minha||!storage){console.error("uso: node ext-run.js arena <minha> <storage-da-original> [host]");process.exit(1);}
  const A=require("./src/arena-extensao.cjs"),gab=A.lerGabarito(storage,host);
  if(!gab.itens.length){console.error("A original não tem capturas gravadas"+(host?" de "+host:"")+" no perfil.");process.exit(2);}
- A.arena({pastaMinha:minha,gabarito:gab}).then(r=>{
+ // ações que a original oferece em cada item (lidas das mensagens de idioma dela) viram exigência da arena
+ let acoes=[];try{const dirOrig=path.join(path.dirname(path.dirname(storage)),"Extensions",path.basename(storage));const ver=fs.readdirSync(dirOrig).sort().pop();const loc=["pt_BR","pt","en"].map(l=>path.join(dirOrig,ver,"_locales",l,"messages.json")).find(f=>fs.existsSync(f));if(loc)acoes=Object.entries(JSON.parse(fs.readFileSync(loc,"utf8"))).filter(([k])=>/^action_/.test(k)).map(([,v])=>String(v.message||""));}catch{}
+ A.arena({pastaMinha:minha,gabarito:gab,acoes}).then(r=>{
   const md=["# Arena RIP — "+path.basename(path.resolve(minha)),"","Gabarito (gravado pela extensão original no navegador): **"+gab.titulo+"** · CDN "+gab.cdn+" · "+gab.itens.length+" qualidades","",
    "| qualidade | frame | tipo | duração | tamanho original |","|---|---|---|---|---|",...gab.itens.map(x=>"| "+(x.height||"?")+"p | "+x.frameId+" | "+x.type+" | "+(x.duration?Math.round(x.duration)+" s":"—")+" | "+(x.filesize?(x.filesize/1048576).toFixed(1)+" MB":"—")+" |"),"",
    "## Resultado: "+(r.aprovado?"APROVADO":"REPROVADO"),"",...r.passos.map(p=>"- "+(p.ok?"✔":"✖")+" "+p.nome+(p.detalhe?" — "+p.detalhe:""))].join("\n");

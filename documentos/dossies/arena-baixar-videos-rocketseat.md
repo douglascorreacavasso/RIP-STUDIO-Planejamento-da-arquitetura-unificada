@@ -4,11 +4,11 @@ Gabarito (gravado pela extensão original no navegador): **Infraestrutura n8n pr
 
 | qualidade | frame | tipo | duração | tamanho original |
 |---|---|---|---|---|
-| 240p | 274 | other | 435 s | 12.4 MB |
-| 1080p | 274 | other | 435 s | 55.5 MB |
-| 360p | 274 | other | 435 s | 18.1 MB |
-| 720p | 274 | other | 435 s | 39.1 MB |
-| 480p | 274 | other | 435 s | 26.1 MB |
+| 240p | 465 | other | 435 s | 12.4 MB |
+| 1080p | 465 | other | 435 s | 55.5 MB |
+| 360p | 465 | other | 435 s | 18.1 MB |
+| 720p | 465 | other | 435 s | 39.1 MB |
+| 480p | 465 | other | 435 s | 26.1 MB |
 
 ## Resultado: APROVADO
 
@@ -21,3 +21,5 @@ Gabarito (gravado pela extensão original no navegador): **Infraestrutura n8n pr
 - ✔ terminou dentro do prazo — 42 ms
 - ✔ número no ícone — 1
 - ✔ não forçou Referer de outro site
+- ✔ popup: contador de vídeos subiu — Vídeos 1
+- ✔ popup: ações de cada item (Reproduzir na sua TV, Link de cópia, Abrir, Reproduzir, Mostrar QR)

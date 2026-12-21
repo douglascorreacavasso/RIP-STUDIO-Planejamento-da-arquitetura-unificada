@@ -3,62 +3,62 @@
   "itens": [
    {
     "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/240p/video.m3u8",
-    "frameId": 274,
+    "frameId": 465,
     "type": "other",
     "duration": 434.933333,
     "filesize": 12991928,
     "width": 426,
     "height": 240,
     "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
-    "groupId": 1797895397352,
+    "groupId": 1797896178294,
     "provider": "hls"
    },
    {
     "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/1080p/video.m3u8",
-    "frameId": 274,
+    "frameId": 465,
     "type": "other",
     "duration": 434.933333,
     "filesize": 58217772,
     "width": 1920,
     "height": 1080,
     "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
-    "groupId": 1797895397352,
+    "groupId": 1797896178294,
     "provider": "hls"
    },
    {
     "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/360p/video.m3u8",
-    "frameId": 274,
+    "frameId": 465,
     "type": "other",
     "duration": 434.933333,
     "filesize": 18975592,
     "width": 640,
     "height": 360,
     "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
-    "groupId": 1797895397352,
+    "groupId": 1797896178294,
     "provider": "hls"
    },
    {
     "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/720p/video.m3u8",
-    "frameId": 274,
+    "frameId": 465,
     "type": "other",
     "duration": 434.933333,
     "filesize": 40963508,
     "width": 1280,
     "height": 720,
     "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
-    "groupId": 1797895397352,
+    "groupId": 1797896178294,
     "provider": "hls"
    },
    {
     "url": "https://vz-dc851587-83d.b-cdn.net/5d543ccf-a5c1-48f8-9e96-fdd2b79b8ede/480p/video.m3u8",
-    "frameId": 274,
+    "frameId": 465,
     "type": "other",
     "duration": 434.933333,
     "filesize": 27315836,
     "width": 854,
     "height": 480,
     "title": "Infraestrutura n8n profissional | Agentes e Automação | Rocketseat",
-    "groupId": 1797895397352,
+    "groupId": 1797896178294,
     "provider": "hls"
    }
   ],
@@ -110,6 +110,16 @@
    },
    {
     "nome": "não forçou Referer de outro site",
+    "ok": true,
+    "detalhe": ""
+   },
+   {
+    "nome": "popup: contador de vídeos subiu",
+    "ok": true,
+    "detalhe": "Vídeos 1"
+   },
+   {
+    "nome": "popup: ações de cada item (Reproduzir na sua TV, Link de cópia, Abrir, Reproduzir, Mostrar QR)",
     "ok": true,
     "detalhe": ""
    }

@@ -157,7 +157,7 @@ function createBrowserExt(){
    optionsPage:man.options_page||(man.options_ui&&man.options_ui.page)||null
   };
   const code=files.filter(f=>/\.(js|mjs|html)$/i.test(f.path)&&!/^_metadata\//.test(f.path)).sort((a,b)=>b.size-a.size);
-  const modules=[];const apiAgg={},libAgg={},mediaAgg={},siteAgg={},filtroAgg={};const domains=new Set();let analytics=0,remoteConfig=[];
+  const modules=[];const apiAgg={},libAgg={},mediaAgg={},siteAgg={},filtroAgg={};const rotulos=new Set();const domains=new Set();let analytics=0,remoteConfig=[];
   let totalRead=0;
   for(const f of code.slice(0,40)){
    let t="";try{t=String(read(f.path)||"");}catch(e){t="";}
@@ -172,6 +172,7 @@ function createBrowserExt(){
    for(const [k,ns] of Object.entries(FILTROS)){const c=ns.reduce((n,x)=>n+count(t,x),0);if(c)filtroAgg[k]=(filtroAgg[k]||0)+c;}
    for(const m of t.matchAll(/https?:\/\/[^"'`\s]*config[^"'`\s]*\.json/gi))if(remoteConfig.length<5)remoteConfig.push(m[0].slice(0,140));
    const role=entry.serviceWorker===f.path?"service worker (motor em segundo plano)":entry.contentScripts.some(c=>c.js.includes(f.path))?"script de conteúdo (roda dentro das páginas)":/popup/i.test(f.path)?"janela do botão (popup)":/offscreen/i.test(f.path)?"documento offscreen":/player/i.test(f.path)?"player de prévia":/vendor|react|lib/i.test(f.path)?"biblioteca empacotada":"módulo";
+   for(const m of t.matchAll(/["'>]([A-Za-zÀ-ú][A-Za-zÀ-ú ]{2,28})["'<]/g))if(rotulos.size<1500)rotulos.add(m[1].trim().toLowerCase());
    sig.papel=role;modules.push(sig);
   }
   const tem=k=>!!(apiAgg[k]||mediaAgg[k]||libAgg[k]);
@@ -216,7 +217,9 @@ function createBrowserExt(){
    permissoes:permissions,todosOsSites:allSites,hosts,entradas:entry,
    arquivos:{total:files.length,bytes:files.reduce((s,f)=>s+(f.size||0),0),codigoLido:totalRead},
    modulos:modules,apis:apiAgg,bibliotecas:Object.keys(libAgg),midia:Object.keys(mediaAgg),sites:siteAgg,dominios:[...domains].sort(),
-   telemetria:telemetry,motor:engine,aula,receita,opcionais,filtros:filtroAgg};
+   telemetria:telemetry,motor:engine,aula,receita,opcionais,filtros:filtroAgg,
+   acoesUI:messages?Object.entries(messages).filter(([k])=>/^action_|^player_title$|^qr_code_title$|^choice_video$/.test(k)).map(([k,v])=>({chave:k,rotulo:String(v&&v.message||"").split("|")[0]})):[],
+   rotulos:[...rotulos].slice(0,1500)};
  }
 
 
@@ -244,6 +247,9 @@ function createBrowserExt(){
   add(ap(a,"documento offscreen (blobs/áudio)")&&!ap(b,"documento offscreen (blobs/áudio)")&&!ap(b,"Blob URL"),{aspecto:"Montar o arquivo no navegador",original:"offscreen + Blob",meu:"depende de programa externo",efeito:"Sem baixar direto pelo navegador.",correcao:"Página da extensão que baixa os segmentos e junta em .ts (Blob + downloads).",peso:2});
   add(md(a,"HLS cifrado AES-128")&&!md(b,"HLS cifrado AES-128"),{aspecto:"HLS com chave AES-128",original:"decifra",meu:"recusa",efeito:"Vídeos com #EXT-X-KEY não são baixados.",correcao:"Decisão do dono do projeto: a regra atual é não usar chaves. Só mostrar o aviso.",peso:0,regra:true});
   add(md(a,"DASH (.mpd)")&&!md(b,"DASH (.mpd)"),{aspecto:"DASH",original:"lê MPD",meu:"não lê",efeito:"Sites com DASH ficam de fora.",correcao:"Parser MPD (SegmentTemplate).",peso:1});
+  const meus=new Set((b.rotulos||[]).map(x=>x.toLowerCase()));
+  const faltaAcao=(a.acoesUI||[]).filter(x=>x.rotulo&&/^action_/.test(x.chave)&&!meus.has(x.rotulo.toLowerCase()));
+  if(faltaAcao.length)lac.push({aspecto:"Ações de cada item na lista",original:(a.acoesUI||[]).filter(x=>/^action_/.test(x.chave)).map(x=>x.rotulo).join(", "),meu:"faltam: "+faltaAcao.map(x=>x.rotulo).join(", "),efeito:"O usuário não consegue reproduzir, copiar o link, ver o QR, abrir ou mandar para a TV direto da lista.",correcao:"Uma barra de ações por item (e o equivalente nos outros tipos de arquivo).",peso:2});
   lac.sort((x,y)=>y.peso-x.peso);
   const aula=["Por que a "+(a.curto||a.nome)+" acha o vídeo e a "+(b.curto||b.nome)+" não:",...lac.filter(x=>!x.regra).map((x,i)=>(i+1)+" · "+x.aspecto+": "+x.efeito+" Correção: "+x.correcao)];
   return {schema:"rip-extension-compare/1",original:a.nome+" v"+a.versao,meu:b.nome+" v"+b.versao,lacunas:lac,iguais:ok,aula,
