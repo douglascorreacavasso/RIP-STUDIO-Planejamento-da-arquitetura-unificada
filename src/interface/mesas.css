@@ -131,3 +131,13 @@ body .layout:has(#nav:is(:hover,:focus-within)){grid-template-columns:204px minm
 #workspace .source7{line-height:1.55;max-height:180px}
 #workspace .source7 mark{display:inline-block}
 body[data-page=programar] .edhost,body[data-page=replicar] .edhost{height:calc(100vh - 462px)}
+
+/* histórico detalhado dos clones */
+.caso5row{display:flex;gap:6px;align-items:stretch}.caso5row .entry5{flex:1}
+.caso5pasta{white-space:nowrap;padding:0 12px}
+.caso7{border:1px solid #2c5560;border-radius:10px;padding:8px 12px;margin:8px 0}
+.caso7 summary{cursor:pointer;font-weight:600}
+.caso7 ol{padding-left:18px}.passo7{margin:6px 0}
+.passo7.ok b{color:#50dfbd}.passo7.pendente b{color:#f2c14e}.passo7.falta b{color:#ff6b6b}
+.caso7 code{user-select:all;word-break:break-all;opacity:.85}
+.caso7log{max-height:260px;overflow:auto;white-space:pre-wrap}

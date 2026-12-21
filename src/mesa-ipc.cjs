@@ -1,6 +1,6 @@
 'use strict'
 const {ipcMain,dialog,app,shell,Menu}=require('electron'),fs=require('fs'),p=require('path'),o=require('./oficina.cjs'),photo=require('./foto.cjs'),{spawn}=require('child_process')
-const study=require("./estudo.cjs")
+const study=require("./estudo.cjs"),casos=require("./casos.cjs")
 module.exports=win=>{
  const logoSessions=new Map(),sessions=new Map(),events=p.join(app.getPath('userData'),'oficina.json')
  function history(){return fs.existsSync(events)?JSON.parse(fs.readFileSync(events,'utf8')):[]}
@@ -68,6 +68,19 @@ module.exports=win=>{
   return new Promise((yes,no)=>{proc.once('error',no);proc.once('spawn',()=>{proc.unref();yes(true)})})
  }
 
+ if(key==='casos7'){const r=await casos.listar(app);return r.casos}
+ if(key==='abrirCaso7'){
+  // só abre pastas que o próprio RIP listou nos casos (nunca um caminho vindo da tela)
+  const r=await casos.listar(app),alvo=r.pastas.get(String(d.key||''))
+  if(!alvo)throw Error('Pasta não registrada')
+  return casos.revelar(shell,alvo)
+ }
+ if(key==='acaoCaso7'){
+  const nomes={gerar_bv:'Gerar o instalador do BAIXAR VIDEOS',gerar_cis:'Gerar o instalador do CIS',compilar_mod:'Compilar o mod do Dungeon Tycoon'}
+  if(!nomes[d.key])throw Error('Ação desconhecida')
+  if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Executar'],defaultId:1,cancelId:0,message:nomes[d.key]+'?',detail:'O RIP vai rodar o script do próprio projeto e mostrar o resultado no histórico. Pode levar alguns minutos.'})).response!==1)return null
+  return casos.acao(app,d.key)
+ }
  if(key==='history')return history()
  if(key==='doc'){const file=['documentos/dossies/httrack.md','documentos/dossies/video-hunter.md','mods/dungeon-tycoon/gerado/AULA.md'][d.i];return fs.readFileSync(p.join(__dirname,'..',file),'utf8')}
  if(key==='scratch7'){

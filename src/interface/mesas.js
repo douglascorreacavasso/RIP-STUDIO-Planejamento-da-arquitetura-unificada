@@ -75,7 +75,17 @@ function start(){
  const entries=el('div');list.append(entries)
  const entry=(name,sub,tag,cb)=>{
  let row=b('',cb);row.className='entry5';row.append(glyph(tag==='Mod'?paths.programar:tag==='Extensão'?icons.clone:paths.foto),el('strong',name),el('span',sub),el('small',tag),el('span','›'));entries.append(row)}
- const studies=()=>cases.forEach(([name,sub],i)=>entry(name,sub,['Estudo','Extensão','Mod'][i],async()=>popup(name,el('pre',await call('doc',{i})))))
+ const studies=async()=>{
+  let cs=null;try{cs=await call('casos7')}catch(e){}
+  if(!cs)return cases.forEach(([name,sub],i)=>entry(name,sub,['Estudo','Extensão','Mod'][i],()=>{casoFoco='';show('history')}))
+  for(const c of cs){
+   const feitos=c.passos.filter(s=>s.estado==='ok').length,row=el('div',undefined,'caso5row')
+   const main=b('',()=>{casoFoco=c.id;show('history')});main.className='entry5'
+   main.append(glyph(c.tag==='Mod'?paths.programar:c.tag==='Extensão'?icons.clone:paths.foto),el('strong',c.nome),el('span','→ '+c.destino+'  •  '+feitos+'/'+c.passos.length+' passos'),el('small',c.tag),el('span','›'))
+   const pasta=b('📂 Abrir pasta',()=>call('abrirCaso7',{key:c.final.key}));pasta.title=c.final.rotulo+'\n'+c.final.caminho;pasta.className='caso5pasta'
+   row.append(main,pasta);entries.append(row)
+  }
+ }
  call('history').then(rows=>{
  const roots=new Set()
  for(const item of rows){if(roots.has(item.root)||roots.size>=4)continue;roots.add(item.root)
@@ -110,11 +120,42 @@ function graph(host){
 let lessonSession=null
 let doc,editor,dirty=false,dispose=()=>{},projects={},current='',prev=show
 function register(a,kind='project_open'){if(!a)return;learn({kind,projectId:'mesa'+LG.hash(a.root),projectLabel:a.root.split(/[\\/]/).pop(),file:doc?.name||a.list[0]||'projeto'})}
+let casoFoco=''
+const marca={ok:'✔',pendente:'⏳',falta:'✖'}
+async function casosPanel(host){
+ host.append(el('h3','Clones do desafio — passo a passo'))
+ let cs=[];try{cs=await call('casos7')}catch(e){host.append(el('p','Não foi possível conferir os clones: '+e.message));return}
+ for(const c of cs){
+  const card=el('details',undefined,'caso7');card.id='caso-'+c.id;card.open=!casoFoco||casoFoco===c.id
+  const feitos=c.passos.filter(s=>s.estado==='ok').length
+  card.append(el('summary',c.nome+'  →  '+c.destino+'   ('+feitos+'/'+c.passos.length+' passos)'))
+  const saida=el('pre',undefined,'caso7log');saida.hidden=true
+  const ol=el('ol')
+  for(const s of c.passos){
+   const li=el('li',undefined,'passo7 '+s.estado),linha=bar(el('b',(marca[s.estado]||'•')+' '+s.titulo),el('span',s.detalhe))
+   li.append(linha)
+   if(s.caminho){const r=bar(el('code',s.caminho));if(s.abrir)r.append(b('📂 Abrir pasta',()=>call('abrirCaso7',{key:s.abrir})));r.append(b('Copiar caminho',()=>navigator.clipboard.writeText(s.caminho)));li.append(r)}
+   if(s.acao){const go=b(s.acao.rotulo,async()=>{go.disabled=true;go.textContent='Executando…';saida.hidden=false;saida.textContent='Executando '+s.acao.rotulo+'…'
+    try{const r=await call('acaoCaso7',{key:s.acao.key});if(!r){saida.textContent='Cancelado.'}else{saida.textContent=(r.ok?'✔ Concluído':'✖ Falhou (código '+r.code+')')+'\n\n'+r.log}
+     if(r&&r.ok){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}
+    catch(e){saida.textContent='✖ '+String(e.message).replace(/^Error invoking remote method [^:]+: (Error: )?/,'')}
+    finally{go.disabled=false;go.textContent=s.acao.rotulo}});li.append(bar(go))}
+   ol.append(li)
+  }
+  card.append(ol,saida)
+  const fim=el('div',undefined,'caso7pastas');fim.append(el('h4','Pastas finais'))
+  for(const f of c.pastas)fim.append(bar(el('span',f.rotulo),el('code',f.caminho+(f.existe?'':'  (ainda não existe)')),b('📂 Abrir',()=>call('abrirCaso7',{key:f.key})),b('Copiar',()=>navigator.clipboard.writeText(f.caminho))))
+  const doc=el('pre');doc.hidden=true
+  fim.append(bar(b('Ver documento do RIP',async()=>{doc.hidden=!doc.hidden;if(!doc.textContent)doc.textContent=await call('doc',{i:c.doc})})),doc)
+  card.append(fim);host.append(card)
+ }
+ if(casoFoco)setTimeout(()=>document.getElementById('caso-'+casoFoco)?.scrollIntoView({block:'start'}),50)
+ casoFoco=''
+ host.append(el('h3','Projetos abertos'))
+}
 async function historyPanel(host){
  host.append(el('h2','Histórico de projetos'),el('p','Estudos anteriores • selecione uma origem para consultar a documentação.'))
- const details=el('pre')
- for(const [i,[title,label,ref]] of cases.entries())host.append(bar(b(title,async()=>details.textContent=await call('doc',{i})),el('span','→  '+label),el('small',ref)))
- host.append(details)
+ await casosPanel(host)
  const entries=await call('history')
  for(let a of entries.slice(0,25))host.append(bar(el('span',new Date(a.at).toLocaleString()+' • '+a.op),el('code',a.root),b('Abrir pasta',()=>call('revealRoot',{root:a.root})),b('Copiar caminho',()=>navigator.clipboard.writeText(a.root))))
 }

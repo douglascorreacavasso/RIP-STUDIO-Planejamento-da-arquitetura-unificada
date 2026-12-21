@@ -1,3 +1,11 @@
+## Histórico dos clones passo a passo (21/12/2026)
+
+- Histórico mostra HTTrack→CIS, Video Hunter→BAIXAR VIDEOS e Dungeon Tycoon→mod com cada passo conferido no disco (clonado, analisado, acrescentado, testado, aprovado, GitHub sim/não, instalador).
+- Botão "Abrir pasta" em cada passo e em cada pasta final; o RIP só abre pastas que ele mesmo listou.
+- Atividade recente: clicar no caso abre o passo a passo dele; botão 📂 abre direto a pasta final.
+- Botões "Gerar instalador" (BAIXAR VIDEOS e CIS) e "Compilar mod" rodam os scripts dos próprios projetos e mostram o log.
+- Teste: testes/casos.test.cjs.
+
 ## 0.2.0-alpha.3 — 20/12/2026 · integração da versão completa
 - Junta o main (Academia com 56 cursos, currículo detalhado, grafo de aprendizado persistente) com a rodada de clonador, GitHub, ficha de observação, melhorias e telas do protótipo do documento. O branch anterior referenciava src/core/curriculum.js e src/core/learning-graph.js sem tê-los: a interface abria vazia.
 - Corrige a quebra na carga do app.js (#nav sem botão) e a Tela 01 que apagava o RIP Companion (todo show() seguinte quebrava em #observe).
