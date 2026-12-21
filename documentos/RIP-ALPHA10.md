@@ -17,4 +17,4 @@ Base: alpha 9 (Mimetismo, VSIX, bancada A/B, Hub n8n). Ramo `rip-desafios-alpha1
 
 ## Validação
 `npm test` (inclui `testes/desafios10.test.cjs`, 13 testes) passou na VM. `testes/ui-smoke.cjs` precisa do Electron no Windows.
-O histórico com botões *Abrir pasta* (ramo `rip-historico-caminhos-20261221`) não está neste ramo.
+Histórico dos clones trazido para este ramo: Atividade recente no formato da tela de referência (barra %, linguagem, GitHub, tipo e **Abrir pasta** da versão clonada), Histórico passo a passo e *Continuar até terminar*. Conferido na tela real: o botão do Video Hunter abriu `BAIXAR-VIDEOS\extensao-navegadores`; grafo subiu de 12 para 124 nós.

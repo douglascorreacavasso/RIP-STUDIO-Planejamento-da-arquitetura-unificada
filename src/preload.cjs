@@ -14,5 +14,5 @@ contextBridge.exposeInMainWorld("RIPLocalCloner",Object.freeze({scan:dir=>ipcRen
 
 contextBridge.exposeInMainWorld("RIPLocalGitHub",Object.freeze({plan:(action,params)=>ipcRenderer.invoke("rip:github-plan",action,params),run:(plan,cwd)=>ipcRenderer.invoke("rip:github-run",plan,cwd)}));
 contextBridge.exposeInMainWorld("RIPLocalBrowser",Object.freeze({scan:input=>ipcRenderer.invoke("rip:browser-scan",input),dossier:dir=>ipcRenderer.invoke("rip:extension-dossier",dir),compare:(a,b)=>ipcRenderer.invoke("rip:extension-compare",a,b)}));
-contextBridge.exposeInMainWorld("Oficina",{call:(k,d)=>ipcRenderer.invoke("rip:mesa",k,d),menu:fn=>ipcRenderer.on("rip:tela",(_,v)=>fn(v))});
+contextBridge.exposeInMainWorld("Oficina",{call:(k,d)=>ipcRenderer.invoke("rip:mesa",k,d),menu:fn=>ipcRenderer.on("rip:tela",(_,v)=>fn(v)),casoLog:fn=>ipcRenderer.on("rip:caso-log",(_,t)=>fn(String(t)))});
 contextBridge.exposeInMainWorld("RIPGrafo",Object.freeze({fontes:()=>ipcRenderer.invoke("rip:grafo-fontes"),nerael:g=>ipcRenderer.invoke("rip:grafo-nerael",g)}));
