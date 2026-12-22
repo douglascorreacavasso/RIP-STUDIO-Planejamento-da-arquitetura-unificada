@@ -22,6 +22,7 @@ module.exports=win=>{
  const choose=async title=>(await dialog.showOpenDialog(win,{title,properties:['openDirectory','createDirectory']})).filePaths[0]
  const target=async name=>(await dialog.showSaveDialog(win,{title:'Escolha o nome da NOVA pasta',defaultPath:name,buttonLabel:'Criar pasta'})).filePath
  const open=(root,op)=>{const list=o.list(root),id=require('crypto').randomUUID();sessions.set(id,{root,undo:[]});try{gather8(root,study.inspect(root))}catch{}record(root,op);return {root,list,id}}
+ const liberados=new Map()
  ipcMain.handle('rip:mesa',async(e,key,d={})=>{
  if(e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame||!e.senderFrame.url.startsWith('file:'))throw Error('Origem inválida')
  if(key==='min')return win.minimize()
@@ -205,16 +206,23 @@ module.exports=win=>{
  }
  if(key==='bancadaParar7'){const pr=globalThis.__ripBancada;if(pr){pr.kill();globalThis.__ripBancada=null;return true}return false}
  if(key==='bancadaAbrir7'){const dir=casos.locais(app).dossies,alvo=p.resolve(String(d.saida||''));if(!alvo.startsWith(p.join(dir,'bancada-')))throw Error('Pasta fora dos dossiês');return shell.openPath(alvo)}
+ const oCaso={httrack:'testar o espelho no CIS e gerar o instalador do CIS',videohunter:'testar o BAIXAR VIDEOS e gerar o instalador da versão total',dungeon:'compilar o mod, criar uma CÓPIA do jogo em Documentos\\RIP\\Clones, instalar nela o BepInEx e o mod, e testar o mod dentro da arena: o jogo roda SEM abrir janela, com saves isolados, e o RIP confere loja, construção, combate e salvar/carregar (o jogo original não é alterado)'}
+ if(key==='confirmarCasos7'){
+  const ids=[...new Set(Array.isArray(d.ids)?d.ids:[])];if(!ids.length||ids.length>3||ids.some(i=>!Object.hasOwn(oCaso,i)))throw Error('Marque de 1 a 3 projetos')
+  if((await perguntar(win,{type:'question',buttons:['Cancelar','Continuar'],defaultId:1,cancelId:0,message:ids.length>1?'Continuar '+ids.length+' projetos ao mesmo tempo?':'Continuar até terminar?',detail:ids.map(i=>'• O RIP vai '+oCaso[i]+'.').join('\n\n')+'\n\nSó faz os passos que ainda faltam. Cada projeto mostra o próprio registro.'})).response!==1)return null
+  const senha=require('crypto').randomUUID();liberados.set(senha,new Set(ids));return senha
+ }
  if(key==='continuarCaso7'){
-  const o={httrack:'testar o espelho no CIS e gerar o instalador do CIS',videohunter:'testar o BAIXAR VIDEOS e gerar o instalador da versão total',dungeon:'compilar o mod, criar uma CÓPIA do jogo em Documentos\\RIP\\Clones, instalar nela o BepInEx e o mod, e testar o mod dentro da arena: o jogo roda SEM abrir janela, com saves isolados, e o RIP confere loja, construção, combate e salvar/carregar (o jogo original não é alterado)'}
-  if(!o[d.id])throw Error('Caso desconhecido')
-  if((await perguntar(win,{type:'question',buttons:['Cancelar','Continuar'],defaultId:1,cancelId:0,message:'Continuar até terminar?',detail:'O RIP vai '+o[d.id]+'. Só faz os passos que ainda faltam e mostra tudo no registro.'})).response!==1)return null
-  return casos.continuar(app,d.id,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t)})
+  if(!Object.hasOwn(oCaso,String(d.id)))throw Error('Caso desconhecido')
+  if(d.senha){const l=liberados.get(d.senha);if(!l||!l.delete(d.id))throw Error('Confirmação vencida. Clique em Continuar de novo.')}
+  else if((await perguntar(win,{type:'question',buttons:['Cancelar','Continuar'],defaultId:1,cancelId:0,message:'Continuar até terminar?',detail:'O RIP vai '+oCaso[d.id]+'. Só faz os passos que ainda faltam e mostra tudo no registro.'})).response!==1)return null
+  const log=t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t,d.id)}
+  return require('./mesas/fila.cjs').entrar('caso:'+d.id,()=>casos.continuar(app,d.id,log),{nome:d.id,aviso:n=>log('… na fila (posição '+n+'): o RIP roda até 3 ao mesmo tempo\n')})
  }
  if(key==='decidirCaso7'){
   if(!['sim','nao'].includes(d.resp))throw Error('Resposta inválida')
   if(d.resp==='sim'&&(await perguntar(win,{type:'question',buttons:['Cancelar','Subir'],defaultId:1,cancelId:0,message:'Subir para o GitHub?',detail:'O RIP vai rodar "git push origin HEAD" no repositório deste caso.'})).response!==1)return null
-  return casos.decidir(app,d.id,d.resp,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t)})
+  return casos.decidir(app,d.id,d.resp,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t,d.id)})
  }
  if(key==='githubDesktop7'){
   const L=casos.locais(app),repo={httrack:L.cis,videohunter:L.bv,dungeon:L.rip}[d.id]

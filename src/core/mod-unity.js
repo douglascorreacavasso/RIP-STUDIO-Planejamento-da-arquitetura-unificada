@@ -63,6 +63,7 @@ function createModUnity(){
   return found;
  }
 
+ const marca=t=>{let a=2166136261,b=5381;for(const c of t){const k=c.codePointAt(0);a=Math.imul(a^k,16777619)>>>0;b=(Math.imul(b,33)^k)>>>0;}return a.toString(16)+b.toString(16);};
  const cs=s=>'"'+String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"';
  function validar(spec,d){
   if(!spec||!Array.isArray(spec.itens)||!spec.itens.length||spec.itens.length>20)throw Error("mod.json: lista de itens (1 a 20) necessária");
@@ -79,8 +80,10 @@ function createModUnity(){
    if(!sub&&it.base.tipo!==d.registro.item)throw Error("tipo-base "+it.base.tipo+" não herda de "+d.registro.item);
    if(it.base.campo){const e=sub&&sub.enums.find(x=>x.campo===it.base.campo);if(!e||!e.valores.includes(it.base.valor))throw Error("campo/valor-base inválido: "+it.base.campo+"="+it.base.valor);}
    for(const fl of it.base.excluirSeVerdadeiro||[])if(!sub||!sub.flags.includes(fl))throw Error("campo "+fl+" não existe em "+it.base.tipo);
-   if(!["caveira-tochas","caveira-boca","carta-porta","modelo3d","nenhum"].includes(it.visual||"nenhum"))throw Error("visual desconhecido: "+it.visual);
+   if(!["caveira-tochas","caveira-boca","carta-porta","modelo3d","sala","nenhum"].includes(it.visual||"nenhum"))throw Error("visual desconhecido: "+it.visual);
    if(it.visual==="modelo3d"&&!/^[\w-]{1,40}$/.test(it.modelo||""))throw Error("modelo3d precisa de modelo (nome do .rmodelo.json, sem extensão)");
+   if(it.visual==="sala"){if(it.base.tipo!=="Room")throw Error("cômodo precisa de tipo-base Room em "+it.nome);if(!/^[\w-]{1,40}$/.test(it.modelo||""))throw Error("cômodo "+it.nome+" precisa de modelo");const s=it.sala||{};for(const k of ["cura","comida"])if(s[k]!=null&&!(s[k]>0&&s[k]<=100))throw Error("sala."+k+" deve ser de 0 a 100 em "+it.nome);}
+   if(it.tamanho&&!(Array.isArray(it.tamanho)&&it.tamanho.length===2&&it.tamanho.every(n=>Number.isInteger(n)&&n>=1&&n<=12)))throw Error("tamanho deve ser [largura, fundo] de 1 a 12 em "+it.nome);
    if(it.visual==="caveira-boca"&&!/^[\w.-]+\.png$/i.test(it.mundoAberta||""))throw Error("caveira-boca precisa de mundoAberta (.png da boca aberta)");
    if(it.visual==="carta-porta"){const pt=by(it.base.tipo);if(!pt||!pt.fields.some(f=>f.name==="open"&&f.type==="bool"))throw Error("carta-porta precisa de tipo-base com campo open:bool");}
    const cp=it.comportamento;
@@ -97,12 +100,23 @@ function createModUnity(){
     if(!bt.fields.some(f=>f.name==="damage"&&f.type==="int"&&f.access==="public"))throw Error("tipo-base sem campo público damage:int para calcular a mordida");
    }
   }
+  for(const m of spec.modos||[]){
+   if(!/^[a-z0-9-]{2,30}$/.test(m.id||"")||!/^[\w .,'À-ÿ()!-]{1,40}$/.test(m.nome||""))throw Error("modo sem id ou nome válido");
+   if(!/^[\w.-]+\.png$/i.test(m.icone||""))throw Error("ícone do modo deve ser .png simples: "+m.icone);
+   if(m.herois!=null&&!(Number.isInteger(m.herois)&&m.herois>=0&&m.herois<=2000))throw Error("modo "+m.nome+": heróis de 0 a 2000");
+   if(m.opcoes!=null&&!(Array.isArray(m.opcoes)&&m.opcoes.length<=4&&m.opcoes.every(n=>Number.isInteger(n)&&n>=1&&n<=2000)))throw Error("modo "+m.nome+": opções de 1 a 2000 heróis");
+   for(const k of ["estoque","nascimento","forca","velocidade","armadilha"])if(m[k]!=null&&!(m[k]>=0.1&&m[k]<=100))throw Error("modo "+m.nome+": "+k+" de 0,1 a 100");
+   if(m.porVez!=null&&!(Number.isInteger(m.porVez)&&m.porVez>=1&&m.porVez<=5))throw Error("modo "+m.nome+": porVez de 1 a 5");
+  }
   for(const m of spec.monstros||[]){
    if(!Number.isSafeInteger(m.id)||m.id<10000||m.id>2000000000)throw Error("id do monstro deve ser inteiro ≥ 10000");
    if(ids.has(m.id))throw Error("id repetido: "+m.id);ids.add(m.id);
    if(!/^[\w .,'À-ÿ()!-]{1,40}$/.test(m.nome||""))throw Error("nome de monstro inválido: "+m.nome);
    if(!/^[\w-]{1,40}$/.test(m.modelo||""))throw Error("monstro "+m.nome+" precisa de modelo (nome do .rmodelo.json)");
    if(!/^[\w.-]+\.png$/i.test(m.icone||""))throw Error("ícone do monstro deve ser .png simples: "+m.icone);
+   if(m.escala!=null&&!(m.escala>=0.1&&m.escala<=10))throw Error("escala de "+m.nome+" deve ficar entre 0,1 e 10");
+   for(const k of ["vida","ataque"])if(m[k]!=null&&!(Number.isInteger(m[k])&&m[k]>=1&&m[k]<=1e6))throw Error(k+" de "+m.nome+" deve ser um número inteiro de 1 a 1000000");
+   if(m.divide!=null&&!(Number.isInteger(m.divide)&&m.divide>=2&&m.divide<=5))throw Error("divide de "+m.nome+" deve ser de 2 a 5");
    if(!d.candidatos.some(c=>c.classe==="Monsters"))throw Error("o jogo não tem registro de monstros (Monsters) para receber "+m.nome);
   }
   if(!/^[a-z0-9-]{3,40}$/.test(spec.slug||""))throw Error("slug inválido");
@@ -111,8 +125,9 @@ function createModUnity(){
  function gerar(map,spec,opts={}){
   const d=discover(map);validar(spec,d);
   const R=d.registro,F=d.ficha,U=d.desbloqueio,M=d.menu,X=R.item;
-  const itens=spec.itens.map(it=>"new ItemNovo{Id="+it.id+",Nome="+cs(it.nome)+",Descricao="+cs(it.descricao||"")+",Preco="+it.preco+",Icone="+cs(it.icone)+",Mundo="+cs(it.mundo||it.icone)+",Visual="+cs(it.visual||"nenhum")+",Modelo="+cs(it.modelo||"")+",SemParedes="+(it.semParedes?"true":"false")+",BaseMaior="+(it.visual==="modelo3d"?"true":"false")+",GiroY="+(+(it.giroY||0))+"f"+",Categoria="+cs(it.categoria)+",BaseTipo="+cs(it.base.tipo)+",BaseCampo="+cs(it.base.campo||"")+",BaseValor="+cs(it.base.valor||"")+",Excluir=new string[]{"+(it.base.excluirSeVerdadeiro||[]).map(cs).join(",")+"},MundoAberta="+cs(it.mundoAberta||"")+",Comportamento="+cs(it.comportamento?it.comportamento.tipo:"")+(it.comportamento?",TempoLimite="+it.comportamento.tempoLimite+"f,Recarga="+it.comportamento.recarga+"f,MultDano="+it.comportamento.multiplicadorDano+"f,Tag="+cs(it.comportamento.alvo.tag):"")+"}").join(",\n   ");
-  const modelos=(spec.monstros||[]).length>0||spec.itens.some(i=>i.visual==="modelo3d");
+  const itens=spec.itens.map(it=>"new ItemNovo{Id="+it.id+",Nome="+cs(it.nome)+",Descricao="+cs(it.descricao||"")+",Preco="+it.preco+",Icone="+cs(it.icone)+",Mundo="+cs(it.mundo||it.icone)+",Visual="+cs(it.visual||"nenhum")+",Modelo="+cs(it.modelo||"")+",Oculto="+(it.oculto?"true":"false")+",SemParedes="+(it.semParedes?"true":"false")+",BaseMaior="+(it.visual==="modelo3d"?"true":"false")+",GiroY="+(+(it.giroY||0))+"f"+(it.tamanho?",Largura="+it.tamanho[0]+",Fundo="+it.tamanho[1]:"")+",Categoria="+cs(it.categoria)+",BaseTipo="+cs(it.base.tipo)+",BaseCampo="+cs(it.base.campo||"")+",BaseValor="+cs(it.base.valor||"")+",Excluir=new string[]{"+(it.base.excluirSeVerdadeiro||[]).map(cs).join(",")+"},MundoAberta="+cs(it.mundoAberta||"")+",Comportamento="+cs(it.comportamento?it.comportamento.tipo:"")+(it.comportamento?",TempoLimite="+it.comportamento.tempoLimite+"f,Recarga="+it.comportamento.recarga+"f,MultDano="+it.comportamento.multiplicadorDano+"f,Tag="+cs(it.comportamento.alvo.tag):"")+"}").join(",\n   ");
+  const temSala=spec.itens.some(i=>i.visual==="sala"),temModo=(spec.modos||[]).length>0;
+  const modelos=temSala||temModo||(spec.monstros||[]).length>0||spec.itens.some(i=>i.visual==="modelo3d"||i.visual==="carta-porta");
   const comport=spec.itens.filter(i=>i.comportamento);
   const alvoClasse=comport.length?comport[0].comportamento.alvo.classe:null;
   const basesComport=[...new Set(comport.map(i=>i.base.tipo))];
@@ -127,20 +142,26 @@ namespace RipMod {
 ${R.classe==="GridObjects"&&X==="GridObject"&&F.classe==="Info"?"using GridObjects = Pooling.GridObjects;\nusing Info = GridObject.Info;":""}
 [BepInPlugin(${cs("rip.mod."+spec.slug)}, ${cs(spec.titulo)}, ${cs(spec.versao||"1.0.0")})]
 public class Plugin : BaseUnityPlugin {
+ /* muda junto com o pedido: a DLL nova obriga a arena a testar de novo */
+ internal const string Pedido=${cs(marca(JSON.stringify(spec)))};
  internal static ManualLogSource Log; internal static string Pasta;
- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony(${cs("rip.mod."+spec.slug)}); h.PatchAll(); ${modelos?"Seguro.Rodar(\"saves isolados\",()=>SavesIsolados.Ligar(h)); Seguro.Rodar(\"lista de monstros\",()=>Modelos.LerConfig()); var vig=new GameObject(\"RIP_Vigia\"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); if(Arena.Ativa) Arena.Ligar(); ":""}Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos${modelos?" e \"+Modelos.Monstros.Count+\" monstros novos":""}"); }
+ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony(${cs("rip.mod."+spec.slug)}); h.PatchAll(); ${modelos?"Seguro.Rodar(\"saves isolados\",()=>SavesIsolados.Ligar(h)); Seguro.Rodar(\"lista de monstros\",()=>Modelos.LerConfig()); var vig=new GameObject(\"RIP_Vigia\"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); Seguro.Rodar(\"cômodos\",()=>Salas.LerConfig()); Seguro.Rodar(\"modos\",()=>Modos.Ligar()); if(Arena.Ativa){ SalasArena.Ligar(); ModosArena.Ligar(); Arena.Ligar(); } ":""}Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos${modelos?" e \"+Modelos.Monstros.Count+\" monstros novos":""}"); }
 }
 /* RIP-ARENA-v1 · erro dentro do mod nunca pode interromper o jogo: registra e segue */
 public static class Seguro { static readonly HashSet<string> ditos=new HashSet<string>(); public static void Rodar(string onde,Action f){ try{ f(); }catch(Exception e){ if(ditos.Add(onde+e.GetType().Name)) Debug.LogError("RIP: erro em "+onde+": "+e); } } }
-public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY; }
+public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior, Oculto; public float GiroY, Fator=1f; public int Largura, Fundo; }
 
 public static class Itens {
  public static readonly ItemNovo[] Lista = new ItemNovo[]{
    ${itens}
  };
+ /* item aposentado (Oculto): existe para o jogo salvo antigo abrir, mas saiu da loja */
+ public static ItemNovo[] NaLoja { get { return Lista.Where(i=>!i.Oculto).ToArray(); } }
  public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
  public static readonly List<${X}> Criados = new List<${X}>();
- static GameObject guarda;
+ static GameObject guarda; public static Transform Guarda { get { return guarda.transform; } }
+ /* objeto de apoio (porta que já vem no cômodo, descanso): o save encontra, mas não aparece na loja */
+ public static void Publicar(${X} g,int id){ if(${R.classe}.${R.byId}.ContainsKey(id)){ Plugin.Log.LogError("RIP: conflito no ID "+id); return; } ${R.classe}.${R.principal}.Add(g); ${adds} ${R.classe}.${R.byId}.Add(id,g); }
  public static Texture2D Textura(string arq){
   var p=Path.Combine(Plugin.Pasta,arq);
   if(!File.Exists(p)){ Plugin.Log.LogWarning("RIP: imagem ausente "+p); return null; }
@@ -148,7 +169,8 @@ public static class Itens {
   t.filterMode=FilterMode.Point; t.wrapMode=TextureWrapMode.Clamp; return t;
  }
  static ${X} Base(ItemNovo it){
-  ${X} maior=null; int maiorArea=-1;
+  ${modelos?`if(it.Visual=="carta-porta"&&it.BaseTipo=="Door"){ var pn=Salas.PortaNormal(); if(pn!=null) return pn; }`:""}
+  ${X} maior=null; int maiorArea=-1; bool barato=it.Visual=="sala"; int melhor=int.MaxValue;
   foreach(var g in ${R.classe}.${R.principal}){
    if(g==null||g.${F.campo}==null||PorId.ContainsKey(g.${F.campo}.id)) continue;
    if(g.GetType().Name!=it.BaseTipo) continue;
@@ -156,6 +178,7 @@ public static class Itens {
    var tr=Traverse.Create(g);
    if(it.BaseCampo.Length>0){ var v=tr.Field(it.BaseCampo).GetValue(); if(v==null||v.ToString()!=it.BaseValor) continue; }
    if(it.Excluir.Any(c=>tr.Field(c).GetValue() is bool b && b)) continue;
+   if(barato){ int nota=(g.${F.campo}.${F.liberado}?0:1000000)+g.${F.campo}.${F.preco}; if(nota<melhor){ melhor=nota; maior=g; } continue; }
    if(it.BaseMaior){ var sz=tr.Field("size").GetValue<Vector2Int>(); int area=sz.x*sz.y; if(maior==null||area>maiorArea){ maior=g; maiorArea=area; } continue; }
    return g;
   }
@@ -186,8 +209,10 @@ public static class Itens {
    }
    g.${F.campo}.id=it.Id; g.${F.campo}.${F.preco}=it.Preco; g.${F.campo}.${F.liberado}=true;${F.dlc?` g.${F.campo}.${F.dlc}=null;`:""}
    var tx=Textura(it.Icone); if(tx!=null) g.${F.campo}.${F.icone}=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
+   /* cenário maior que o objeto-base: muda quantos quadrados ocupa e a colisão junto */
+   if(it.Largura>0){ var ft=Traverse.Create(g).Field("size"); if(ft.FieldExists()){ var s0=ft.GetValue<Vector2Int>(); it.Fator=Mathf.Max(it.Largura,it.Fundo)/(float)Mathf.Max(1,Mathf.Max(s0.x,s0.y)); ft.SetValue(new Vector2Int(it.Largura,it.Fundo)); foreach(var bc in go.GetComponentsInChildren<BoxCollider>(true)){ bc.size=Vector3.Scale(bc.size,new Vector3(it.Fator,1f,it.Fator)); bc.center=Vector3.Scale(bc.center,new Vector3(it.Fator,1f,it.Fator)); } } }
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
-   ${R.classe}.${R.principal}.Add(g); ${adds} ${R.classe}.${R.byId}.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
+   ${R.classe}.${R.principal}.Add(g); ${adds} ${R.classe}.${R.byId}.Add(it.Id,g); PorId.Add(it.Id,it); if(it.Oculto){ g.placeable=false; return; } Criados.Add(g);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
  }
  ${U?`public static void Liberar(${U.classe} p){
@@ -208,7 +233,8 @@ ${M?`[HarmonyPatch(typeof(${M.classe}),"Start")] static class P_Menu{ static voi
 public static class Visuais {
  public static void Aplicar(GameObject go, ItemNovo it){
   if(it.Visual=="nenhum") return;
-  if(it.Visual=="modelo3d"){ Modelos.AplicarItem(go,it); return; }
+  ${modelos?`if(it.Visual=="modelo3d"){ Modelos.AplicarItem(go,it); return; }
+  if(it.Visual=="sala"){ Salas.Aplicar(go,it); return; }`:""}
   var tx=Itens.Textura(it.Mundo); if(tx==null) return;
   var rend=go.GetComponentsInChildren<MeshRenderer>(true).FirstOrDefault(r=>r.sharedMaterial!=null);
   var b=Limites(go);
@@ -235,20 +261,15 @@ public static class Visuais {
    }
    ${alvoClasse?`if(it.Comportamento=="morder-se-demorar"){
     var m=go.AddComponent<Mandibula>();
-    m.tempoLimite=it.TempoLimite; m.recarga=it.Recarga; m.tagAlvo=it.Tag; m.placa=placa.transform; m.olhar=olhar; m.olhos=luzes.ToArray();
+    m.tempoLimite=it.TempoLimite; m.recarga=it.Recarga; m.tagAlvo=it.Tag; m.alcance=Mathf.Max(b.size.x,b.size.z,0.8f)*0.5f+0.35f; m.placa=placa.transform; m.olhar=olhar; m.olhos=luzes.ToArray();
     m.mat=placa.GetComponent<MeshRenderer>().sharedMaterial; m.fechada=tx; m.aberta=Itens.Textura(it.MundoAberta);
     var basico=go.GetComponent<${spec.itens.find(i=>i.comportamento).base.tipo}>(); m.dano=(basico!=null?basico.damage:10)*it.MultDano;
    }`:""}
   } else if(it.Visual=="carta-porta"){
-   float alt=Mathf.Max(b.size.y,1f);
-   placa.transform.localScale=new Vector3(alt*0.42f,alt*0.6f,1f);
-   placa.transform.localPosition=new Vector3(b.center.x,b.center.y,b.min.z-0.02f);
-   var tras=Placa(go,rend,tx,"RIP_PlacaTras"); tras.transform.localScale=placa.transform.localScale;
-   tras.transform.localPosition=new Vector3(b.center.x,b.center.y,b.max.z+0.02f); tras.transform.localRotation=Quaternion.Euler(0,180,0);
-   var gira=go.AddComponent<CartaGira>(); gira.cartas=new[]{placa.transform,tras.transform}; gira.tipoPorta=it.BaseTipo;
+   var porta=go.GetComponent(it.BaseTipo); CartaCobre.Vestir(go,porta,rend,tx);
   }
  }
- static GameObject Placa(GameObject pai, Renderer modelo, Texture2D tx, string nome){
+ public static GameObject Placa(GameObject pai, Renderer modelo, Texture2D tx, string nome){
   var q=GameObject.CreatePrimitive(PrimitiveType.Quad); q.name=nome; q.layer=pai.layer;
   var col=q.GetComponent<Collider>(); if(col!=null) UnityEngine.Object.DestroyImmediate(col);
   q.transform.SetParent(pai.transform,false);
@@ -260,6 +281,7 @@ public static class Visuais {
   if(mat.HasProperty("_Color")) mat.SetColor("_Color",Color.white);
   if(mat.HasProperty("_EmissionColor")){ mat.EnableKeyword("_EMISSION"); mat.SetTexture("_EmissionMap",tx); mat.SetColor("_EmissionColor",new Color(0.35f,0.35f,0.35f)); }
   if(mat.HasProperty("_Cutoff")){ mat.SetFloat("_AlphaClip",1f); mat.SetFloat("_Cutoff",0.5f); mat.EnableKeyword("_ALPHATEST_ON"); }
+  if(mat.HasProperty("_Cull")) mat.SetFloat("_Cull",0f); /* visível dos dois lados */
   r.sharedMaterial=mat; r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
   return q;
  }
@@ -281,51 +303,64 @@ ${alvoClasse?`/* Caveirona: abre a boca e encara quem chega; quem demora mais qu
 public class Mandibula : MonoBehaviour {
  public float tempoLimite=2.5f, recarga=3f, dano=30f; public string tagAlvo="Hero";
  public Texture2D aberta, fechada; public Material mat; public Transform placa; public Olhar olhar; public Light[] olhos;
- readonly Dictionary<Collider,float> dentro=new Dictionary<Collider,float>();
+ /* RIP-PRESENCA-v1: quem está em cima é medido pela posição (4× por segundo), não pelos eventos de colisão:
+    o guerreiro anda com o próprio navegador do jogo e entra/sai do gatilho a toda hora, o que zerava o relógio da mordida. */
+ readonly Dictionary<${alvoClasse},float> dentro=new Dictionary<${alvoClasse},float>(), visto=new Dictionary<${alvoClasse},float>();
+ public float alcance=0.85f; const float Tolerancia=0.6f;
+ static ${alvoClasse}[] todos=new ${alvoClasse}[0]; static float lidoEm=-1f; float olharEm;
+ static ${alvoClasse}[] Todos(){ if(Time.unscaledTime-lidoEm>0.2f||Time.unscaledTime<lidoEm){ lidoEm=Time.unscaledTime; todos=UnityEngine.Object.FindObjectsOfType<${alvoClasse}>(); } return todos; }
  float pronto; bool aberto;
  bool Construida(){ var g=GetComponent<${X}>(); if(g==null) return false; var v=Traverse.Create(g).Property("isBuilt").GetValue(); return v is bool b && b; }
  void Start(){ var r=placa!=null?placa.GetComponent<MeshRenderer>():null; if(r!=null) mat=r.material; /* material próprio desta cópia */ Trocar(fechada); aberto=false; }
- void OnTriggerEnter(Collider c){ if(c==null||!c.CompareTag(tagAlvo)||!Construida()) return; if(!dentro.ContainsKey(c)) dentro[c]=Time.time; Abrir(); }
- void OnTriggerExit(Collider c){ if(c!=null) dentro.Remove(c); if(dentro.Count==0){ Fechar(); if(olhar!=null) olhar.enabled=true; } }
+ bool EmCima(${alvoClasse} h){ if(h==null||!h.isAlive||!h.gameObject.activeInHierarchy) return false; var d=h.transform.position-transform.position; return Mathf.Abs(d.x)<=alcance&&Mathf.Abs(d.z)<=alcance&&Mathf.Abs(d.y)<=2f; }
+ void Medir(){
+  if(Time.unscaledTime<olharEm) return; olharEm=Time.unscaledTime+0.2f; if(!Construida()){ dentro.Clear(); visto.Clear(); return; }
+  foreach(var h in Todos()) if(EmCima(h)){ visto[h]=Time.time; if(!dentro.ContainsKey(h)) dentro[h]=Time.time; }
+  foreach(var k in dentro.Keys.Where(k=>k==null||!k.isAlive||!visto.ContainsKey(k)||Time.time-visto[k]>Tolerancia).ToList()){ dentro.Remove(k); visto.Remove(k); }
+ }
  void Update(){
-  if(dentro.Count==0) return;
-  foreach(var k in dentro.Keys.Where(k=>k==null||!k.gameObject.activeInHierarchy).ToList()) dentro.Remove(k);
-  if(dentro.Count==0){ Fechar(); if(olhar!=null) olhar.enabled=true; return; }
-  var alvo=dentro.Keys.First();
+  Medir();
+  if(dentro.Count==0){ if(aberto) Fechar(); if(olhar!=null&&!olhar.enabled) olhar.enabled=true; return; }
+  var alvo=dentro.Keys.FirstOrDefault(k=>k!=null); if(alvo==null) return;
   if(placa!=null){ if(olhar!=null) olhar.enabled=false; var d=placa.position-alvo.transform.position; d.y=0; if(d.sqrMagnitude>0.001f) placa.rotation=Quaternion.Slerp(placa.rotation,Quaternion.LookRotation(d),Time.deltaTime*6f); }
   if(Time.time<pronto) return;
-  var lentos=dentro.Where(kv=>Time.time-kv.Value>=tempoLimite).Select(kv=>kv.Key).ToList();
+  var lentos=dentro.Where(kv=>kv.Key!=null&&Time.time-kv.Value>=tempoLimite).Select(kv=>kv.Key).ToList();
   if(lentos.Count==0){ Abrir(); return; }
   Fechar(); pronto=Time.time+recarga;
-  foreach(var c in lentos){
-   var h=c.GetComponentInParent<${alvoClasse}>();
-   if(h!=null&&h.isAlive){ h.TakeDamage(dano,null,false); Plugin.Log.LogInfo("RIP: Caveirona mordeu "+h.name+" ("+dano+")"); }
-   dentro[c]=Time.time+recarga;
+  foreach(var h in lentos){
+   if(h.isAlive){ h.TakeDamage(dano,null,false); Plugin.Log.LogInfo("RIP: Caveirona mordeu "+h.name+" ("+dano+")"); }
+   dentro[h]=Time.time+recarga;
   }
-  foreach(var l in olhos) if(l!=null) l.intensity*=1.8f;
-  StartCoroutine(Reabrir());
+  StartCoroutine(Brilho()); StartCoroutine(Reabrir());
  }
+ System.Collections.IEnumerator Brilho(){ var a=olhos.Select(l=>l!=null?l.range:0f).ToArray(); foreach(var l in olhos) if(l!=null) l.range*=1.8f; yield return new WaitForSeconds(0.5f); for(int i=0;i<olhos.Length;i++) if(olhos[i]!=null) olhos[i].range=a[i]; }
  System.Collections.IEnumerator Reabrir(){ yield return new WaitForSeconds(0.7f); if(dentro.Count>0) Abrir(); }
  void Abrir(){ if(aberto) return; aberto=true; Trocar(aberta); }
  void Fechar(){ aberto=false; Trocar(fechada); }
  void Trocar(Texture2D t){ if(mat==null||t==null) return; foreach(var p in new[]{"_BaseMap","_MainTex","_EmissionMap"}) if(mat.HasProperty(p)) mat.SetTexture(p,t); }
 }`:""}
-/* Porta do Ás: quando a porta abre, a carta gira como carta virando na mesa. */
-public class CartaGira : MonoBehaviour {
- public Transform[] cartas; public string tipoPorta, campoAberta="open"; float ang; Component porta;
- void Start(){ porta=GetComponent(tipoPorta); }
- void Update(){
-  if(cartas==null||porta==null) return;
-  var v=Traverse.Create(porta).Field(campoAberta).GetValue(); bool aberta=v is bool b && b;
-  ang=Mathf.MoveTowards(ang,aberta?180f:0f,Time.deltaTime*360f);
-  for(int i=0;i<cartas.Length;i++) if(cartas[i]!=null) cartas[i].localRotation=Quaternion.Euler(0,(i==0?0f:180f)+ang,0);
+/* a carta veste a folha da porta normal do jogo: cobre os dois lados inteiros e abre junto com ela */
+public class CartaCobre : MonoBehaviour {
+ public Transform[] cartas; public Bounds folha; public bool larguraX=true;
+ public static void Vestir(GameObject go,Component porta,Renderer tinta,Texture2D tx){
+  var c=go.AddComponent<CartaCobre>(); var velha=go.transform.Find("RIP_Placa"); if(velha!=null) UnityEngine.Object.DestroyImmediate(velha.gameObject);
+  var partes=new List<KeyValuePair<Transform,Bounds>>(); var hs=porta!=null?Traverse.Create(porta).Field("hinges").GetValue() as System.Collections.IEnumerable:null;
+  if(hs!=null) foreach(var h in hs){ var t=Traverse.Create(h).Field("modelToMove").GetValue<Transform>(); if(t==null) continue; bool tem=false; var b=new Bounds(); var inv=go.transform.worldToLocalMatrix; foreach(var mf in t.GetComponentsInChildren<MeshFilter>(true)){ if(mf.sharedMesh==null||mf.GetComponent<MeshRenderer>()==null) continue; var m=inv*mf.transform.localToWorldMatrix; var lb=mf.sharedMesh.bounds; foreach(var x in new[]{-1,1}) foreach(var y in new[]{-1,1}) foreach(var z in new[]{-1,1}){ var p=m.MultiplyPoint3x4(lb.center+Vector3.Scale(lb.extents,new Vector3(x,y,z))); if(!tem){ b=new Bounds(p,Vector3.zero); tem=true; } else b.Encapsulate(p); } } if(tem) partes.Add(new KeyValuePair<Transform,Bounds>(t,b)); }
+  if(partes.Count==0) return; var tudo=partes[0].Value; foreach(var p in partes) tudo.Encapsulate(p.Value); c.folha=tudo; c.larguraX=tudo.size.x>=tudo.size.z; var l=new List<Transform>(); float L0=c.larguraX?tudo.min.x:tudo.min.z, LT=c.larguraX?tudo.size.x:tudo.size.z;
+  foreach(var p in partes) foreach(var lado in new[]{-1,1}){ var b=p.Value; var q=Visuais.Placa(go,tinta,tx,"RIP_Carta"); float larg=c.larguraX?b.size.x:b.size.z, prof=(c.larguraX?b.extents.z:b.extents.x)+0.015f; q.transform.localScale=new Vector3(larg,b.size.y,1); q.transform.localPosition=b.center+(c.larguraX?new Vector3(0,0,lado*prof):new Vector3(lado*prof,0,0)); q.transform.localRotation=Quaternion.LookRotation(c.larguraX?new Vector3(0,0,-lado):new Vector3(-lado,0,0));
+   /* porta de duas folhas: cada uma leva a sua metade da carta */
+   float u0=((c.larguraX?b.min.x:b.min.z)-L0)/LT,u1=((c.larguraX?b.max.x:b.max.z)-L0)/LT; bool vira=Vector3.Dot(q.transform.localRotation*Vector3.right,c.larguraX?Vector3.right:Vector3.forward)<0; if(vira){ float a=1-u1; u1=1-u0; u0=a; } var me=UnityEngine.Object.Instantiate(q.GetComponent<MeshFilter>().sharedMesh); var uv=me.uv; for(int i=0;i<uv.Length;i++) uv[i]=new Vector2(Mathf.Lerp(u0,u1,uv[i].x),uv[i].y); me.uv=uv; q.GetComponent<MeshFilter>().sharedMesh=me;
+   q.transform.SetParent(p.Key,true); l.Add(q.transform); }
+  c.cartas=l.ToArray();
  }
+ /* quanto da folha está coberto por carta, de frente ou de trás (0 a 1) */
+ public float Cobertura(bool frente){ float area=0; var inv=transform.worldToLocalMatrix; foreach(var q in cartas){ var c=inv.MultiplyPoint3x4(q.position); if(((larguraX?c.z-folha.center.z:c.x-folha.center.x)>0)!=frente) continue; var x=inv.MultiplyVector(q.TransformVector(Vector3.right)).magnitude; var y=inv.MultiplyVector(q.TransformVector(Vector3.up)).magnitude; area+=x*y; } return area/Mathf.Max(1e-4f,(larguraX?folha.size.x:folha.size.z)*folha.size.y); }
 }
 public class Chama : MonoBehaviour { public Light luz; float b0; void Start(){ b0=luz!=null?luz.intensity:1f; } void Update(){ if(luz!=null) luz.intensity=b0*(0.7f+0.3f*Mathf.PerlinNoise(Time.time*7f,transform.position.x*3f)); } }
 }
 `;
   const managed=opts.managed||"$(Jogo)\\"+(opts.dataDir||"Jogo_Data")+"\\Managed";
-  const refs=["Assembly-CSharp","UnityEngine","UnityEngine.CoreModule","UnityEngine.ImageConversionModule","UnityEngine.PhysicsModule"].concat(modelos?["Newtonsoft.Json"]:[]).map(n=>`  <Reference Include="${n}"><HintPath>${managed}\\${n}.dll</HintPath><Private>false</Private></Reference>`).concat(["BepInEx","0Harmony"].map(n=>`  <Reference Include="${n}"><HintPath>$(BepCore)\\${n}.dll</HintPath><Private>false</Private></Reference>`)).join("\n");
+  const refs=["Assembly-CSharp","UnityEngine","UnityEngine.CoreModule","UnityEngine.ImageConversionModule","UnityEngine.PhysicsModule"].concat(modelos?["Newtonsoft.Json","AstarPathfindingProject","UnityEngine.UI","UnityEngine.UIModule","UnityEngine.TextRenderingModule","UnityEngine.AnimationModule","UnityEngine.ParticleSystemModule","UnityEngine.InputLegacyModule"]:[]).map(n=>`  <Reference Include="${n}"><HintPath>${managed}\\${n}.dll</HintPath><Private>false</Private></Reference>`).concat(["BepInEx","0Harmony"].map(n=>`  <Reference Include="${n}"><HintPath>$(BepCore)\\${n}.dll</HintPath><Private>false</Private></Reference>`)).join("\n");
   const csproj=`<Project Sdk="Microsoft.NET.Sdk">
  <PropertyGroup>
   <TargetFramework>netstandard2.1</TargetFramework>
@@ -354,7 +389,9 @@ dotnet build "RipMod.${spec.slug}.csproj" -c Release -o saida >> compilar.log 2>
 if errorlevel 1 (echo [RIP] COMPILACAO FALHOU >> compilar.log & exit /b 1)
 if not exist "${plug}" mkdir "${plug}"
 copy /y "saida\\RipMod.${spec.slug}.dll" "${plug}\\" >> compilar.log
-${[...new Set(spec.itens.flatMap(i=>[i.icone,i.mundo||i.icone,i.mundoAberta].filter(Boolean)))].map(f=>`copy /y "${f}" "${plug}\\" >> compilar.log`).join("\n")}
+${[...new Set(spec.itens.flatMap(i=>[i.icone,i.mundo||i.icone,i.mundoAberta].filter(Boolean)).concat((spec.monstros||[]).concat(spec.modos||[]).map(m=>m.icone)))].map(f=>`copy /y "${f}" "${plug}\\" >> compilar.log`).join("\n")}${modelos?`
+copy /y "rip-*.json" "${plug}\\" >> compilar.log
+xcopy /y /i /q "modelos" "${plug}\\modelos" >> compilar.log`:""}
 echo [RIP] OK: mod instalado em ${plug} >> compilar.log
 exit /b 0
 `;
@@ -366,7 +403,7 @@ exit /b 0
    "5 · Como o item nasce: depois de "+R.classe+"."+R.load+"(), o mod clona um objeto-base ("+spec.itens.map(i=>i.base.tipo+(i.base.campo?" "+i.base.campo+"="+i.base.valor:"")).join("; ")+"), troca id, preço, liberado e ícone, e registra no banco (incluindo "+R.byId+", que o save usa para recarregar).",
    "6 · Nome e descrição: Postfix em get_name/get_description devolve o texto novo quando o id é de um item do mod.",
    "7 · Já disponível no início: Postfix em "+(U?U.ganchos.join("/"):"(sem desbloqueio)")+" coloca os itens na lista de liberados do jogador; o menu recebe os itens antes de montar os botões.",
-   "8 · Visual e comportamento novos: placa pixel art com o MATERIAL do próprio objeto (mesmo shader do jogo, sem tela rosa) e luzes com chama tremulando (Perlin)."+(spec.itens.some(i=>i.comportamento)?" Caveirona: o disparo original ("+[...new Set(spec.itens.filter(i=>i.comportamento).map(i=>i.base.tipo))].join("/")+".OnTriggerEnter) é desligado só para ela (Prefix que devolve false); o componente Mandibula abre a boca quando um alvo com tag \""+spec.itens.find(i=>i.comportamento).comportamento.alvo.tag+"\" entra, vira para encará-lo e, se ele ficar mais de "+spec.itens.find(i=>i.comportamento).comportamento.tempoLimite+" s, fecha a boca e chama TakeDamage(dano, null, false) — a MESMA chamada que o IL da armadilha original usa — com dano = damage-base × "+spec.itens.find(i=>i.comportamento).comportamento.multiplicadorDano+"; recarga "+spec.itens.find(i=>i.comportamento).comportamento.recarga+" s.":"")+(spec.itens.some(i=>i.visual==="carta-porta")?" Porta do Ás: o componente CartaGira lê o campo open da porta e gira a carta 180° quando ela abre.":""),
+   "8 · Visual e comportamento novos: placa pixel art com o MATERIAL do próprio objeto (mesmo shader do jogo, sem tela rosa) e luzes com chama tremulando (Perlin)."+(spec.itens.some(i=>i.comportamento)?" Caveirona: o disparo original ("+[...new Set(spec.itens.filter(i=>i.comportamento).map(i=>i.base.tipo))].join("/")+".OnTriggerEnter) é desligado só para ela (Prefix que devolve false); o componente Mandibula abre a boca quando um alvo com tag \""+spec.itens.find(i=>i.comportamento).comportamento.alvo.tag+"\" entra, vira para encará-lo e, se ele ficar mais de "+spec.itens.find(i=>i.comportamento).comportamento.tempoLimite+" s, fecha a boca e chama TakeDamage(dano, null, false) — a MESMA chamada que o IL da armadilha original usa — com dano = damage-base × "+spec.itens.find(i=>i.comportamento).comportamento.multiplicadorDano+"; recarga "+spec.itens.find(i=>i.comportamento).comportamento.recarga+" s.":"")+(spec.itens.some(i=>i.visual==="carta-porta")?" Porta do Ás: o componente CartaCobre veste os dois lados da folha da porta normal do jogo; a carta acompanha a dobradiça quando ela abre.":""),
    "9 · Cuidado: um save que usa itens do mod precisa do mod para carregar. Ids "+spec.itens.map(i=>i.id).join(", ")+" foram escolhidos longe dos ids do jogo.",
    "10 · Para mudar: edite mod.json (nome, preço, ícone, base) e peça ao RIP para gerar de novo; depois rode COMPILAR_E_INSTALAR.bat."
   ];
@@ -387,7 +424,9 @@ echo [RIP] COMPILOU OK >> verificar.log
 `;
   const MODS=modelos?(typeof require==="function"?require("./mod-unity-modelos.js"):globalThis.RIPModUnityModelos):null;
   const ARENA=modelos?(typeof require==="function"?require("./mod-unity-arena.js"):globalThis.RIPModUnityArena):null;
-  const extra=modelos?{["Modelos.cs"]:MODS.codigo,["Arena.cs"]:ARENA.codigo,["rip-monstros.json"]:JSON.stringify((spec.monstros||[]).map(m=>({id:m.id,nome:m.nome,descricao:m.descricao||"",modelo:m.modelo,icone:m.icone,gigante:!!m.gigante,chefe:!!m.chefe,giroY:typeof m.giroY==="number"?m.giroY:180,escala:typeof m.escala==="number"?m.escala:1})),null,1)}:{};
+  const SALAS=modelos?(typeof require==="function"?require("./mod-unity-salas.js"):globalThis.RIPModUnitySalas):null,MODOS=modelos?(typeof require==="function"?require("./mod-unity-modos.js"):globalThis.RIPModUnityModos):null;
+  const salas=spec.itens.filter(i=>i.visual==="sala").map(i=>{const a=(opts.salas||{})[i.id];if(!a)throw Error("cômodo "+i.nome+" sem o cenário analisado");const s=i.sala||{};return {id:i.id,nome:i.nome,anatomia:a,encaixe:!!s.encaixe,portasFixas:s.portasFixas!==false&&!a.teleporte,vela:!!s.vela,janela:!!s.janela,descanso:!!s.descanso&&a.assentos.length>0,cura:s.cura||2,comida:s.comida||5};});
+  const extra=modelos?{["Salas.cs"]:SALAS.codigo,["Modos.cs"]:MODOS.codigo,["rip-salas.json"]:JSON.stringify(salas),["rip-modos.json"]:JSON.stringify((spec.modos||[]).map(m=>({niveis:[1,2,3],...m})),null,1),["Modelos.cs"]:MODS.codigo,["Arena.cs"]:ARENA.codigo,["rip-monstros.json"]:JSON.stringify((spec.monstros||[]).map(m=>({id:m.id,nome:m.nome,descricao:m.descricao||"",modelo:m.modelo,icone:m.icone,gigante:!!m.gigante,chefe:!!m.chefe,vida:m.vida||0,ataque:m.ataque||0,giroY:typeof m.giroY==="number"?m.giroY:180,escala:typeof m.escala==="number"?m.escala:1,divide:m.divide||0})),null,1)}:{};
   return {descoberta:d,arquivos:{...extra,["Plugin.cs"]:code,["RipMod."+spec.slug+".csproj"]:csproj,["COMPILAR_E_INSTALAR.bat"]:bat.replace(/\n/g,"\r\n"),["VERIFICAR_COMPILACAO.bat"]:verificar.replace(/\n/g,"\r\n")},aula:{titulo:"Como o RIP editou "+spec.titulo,passos},grafo};
  }
  return {discover,gerar};

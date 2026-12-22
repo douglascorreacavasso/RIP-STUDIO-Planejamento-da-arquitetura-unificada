@@ -69,12 +69,13 @@ const comp={tipo:"morder-se-demorar",tempoLimite:2.5,recarga:3,multiplicadorDano
 const sp2={slug:"teste-mod",titulo:"Teste",itens:[{...spec.itens[0],visual:"caveira-boca",mundo:"f.png",mundoAberta:"a.png",comportamento:comp},{id:910002,nome:"Porta do Ás",descricao:"carta",preco:2,icone:"p.png",visual:"carta-porta",categoria:"Porta",base:{tipo:"Porta"}}]};
 const g2=Mod.gerar(map,sp2,{});const c2=g2.arquivos["Plugin.cs"];
 test("Caveirona: disparo original desligado só para itens com comportamento",()=>c2.includes('[HarmonyPatch(typeof(Armadilha),"OnTriggerEnter")]')&&c2.includes("it.Comportamento.Length>0"));
-test("Caveirona: dano pela classe-alvo com a mesma chamada do jogo",()=>c2.includes("GetComponentInParent<Heroi>()")&&c2.includes("h.TakeDamage(dano,null,false)"));
+test("Caveirona: dano pela classe-alvo com a mesma chamada do jogo",()=>c2.includes("bool EmCima(Heroi h)")&&c2.includes("h.TakeDamage(dano,null,false)"));
 test("Caveirona: tempo-limite, recarga e tag no item",()=>c2.includes("TempoLimite=2.5f,Recarga=3f,MultDano=3f,Tag=\"Hero\""));
 test("Caveirona: material próprio por cópia",()=>c2.includes("mat=r.material"));
-test("Porta do Ás: carta gira lendo o campo open do tipo-base",()=>c2.includes("gira.tipoPorta=it.BaseTipo")&&c2.includes('campoAberta="open"'));
+test("Porta do Ás: a carta veste a folha da porta normal do jogo",()=>c2.includes("CartaCobre.Vestir(go,porta,rend,tx)"));
+test("item oculto fica no save e sai da loja",()=>{const g=Mod.gerar(map,{...spec,itens:[{...spec.itens[0],oculto:true}]});return g.arquivos["Plugin.cs"].includes("Oculto=true")&&g.arquivos["Plugin.cs"].includes("g.placeable=false; return;");});
 test("bat copia as duas imagens da boca",()=>g2.arquivos["COMPILAR_E_INSTALAR.bat"].includes('copy /y "a.png"')&&g2.arquivos["COMPILAR_E_INSTALAR.bat"].includes('copy /y "f.png"'));
-test("aula explica a mordida e a carta",()=>g2.aula.passos[7].includes("Mandibula")&&g2.aula.passos[7].includes("CartaGira"));
+test("aula explica a mordida e a carta",()=>g2.aula.passos[7].includes("Mandibula")&&g2.aula.passos[7].includes("CartaCobre"));
 test("alvo sem TakeDamage rejeitado",()=>reject(()=>Mod.gerar(map,{...sp2,itens:[{...sp2.itens[0],comportamento:{...comp,alvo:{classe:"Bicho",tag:"Hero"}}}]})));
 test("comportamento desconhecido rejeitado",()=>reject(()=>Mod.gerar(map,{...sp2,itens:[{...sp2.itens[0],comportamento:{...comp,tipo:"voar"}}]})));
 test("caveira-boca sem imagem da boca aberta rejeitada",()=>reject(()=>Mod.gerar(map,{...sp2,itens:[{...sp2.itens[0],mundoAberta:""}]})));

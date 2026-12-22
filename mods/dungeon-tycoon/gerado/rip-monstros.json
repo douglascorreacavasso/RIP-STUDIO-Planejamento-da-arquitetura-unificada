@@ -7,6 +7,8 @@
   "icone": "kraken.png",
   "gigante": true,
   "chefe": false,
+  "vida": 0,
+  "ataque": 0,
   "giroY": 180,
   "escala": 1
  },
@@ -18,6 +20,8 @@
   "icone": "tubarao.png",
   "gigante": true,
   "chefe": false,
+  "vida": 0,
+  "ataque": 0,
   "giroY": 180,
   "escala": 1
  },
@@ -29,6 +33,8 @@
   "icone": "espelho.png",
   "gigante": false,
   "chefe": true,
+  "vida": 0,
+  "ataque": 0,
   "giroY": 180,
   "escala": 1
  }

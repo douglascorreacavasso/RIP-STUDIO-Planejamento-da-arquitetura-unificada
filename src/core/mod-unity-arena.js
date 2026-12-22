@@ -40,8 +40,11 @@ public class Arena : MonoBehaviour {
   var k=msg+"|"+(pilha??"").Split('\n')[0]; if(!vistos.Add(k)||erros.Count>60) return;
   erros.Add(new JObject{["etapa"]=etapa,["msg"]=msg,["pilha"]=(pilha??"").Trim(),["doMod"]=(pilha??"").Contains("RipMod")||msg.Contains("RIP")}); Gravar(false);
  }
- void Prova(bool ok,string nome,string det){ provas.Add(new JObject{["etapa"]=etapa,["nome"]=nome,["ok"]=ok,["detalhe"]=det}); Plugin.Log.LogInfo("ARENA "+(ok?"OK ":"FALHOU ")+nome+" · "+det); Gravar(false); }
- void Nota(string s){ notas.Add(s); Plugin.Log.LogInfo("ARENA nota · "+s); }
+ /* provas que outros arquivos do mod acrescentam (cômodos, modos...) */
+ public class Extra { public string Nome; public float Limite; public Func<Arena,IEnumerator> Corpo; }
+ public static readonly List<Extra> Antes=new List<Extra>(), Final=new List<Extra>(); public int Extras; public void Feito(int id,GridObject g){ feitos[id]=g; } public GridObject NaSala(GridObject g){ return PorNaSala(g); }
+ public void Prova(bool ok,string nome,string det){ provas.Add(new JObject{["etapa"]=etapa,["nome"]=nome,["ok"]=ok,["detalhe"]=det}); Plugin.Log.LogInfo("ARENA "+(ok?"OK ":"FALHOU ")+nome+" · "+det); Gravar(false); }
+ public void Nota(string s){ notas.Add(s); Plugin.Log.LogInfo("ARENA nota · "+s); }
  void Gravar(bool fim){
   try{ var o=new JObject{["schema"]="rip-arena/1",["fim"]=fim,["etapa"]=etapa,["segundos"]=Time.realtimeSinceStartup-t0,["provas"]=provas,["erros"]=erros,["fotos"]=fotos,["notas"]=notas};
    var f=Path.Combine(Pasta,"arena-relatorio.json"); File.WriteAllText(f+".tmp",o.ToString()); if(File.Exists(f)) File.Delete(f); File.Move(f+".tmp",f); }catch{}
@@ -54,7 +57,7 @@ public class Arena : MonoBehaviour {
    yield return corpo.Current; }
  }
  static bool EmJogo { get { return GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null&&Player.Instance!=null; } }
- static object Pausa(float s){ return new WaitForSecondsRealtime(s); }
+ public static object Pausa(float s){ return new WaitForSecondsRealtime(s); }
 
  IEnumerator Tudo(){
   yield return Etapa("menu principal",Menu(),90); if(falhaFatal||GameManager.state.ToString()!="MAIN_MENU"){ if(!provas.Any(p=>(string)p["nome"]=="menu principal"&&!(bool)p["ok"])) Prova(false,"menu principal","o jogo não chegou ao menu"); yield return Fim(); yield break; }
@@ -63,10 +66,12 @@ public class Arena : MonoBehaviour {
   yield return Etapa("monstros grátis",Gratis(),20);
   yield return Etapa("construir itens",Construir(),90);
   yield return Etapa("caveirona morde",Morder(),40);
-  yield return Etapa("porta do ás gira",Porta(),20);
-  yield return Etapa("monstros em combate",Combate(),150);
+  yield return Etapa("porta vestida",Porta(),30);
+  foreach(var x in Antes) yield return Etapa(x.Nome,x.Corpo(this),x.Limite);
+  yield return Etapa("monstros em combate",Combate(),300);
   yield return Etapa("painéis",Paineis(),30);
   yield return Etapa("salvar e carregar",Salvar(),150);
+  foreach(var x in Final) yield return Etapa(x.Nome,x.Corpo(this),x.Limite);
   yield return Fim();
  }
  IEnumerator Fim(){ etapa="fim"; Gravar(true); yield return Pausa(0.5f); Application.logMessageReceived-=Ouvir; Application.Quit(); yield return Pausa(3f); System.Diagnostics.Process.GetCurrentProcess().Kill(); }
@@ -90,7 +95,7 @@ public class Arena : MonoBehaviour {
  IEnumerator Loja(){
   Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
   var bm=Game.Instance.ui.buildMenu; bm.gameObject.SetActive(true); yield return null; yield return null;
-  foreach(var it in Itens.Lista){
+  foreach(var it in Itens.NaLoja){
    GridObject g; if(!GridObjects.byID.TryGetValue(it.Id,out g)){ Prova(false,"loja: "+it.Nome,"não está no catálogo"); continue; }
    AccessTools.Method(typeof(BuildMenu),"SetCategory").Invoke(bm,new object[]{g.info.category}); yield return null;
    bool achou=false; string preco="";
@@ -130,20 +135,21 @@ public class Arena : MonoBehaviour {
   return null;
  }
  IEnumerator Construir(){
-  foreach(var it in Itens.Lista){
+  foreach(var it in Itens.NaLoja){ if(it.Visual=="sala") continue; /* têm etapa própria */
    GridObject m; if(!GridObjects.byID.TryGetValue(it.Id,out m)) continue; GridObject g=null; string err="";
    try{ g=m is Door?PorPorta(m):PorNaSala(m); }catch(Exception e){ err=e.GetType().Name+": "+e.Message; erros.Add(new JObject{["etapa"]=etapa,["msg"]=it.Nome+": "+err,["pilha"]=e.StackTrace,["doMod"]=true}); }
    yield return Pausa(0.6f);
    if(g==null){ Prova(false,"construir: "+it.Nome,err.Length>0?err:"não coube (tamanho "+m.size+")"); continue; }
    feitos[it.Id]=g; int vis=g.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
    Prova(g.isBuilt&&vis>0,"construir: "+it.Nome,"construído em "+g.buildPosition+", ocupa "+g.size+", "+vis+" peças visíveis");
-   yield return Foto("02-"+it.Id,g.gameObject,it.Visual=="modelo3d"?1.0f:1.6f);
+   yield return Foto("02-"+it.Id,g.gameObject,it.Visual=="modelo3d"?1.05f:2.2f,true);
   }
  }
- static Hero Guerreiro(){ return Game.Instance.heroGenerator.SpawnHeroWithLevel(3); }
+ /* a lista de guerreiros do jogo só enche quando o dia começa: na arena ela é preenchida antes */
+ public static Hero Guerreiro(){ var hg=Traverse.Create(Game.Instance.heroGenerator); var pool=hg.Field("currentSpawnPool").GetValue<List<Hero>>(); if(pool==null){ pool=new List<Hero>(); hg.Field("currentSpawnPool").SetValue(pool); } if(pool.Count==0) foreach(var c in new[]{"warriorPrefab","rangerPrefab"}){ var x=hg.Field(c).GetValue<Hero>(); if(x!=null) pool.Add(x); } return Game.Instance.heroGenerator.SpawnHeroWithLevel(3); }
  IEnumerator Segurar(Entity e,Vector3 p,float s,Func<bool> pronto){ float f=Time.realtimeSinceStartup+s; while(Time.realtimeSinceStartup<f&&e!=null&&!pronto()){ e.transform.position=p; yield return null; } }
  IEnumerator Morder(){
-  var it=Itens.Lista.FirstOrDefault(i=>i.Comportamento=="morder-se-demorar"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"mordida","a armadilha não foi construída"); yield break; }
+  var it=Itens.NaLoja.FirstOrDefault(i=>i.Comportamento=="morder-se-demorar"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"mordida","a armadilha não foi construída"); yield break; }
   Game.Instance.gameMode=Game.GameMode.PLAY; Game.Instance.dateTimeManager.timeMode=DateTimeManager.TimeMode.Default; yield return Pausa(0.5f);
   var h=Guerreiro(); yield return Pausa(0.5f); float v0=h.health.value; h.health.maxValue=Mathf.Max(h.health.maxValue,500); h.health.value=h.health.maxValue; v0=h.health.value; float ini=Time.time;
   yield return Segurar(h,g.transform.position+Vector3.up*0.1f,1.2f,()=>false); float v1=h.health.value; yield return Foto("03-caveirona-boca",g.gameObject,1.6f);
@@ -151,10 +157,13 @@ public class Arena : MonoBehaviour {
   Prova(h!=null&&h.health.value<v1-1f,"mordida","vida do guerreiro "+v0.ToString("0")+" → "+(h!=null?h.health.value.ToString("0"):"?")+" depois de "+(Time.time-ini).ToString("0.0")+" s em cima");
   if(h!=null) h.transform.position=sala!=null?sala.centerPosition:h.transform.position; yield return Pausa(0.3f);
  }
+ /* a carta tem de cobrir a folha inteira nos dois lados e abrir junto com a porta normal do jogo */
  IEnumerator Porta(){
-  var it=Itens.Lista.FirstOrDefault(i=>i.Visual=="carta-porta"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"porta gira","a porta não foi construída"); yield break; }
-  var c=g.GetComponent<CartaGira>(); var a=c.cartas[0].localEulerAngles.y; Traverse.Create(g).Field("open").SetValue(true); yield return Pausa(1.2f); var b=c.cartas[0].localEulerAngles.y; Traverse.Create(g).Field("open").SetValue(false);
-  Prova(Mathf.Abs(Mathf.DeltaAngle(a,b))>90f,"porta gira","carta de "+a.ToString("0")+"° para "+b.ToString("0")+"° ao abrir");
+  var it=Itens.NaLoja.FirstOrDefault(i=>i.Visual=="carta-porta"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"porta vestida","a porta não foi construída"); yield break; }
+  var d=g as Door; var normal=Salas.PortaNormal(); Prova(d!=null&&g.GetType()==typeof(Door)&&g.size==normal.size,"porta normal: "+it.Nome,"feita da porta normal do jogo ("+normal.name+", "+g.size+"), "+g.info.price+" moedas");
+  var c=g.GetComponent<CartaCobre>(); float frente=c!=null?c.Cobertura(true):0, tras=c!=null?c.Cobertura(false):0; Prova(frente>0.97f&&tras>0.97f,"carta cobre: "+it.Nome,"frente "+(frente*100f).ToString("0")+"%, trás "+(tras*100f).ToString("0")+"% da folha");
+  yield return Foto("03-porta-fechada",g.gameObject,1.3f,true); var carta=c!=null?c.cartas[0]:g.transform; var a=carta.rotation; var ab=Traverse.Create(g).Field("open"); float f=Time.realtimeSinceStartup+1.2f; while(Time.realtimeSinceStartup<f){ ab.SetValue(true); yield return null; } float gir=Quaternion.Angle(a,carta.rotation); yield return Foto("03-porta-aberta",g.gameObject,1.3f); ab.SetValue(false);
+  Prova(gir>30f,"porta abre: "+it.Nome,"a carta acompanha a porta e gira "+gir.ToString("0")+"°");
  }
  static int Tam(Spawner s){ return Convert.ToInt32(Traverse.Create(s).Field("spawnerSize").GetValue()); }
  IEnumerator Combate(){
@@ -168,19 +177,27 @@ public class Arena : MonoBehaviour {
    sp.AssignMonster(dados,false); Game.Instance.gameMode=Game.GameMode.PLAY; yield return Pausa(0.3f);
    var go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); if(go==null){ sp.Spawn(false); go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); }
    yield return Pausa(1f); var e=go!=null?go.GetComponent<Enemy>():null; if(e==null){ Prova(false,"nasce: "+m.Nome,"o gerador não soltou o monstro"); continue; }
-   var corpo=e.model!=null?e.model:e.transform; var rip=RModelo.Caixa(corpo.gameObject,corpo,true); var orig=RModelo.Caixa(corpo.gameObject,corpo,false); float razao=rip.size.y/Mathf.Max(0.01f,orig.size.y);
+   var corpo=e.model!=null?e.model:e.transform; var anr=corpo.GetComponentInChildren<AnimadorRip>(); if(anr!=null){ anr.enabled=false; anr.Repouso(); } var rip=RModelo.Caixa(corpo.gameObject,corpo,true); var orig=RModelo.Caixa(corpo.gameObject,corpo,false); if(anr!=null) anr.enabled=true; float altNormal; if(!Modelos.AlturaNormal.TryGetValue(e.GetInstanceID(),out altNormal)) altNormal=orig.size.y; float razao=rip.size.y/Mathf.Max(0.01f,altNormal);
    int pecas=go.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
    Prova(pecas>0,"nasce: "+m.Nome,"modelo 3D com "+pecas+" peças, altura "+razao.ToString("0.00")+"× a do monstro normal");
-   if(m.Gigante){ Prova(razao>1.8f&&razao<2.2f,"tamanho 2×: "+m.Nome,razao.ToString("0.00")+"×"); Prova(Mathf.Abs(e.health.maxValue-dados.defense*2f)<1f,"vida 2×: "+m.Nome,e.health.maxValue+" (normal "+dados.defense+")"); var dm=Traverse.Create(e).Property("Damage").GetValue(); Prova(Mathf.Abs(Convert.ToSingle(dm)-dados.attack)<1f,"ataque igual: "+m.Nome,dm+" (normal "+dados.attack+")"); }
-   yield return Foto("04-"+m.Modelo,go,1.5f);
+   if(m.Gigante){ { float esp=2f*m.Escala; Prova(razao>esp*0.9f&&razao<esp*1.1f,"tamanho "+esp.ToString("0.#")+"×: "+m.Nome,razao.ToString("0.00")+"× a altura do monstro normal"); } Prova(Mathf.Abs(e.health.maxValue-dados.defense*2f)<1f,"vida 2×: "+m.Nome,e.health.maxValue+" (normal "+dados.defense+")"); var dm=Traverse.Create(e).Property("Damage").GetValue(); Prova(Mathf.Abs(Convert.ToSingle(dm)-dados.attack)<1f,"ataque igual: "+m.Nome,dm+" (normal "+dados.attack+")"); }
+   if(m.Vida>0) Prova(Mathf.Abs(e.health.maxValue-m.Vida)<2f,"vida pedida: "+m.Nome,e.health.maxValue+" (pedido "+m.Vida+")"); if(m.Ataque>0) Prova(Mathf.Abs(Convert.ToSingle(Traverse.Create(e).Property("Damage").GetValue())-m.Ataque)<1f,"ataque pedido: "+m.Nome,Traverse.Create(e).Property("Damage").GetValue()+" (pedido "+m.Ataque+")");
    /* 3 guerreiros batem; o último dá o golpe final. Conta a XP que o jogo cria para cada um. */
    var hs=new List<Hero>(); for(int i=0;i<3;i++){ hs.Add(Guerreiro()); } yield return Pausa(0.4f);
+   hs[0].transform.position=e.transform.position+new Vector3(1.3f,0,-0.6f); yield return null; yield return Foto("04-"+m.Modelo,go,1.8f,true);
    var antes=new HashSet<int>(UnityEngine.Object.FindObjectsOfType<XPDrop>().Select(x=>x.GetInstanceID())); int loot=e.loot.value; float vida=e.health.maxValue;
    e.TakeDamage(vida*0.2f,hs[0],false); e.TakeDamage(vida*0.2f,hs[1],false); e.TakeDamage(vida*2f,hs[2],false);
    var novos=UnityEngine.Object.FindObjectsOfType<XPDrop>().Where(x=>!antes.Contains(x.GetInstanceID())).ToList(); var por=hs.Select(h=>novos.Where(x=>Traverse.Create(x).Field("to").GetValue<Entity>()==h).Sum(x=>Traverse.Create(x).Field("xp").GetValue<float>())).ToArray();
    var txt=string.Join(" / ",por.Select(x=>x.ToString("0")).ToArray())+" XP para os 3 guerreiros (valor do monstro: "+loot+")";
    if(m.Gigante) Prova(por.All(x=>x>=loot-0.5f)&&loot>0,"XP bônus para todos: "+m.Nome,txt); else Prova(por.Any(x=>x>0)||loot==0,"derrota: "+m.Nome,txt);
    yield return Pausa(1.2f); Prova(e==null||!e.isAlive,"morre: "+m.Nome,"derrotado sem erro");
+   if(m.Divide>1){
+    var bau=GridObjects.all.OfType<LootContainer>().Where(x=>x!=null&&x.MaxGold>0).OrderBy(x=>x.info.price).FirstOrDefault(); Game.Instance.gameMode=Game.GameMode.BUILD; var bx=bau!=null?PorNaSala(bau) as LootContainer:null; Game.Instance.gameMode=Game.GameMode.PLAY; yield return Pausa(0.3f); string conta=""; bool certo=true; int lootA=loot,ouro0=bx!=null?bx.CurrentGold:0; float altA=rip.size.y;
+    for(int g=1;g<m.Divide;g++){ var fs=UnityEngine.Object.FindObjectsOfType<DivisaoRip>().Where(d=>d.ger==g&&d.GetComponent<Enemy>().isAlive&&d.GetComponent<Enemy>().myMonsterData.id==m.Id).Select(d=>d.GetComponent<Enemy>()).ToList(); if(fs.Count==0){ certo=false; conta+=" geração "+(g+1)+": nenhum"; break; }
+     var f0=fs[0]; var cp=f0.model!=null?f0.model:f0.transform; var an2=cp.GetComponentInChildren<AnimadorRip>(); if(an2!=null){ an2.enabled=false; an2.Repouso(); } float altF=RModelo.Caixa(cp.gameObject,cp,true).size.y; if(an2!=null) an2.enabled=true; conta+=(g>1?"; ":"")+fs.Count+" com "+(altF/altA*100f).ToString("0")+"% do tamanho e "+f0.loot.value+" de XP e ouro (antes "+lootA+")"; certo&=fs.Count==1<<g&&altF<altA*0.95f&&f0.loot.value>lootA&&sp.myMonster!=null; lootA=f0.loot.value; if(g==1) yield return Foto("04-"+m.Modelo+"-dividido",f0.gameObject,1.8f,true);
+     if(bx!=null&&bx.containingRoom!=null) foreach(var f in fs) f.transform.position=bx.transform.position+bx.transform.forward*0.6f; foreach(var f in fs) f.TakeDamage(f.health.maxValue*3f,hs[0],false); yield return Pausa(1f); }
+    int vivos=UnityEngine.Object.FindObjectsOfType<DivisaoRip>().Count(d=>d.GetComponent<Enemy>().isAlive&&d.GetComponent<Enemy>().myMonsterData.id==m.Id); Prova(certo&&vivos==0,"divide: "+m.Nome,"ao morrer vira "+conta+"; no fim sobraram "+vivos); if(bx!=null) Prova(bx.CurrentGold>ouro0,"ouro nos baús: "+m.Nome,"baú foi de "+ouro0+" para "+bx.CurrentGold+" moedas"); if(bx!=null) try{ bx.Delete(); }catch{} }
+   foreach(var h in hs) if(h!=null){ Game.Instance.heroes.Remove(h); UnityEngine.Object.Destroy(h.gameObject); } try{ sp.Delete(); }catch{}
   }
   Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
  }
@@ -202,23 +219,29 @@ public class Arena : MonoBehaviour {
   var dep=Contar(); bool igual=Modelos.Monstros.All(m=>dep.ContainsKey(m.Id)&&dep[m.Id]==1);
   Prova(igual,"carregar: monstros",string.Join(", ",Modelos.Monstros.Select(m=>m.Nome+" ×"+(dep.ContainsKey(m.Id)?dep[m.Id]:0)).ToArray())+" (tem que ser ×1, sem duplicar)");
   int volta=Dungeon.Instance.objects.all.Where(g=>g!=null&&Itens.PorId.ContainsKey(g.info.id)).Count(); Prova(volta==itensAntes,"carregar: itens",volta+" de "+itensAntes+" itens do mod voltaram do save");
-  int lib=Itens.Criados.Count(g=>Player.Instance.research.unlockedGridObjects.Contains(g)); Prova(lib==Itens.Lista.Length,"carregar: loja",lib+" de "+Itens.Lista.Length+" itens continuam liberados");
+  int lib=Itens.Criados.Count(g=>Player.Instance.research.unlockedGridObjects.Contains(g)); Prova(lib==Itens.NaLoja.Length,"carregar: loja",lib+" de "+Itens.NaLoja.Length+" itens continuam liberados");
   var r=Dungeon.Instance.objects.rooms.FirstOrDefault(x=>x!=null); yield return Foto("05-depois-de-carregar",r!=null?r.gameObject:null,1.2f);
  }
  /* foto por câmera própria (o jogo está sem janela) */
- IEnumerator Foto(string nome,GameObject alvo,float folga){
-  yield return null; try{ Tirar(nome,alvo,folga); }catch(Exception e){ Nota("foto "+nome+" falhou: "+e.Message); }
+ public IEnumerator Foto(string nome,GameObject alvo,float folga,bool provar=false){
+  yield return null; try{ float v=Tirar(nome,alvo,folga,provar); if(provar) Prova(v>0.004f,"aparece na imagem: "+nome,(v*100f).ToString("0.0")+"% dos pixels da foto são do objeto novo"); }catch(Exception e){ Nota("foto "+nome+" falhou: "+e.Message); if(provar) Prova(false,"aparece na imagem: "+nome,"não consegui fotografar: "+e.Message); }
  }
- void Tirar(string nome,GameObject alvo,float folga){
-  var b=new Bounds(alvo!=null?alvo.transform.position:Vector3.zero,Vector3.one); bool tem=false;
-  if(alvo!=null) foreach(var r in alvo.GetComponentsInChildren<MeshRenderer>()){ if(!r.enabled||RModelo.Pular(r)) continue; if(!tem){ b=r.bounds; tem=true; } else b.Encapsulate(r.bounds); }
-  var go=new GameObject("RIP_CamFoto"); var cam=go.AddComponent<Camera>(); var mc=CameraController.Instance!=null?CameraController.Instance.Camera:Camera.main; if(mc!=null) cam.CopyFrom(mc);
-  cam.enabled=false; cam.orthographic=false; cam.fieldOfView=35f; float raio=Mathf.Clamp(b.extents.magnitude,0.6f,60f)*folga; var dir=new Vector3(-0.7f,0.85f,-0.9f).normalized; float dist=raio/Mathf.Sin(35f*0.5f*Mathf.Deg2Rad);
+ static Color32[] Clique(Camera cam,RenderTexture rt,Texture2D t){ cam.targetTexture=rt; cam.Render(); var ant=RenderTexture.active; RenderTexture.active=rt; t.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0); t.Apply(); RenderTexture.active=ant; cam.targetTexture=null; return t.GetPixels32(); }
+ float Tirar(string nome,GameObject alvo,float folga,bool provar){
+  var b=new Bounds(alvo!=null?alvo.transform.position:Vector3.zero,Vector3.one); bool tem=false; var rip=new List<Renderer>();
+  if(alvo!=null) foreach(var r in alvo.GetComponentsInChildren<MeshRenderer>()){ if(!r.enabled||RModelo.Pular(r)) continue; if(r.name.StartsWith("RIP_")) rip.Add(r); if(!tem){ b=r.bounds; tem=true; } else b.Encapsulate(r.bounds); }
+  var go=new GameObject("RIP_CamFoto"); var cam=go.AddComponent<Camera>(); var mc=CameraController.Instance!=null?CameraController.Instance.Camera:Camera.main; Vector3 dir=new Vector3(-0.7f,0.85f,-0.9f).normalized;
+  if(mc!=null){ cam.CopyFrom(mc); var f=mc.transform.forward; dir=(new Vector3(-f.x,0,-f.z).normalized+Vector3.up*0.75f).normalized; } /* mesmo lado de onde o jogador olha */
+  cam.enabled=false; cam.orthographic=false; cam.fieldOfView=35f; float raio=Mathf.Clamp(b.extents.magnitude,0.6f,60f)*folga; float dist=raio/Mathf.Sin(35f*0.5f*Mathf.Deg2Rad);
   go.transform.position=b.center+dir*dist; go.transform.rotation=Quaternion.LookRotation(-dir); cam.nearClipPlane=0.05f; cam.farClipPlane=dist*6f+50f;
-  var rt=new RenderTexture(960,600,24); cam.targetTexture=rt; cam.Render(); var ant=RenderTexture.active; RenderTexture.active=rt; var t=new Texture2D(960,600,TextureFormat.RGB24,false); t.ReadPixels(new Rect(0,0,960,600),0,0); t.Apply(); RenderTexture.active=ant; cam.targetTexture=null;
-  File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); fotos.Add(nome+".png"); Destroy(t); rt.Release(); Destroy(rt); Destroy(go);
+  if(alvo!=null) foreach(var o in alvo.GetComponentsInChildren<Olhar>()) o.transform.rotation=Quaternion.LookRotation(o.transform.position-go.transform.position);
+  var rt=new RenderTexture(960,600,24); var t=new Texture2D(960,600,TextureFormat.RGB24,false); var a=Clique(cam,rt,t); File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); fotos.Add(nome+".png"); float frac=0;
+  if(provar){ foreach(var r in rip) r.enabled=false; var c=Clique(cam,rt,t); foreach(var r in rip) r.enabled=true; int n=0; for(int i=0;i<a.Length;i++) if(Mathf.Abs(a[i].r-c[i].r)+Mathf.Abs(a[i].g-c[i].g)+Mathf.Abs(a[i].b-c[i].b)>40) n++; frac=n/(float)a.Length; }
+  Destroy(t); rt.Release(); Destroy(rt); Destroy(go); return frac;
  }
 }
+/* sem janela não existe mouse: o zoom do jogo daria erro a cada quadro */
+[HarmonyPatch(typeof(CameraController),"HandleZoom")] static class P_ArenaZoom{ static bool Prefix(){ return !Arena.Ativa; } }
 /* sem janela o jogo se acha "sem foco" e pausa: na arena esse aviso é ignorado */
 [HarmonyPatch(typeof(DateTimeManager),"ValidateFocus")] static class P_ArenaFoco{ static bool Prefix(){ return !Arena.Ativa; } }
 }

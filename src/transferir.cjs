@@ -23,7 +23,7 @@ function transferir(input,dest){
   files[file]=s
  }
  if(fs.lstatSync(input).isSymbolicLink())throw Error('Selecione a pasta real')
- fs.cpSync(input,dest,{recursive:true,filter:f=>!fs.lstatSync(f).isSymbolicLink()&&!/^(?:\.|node_modules$|interno$|OPERA_CARREGAR.*|credenciais|secrets)|\.(?:exe|key|pem|pfx)$/i.test(p.basename(f))})
+ require('./pastas.cjs').copiar(input,dest,f=>!fs.lstatSync(f).isSymbolicLink()&&!/^(?:\.|node_modules$|interno$|OPERA_CARREGAR.*|credenciais|secrets)|\.(?:exe|key|pem|pfx)$/i.test(p.basename(f)))
  for(const [n,s] of Object.entries(files)){const f=p.join(dest,n);fs.mkdirSync(p.dirname(f),{recursive:true});fs.writeFileSync(f,s)}
  const report={origem:d.curto,versao:d.versao,destino:'BAIXAR VIDEOS • extensão 0.5.1',recursos:['detecção por tipo e URL','HLS • variantes, áudio e legendas','DASH • representações','diagnóstico e Central HLS','dois módulos incluídos no instalador'],limites:'Sem copiar código do Video Hunter, sem DRM, chaves ou extração por site. Não altera o app Python.',arquivos:Object.fromEntries(Object.entries(files).map(([n,s])=>[n,hash(s)]))}
  fs.writeFileSync(p.join(dest,'RIP-transferencia.json'),JSON.stringify(report,null,2))

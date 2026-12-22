@@ -49,8 +49,8 @@ function julgar(rel){
 /* selo: só vale para a DLL exata que foi testada */
 function selo(clone,dllInstalada){const s=lerJson(p.join(pastaArena(clone),'selo.json'));return s&&s.sha&&s.sha===sha(dllInstalada)?s:null}
 
-async function rodarArena({clone,exe,dll,log=()=>{},aoAbrir=()=>{},silencio=120000,limite=720000,spawnFn=spawn}){
- const dir=pastaArena(clone);fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true})
+async function rodarArena({clone,exe,dll,log=()=>{},aoAbrir=()=>{},silencio=240000,limite=1800000,spawnFn=spawn}){
+ const dir=pastaArena(clone);require('./pastas.cjs').apagar(dir);fs.mkdirSync(dir,{recursive:true})
  const relF=p.join(dir,'arena-relatorio.json'),jogoLog=p.join(dir,'jogo.log')
  log('Arena: abrindo a cópia SEM janela (nada aparece na sua tela) e com saves isolados…\n')
  const pr=spawnFn(exe,['-batchmode','-ripArena',dir,'-logFile',jogoLog],{cwd:clone,stdio:'ignore',windowsHide:true});aoAbrir(pr.pid)

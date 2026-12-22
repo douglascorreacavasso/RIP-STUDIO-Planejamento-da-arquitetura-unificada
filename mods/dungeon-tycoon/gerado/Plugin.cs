@@ -6,21 +6,23 @@ using BepInEx; using BepInEx.Logging; using HarmonyLib; using UnityEngine;
 namespace RipMod {
 using GridObjects = Pooling.GridObjects;
 using Info = GridObject.Info;
-[BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona, Porta do Ás, monstros 3D e Café (RIP)", "1.2.0")]
+[BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona, Porta do Ás, monstros 3D e Café (RIP)", "1.3.0")]
 public class Plugin : BaseUnityPlugin {
+ /* muda junto com o pedido: a DLL nova obriga a arena a testar de novo */
+ internal const string Pedido="b864f7bc42bdd178";
  internal static ManualLogSource Log; internal static string Pasta;
  void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); if(Arena.Ativa) Arena.Ligar(); Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
 }
 /* RIP-ARENA-v1 · erro dentro do mod nunca pode interromper o jogo: registra e segue */
 public static class Seguro { static readonly HashSet<string> ditos=new HashSet<string>(); public static void Rodar(string onde,Action f){ try{ f(); }catch(Exception e){ if(ditos.Add(onde+e.GetType().Name)) Debug.LogError("RIP: erro em "+onde+": "+e); } } }
-public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY; }
+public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY, Fator=1f; public int Largura, Fundo; }
 
 public static class Itens {
  public static readonly ItemNovo[] Lista = new ItemNovo[]{
    new ItemNovo{Id=910001,Nome="Caveirona",Descricao="Crânio gigante de olhos flamejantes. Abre a boca e encara quem chega; quem demora a passar leva a mordida. Criada pelo RIP.",Preco=2,Icone="caveirona.png",Mundo="caveira_fechada.png",Visual="caveira-boca",Modelo="",SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Trap",BaseTipo="Trap",BaseCampo="trapType",BaseValor="Spike",Excluir=new string[]{},MundoAberta="caveira_aberta.png",Comportamento="morder-se-demorar",TempoLimite=2.5f,Recarga=3f,MultDano=3f,Tag="Hero"},
    new ItemNovo{Id=910002,Nome="Porta do Ás",Descricao="Porta em forma de carta: o Ás de espadas. Quando abre, a carta gira. Criada pelo RIP.",Preco=2,Icone="as_porta.png",Mundo="as_porta.png",Visual="carta-porta",Modelo="",SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Door",BaseTipo="Door",BaseCampo="",BaseValor="",Excluir=new string[]{"isEntranceDoor"},MundoAberta="",Comportamento=""},
-   new ItemNovo{Id=910003,Nome="Café isométrico",Descricao="Cenário 3D completo de um café (paredes, balcão, mesas, prateleiras e luzes). Grátis. Trazido pelo RIP a partir do arquivo do Blender.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="modelo3d",Modelo="cafe",SemParedes=false,BaseMaior=true,GiroY=0f,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
-   new ItemNovo{Id=910004,Nome="Café isométrico (sem paredes)",Descricao="O mesmo café sem as duas paredes do fundo, para encostar nas paredes da sua masmorra e se conectar ao cenário. Grátis.",Preco=0,Icone="cafe_aberto.png",Mundo="cafe_aberto.png",Visual="modelo3d",Modelo="cafe_aberto",SemParedes=false,BaseMaior=true,GiroY=0f,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""}
+   new ItemNovo{Id=910003,Nome="Café isométrico",Descricao="Cenário 3D completo de um café (paredes, balcão, mesas, prateleiras e luzes). Grátis. Trazido pelo RIP a partir do arquivo do Blender.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="modelo3d",Modelo="cafe",SemParedes=false,BaseMaior=true,GiroY=0f,Largura=6,Fundo=6,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910004,Nome="Café isométrico (sem paredes)",Descricao="O mesmo café sem as duas paredes do fundo, para encostar nas paredes da sua masmorra e se conectar ao cenário. Grátis.",Preco=0,Icone="cafe_aberto.png",Mundo="cafe_aberto.png",Visual="modelo3d",Modelo="cafe_aberto",SemParedes=false,BaseMaior=true,GiroY=0f,Largura=6,Fundo=6,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""}
  };
  public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
  public static readonly List<GridObject> Criados = new List<GridObject>();
@@ -70,6 +72,8 @@ public static class Itens {
    }
    g.info.id=it.Id; g.info.price=it.Preco; g.info.unlocked=true; g.info.unlockedByDLC=null;
    var tx=Textura(it.Icone); if(tx!=null) g.info.icon=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
+   /* cenário maior que o objeto-base: muda quantos quadrados ocupa e a colisão junto */
+   if(it.Largura>0){ var ft=Traverse.Create(g).Field("size"); if(ft.FieldExists()){ var s0=ft.GetValue<Vector2Int>(); it.Fator=Mathf.Max(it.Largura,it.Fundo)/(float)Mathf.Max(1,Mathf.Max(s0.x,s0.y)); ft.SetValue(new Vector2Int(it.Largura,it.Fundo)); foreach(var bc in go.GetComponentsInChildren<BoxCollider>(true)){ bc.size=Vector3.Scale(bc.size,new Vector3(it.Fator,1f,it.Fator)); bc.center=Vector3.Scale(bc.center,new Vector3(it.Fator,1f,it.Fator)); } } }
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
    GridObjects.all.Add(g); if(GridObjects.baseContent!=null&&!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(GridObjects.availableContent!=null&&!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
@@ -121,7 +125,7 @@ public static class Visuais {
    }
    if(it.Comportamento=="morder-se-demorar"){
     var m=go.AddComponent<Mandibula>();
-    m.tempoLimite=it.TempoLimite; m.recarga=it.Recarga; m.tagAlvo=it.Tag; m.placa=placa.transform; m.olhar=olhar; m.olhos=luzes.ToArray();
+    m.tempoLimite=it.TempoLimite; m.recarga=it.Recarga; m.tagAlvo=it.Tag; m.alcance=Mathf.Max(b.size.x,b.size.z,0.8f)*0.5f+0.35f; m.placa=placa.transform; m.olhar=olhar; m.olhos=luzes.ToArray();
     m.mat=placa.GetComponent<MeshRenderer>().sharedMaterial; m.fechada=tx; m.aberta=Itens.Textura(it.MundoAberta);
     var basico=go.GetComponent<Trap>(); m.dano=(basico!=null?basico.damage:10)*it.MultDano;
    }
@@ -146,6 +150,7 @@ public static class Visuais {
   if(mat.HasProperty("_Color")) mat.SetColor("_Color",Color.white);
   if(mat.HasProperty("_EmissionColor")){ mat.EnableKeyword("_EMISSION"); mat.SetTexture("_EmissionMap",tx); mat.SetColor("_EmissionColor",new Color(0.35f,0.35f,0.35f)); }
   if(mat.HasProperty("_Cutoff")){ mat.SetFloat("_AlphaClip",1f); mat.SetFloat("_Cutoff",0.5f); mat.EnableKeyword("_ALPHATEST_ON"); }
+  if(mat.HasProperty("_Cull")) mat.SetFloat("_Cull",0f); /* visível dos dois lados */
   r.sharedMaterial=mat; r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
   return q;
  }
@@ -167,30 +172,37 @@ public class Olhar : MonoBehaviour { void LateUpdate(){ var c=Camera.main; if(c!
 public class Mandibula : MonoBehaviour {
  public float tempoLimite=2.5f, recarga=3f, dano=30f; public string tagAlvo="Hero";
  public Texture2D aberta, fechada; public Material mat; public Transform placa; public Olhar olhar; public Light[] olhos;
- readonly Dictionary<Collider,float> dentro=new Dictionary<Collider,float>();
+ /* RIP-PRESENCA-v1: quem está em cima é medido pela posição (4× por segundo), não pelos eventos de colisão:
+    o guerreiro anda com o próprio navegador do jogo e entra/sai do gatilho a toda hora, o que zerava o relógio da mordida. */
+ readonly Dictionary<Hero,float> dentro=new Dictionary<Hero,float>(), visto=new Dictionary<Hero,float>();
+ public float alcance=0.85f; const float Tolerancia=0.6f;
+ static Hero[] todos=new Hero[0]; static float lidoEm=-1f; float olharEm;
+ static Hero[] Todos(){ if(Time.unscaledTime-lidoEm>0.2f||Time.unscaledTime<lidoEm){ lidoEm=Time.unscaledTime; todos=UnityEngine.Object.FindObjectsOfType<Hero>(); } return todos; }
  float pronto; bool aberto;
  bool Construida(){ var g=GetComponent<GridObject>(); if(g==null) return false; var v=Traverse.Create(g).Property("isBuilt").GetValue(); return v is bool b && b; }
  void Start(){ var r=placa!=null?placa.GetComponent<MeshRenderer>():null; if(r!=null) mat=r.material; /* material próprio desta cópia */ Trocar(fechada); aberto=false; }
- void OnTriggerEnter(Collider c){ if(c==null||!c.CompareTag(tagAlvo)||!Construida()) return; if(!dentro.ContainsKey(c)) dentro[c]=Time.time; Abrir(); }
- void OnTriggerExit(Collider c){ if(c!=null) dentro.Remove(c); if(dentro.Count==0){ Fechar(); if(olhar!=null) olhar.enabled=true; } }
+ bool EmCima(Hero h){ if(h==null||!h.isAlive||!h.gameObject.activeInHierarchy) return false; var d=h.transform.position-transform.position; return Mathf.Abs(d.x)<=alcance&&Mathf.Abs(d.z)<=alcance&&Mathf.Abs(d.y)<=2f; }
+ void Medir(){
+  if(Time.unscaledTime<olharEm) return; olharEm=Time.unscaledTime+0.2f; if(!Construida()){ dentro.Clear(); visto.Clear(); return; }
+  foreach(var h in Todos()) if(EmCima(h)){ visto[h]=Time.time; if(!dentro.ContainsKey(h)) dentro[h]=Time.time; }
+  foreach(var k in dentro.Keys.Where(k=>k==null||!k.isAlive||!visto.ContainsKey(k)||Time.time-visto[k]>Tolerancia).ToList()){ dentro.Remove(k); visto.Remove(k); }
+ }
  void Update(){
-  if(dentro.Count==0) return;
-  foreach(var k in dentro.Keys.Where(k=>k==null||!k.gameObject.activeInHierarchy).ToList()) dentro.Remove(k);
-  if(dentro.Count==0){ Fechar(); if(olhar!=null) olhar.enabled=true; return; }
-  var alvo=dentro.Keys.First();
+  Medir();
+  if(dentro.Count==0){ if(aberto) Fechar(); if(olhar!=null&&!olhar.enabled) olhar.enabled=true; return; }
+  var alvo=dentro.Keys.FirstOrDefault(k=>k!=null); if(alvo==null) return;
   if(placa!=null){ if(olhar!=null) olhar.enabled=false; var d=placa.position-alvo.transform.position; d.y=0; if(d.sqrMagnitude>0.001f) placa.rotation=Quaternion.Slerp(placa.rotation,Quaternion.LookRotation(d),Time.deltaTime*6f); }
   if(Time.time<pronto) return;
-  var lentos=dentro.Where(kv=>Time.time-kv.Value>=tempoLimite).Select(kv=>kv.Key).ToList();
+  var lentos=dentro.Where(kv=>kv.Key!=null&&Time.time-kv.Value>=tempoLimite).Select(kv=>kv.Key).ToList();
   if(lentos.Count==0){ Abrir(); return; }
   Fechar(); pronto=Time.time+recarga;
-  foreach(var c in lentos){
-   var h=c.GetComponentInParent<Hero>();
-   if(h!=null&&h.isAlive){ h.TakeDamage(dano,null,false); Plugin.Log.LogInfo("RIP: Caveirona mordeu "+h.name+" ("+dano+")"); }
-   dentro[c]=Time.time+recarga;
+  foreach(var h in lentos){
+   if(h.isAlive){ h.TakeDamage(dano,null,false); Plugin.Log.LogInfo("RIP: Caveirona mordeu "+h.name+" ("+dano+")"); }
+   dentro[h]=Time.time+recarga;
   }
-  foreach(var l in olhos) if(l!=null) l.intensity*=1.8f;
-  StartCoroutine(Reabrir());
+  StartCoroutine(Brilho()); StartCoroutine(Reabrir());
  }
+ System.Collections.IEnumerator Brilho(){ var a=olhos.Select(l=>l!=null?l.range:0f).ToArray(); foreach(var l in olhos) if(l!=null) l.range*=1.8f; yield return new WaitForSeconds(0.5f); for(int i=0;i<olhos.Length;i++) if(olhos[i]!=null) olhos[i].range=a[i]; }
  System.Collections.IEnumerator Reabrir(){ yield return new WaitForSeconds(0.7f); if(dentro.Count>0) Abrir(); }
  void Abrir(){ if(aberto) return; aberto=true; Trocar(aberta); }
  void Fechar(){ aberto=false; Trocar(fechada); }

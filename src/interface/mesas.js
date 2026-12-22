@@ -39,6 +39,8 @@ const guides={
  replicar:['Abra uma pasta de fontes ou escolha um arquivo para replicar.','Selecione um arquivo na árvore. Em Melhorias, revise o diagnóstico ou aplique sugestões no editor.','Salve e confira o relatório. Reverter recupera a última gravação da sessão.'],
  programar:['Abra ou crie uma pasta vazia.','Use Criar janela C# ou crie arquivos na árvore e salve o código.','Clique em Compilar C# e escolha uma nova pasta de saída.'],
  logo:['Escolha o programa na lista ou abra a pasta dele.','Edite a imagem carregada ou use Novo do zero. Veja o resultado em tamanho reduzido.','Clique em Integrar e confira o destino. Recompile o programa para atualizar o executável.'],
+ ajustes:['Escolha um programa aberto agora ou uma pasta do computador.','Clique em Ajustar. O RIP observa, testa numa cópia escondida, acha o erro e escolhe o conserto.','O conserto vai direto para o programa, com cópia de segurança. Use Desfazer se não gostar.'],
+ melhorar:['Escolha o programa que vai receber a novidade, inclusive um que já foi clonado.','Escreva o que quer e clique em Planejar. Confira nomes, desenhos e cores; dá para mudar tudo antes.','Clique em Fazer. O RIP só grava se todas as provas passarem, e guarda o caminho de volta.'],
  lessons:['Pesquise um projeto no catálogo.','Abra um curso e escolha a unidade.','Responda às questões e acompanhe o progresso no grafo.']
 }
 function popup(title,content){
@@ -56,8 +58,10 @@ function asidePopup(){
  popup('RIP Companion',pane)
  pane.parentNode.addEventListener('close',()=>as.append(...original))
 }
-const names8={home:'Projetos',foto:'Por foto',replicar:'Clone',programar:'Do zero',logo:'Ícone',lessons:'Aula',acervo:'Biblioteca',novaobs:'Mimetismo'}
+const names8={home:'Projetos',foto:'Por foto',replicar:'Clone',programar:'Do zero',logo:'Ícone',lessons:'Aula',acervo:'Biblioteca',novaobs:'Mimetismo',ajustes:'Ajustes',melhorar:'Melhorias'}
 paths.novaobs='M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'
+paths.ajustes=icons.ferramentas
+paths.melhorar='M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3'
 paths.acervo='M3 4H8V20H3ZM10 4H14V20H10ZM16 5L20 4L23 19L19 20Z'
 const arts8={
  Tudo:'M3 8L12 3L21 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16',
@@ -446,23 +450,39 @@ let casoFoco=''
 const icPasta='M3 6H10L12 8H21V19H3Z',icCopiar='M9 9h11v11H9zM5 15H4V4h11v1',icPlay='M7 4L19 12L7 20Z',icDoc='M6 3H14L19 8V21H6ZM14 3V8H19'
 function link7(txt,d,fn,titulo){const x=b(txt,fn);x.className='link7';x.prepend(glyph(d));if(titulo)x.title=titulo;return x}
 function limpo(e){return String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,'')}
-if(window.Oficina&&Oficina.casoLog)Oficina.casoLog(t=>{const o=document.querySelector('.caso7log[data-ativo]');if(o){o.hidden=false;o.textContent+=t;o.scrollTop=o.scrollHeight}})
+/* cada projeto tem o próprio registro: dá para trocar de aba e voltar sem perder nada, e rodar até 3 juntos */
+const corridas={},marcados7=new Set()
+const logDe=id=>document.querySelector('#caso-'+id+' .caso7log')
+if(window.Oficina&&Oficina.casoLog)Oficina.casoLog((t,id)=>{const c=corridas[id]=corridas[id]||{texto:''};c.texto=(c.texto+t).slice(-200000);const o=logDe(id);if(o){o.hidden=false;o.textContent=c.texto;o.scrollTop=o.scrollHeight}})
+async function trocarCaso(id){const v=document.getElementById('caso-'+id);if(!v)return;const c=(await call('casos7')).find(x=>x.id===id),w=document.getElementById('caso-'+id);if(c&&w)w.replaceWith(cardCaso(c));barra7()}
+async function correr7(id,senha){
+ if(corridas[id]?.rodando)return
+ const r=corridas[id]={texto:'',rodando:true};trocarBotao7(id);const o=logDe(id);if(o){o.hidden=false;o.textContent=''}barra7()
+ try{if(await call('continuarCaso7',{id,senha})===null)r.texto+='Cancelado.\n'}catch(e){r.texto+='\n✖ '+limpo(e)+'\n'}
+ r.rodando=false;await trocarCaso(id).catch(()=>{});barra7()
+}
+function trocarBotao7(id){const x=document.querySelector('#caso-'+id+' .go7');if(x){const r=!!corridas[id]?.rodando;x.disabled=r;if(r)x.lastChild.textContent='Rodando…'}}
+function barra7(){const x=document.querySelector('.juntos7');if(!x)return;const l=[...marcados7].filter(i=>!corridas[i]?.rodando),n=Object.values(corridas).filter(c=>c.rodando).length;x.querySelector('button').disabled=!l.length;x.querySelector('button').textContent=l.length>1?'Continuar '+l.length+' ao mesmo tempo':'Continuar o marcado';x.querySelector('span').textContent=(n?n+' rodando agora. ':'')+'Marque até 3 projetos. O RIP roda no máximo 3 trabalhos pesados juntos.'}
 async function casosPanel(host){
  let cs=[];try{cs=await call('casos7')}catch(e){host.append(el('p','Não foi possível conferir os clones: '+limpo(e)));return}
- for(const c of cs){
+ const junto=bar(b('',async()=>{const ids=[...marcados7].filter(i=>!corridas[i]?.rodando).slice(0,3);try{const senha=await call('confirmarCasos7',{ids});if(senha)for(const i of ids)correr7(i,senha)}catch(e){status(limpo(e))}}),el('span',''));junto.classList.add('juntos7');junto.firstChild.className='accent';host.append(junto)
+ if(!marcados7.size)for(const c of cs)if(!c.completo)marcados7.add(c.id)
+ for(const c of cs)host.append(cardCaso(c))
+ barra7()
+ if(casoFoco){const f=casoFoco;setTimeout(()=>document.getElementById('caso-'+f)?.scrollIntoView({block:'start'}),50)}
+ casoFoco=''
+ host.append(el('h2','Projetos abertos','caso7sub'))
+}
+function cardCaso(c){
   const card=el('section',undefined,'recent5 caso7');card.id='caso-'+c.id
   const head=el('div',undefined,'caso7head'),tit=el('div')
   tit.append(el('small',c.tag.toUpperCase()),el('h2',c.nome+'  →  '+c.destino))
   const chip=el('span',c.feitos+' de '+c.passos.length+' passos'+(c.completo?' · concluído':''),'chip7 '+(c.completo?'ok':'pendente'))
-  const saida=el('pre',undefined,'caso7log');saida.hidden=true
-  const go=b(c.completo?'Conferir de novo':'Continuar até terminar',async()=>{
-   document.querySelectorAll('.caso7log[data-ativo]').forEach(x=>x.removeAttribute('data-ativo'))
-   saida.dataset.ativo='1';saida.hidden=false;saida.textContent='';go.disabled=true
-   try{const r=await call('continuarCaso7',{id:c.id});if(r===null){saida.textContent+='Cancelado.\n'}else{casoFoco=c.id;host.replaceChildren();historyPanel(host)}}
-   catch(e){saida.textContent+='\n✖ '+limpo(e)+'\n'}
-   finally{go.disabled=false}})
-  go.className='accent';go.prepend(glyph(icPlay))
-  head.append(tit,chip,go)
+  const saida=el('pre',corridas[c.id]?.texto||'','caso7log');saida.hidden=!saida.textContent;setTimeout(()=>{saida.scrollTop=saida.scrollHeight})
+  const marca=el('input'),rot=el('label',undefined,'marca7');marca.type='checkbox';marca.checked=marcados7.has(c.id);marca.onchange=()=>{marca.checked?marcados7.add(c.id):marcados7.delete(c.id);barra7()};rot.title='Incluir em Continuar ao mesmo tempo';rot.append(marca,'Rodar junto')
+  const go=b(c.completo?'Conferir de novo':'Continuar até terminar',()=>correr7(c.id))
+  go.className='accent go7';go.prepend(glyph(icPlay));if(corridas[c.id]?.rodando){go.disabled=true;go.lastChild.textContent='Rodando…'}
+  head.append(tit,chip,rot,go)
   card.append(head,el('p',c.resumo,'caso7resumo'))
   const lista=el('div',undefined,'caso7passos')
   c.passos.forEach((s,i)=>{
@@ -473,9 +493,9 @@ async function casosPanel(host){
    if(s.abrir)acts.append(link7('Abrir pasta',icPasta,()=>call('abrirCaso7',{key:s.abrir})))
    if(s.caminho)acts.append(link7('Copiar',icCopiar,()=>navigator.clipboard.writeText(s.caminho)))
    if(s.decisao&&!s.decisao.pode){
-    const sim=b('Sim, subir',async()=>{saida.dataset.ativo='1';saida.hidden=false;saida.textContent='';try{const r=await call('decidirCaso7',{id:c.id,resp:'sim'});if(r&&r.ok){casoFoco=c.id;host.replaceChildren();historyPanel(host)}else if(r)saida.textContent+='\n✖ O envio falhou. Use o GitHub Desktop (botão abaixo).\n'}catch(e){saida.textContent+='\n✖ '+limpo(e)}})
+    const sim=b('Sim, subir',async()=>{corridas[c.id]={texto:''};saida.hidden=false;saida.textContent='';try{const r=await call('decidirCaso7',{id:c.id,resp:'sim'});if(r&&r.ok)await trocarCaso(c.id);else if(r)saida.textContent+='\n✖ O envio falhou. Use o GitHub Desktop (botão abaixo).\n'}catch(e){saida.textContent+='\n✖ '+limpo(e)}})
     sim.className='accent'
-    acts.append(sim,link7('Não','M6 6L18 18M18 6L6 18',async()=>{await call('decidirCaso7',{id:c.id,resp:'nao'});casoFoco=c.id;host.replaceChildren();historyPanel(host)}),link7('GitHub Desktop','M6 3v13m0 0a3 3 0 1 0 .01 0M18 8a3 3 0 1 0-.01 0M18 8v2q0 4-6 4t-6 3',()=>call('githubDesktop7',{id:c.id})))
+    acts.append(sim,link7('Não','M6 6L18 18M18 6L6 18',async()=>{await call('decidirCaso7',{id:c.id,resp:'nao'});await trocarCaso(c.id)}),link7('GitHub Desktop','M6 3v13m0 0a3 3 0 1 0 .01 0M18 8a3 3 0 1 0-.01 0M18 8v2q0 4-6 4t-6 3',()=>call('githubDesktop7',{id:c.id})))
    }
    row.append(num,txt,acts);lista.append(row)
   })
@@ -492,11 +512,7 @@ async function casosPanel(host){
   const doc=el('pre',undefined,'caso7doc');doc.hidden=true
   const rodape=el('div',undefined,'acts7');rodape.append(link7('Documento do RIP',icDoc,async()=>{doc.hidden=!doc.hidden;if(!doc.textContent)doc.textContent=await call('doc',{i:c.doc})}))
   card.append(rodape,doc)
-  host.append(card)
- }
- if(casoFoco){const f=casoFoco;setTimeout(()=>document.getElementById('caso-'+f)?.scrollIntoView({block:'start'}),50)}
- casoFoco=''
- host.append(el('h2','Projetos abertos','caso7sub'))
+  return card
 }
 async function historyPanel(host){
  host.append(el('h2','Histórico de projetos'),el('p','Estudos anteriores • selecione uma origem para consultar a documentação.'))
@@ -511,6 +527,7 @@ show=function(v){
  if(!ok())return
  dispose();dispose=()=>{};dirty=false;doc=null;editor=null;current=v
  if(v==='acervo'){prev('home');W.replaceChildren();document.title='RIP Studio • Biblioteca';$('viewname').textContent='Biblioteca';window.RIP_VIEW=v;collection8().catch(e=>status(e.message))}
+ else if(v==='ajustes'||v==='melhorar'){prev('home');W.replaceChildren();window.RIP_VIEW=v;RIPMesasView(v,W,{learn,LG,glyph,show})}
  else if(desks[v]){
  prev('home');W.replaceChildren();document.title='RIP Studio • '+desks[v];$('viewname').textContent=desks[v];window.RIP_VIEW=v
  W.append(el('h1',desks[v]));if(v==='foto')photo();else if(v==='logo')logo();else workspace(v)

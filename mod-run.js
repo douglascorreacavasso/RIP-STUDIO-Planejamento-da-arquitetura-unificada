@@ -10,14 +10,18 @@ const dataDir=fs.readdirSync(jogo).find(n=>/_Data$/.test(n)&&fs.existsSync(path.
 if(!dataDir){console.error("Não achei <Jogo>_Data/Managed/Assembly-CSharp.dll: o jogo não é Unity Mono (IL2CPP não serve para este modo).");process.exit(2);}
 const map=Meta.read(fs.readFileSync(path.join(jogo,dataDir,"Managed","Assembly-CSharp.dll")));
 const spec=JSON.parse(fs.readFileSync(path.join(pedido,"mod.json"),"utf8"));
+/* cenários que viram cômodo: o RIP acha portas, assentos, luzes, tira o teto e abre os vãos */
+const pm0=path.join(pedido,"modelos"),salas={},pecas=[];
+for(const i of spec.itens.filter(x=>x.visual==="sala")){const J=JSON.parse(fs.readFileSync(path.join(pm0,i.modelo+".rmodelo.json"),"utf8")),q=require("./src/core/sala3d.js").preparar(J,"sala_"+i.modelo,{teleporte:!!(i.sala&&i.sala.teleporte)});salas[i.id]=q.anatomia;pecas.push(["sala_"+i.modelo,q.modelo]);if(q.porta)pecas.push(["sala_"+i.modelo+"_porta",q.porta]);console.log("cenário "+i.nome+": "+q.anatomia.portas.length+" portas, "+q.anatomia.assentos.length+" assentos, "+q.anatomia.luzes.length+" luzes, "+q.anatomia.janelas.length+" janelas"+(q.anatomia.teto?", teto retirado":""));}
 const winJogo=process.env.RIP_JOGO_WIN||path.resolve(jogo);
-const r=Mod.gerar(map,spec,{jogo:winJogo,dataDir,data:new Date().toISOString().slice(0,10),at:Date.now()});
+const r=Mod.gerar(map,spec,{salas,jogo:winJogo,dataDir,data:new Date().toISOString().slice(0,10),at:Date.now()});
 const saida=saidaArg||path.join(pedido,"gerado");
 fs.mkdirSync(saida,{recursive:true});
 for(const [n,c] of Object.entries(r.arquivos))fs.writeFileSync(path.join(saida,n),c);
-for(const f of new Set(spec.itens.flatMap(i=>i.visual==="modelo3d"?[i.icone]:[i.icone,i.mundo||i.icone,i.mundoAberta].filter(Boolean)).concat((spec.monstros||[]).map(m=>m.icone))))fs.copyFileSync(path.join(pedido,f),path.join(saida,f));
+for(const f of new Set(spec.itens.flatMap(i=>["modelo3d","sala"].includes(i.visual)?[i.icone]:[i.icone,i.mundo||i.icone,i.mundoAberta].filter(Boolean)).concat((spec.monstros||[]).concat(spec.modos||[]).map(m=>m.icone))))fs.copyFileSync(path.join(pedido,f),path.join(saida,f));
 /* modelos 3D convertidos pelo RIP (pedido/modelos → gerado/modelos) */
 const pm=path.join(pedido,"modelos");if(fs.existsSync(pm)){fs.mkdirSync(path.join(saida,"modelos"),{recursive:true});for(const f of fs.readdirSync(pm))if(/\.(json|png|jpe?g)$/i.test(f))fs.copyFileSync(path.join(pm,f),path.join(saida,"modelos",f));}
+if(pecas.length)fs.mkdirSync(path.join(saida,"modelos"),{recursive:true});for(const [n,m] of pecas)fs.writeFileSync(path.join(saida,"modelos",n+".rmodelo.json"),JSON.stringify(m));
 fs.writeFileSync(path.join(saida,"grafo.json"),JSON.stringify(r.grafo,null,1));
 fs.writeFileSync(path.join(saida,"mapa-classes.json"),JSON.stringify({counts:map.counts,descoberta:r.descoberta},null,1));
 const d=r.descoberta;

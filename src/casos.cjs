@@ -13,7 +13,9 @@ const BEP_ZIP='BepInEx_win_x64_5.4.23.3.zip'
 // baixar a versão oficial conferindo o SHA, tirar lock velho, achar a ferramenta…) e repete.
 // O que deu certo/errado fica na política aprendida (userData/autocura-politica.json).
 const cura=require('./bancada/autocura.cjs'),{ctxReal}=require('./bancada/autocura-ctx.cjs')
-function politicaDe(L){const f=p.join(p.dirname(L.estado),'autocura-politica.json');let pol={};try{pol=JSON.parse(fs.readFileSync(f,'utf8'))}catch{try{pol=JSON.parse(fs.readFileSync(p.join(__dirname,'bancada','autocura-politica.json'),'utf8'))}catch{}}return {pol,salvar(){try{fs.mkdirSync(p.dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(pol))}catch{}}}}
+// uma política só na memória: casos que rodam juntos aprendem no mesmo lugar
+const politicas=new Map()
+function politicaDe(L){const f=p.join(p.dirname(L.estado),'autocura-politica.json');if(politicas.has(f))return politicas.get(f);let pol={};try{pol=JSON.parse(fs.readFileSync(f,'utf8'))}catch{try{pol=JSON.parse(fs.readFileSync(p.join(__dirname,'bancada','autocura-politica.json'),'utf8'))}catch{}}const r={pol,salvar(){try{fs.mkdirSync(p.dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(pol))}catch{}}};politicas.set(f,r);return r}
 async function passoCurado(L,log,nome,fn,alvo){
  const P=politicaDe(L)
  const ctx=ctxReal({log,raizes:[L.rip,L.docs,p.dirname(L.jogo),L.clone].filter(existe),temporarios:[],fecharQuemUsa:()=>soltarCopia(L,log),
@@ -78,6 +80,8 @@ function locais(app){
 }
 function lerEstado(L){try{return JSON.parse(fs.readFileSync(L.estado,'utf8'))}catch{return {testes:{},decisoes:{}}}}
 function salvarEstado(L,e){fs.mkdirSync(p.dirname(L.estado),{recursive:true});fs.writeFileSync(L.estado,JSON.stringify(e,null,1))}
+// vários casos rodam juntos: relê o arquivo e muda só o pedaço deste caso, para um não apagar o resultado do outro
+function mudarEstado(L,fn){const e=lerEstado(L);e.testes=e.testes||{};e.decisoes=e.decisoes||{};fn(e);salvarEstado(L,e);return e}
 const ok=c=>c?'ok':'pendente'
 function dllMod(L){return achar(L.mod,/^RipMod\..*\.dll$/i,5)[0]||null}
 function logJogo(L){try{return fs.readFileSync(p.join(L.clone,'BepInEx','LogOutput.log'),'utf8')}catch{return ''}}
@@ -125,25 +129,25 @@ async function listar(app){
  vh.final=vh.pastas[0]
 
  // ---------- Dungeon Tycoon → cópia do jogo com o mod
- const dll=dllMod(L),compilado=dll&&['Plugin.cs','Modelos.cs','Arena.cs'].every(f=>quando(dll)>=quando(p.join(L.mod,f)))
+ const dll=dllMod(L),compilado=dll&&['Plugin.cs','Modelos.cs','Arena.cs','Salas.cs','Modos.cs'].every(f=>quando(dll)>=quando(p.join(L.mod,f)))
  const temClone=existe(p.join(L.clone,'DungeonTycoon.exe'))
  const bep=existe(p.join(L.clone,'BepInEx','core','BepInEx.dll'))&&existe(p.join(L.clone,'winhttp.dll'))
  const modNoClone=existe(p.join(L.clone,'BepInEx','plugins','RipMod',dll?p.basename(dll):'_'))
  const st=modNoClone?arena.selo(L.clone,dllNoClone(L,dll)):null,aprovado=!!(st&&st.ok)
- const pedido3d=(()=>{try{return JSON.parse(fs.readFileSync(p.join(L.pedido,'mod.json'),'utf8'))}catch{return {}}})(),nMon=(pedido3d.monstros||[]).length
+ const pedido3d=(()=>{try{return JSON.parse(fs.readFileSync(p.join(L.pedido,'mod.json'),'utf8'))}catch{return {}}})(),nMon=(pedido3d.monstros||[]).length,naLoja=(pedido3d.itens||[]).filter(i=>!i.oculto),nItens=naLoja.length,nModos=(pedido3d.modos||[]).length
  const mon3d=aprovado&&nMon>0
  const H=cabeca(L.rip),ghRip=await noGitHub(L.rip,H.sha,H.branch)
- const dt={id:'dungeon',linguagem:'C#',nome:'Dungeon Tycoon',destino:'cópia do jogo com Caveirona, Porta do Ás'+(nMon?', '+nMon+' monstros 3D grátis e o Café':''),tag:'Mod',doc:2,
-  resumo:'O RIP cria uma CÓPIA do jogo (o original não é tocado) e põe nela um mod: um arquivo extra que o jogo carrega ao abrir e que acrescenta 2 itens novos à loja desde o início, por 2 moedas — a armadilha Caveirona e a Porta do Ás'+(nMon?' — e, desde o começo e de graça, os monstros 3D Kraken e Tubarão (2× maiores, 2× vida, XP bônus para todos que atacarem), o chefe Arquiteto do Espelho e o cenário 3D do Café (com e sem paredes).':'.'),
+ const dt={id:'dungeon',linguagem:'C#',nome:'Dungeon Tycoon',destino:'cópia do jogo com '+nItens+' itens novos'+(nMon?' e '+nMon+' monstros 3D':'')+(nModos?' e '+nModos+' botão de modo':''),tag:'Mod',doc:2,
+  resumo:'O RIP cria uma CÓPIA do jogo (o original não é tocado) e põe nela um mod: um arquivo extra que o jogo carrega ao abrir e que acrescenta à loja, desde o início: '+naLoja.map(i=>i.nome).join(', ')+(nMon?'. Monstros 3D de graça: '+pedido3d.monstros.map(m=>m.nome).join(', '):'')+(nModos?'. Botão na lateral: '+pedido3d.modos.map(m=>m.nome).join(', '):'')+'.',
   passos:[
-   {titulo:'Itens desenhados',estado:ok(existe(p.join(L.pedido,'mod.json'))),detalhe:'Caveirona (crânio que morde quem demora) e Porta do Ás, em pixel art.',caminho:L.pedido,abrir:'pedido'},
+   {titulo:'Itens desenhados',estado:ok(existe(p.join(L.pedido,'mod.json'))),detalhe:naLoja.map(i=>i.nome).join(', ')+'.',caminho:L.pedido,abrir:'pedido'},
    {titulo:'Mod escrito + aula',estado:ok(existe(p.join(L.mod,'Plugin.cs'))),detalhe:'Código do mod (Plugin.cs) e a aula do passo a passo (AULA.md).',caminho:L.mod,abrir:'mod'},
    {titulo:'Mod compilado',estado:ok(compilado),detalhe:compilado?'DLL pronta em '+data(quando(dll))+'.':'O RIP compila com o .NET do seu PC ao continuar.',caminho:dll||L.mod,abrir:dll?'dll':'mod'},
    {titulo:'Cópia do jogo criada',estado:ok(temClone),detalhe:temClone?'Cópia separada; o jogo original continua intacto.':'O RIP copia o jogo (≈1,1 GB) ao continuar.',caminho:L.clone,abrir:temClone?'clone':null},
    {titulo:'Carregador de mods (BepInEx) na cópia',estado:ok(bep),detalhe:bep?'Instalado na cópia.':'O RIP instala o BepInEx 5.4.23.3 oficial (conferido por SHA-256) só na cópia.'},
    {titulo:'Mod instalado na cópia',estado:ok(modNoClone),detalhe:modNoClone?'Em BepInEx\\plugins\\RipMod.':'O RIP instala ao continuar.',caminho:p.join(L.clone,'BepInEx','plugins','RipMod'),abrir:modNoClone?'plugin':null},
    {titulo:'Testado na arena',estado:st&&!st.ok?'falha':ok(aprovado),detalhe:aprovado?'O jogo rodou inteiro sem janela e passou em '+st.certas+'/'+st.total+' provas ('+data(st.at)+').':st?'A arena reprovou: '+st.motivo:'O RIP joga uma partida de teste dentro da arena (sem abrir janela, com saves isolados).',caminho:st?arena.pastaArena(L.clone):null,abrir:st?'arena':null},
-   ...(nMon?[{titulo:'Monstros 3D e Café no jogo',estado:ok(mon3d),detalhe:mon3d?'Na arena os '+nMon+' monstros nasceram, lutaram e deram XP, e o Café foi construído. Fotos na pasta.':'A arena confere se os monstros nascem e lutam e se o café é construído.',caminho:mon3d?arena.pastaArena(L.clone):null,abrir:mon3d?'arena':null}]:[]),
+   ...(nMon?[{titulo:'Monstros 3D e cenários no jogo',estado:ok(mon3d),detalhe:mon3d?'Na arena os '+nMon+' monstros nasceram, lutaram e deram XP, e os cenários foram construídos. Fotos na pasta.':'A arena confere se os monstros nascem e lutam e se os cenários são construídos.',caminho:mon3d?arena.pastaArena(L.clone):null,abrir:mon3d?'arena':null}]:[]),
    passoGit('dungeon',ghRip,E.decisoes.dungeon,H.sha||'',L.rip,H.branch||'atual')],
   pastas:[pasta('clone','Jogo com o mod (cópia)',L.clone),pasta('plugin','Mod instalado na cópia',p.join(L.clone,'BepInEx','plugins','RipMod')),pasta('mod','Código do mod + aula',L.mod),pasta('pedido','Desenhos dos itens',L.pedido),pasta('jogo','Jogo original (referência)',L.jogo,true)]}
  if(dll)pastas.set('dll',dll)
@@ -223,12 +227,12 @@ async function soltarCopia(L,log){
 async function instalarMod(L,dll,log){
  const dest=p.join(L.clone,'BepInEx','plugins','RipMod');fs.mkdirSync(dest,{recursive:true})
  await soltarCopia(L,log)
- const pares=[dll,...fs.readdirSync(L.mod).filter(x=>/\.png$|^rip-monstros\.json$/i.test(x)).map(x=>p.join(L.mod,x))].map(f=>[f,p.join(dest,p.basename(f))])
+ const pares=[dll,...fs.readdirSync(L.mod).filter(x=>/\.png$|^rip-(monstros|salas|modos)\.json$/i.test(x)).map(x=>p.join(L.mod,x))].map(f=>[f,p.join(dest,p.basename(f))])
  const mdl=p.join(L.mod,'modelos');if(existe(mdl))for(const f of fs.readdirSync(mdl))pares.push([p.join(mdl,f),p.join(dest,'modelos',f)])
  arena.sincronizar(pares,log)
 }
 async function testarNaArena(L,dll,log){
- const E=lerEstado(L),j=await arena.rodarArena({clone:L.clone,exe:p.join(L.clone,'DungeonTycoon.exe'),dll:dllNoClone(L,dll),log,aoAbrir:pid=>{E.pidsArena=[pid];salvarEstado(L,E)}})
+ const j=await arena.rodarArena({clone:L.clone,exe:p.join(L.clone,'DungeonTycoon.exe'),dll:dllNoClone(L,dll),log,aoAbrir:pid=>{mudarEstado(L,e=>{e.pidsArena=[pid]})}})
  if(j.outros&&j.outros.length)log('  (o jogo também registrou '+j.outros.length+' aviso(s) que não vêm do mod)\n')
  if(!j.ok){
   const det=[...j.falhas.map(f=>'  ✖ '+f.nome+': '+f.detalhe),...j.erros.slice(0,6).map(e=>'  ✖ ['+e.etapa+'] '+e.msg+(e.pilha?'\n      '+String(e.pilha).split('\n').slice(0,3).join('\n      '):''))].join('\n')
@@ -239,15 +243,15 @@ async function testarNaArena(L,dll,log){
 async function continuar(app,id,log=()=>{}){
  let {casos}=await listar(app),L=locais(app),c=casos.find(x=>x.id===id)
  if(!c)throw Error('Caso desconhecido')
- const E=lerEstado(L),feito=t=>c.passos.find(s=>s.titulo===t)?.estado==='ok'
+ const E={testes:{}},feito=t=>c.passos.find(s=>s.titulo===t)?.estado==='ok'
  log('▶ '+c.nome+': continuando de '+c.feitos+'/'+c.passos.length+' passos\n')
  if(id==='httrack'){
-  log('\n— Testando o espelho no CIS\n');E.testes.cis=await passoCurado(L,log,'Testar o CIS',()=>testarCis(L,log));salvarEstado(L,E)
+  log('\n— Testando o espelho no CIS\n');E.testes.cis=await passoCurado(L,log,'Testar o CIS',()=>testarCis(L,log));mudarEstado(L,e=>{e.testes.cis=E.testes.cis})
   if(!E.testes.cis.ok)throw Error('Os testes do CIS falharam: '+E.testes.cis.resumo)
   if(!feito('Instalador do CIS')){log('\n— Gerando o instalador do CIS\n');exigir(await ps(p.join(L.cis,'ferramentas_instalador','gerar_instalador.ps1'),log),'Gerar o instalador do CIS')}
  }
  if(id==='videohunter'){
-  log('\n— Testando o BAIXAR VIDEOS\n');E.testes.bv=await passoCurado(L,log,'Testar o BAIXAR VIDEOS',()=>testarBv(L,log));salvarEstado(L,E)
+  log('\n— Testando o BAIXAR VIDEOS\n');E.testes.bv=await passoCurado(L,log,'Testar o BAIXAR VIDEOS',()=>testarBv(L,log));mudarEstado(L,e=>{e.testes.bv=E.testes.bv})
   if(!E.testes.bv.ok)throw Error('Os testes do BAIXAR VIDEOS falharam: '+E.testes.bv.resumo)
   if(!feito('Instalador da versão total')){log('\n— Gerando o instalador\n');exigir(await ps(p.join(L.ext,'instalador-unico','GERAR_INSTALADOR.ps1'),log),'Gerar o instalador do BAIXAR VIDEOS')}
  }
@@ -266,11 +270,11 @@ async function continuar(app,id,log=()=>{}){
  return c
 }
 async function decidir(app,id,resp,log=()=>{}){
- const L=locais(app),E=lerEstado(L),repos={httrack:L.cis,videohunter:L.bv,dungeon:L.rip}
+ const L=locais(app),repos={httrack:L.cis,videohunter:L.bv,dungeon:L.rip}
  if(!repos[id])throw Error('Caso desconhecido')
- if(resp==='nao'){E.decisoes[id]='nao';salvarEstado(L,E);return {ok:true}}
+ if(resp==='nao'){mudarEstado(L,e=>{e.decisoes[id]='nao'});return {ok:true}}
  const r=await rodar(gitExe(),['-C',repos[id],'push','origin','HEAD'],repos[id],log)
- if(r.ok){delete E.decisoes[id];salvarEstado(L,E)}
+ if(r.ok)mudarEstado(L,e=>{delete e.decisoes[id]})
  return {...r,repo:repos[id]}
 }
 module.exports={listar,revelar,continuar,decidir,noGitHub,locais,BEP_SHA,_interno:{copiarJogo,instalarMod,instalarBep,dllMod,passoCurado}}

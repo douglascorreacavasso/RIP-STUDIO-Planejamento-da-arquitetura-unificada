@@ -58,7 +58,7 @@ function sidePanels(){
  }
  const fila=mk("div",undefined,"sidepanel");
  const fh=mk("div",undefined,"panelhead");
- fh.append(mk("span","FILA DE TRABALHO","paneltitle"),mk("span","um pesado por vez","panelsub"));
+ fh.append(mk("span","FILA DE TRABALHO","paneltitle"),mk("span","até 3 pesados por vez","panelsub"));
  fila.append(fh);
  const it1=mk("div",undefined,"fila-item");
  const h1=mk("div",undefined,"fila-head");
@@ -162,7 +162,7 @@ home=function(){
  sidePanels();
  const f=$("status");
  if(f){f.replaceChildren();
-  f.append(mk("span","processador (placa de vídeo: opcional, desligada)"),mk("span","RAM do RIP · 1 processo pesado por vez"),mk("span","",""),mk("span","nenhum modelo de IA dentro do programa","fim"));
+  f.append(mk("span","processador (placa de vídeo: opcional, desligada)"),mk("span","RAM do RIP · até 3 processos pesados por vez"),mk("span","",""),mk("span","nenhum modelo de IA dentro do programa","fim"));
   try{let s={nodes:0,edges:0};try{s=LG.summary(learningGraph);}catch(e){}
    f.children[2].textContent="grafo: "+s.nodes+" nós · "+s.edges+" arestas";}catch(e){}
  }
