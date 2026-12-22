@@ -16,6 +16,8 @@ try{
  else if(mode==="compor-checkpoint"&&root&&doc&&lab&&!hash)out=S.compose(root,doc,lab);
  else if(mode==="receita-monstros"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"monstros");
  else if(mode==="compilar-monstros"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"monstros");
+ else if(mode==="receita-sala"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"sala");
+ else if(mode==="compilar-sala"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"sala");
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
  console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}

@@ -3,7 +3,7 @@ const fs=require("node:fs"),p=require("node:path"),cp=require("node:child_proces
 const DLLS=["Assembly-CSharp","UnityEngine","UnityEngine.CoreModule","UnityEngine.ImageConversionModule","UnityEngine.PhysicsModule","Newtonsoft.Json"];
 const MODS=["BepInEx","0Harmony"];
 const SOURCES=["Arena.cs","Modelos.cs","Plugin.cs"];
-const select=kind=>kind==="monstros"?{m:require("./dungeon-monstros-receita.cjs"),key:"monstros-legados-v1"}:kind==="porta"?{m:require("./dungeon-porta-receita.cjs"),key:"porta-as-v1"}:{m:R,key:"cafe-geometria-v1"};
+const select=kind=>kind==="sala"?{m:require("./dungeon-cafe-sala-receita.cjs"),key:"cafe-sala-v1"}:kind==="monstros"?{m:require("./dungeon-monstros-receita.cjs"),key:"monstros-legados-v1"}:kind==="porta"?{m:require("./dungeon-porta-receita.cjs"),key:"porta-as-v1"}:{m:R,key:"cafe-geometria-v1"};
 const plan=(root,kind)=>{const r=select(kind);return S.summary(S.plan(root,r.m.generate(root,r.key)));};
 function installRef(base,folder,name,dest){
  const src=p.join(base,folder,name+".dll");
@@ -51,9 +51,9 @@ function execute(clone,source,bancada,reviewed,kind){
  const baseline=build("antes"),candidate=build("candidato");
  const math=p.join(ws,"provas-matematicas");fs.mkdirSync(math);
  fs.writeFileSync(p.join(math,"Provas.csproj"),'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup></Project>');
- const pure=kind==="porta"||kind==="monstros"?recipe.m.LIMITES:R.LIMITES.slice(0,R.LIMITES.indexOf("public sealed class"));
+ const pure=kind==="porta"||kind==="monstros"||kind==="sala"?recipe.m.LIMITES:R.LIMITES.slice(0,R.LIMITES.indexOf("public sealed class"));
  fs.writeFileSync(p.join(math,"CafeLimitesRIP.cs"),"using System;\n"+pure);
- fs.writeFileSync(p.join(math,"Program.cs"),kind==="porta"||kind==="monstros"?recipe.m.MATH:`
+ fs.writeFileSync(p.join(math,"Program.cs"),kind==="porta"||kind==="monstros"||kind==="sala"?recipe.m.MATH:`
 using System;
 class Provas{
  static int n; static void A(bool ok){if(!ok) throw new Exception("Caso "+(n+1)); n++;}
@@ -77,8 +77,8 @@ class Provas{
   command("provas","executar",[p.join(math,"bin","Debug","net10.0","Provas.dll")],math)];
  const result={grupo:doc.group,workspace:staged.workspace,arquivos:staged.files.map(f=>f.path),referenciasDaCopia:references,
    baseline,candidate,pureChecks:kind==="porta"||kind==="monstros"?"8/8":"10/10",mathSteps,cloneModificado:false,unityExecutado:false,sources:S.verify(ws),
-   limites:kind==="monstros"?["valida dimensoes visuais planejadas de tres itens legados", "sem prova de colisor, divisao, ouro ou novos monstros em runtime"]:kind==="porta"?["prova visual e animacao nativa dependem de rodar Unity", "a fonte se abstem sem dobradica nativa medida; outras mecanicas intactas"]:["sem prova visual da porta/muro em runtime","encaixe exterior continua bloqueado pela regra Room","ainda sem paredes nativas instaladas, rota de assentos ou efeitos"]};
- fs.writeFileSync(p.join(ws,kind==="monstros"?"compilacao-monstros.json":kind==="porta"?"compilacao-porta.json":"compilacao-cafe.json"),JSON.stringify(result,null,2));return result;
+   limites:kind==="sala"?["molde nativo 6x6 precisa existir no catalogo real", "perimetro e encaixe externo aguardam Unity; assentos e efeitos inalterados"]:kind==="monstros"?["valida dimensoes visuais planejadas de tres itens legados", "sem prova de colisor, divisao, ouro ou novos monstros em runtime"]:kind==="porta"?["prova visual e animacao nativa dependem de rodar Unity", "a fonte se abstem sem dobradica nativa medida; outras mecanicas intactas"]:["sem prova visual da porta/muro em runtime","encaixe exterior continua bloqueado pela regra Room","ainda sem paredes nativas instaladas, rota de assentos ou efeitos"]};
+ fs.writeFileSync(p.join(ws,kind==="sala"?"compilacao-sala.json":kind==="monstros"?"compilacao-monstros.json":kind==="porta"?"compilacao-porta.json":"compilacao-cafe.json"),JSON.stringify(result,null,2));return result;
 }
 module.exports={plan,execute};
 
