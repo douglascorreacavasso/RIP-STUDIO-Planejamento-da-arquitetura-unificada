@@ -1,6 +1,7 @@
 "use strict";
 const fs=require("node:fs"),p=require("node:path"),c=require("node:crypto"),G=require("./learning-graph.js")();
 const RULES={
+ "envelope-da-medicao":{need:["invalid-baseline","same-instance-comparison"],rule:"verificar-instancia-e-envoltoria",hyp:["coleta inspecionou prefab em vez de instância", "valor inicial zero inviabiliza demonstrar multiplicador"],action:"selecionar instância nativa com linha de base positiva; medir a mesma identidade antes, durante e após; abster sem pré-condição"},
  "precondicao-colecao":{need:["exception","empty-collection"],rule:"consultar-precondicao-da-colecao",hyp:["colecao nao populada na fase atual","captura observada depois de reset"],action:"verificar cardinalidade e prontidao pela API nativa; abster sem dados"},
  "tempo-de-observacao":{need:["cycles","late-sample"],rule:"medir-durante-ciclo",hyp:["estado transitorio terminou antes da amostra"],action:"medir durante transicao, registrar pico e estado apos retorno"},
  "proveniencia-runtime":{need:["expected-artifact","observed-mismatch"],rule:"conferir-artefato-lido",hyp:["arquivo da compilacao nao foi o artefato lido pelo runtime"],action:"comparar hashes e identidade do recurso em uso, nunca substituir automaticamente"},

@@ -186,10 +186,12 @@ async function runLocal(path,verifiedSHA,ack,emit=()=>{},testeCorneta=false){
 function exportPartial(qRoot,receiptFile,folder,ack){
  if(ack!=="--versao-parcial")throw Error("Informe expressamente que esta e a versao parcial.");
  const q=fs.realpathSync(qRoot),expected=p.join(os.homedir(),"Documents","RIP","Clones"),parent=fs.realpathSync(p.dirname(folder));
- if(!pathEq(parent,expected)||!/^Dungeon Tycoon - RIP Editado Parcial [0-9]{8}$/.test(p.basename(folder))||fs.existsSync(folder))throw Error("Informe uma pasta nova de entrega RIP Parcial padronizada.");
+ if(!pathEq(parent,expected)||!/^Dungeon Tycoon - RIP Editado Parcial [0-9]{8}(?: - QA8)?$/.test(p.basename(folder))||fs.existsSync(folder))throw Error("Informe uma pasta nova de entrega RIP Parcial padronizada.");
  const packageProof=report(q),packagePath=p.join(q,"pacote"),m=JSON.parse(fs.readFileSync(p.join(packagePath,"recebimento.json"),"utf8"));
  const checked=JSON.parse(fs.readFileSync(receiptFile,"utf8"));
  if(!checked.ok||!checked.started||checked.certas<50||checked.certas!==checked.total||checked.candidate!==packageProof.candidate||!/^qa-local-[a-z0-9]+$/i.test(checked.session)||!/^RIP_arena_rodada_[a-z0-9]+$/i.test(checked.arena))throw Error("Arena real aprovada para a mesma DLL e mesma QA obrigatoria.");
+ const cornetaCurta=checked.rule==="Corneta amostra nativa no maximo 2 por opcao"&&checked.certas===62;
+ if(cornetaCurta!==p.basename(folder).endsWith(" - QA8"))throw Error("Recibo e rótulo QA8 precisam coincidir.");
  const arena=p.join(q,"rodadas-locais",checked.session,"jogo",checked.arena),selo=JSON.parse(fs.readFileSync(p.join(arena,"selo.json"),"utf8"));
  if(!selo.ok||selo.sha!==checked.candidate||selo.certas!==checked.certas||selo.total!==checked.total)throw Error("Selo real ou hash distinto.");
  const protectedClone=p.join(expected,"Dungeon Tycoon - Caveirona e Porta do As");
@@ -206,11 +208,12 @@ function exportPartial(qRoot,receiptFile,folder,ack){
  const exe=p.join(folder,"DungeonTycoon.exe"),dll=p.join(folder,"BepInEx","plugins","RipMod",NAME);
  if(sha(dll)!==checked.candidate)throw Error("DLL nao conferiu antes da liberacao.");
  fs.mkdirSync(p.join(folder,"RIP_saves"));
- const data={status:"versao-jogavel-parcial",exe:"DungeonTycoon.exe",version:"RIP-Dungeon-QA6-parcial",candidate:checked.candidate,arena:{passed:checked.certas,total:checked.total},files:copied,bytes,saves:"RIP_saves vazio e separado",windowsProfile:"LocalLow e PlayerPrefs do jogo continuam compartilhados",started:false,rollback:"Use o clone funcional anterior; ele nao foi modificado."};
+ const data={status:"versao-jogavel-parcial",exe:"DungeonTycoon.exe",version:cornetaCurta?"RIP-Dungeon-QA8-parcial":"RIP-Dungeon-QA6-parcial",corneta:cornetaCurta?"Somente QA curto: 2 herois por opcao. Desligada no jogo normal.":null,candidate:checked.candidate,arena:{passed:checked.certas,total:checked.total},files:copied,bytes,saves:"RIP_saves vazio e separado",windowsProfile:"LocalLow e PlayerPrefs do jogo continuam compartilhados",started:false,rollback:"Use o clone funcional anterior; ele nao foi modificado."};
  fs.writeFileSync(p.join(folder,"RIP-VERSAO-PARCIAL.json"),JSON.stringify(data,null,2),{flag:"wx"});
  fs.writeFileSync(p.join(folder,"LEIA-ME-RIP.txt"),[
  "RIP — Dungeon Tycoon editado parcial (QA6)", "Inicie DungeonTycoon.exe nesta pasta. Nao execute o original ou outro atalho.",
  "Esta pasta ganhou o subconjunto validado pela Arena real "+checked.certas+"/"+checked.total+": Cafe 8x6 com paredes nativas e interior visivel, Porta do As e dobradica, Caveirona, escalas visuais legadas e save/carregamento QA.",
+ cornetaCurta?"Corneta desativada no jogo normal. QA emitiu dois herois por opcao, provou estoque 10-200-10, armadilha 2x e restauracao. Sem teste de carga integral.":"Corneta nao incluída na homologacao QA6.",
  "Nao homologados: encaixe completo interno/externo, assentos e colisao, recuperacao/estoque do Cafe, corredores, Corneta 200/500 em carga e divisao dos novos monstros.",
  "RIP_saves comeca vazio nesta copia. Configuracoes gerais LocalLow e PlayerPrefs podem continuar compartilhadas. Nao copie saves de outro clone sem backup.",
  "Rollback: feche esta copia e use a pasta do clone funcional anterior. Ele foi preservado. Nenhuma rotina de rollback remove esta pasta automaticamente.",
