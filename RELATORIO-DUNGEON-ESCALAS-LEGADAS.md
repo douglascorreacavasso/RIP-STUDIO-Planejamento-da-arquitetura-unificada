@@ -1,0 +1,4 @@
+# Escalas legadas no Dungeon: terceiro lote no HIP
+A receita parametriza o Kraken como 5x (fator de gigante 2 × parâmetro 2,5), conserva tubarão 2x e mantém Espelho inalterado. Atualiza `pedido/mod.json`, `gerado/rip-monstros.json` e a prova `Arena.cs` para medir cada escala, em vez da expectativa 2x fixa. Vida, XP, ouro, colisor físico e novos monstros não foram modificados.
+Na CLI oficial `receita-monstros / compilar-monstros` o HIP compôs os checkpoints Café e Porta e compilou cumulativamente em bancada Windows, com oito assemblies apenas da cópia autorizada e fontes NuGet vazias. Build A/B: zero erros e quatro avisos antigos em ambos. 8/8 provas C# puras do cálculo e da tolerância. SHA-256 cumulativo observado: `a8a96ddcf92403978d691b8e8036556946c15b8636e1973115018fcd88b1004d`.
+A execução Unity e a aplicação no clone não ocorreram. Sem alegação de escala visual observada nem de divisão em três gerações.
