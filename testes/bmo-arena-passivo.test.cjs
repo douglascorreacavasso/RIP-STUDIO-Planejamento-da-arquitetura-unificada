@@ -1,0 +1,20 @@
+
+"use strict";
+const assert=require("node:assert/strict");
+const crypto=require("node:crypto");
+const {avaliarEnvelopeBmo}=require("../src/bmo-arena-passivo.cjs");
+const scenario=JSON.stringify({schema:"hip.bmo.scenario.v1",scenario_id:"regressao-ponte"});
+const observation=JSON.stringify({schema:"hip.bmo.observation.v1",scenario_id:"regressao-ponte"});
+const good=crypto.createHash("sha256").update(observation).digest("hex");
+let called=0;
+const contract={toArenaReport(result,judge,plan){called++;assert.equal(plan,scenario);assert.equal(result,observation);return judge({fim:true,provas:[{ok:true}]})}};
+const judge=x=>({ok:x.fim&&x.provas.every(z=>z.ok)});
+const context={expectedSha256:good,contract,judge};
+const r=avaliarEnvelopeBmo(scenario,observation,context);
+assert.ok(r.resultado.ok);assert.equal(r.digest,good);assert.equal(r.executouProcesso,false);
+assert.throws(()=>avaliarEnvelopeBmo(scenario,observation+" ",context),/Digest/);
+assert.throws(()=>avaliarEnvelopeBmo(scenario,observation,{...context,expectedSha256:"?"}),/invalidados/);
+assert.throws(()=>avaliarEnvelopeBmo(scenario,observation,{...context,judge:null}),/invalidados/);
+assert.throws(()=>avaliarEnvelopeBmo(scenario,"x".repeat(33000),context),/invalidados/);
+assert.equal(called,1);
+console.log("PASS: encaminha ao juiz uma vez; rejeita digest ausente/adulterado, limite e juiz ausente.");
