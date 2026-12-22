@@ -2,7 +2,7 @@
 /* RIP · AUTOCURA — "ctx" real (PC) e "ctx" virtual (simulador). As estratégias só usam estas funções. */
 const fs=require('fs'),path=require('path'),os=require('os'),crypto=require('crypto'),{spawn,execFileSync}=require('child_process')
 
-function ctxReal({log=()=>{},raizes=[],ferramentas={},regenerar=null,redirecionar=null,temporarios=[]}={}){
+function ctxReal({log=()=>{},raizes=[],ferramentas={},regenerar=null,redirecionar=null,temporarios=[],fecharQuemUsa=null}={}){
  const usar={}
  const ctx={log,tentativa:1,usar,
   locais:s=>[...new Set([path.dirname(s.alvo||''),...raizes,path.join(os.homedir(),'Downloads'),path.join(os.homedir(),'Documents'),path.join(os.homedir(),'Desktop'),os.tmpdir()].filter(d=>d&&fs.existsSync(d)))],
@@ -29,7 +29,8 @@ function ctxReal({log=()=>{},raizes=[],ferramentas={},regenerar=null,redireciona
   async redirecionar(s){return redirecionar?redirecionar(s):null},
   async caminhoCurto(s){return false},
   async limparTemporariosRIP(){let mb=0;for(const d of temporarios){try{for(const f of fs.readdirSync(d)){const p=path.join(d,f);const st=fs.statSync(p);mb+=st.size/1048576;fs.rmSync(p,{recursive:true,force:true})}}catch{}}return Math.round(mb)},
-  async regenerar(s){return regenerar?regenerar(s):false}
+  async regenerar(s){return regenerar?regenerar(s):false},
+  async fecharQuemUsa(s){return fecharQuemUsa?fecharQuemUsa(s):0}
  }
  return ctx
 }
@@ -53,6 +54,7 @@ function ctxVirtual(mundo,rnd){
   async online(){return mundo.online&&(mundo.redeInstavel?rnd()>0.5:true)},
   async baixar(url,dest){if(!mundo.online||(mundo.redeInstavel&&rnd()<0.5))return false;mundo.fs[dest]={sha:mundo.downloadCorrompido?'xx':mundo.shaOficial[url]||'xx',ro:false};return true},
   async esperar(){mundo.tempo+=1;if(mundo.travadoAte&&mundo.tempo>=mundo.travadoAte)mundo.travado=false},
+  async fecharQuemUsa(){if(!mundo.presoPorNos)return 0;mundo.presoPorNos=false;mundo.travadoAte=0;return 1},
   async acharLocks(){return Object.keys(mundo.fs).filter(f=>/\.lock$/.test(f))},
   async processoAtivo(n){return !!mundo.processos[n]},
   async idadeMin(f){return mundo.fs[f]?(mundo.fs[f].idade||0)+mundo.tempo*1.5:0},

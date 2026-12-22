@@ -9,8 +9,10 @@ using Info = GridObject.Info;
 [BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona, Porta do Ás, monstros 3D e Café (RIP)", "1.2.0")]
 public class Plugin : BaseUnityPlugin {
  internal static ManualLogSource Log; internal static string Pasta;
- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); new Harmony("rip.mod.dungeon-tycoon-caveira-as").PatchAll(); gameObject.AddComponent<VigiaMonstros>(); Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
+ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); if(Arena.Ativa) Arena.Ligar(); Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
 }
+/* RIP-ARENA-v1 · erro dentro do mod nunca pode interromper o jogo: registra e segue */
+public static class Seguro { static readonly HashSet<string> ditos=new HashSet<string>(); public static void Rodar(string onde,Action f){ try{ f(); }catch(Exception e){ if(ditos.Add(onde+e.GetType().Name)) Debug.LogError("RIP: erro em "+onde+": "+e); } } }
 public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY; }
 
 public static class Itens {
@@ -54,22 +56,23 @@ public static class Itens {
    }
   }
   guarda=new GameObject("RIP_ItensNovos"); guarda.SetActive(false); UnityEngine.Object.DontDestroyOnLoad(guarda);
-  foreach(var it in Lista){
+  foreach(var it in Lista) Seguro.Rodar("criar "+it.Nome,()=>Criar(it));
+ }
+ static void Criar(ItemNovo it){
    var b=Base(it);
-   if(b==null){ Plugin.Log.LogError("RIP: não achei objeto-base "+it.BaseTipo+" para "+it.Nome); continue; }
+   if(b==null){ Plugin.Log.LogError("RIP: não achei objeto-base "+it.BaseTipo+" para "+it.Nome); return; }
    var go=UnityEngine.Object.Instantiate(b.gameObject,guarda.transform); go.name="RIP_"+it.Id;
    var g=go.GetComponent<GridObject>();
    if(g==null||g.info==null||object.ReferenceEquals(g.info,b.info)){
     UnityEngine.Object.Destroy(go);
     Plugin.Log.LogError("RIP: dados não isolados para "+it.Nome);
-    continue;
+    return;
    }
    g.info.id=it.Id; g.info.price=it.Preco; g.info.unlocked=true; g.info.unlockedByDLC=null;
    var tx=Textura(it.Icone); if(tx!=null) g.info.icon=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
-   GridObjects.all.Add(g); if(!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
+   GridObjects.all.Add(g); if(GridObjects.baseContent!=null&&!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(GridObjects.availableContent!=null&&!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
-  }
  }
  public static void Liberar(PlayerResearch p){
   Registrar(); if(p==null||p.unlockedGridObjects==null) return;
@@ -77,15 +80,15 @@ public static class Itens {
  }
 }
 
-[HarmonyPatch(typeof(GridObjects),"Load")] static class P_Banco{ static void Postfix(){ Itens.Registrar(); } }
+[HarmonyPatch(typeof(GridObjects),"Load")] static class P_Banco{ static void Postfix(){ Seguro.Rodar("registrar itens",()=>Itens.Registrar()); } }
 [HarmonyPatch(typeof(Info),"get_name")] static class P_Nome{ static void Postfix(Info __instance, ref string __result){ ItemNovo it; if(__instance!=null&&Itens.PorId.TryGetValue(__instance.id,out it)) __result=it.Nome; } }
 [HarmonyPatch(typeof(Info),"get_description")] static class P_Desc{ static void Postfix(Info __instance, ref string __result){ ItemNovo it; if(__instance!=null&&Itens.PorId.TryGetValue(__instance.id,out it)) __result=it.Descricao; } }
-[HarmonyPatch(typeof(PlayerResearch),"CheckUnlockedGridObjects")] static class P_Libera0{ static void Postfix(PlayerResearch __instance){ Itens.Liberar(__instance); } }
-[HarmonyPatch(typeof(PlayerResearch),"Load")] static class P_Libera1{ static void Postfix(PlayerResearch __instance){ Itens.Liberar(__instance); } }
-[HarmonyPatch(typeof(PlayerResearch),"Init")] static class P_Libera2{ static void Postfix(PlayerResearch __instance){ Itens.Liberar(__instance); } }
+[HarmonyPatch(typeof(PlayerResearch),"CheckUnlockedGridObjects")] static class P_Libera0{ static void Postfix(PlayerResearch __instance){ Seguro.Rodar("liberar itens",()=>Itens.Liberar(__instance)); } }
+[HarmonyPatch(typeof(PlayerResearch),"Load")] static class P_Libera1{ static void Postfix(PlayerResearch __instance){ Seguro.Rodar("liberar itens",()=>Itens.Liberar(__instance)); } }
+[HarmonyPatch(typeof(PlayerResearch),"Init")] static class P_Libera2{ static void Postfix(PlayerResearch __instance){ Seguro.Rodar("liberar itens",()=>Itens.Liberar(__instance)); } }
 /* itens com comportamento próprio: o disparo original (Trap.OnTriggerEnter) não roda para eles */
 [HarmonyPatch(typeof(Trap),"OnTriggerEnter")] static class P_Disparo0{ static bool Prefix(Trap __instance){ ItemNovo it; return !(__instance!=null&&__instance.info!=null&&Itens.PorId.TryGetValue(__instance.info.id,out it)&&it.Comportamento.Length>0); } }
-[HarmonyPatch(typeof(BuildMenu),"Start")] static class P_Menu{ static void Postfix(BuildMenu __instance){ Itens.Registrar(); var l=Traverse.Create(__instance).Field("allGridObjects").GetValue<List<GridObject>>(); if(l==null) return; bool mudou=false; foreach(var g in Itens.Criados) if(!l.Contains(g)){ l.Add(g); mudou=true; } if(mudou) Plugin.Log.LogInfo("RIP: itens novos no menu de construir"); } }
+[HarmonyPatch(typeof(BuildMenu),"Start")] static class P_Menu{ static void Postfix(BuildMenu __instance){ Seguro.Rodar("menu de construir",()=>Por(__instance)); } static void Por(BuildMenu __instance){ Itens.Registrar(); var l=Traverse.Create(__instance).Field("allGridObjects").GetValue<List<GridObject>>(); if(l==null) return; bool mudou=false; foreach(var g in Itens.Criados) if(!l.Contains(g)){ l.Add(g); mudou=true; } if(mudou) Plugin.Log.LogInfo("RIP: itens novos no menu de construir"); } }
 
 /* Visual no mundo: placa pixel art feita com o MATERIAL do próprio objeto (shader do jogo, sem tela rosa). */
 public static class Visuais {

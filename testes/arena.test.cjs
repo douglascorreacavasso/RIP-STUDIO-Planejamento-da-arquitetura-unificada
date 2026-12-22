@@ -1,34 +1,17 @@
-"use strict";
-/* Arena de extensões do RIP: gabarito lido do perfil do navegador + extensão ligada do zero num chrome.* falso. */
-const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),assert=require("node:assert/strict");
-const A=require("../src/arena-extensao.cjs");
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"rip-arena-"));
-// gabarito: registros no formato que o Video Hunter grava no LevelDB (JSON legível dentro do .log)
-const reg=q=>JSON.stringify({details:{extension:"m3u8",filesize:"x",format:q+"p"},duration:120,extension:"m3u8",filesize:q*20000,frameId:274,group:"video",groupId:5,height:q,id:"i"+q,method:"GET",provider:"hls",statusCode:200,tabId:1,title:"Aula X | Site",type:"other",url:"https://vz-9.b-cdn.net/vid/"+q+"p/video.m3u8",width:q*16/9|0});
-fs.mkdirSync(path.join(tmp,"storage"));fs.writeFileSync(path.join(tmp,"storage","000003.log"),"lixo\u0000"+reg(720)+"\u0001\u0002"+reg(360)+"\u0000fim");
-const gab=A.lerGabarito(path.join(tmp,"storage"),"b-cdn.net");
-assert.equal(gab.itens.length,2);assert.equal(gab.cdn,"vz-9.b-cdn.net");assert.equal(gab.itens[0].type,"other");
-// extensão BOA: rede desde a instalação, grava url e tamanho estimado lendo a playlist
-const boa=path.join(tmp,"boa");fs.mkdirSync(boa);
-fs.writeFileSync(path.join(boa,"manifest.json"),JSON.stringify({manifest_version:3,name:"boa",version:"1",permissions:["webRequest","storage"],host_permissions:["<all_urls>"],background:{service_worker:"bg.js"}}));
-fs.writeFileSync(path.join(boa,"bg.js"),`const api=chrome;
-api.webRequest.onHeadersReceived.addListener(async d=>{
- if(!/m3u8/.test(d.url))return;const t=await (await fetch(d.url)).text();
- const out=[];
- if(/STREAM-INF/.test(t)){const ls=t.split("\\n");for(let i=0;i<ls.length;i++)if(ls[i].startsWith("#EXT-X-STREAM-INF")){const bw=+/BANDWIDTH=(\\d+)/.exec(ls[i])[1];const u=new URL(ls[i+1],d.url).href;const m=await (await fetch(u)).text();const dur=[...m.matchAll(/#EXTINF:([\\d.]+)/g)].reduce((s,x)=>s+ +x[1],0);out.push({url:u,bytes:Math.round(bw*dur/8)});}}
- const cur=(await api.storage.session.get("l")).l||[];await api.storage.session.set({l:cur.concat(out)});api.action.setBadgeText({tabId:d.tabId,text:String(cur.length+out.length)});
-},{urls:["<all_urls>"]},["responseHeaders"]);`);
-// extensão RUIM: rede só opcional (como o BAIXAR VIDEOS 0.6.0)
-const ruim=path.join(tmp,"ruim");fs.mkdirSync(ruim);
-fs.writeFileSync(path.join(ruim,"manifest.json"),JSON.stringify({manifest_version:3,name:"ruim",version:"1",permissions:["storage"],optional_permissions:["webRequest"],background:{service_worker:"bg.js"}}));
-fs.writeFileSync(path.join(ruim,"bg.js"),`const api=chrome;try{api.webRequest.onHeadersReceived.addListener(()=>{},{urls:["<all_urls>"]});}catch(e){}`);
-(async()=>{
- const b=await A.arena({pastaMinha:boa,gabarito:gab,prazoMs:3000});
- assert.equal(b.aprovado,true,JSON.stringify(b.passos.filter(p=>!p.ok)));
- const r=await A.arena({pastaMinha:ruim,gabarito:gab,prazoMs:800});
- assert.equal(r.aprovado,false);
- assert(r.passos.find(p=>/permissão de rede/.test(p.nome)&&!p.ok));
- assert(r.passos.find(p=>/achou/.test(p.nome)&&!p.ok));
- fs.rmSync(tmp,{recursive:true,force:true});
- console.log("Arena: gabarito do perfil lido; extensão boa APROVADA; extensão só-opcional REPROVADA (como o 0.6.0)");
-})().catch(e=>{console.error(e);process.exit(1);});
+'use strict'
+// Arena de jogo: abre sem janela, acompanha, encerra se travar e só aprova com todas as provas
+const assert=require('assert'),fs=require('fs'),os=require('os'),p=require('path'),{spawn}=require('child_process')
+const A=require('../src/arena.cjs'),cura=require('../src/bancada/autocura.cjs'),M=require('../src/core/mod-unity-modelos.js'),R=require('../src/core/mod-unity-arena.js')
+let n=0;const t=async(nome,f)=>{await f();n++;console.log('✔',nome)}
+const jogo=corpo=>(exe,args,o)=>{assert(args.includes('-batchmode'),'sem janela');return spawn(process.execPath,['-e',"const fs=require('fs'),p=require('path'),d="+JSON.stringify(args[2])+",g=o=>fs.writeFileSync(p.join(d,'arena-relatorio.json'),JSON.stringify(o));"+corpo],{stdio:'ignore'})}
+const rodar=(corpo,x={})=>{const c=fs.mkdtempSync(p.join(os.tmpdir(),'rip-arena-')),dll=p.join(c,'m.dll');fs.writeFileSync(dll,'v1');return A.rodarArena({clone:c,exe:'x',dll,spawnFn:jogo(corpo),...x}).then(j=>({j,c,dll}))}
+;(async()=>{
+await t('aprova quando termina com todas as provas; o selo vale só para a DLL testada',async()=>{const {j,c,dll}=await rodar("g({fim:true,etapa:'fim',provas:[{nome:'menu',ok:true,detalhe:'x'}],erros:[]})");assert(j.ok,j.motivo);assert(A.selo(c,dll).ok);fs.writeFileSync(dll,'v2');assert.equal(A.selo(c,dll),null)})
+await t('tela escura (jogo parado, sem terminar) reprova e encerra o processo',async()=>{const {j}=await rodar("g({fim:false,etapa:'menu principal',provas:[],erros:[]});setInterval(()=>{},999)",{silencio:1500});assert(!j.ok);assert.match(j.motivo,/menu principal/)})
+await t('jogo que morre sem relatório reprova e mostra a exceção do registro',async()=>{const {j}=await rodar("fs.writeFileSync(p.join(d,'jogo.log'),'NullReferenceException: x\\n  at RipMod.Itens.Registrar () [0x002bc]');process.exit(1)");assert(!j.ok);assert.match(j.motivo,/NullReference/)})
+await t('erro vindo do mod reprova mesmo com as provas certas; erro só do jogo não',()=>{const b={fim:true,provas:[{ok:true}]};assert(!A.julgar({...b,erros:[{doMod:true,msg:'e'}]}).ok);assert(A.julgar({...b,erros:[{doMod:false,msg:'e'}]}).ok)})
+await t('sincronizar não regrava arquivo igual (DLL aberta não atrapalha)',()=>{const d=fs.mkdtempSync(p.join(os.tmpdir(),'rip-sin-')),a=p.join(d,'a'),b=p.join(d,'s','b');fs.writeFileSync(a,'1');assert.equal(A.sincronizar([[a,b]]).copiados,1);assert.equal(A.sincronizar([[a,b]]).iguais,1)})
+await t('o erro do Doug (UNKNOWN … copyfile) é "em uso" e fecha quem segura a DLL',async()=>{const m="UNKNOWN: unknown error, copyfile 'C:\\a b\\m.dll' -> 'C:\\c d\\m.dll'";assert.equal(cura.classificar(Error(m)).tipo,'em-uso');let preso=true;const ctx={log(){},esperar:async()=>{},fecharQuemUsa:async()=>{preso=false;return 1}};assert.equal(await cura.executarComCura('Instalar',async()=>{if(preso)throw Error(m);return 'ok'},ctx,{politica:{}}),'ok')})
+await t('C# gerado: arena, saves isolados, lista tardia e sem duplicar no save',()=>{assert(M.codigo.includes('Monsters.baseContent.Add(novo)'));assert(M.codigo.includes('SaveCarregado'));assert(R.codigo.includes('class SavesIsolados'));assert(R.codigo.includes('-ripArena'))})
+console.log(n+' testes da arena passaram')
+})().catch(e=>{console.error('✖',e);process.exit(1)})

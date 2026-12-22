@@ -116,8 +116,8 @@ function createModUnity(){
   const comport=spec.itens.filter(i=>i.comportamento);
   const alvoClasse=comport.length?comport[0].comportamento.alvo.classe:null;
   const basesComport=[...new Set(comport.map(i=>i.base.tipo))];
-  const adds=R.listas.filter(l=>l!==R.principal).map(l=>"if(!"+R.classe+"."+l+".Contains(g)) "+R.classe+"."+l+".Add(g);").join(" ");
-  const unlockHooks=U?U.ganchos.map((h,i)=>`[HarmonyPatch(typeof(${U.classe}),${cs(h)})] static class P_Libera${i}{ static void Postfix(${U.classe} __instance){ Itens.Liberar(__instance); } }`).join("\n"):"";
+  const adds=R.listas.filter(l=>l!==R.principal).map(l=>"if("+R.classe+"."+l+"!=null&&!"+R.classe+"."+l+".Contains(g)) "+R.classe+"."+l+".Add(g);").join(" ");
+  const unlockHooks=U?U.ganchos.map((h,i)=>`[HarmonyPatch(typeof(${U.classe}),${cs(h)})] static class P_Libera${i}{ static void Postfix(${U.classe} __instance){ Seguro.Rodar("liberar itens",()=>Itens.Liberar(__instance)); } }`).join("\n"):"";
   const code=`// Gerado pelo RIP (core/mod-unity.js) em ${opts.data||"?"} a partir do mapa de classes do jogo.
 // Não edite à mão: edite mod.json e gere de novo pelo RIP. Pedido: ${spec.titulo}
 using System; using System.Collections.Generic; using System.IO; using System.Linq;
@@ -128,8 +128,10 @@ ${R.classe==="GridObjects"&&X==="GridObject"&&F.classe==="Info"?"using GridObjec
 [BepInPlugin(${cs("rip.mod."+spec.slug)}, ${cs(spec.titulo)}, ${cs(spec.versao||"1.0.0")})]
 public class Plugin : BaseUnityPlugin {
  internal static ManualLogSource Log; internal static string Pasta;
- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); new Harmony(${cs("rip.mod."+spec.slug)}).PatchAll(); ${modelos?"gameObject.AddComponent<VigiaMonstros>(); ":""}Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos${modelos?" e \"+Modelos.Monstros.Count+\" monstros novos":""}"); }
+ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony(${cs("rip.mod."+spec.slug)}); h.PatchAll(); ${modelos?"Seguro.Rodar(\"saves isolados\",()=>SavesIsolados.Ligar(h)); Seguro.Rodar(\"lista de monstros\",()=>Modelos.LerConfig()); var vig=new GameObject(\"RIP_Vigia\"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); if(Arena.Ativa) Arena.Ligar(); ":""}Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos${modelos?" e \"+Modelos.Monstros.Count+\" monstros novos":""}"); }
 }
+/* RIP-ARENA-v1 · erro dentro do mod nunca pode interromper o jogo: registra e segue */
+public static class Seguro { static readonly HashSet<string> ditos=new HashSet<string>(); public static void Rodar(string onde,Action f){ try{ f(); }catch(Exception e){ if(ditos.Add(onde+e.GetType().Name)) Debug.LogError("RIP: erro em "+onde+": "+e); } } }
 public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY; }
 
 public static class Itens {
@@ -170,22 +172,23 @@ public static class Itens {
    }
   }
   guarda=new GameObject("RIP_ItensNovos"); guarda.SetActive(false); UnityEngine.Object.DontDestroyOnLoad(guarda);
-  foreach(var it in Lista){
+  foreach(var it in Lista) Seguro.Rodar("criar "+it.Nome,()=>Criar(it));
+ }
+ static void Criar(ItemNovo it){
    var b=Base(it);
-   if(b==null){ Plugin.Log.LogError("RIP: não achei objeto-base "+it.BaseTipo+" para "+it.Nome); continue; }
+   if(b==null){ Plugin.Log.LogError("RIP: não achei objeto-base "+it.BaseTipo+" para "+it.Nome); return; }
    var go=UnityEngine.Object.Instantiate(b.gameObject,guarda.transform); go.name="RIP_"+it.Id;
    var g=go.GetComponent<${X}>();
    if(g==null||g.${F.campo}==null||object.ReferenceEquals(g.${F.campo},b.${F.campo})){
     UnityEngine.Object.Destroy(go);
     Plugin.Log.LogError("RIP: dados não isolados para "+it.Nome);
-    continue;
+    return;
    }
    g.${F.campo}.id=it.Id; g.${F.campo}.${F.preco}=it.Preco; g.${F.campo}.${F.liberado}=true;${F.dlc?` g.${F.campo}.${F.dlc}=null;`:""}
    var tx=Textura(it.Icone); if(tx!=null) g.${F.campo}.${F.icone}=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
    ${R.classe}.${R.principal}.Add(g); ${adds} ${R.classe}.${R.byId}.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
-  }
  }
  ${U?`public static void Liberar(${U.classe} p){
   Registrar(); if(p==null||p.${U.lista}==null) return;
@@ -193,13 +196,13 @@ public static class Itens {
  }`:""}
 }
 
-[HarmonyPatch(typeof(${R.classe}),${cs(R.load)})] static class P_Banco{ static void Postfix(){ Itens.Registrar(); } }
+[HarmonyPatch(typeof(${R.classe}),${cs(R.load)})] static class P_Banco{ static void Postfix(){ Seguro.Rodar("registrar itens",()=>Itens.Registrar()); } }
 [HarmonyPatch(typeof(${F.classe}),"get_name")] static class P_Nome{ static void Postfix(${F.classe} __instance, ref string __result){ ItemNovo it; if(__instance!=null&&Itens.PorId.TryGetValue(__instance.id,out it)) __result=it.Nome; } }
 ${F.descricao?`[HarmonyPatch(typeof(${F.classe}),"get_description")] static class P_Desc{ static void Postfix(${F.classe} __instance, ref string __result){ ItemNovo it; if(__instance!=null&&Itens.PorId.TryGetValue(__instance.id,out it)) __result=it.Descricao; } }`:""}
 ${unlockHooks}
 ${basesComport.map((b,i)=>`/* itens com comportamento próprio: o disparo original (${b}.OnTriggerEnter) não roda para eles */
 [HarmonyPatch(typeof(${b}),"OnTriggerEnter")] static class P_Disparo${i}{ static bool Prefix(${b} __instance){ ItemNovo it; return !(__instance!=null&&__instance.${F.campo}!=null&&Itens.PorId.TryGetValue(__instance.${F.campo}.id,out it)&&it.Comportamento.Length>0); } }`).join("\n")}
-${M?`[HarmonyPatch(typeof(${M.classe}),"Start")] static class P_Menu{ static void Postfix(${M.classe} __instance){ Itens.Registrar(); var l=Traverse.Create(__instance).Field(${cs(M.lista)}).GetValue<List<${X}>>(); if(l==null) return; bool mudou=false; foreach(var g in Itens.Criados) if(!l.Contains(g)){ l.Add(g); mudou=true; } if(mudou) Plugin.Log.LogInfo("RIP: itens novos no menu de construir"); } }`:""}
+${M?`[HarmonyPatch(typeof(${M.classe}),"Start")] static class P_Menu{ static void Postfix(${M.classe} __instance){ Seguro.Rodar("menu de construir",()=>Por(__instance)); } static void Por(${M.classe} __instance){ Itens.Registrar(); var l=Traverse.Create(__instance).Field(${cs(M.lista)}).GetValue<List<${X}>>(); if(l==null) return; bool mudou=false; foreach(var g in Itens.Criados) if(!l.Contains(g)){ l.Add(g); mudou=true; } if(mudou) Plugin.Log.LogInfo("RIP: itens novos no menu de construir"); } }`:""}
 
 /* Visual no mundo: placa pixel art feita com o MATERIAL do próprio objeto (shader do jogo, sem tela rosa). */
 public static class Visuais {
@@ -383,7 +386,8 @@ if errorlevel 1 (echo [RIP] COMPILACAO FALHOU >> verificar.log & exit /b 1)
 echo [RIP] COMPILOU OK >> verificar.log
 `;
   const MODS=modelos?(typeof require==="function"?require("./mod-unity-modelos.js"):globalThis.RIPModUnityModelos):null;
-  const extra=modelos?{["Modelos.cs"]:MODS.codigo,["rip-monstros.json"]:JSON.stringify((spec.monstros||[]).map(m=>({id:m.id,nome:m.nome,descricao:m.descricao||"",modelo:m.modelo,icone:m.icone,gigante:!!m.gigante,chefe:!!m.chefe,giroY:typeof m.giroY==="number"?m.giroY:180,escala:typeof m.escala==="number"?m.escala:1})),null,1)}:{};
+  const ARENA=modelos?(typeof require==="function"?require("./mod-unity-arena.js"):globalThis.RIPModUnityArena):null;
+  const extra=modelos?{["Modelos.cs"]:MODS.codigo,["Arena.cs"]:ARENA.codigo,["rip-monstros.json"]:JSON.stringify((spec.monstros||[]).map(m=>({id:m.id,nome:m.nome,descricao:m.descricao||"",modelo:m.modelo,icone:m.icone,gigante:!!m.gigante,chefe:!!m.chefe,giroY:typeof m.giroY==="number"?m.giroY:180,escala:typeof m.escala==="number"?m.escala:1})),null,1)}:{};
   return {descoberta:d,arquivos:{...extra,["Plugin.cs"]:code,["RipMod."+spec.slug+".csproj"]:csproj,["COMPILAR_E_INSTALAR.bat"]:bat.replace(/\n/g,"\r\n"),["VERIFICAR_COMPILACAO.bat"]:verificar.replace(/\n/g,"\r\n")},aula:{titulo:"Como o RIP editou "+spec.titulo,passos},grafo};
  }
  return {discover,gerar};

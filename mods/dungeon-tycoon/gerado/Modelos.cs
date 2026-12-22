@@ -145,16 +145,18 @@ public static class Modelos {
    if(baseM==null) baseM=Monsters.byID.ContainsKey(0)?Monsters.byID[0]:Monsters.all.First(x=>x!=null&&(int)x.rarity!=4&&x.monsterPrefab!=null);
    var novo=UnityEngine.Object.Instantiate(baseM); novo.name="RIP_"+m.Nome; novo.id=m.Id; novo.isRenamed=true; novo._name=m.Nome; novo.researchNode=null;
    var tx=Itens.Textura(m.Icone); if(tx!=null) novo.monsterImage=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
-   UnityEngine.Object.DontDestroyOnLoad(novo);
-   Monsters.all.Add(novo); Monsters.byID[m.Id]=novo; if(Monsters.availableContent!=null&&!Monsters.availableContent.Contains(novo)) Monsters.availableContent.Add(novo);
+   novo.hideFlags=HideFlags.DontUnloadUnusedAsset;
+   Monsters.all.Add(novo); if(Monsters.baseContent!=null) Monsters.baseContent.Add(novo); /* o Revalidate do jogo refaz a lista a partir daqui */ Monsters.totalDiscoverable+=1; Monsters.byID[m.Id]=novo; if(Monsters.availableContent!=null&&!Monsters.availableContent.Contains(novo)) Monsters.availableContent.Add(novo);
    Moldes[m.Id]=novo; Plugin.Log.LogInfo("RIP: monstro "+m.Nome+" (id "+m.Id+") a partir de "+baseM.name+(m.Gigante?" · gigante":"")+(m.Chefe?" · chefe":""));
   }
  }
  /* dá os monstros ao jogador desde o começo (jogo novo ou save antigo sem eles) */
  public static void Entregar(PlayerMonsters pm){
-  if(pm==null||pm.all==null) return; Registrar();
+  if(pm==null||pm.all==null||!Pronto()) return; Registrar();
   foreach(var kv in Moldes){ if(pm.all.Any(x=>x!=null&&x.id==kv.Key)) continue; pm.AddMonster(kv.Value); pm.maxMonsterAllowed+=1; Plugin.Log.LogInfo("RIP: "+PorId[kv.Key].Nome+" entregue ao jogador (grátis)"); }
  }
+ public static bool SaveCarregado { get { return Traverse.Create(typeof(SaveLoadUtils)).Field("isFinishedLoadingSave").GetValue<bool>(); } }
+ static bool Pronto(){ return GameManager.state.ToString()=="IN_GAME"&&(!Game.loadedGame||SaveCarregado); }
  public static bool Nosso(MonsterScriptableObject m){ return m!=null&&PorId.ContainsKey(m.id); }
  /* troca o corpo do monstro pelo modelo 3D, ajusta tamanho e vida */
  public static void AplicarNoInimigo(Enemy e){
@@ -205,13 +207,13 @@ public static class Modelos {
  }
 }
 
-[HarmonyPatch(typeof(Monsters),"Load")] static class P_MonstrosBanco{ static void Postfix(){ try{ Modelos.Registrar(); }catch(Exception e){ Plugin.Log.LogError("RIP: monstros: "+e); } } }
-[HarmonyPatch(typeof(PlayerMonsters),"Start")] static class P_MonstrosInicio{ static void Postfix(PlayerMonsters __instance){ try{ Modelos.Entregar(__instance); }catch(Exception e){ Plugin.Log.LogError("RIP: entregar monstros: "+e); } } }
+[HarmonyPatch(typeof(Monsters),"Load")] static class P_MonstrosBanco{ static void Postfix(){ try{ Modelos.Registrar(); }catch(Exception e){ Debug.LogError("RIP: erro em monstros: "+e); } } }
+[HarmonyPatch(typeof(PlayerMonsters),"Start")] static class P_MonstrosInicio{ static void Postfix(PlayerMonsters __instance){ try{ Modelos.Entregar(__instance); }catch(Exception e){ Debug.LogError("RIP: erro em entregar monstros: "+e); } } }
 [HarmonyPatch(typeof(MonsterScriptableObject),"get_moneyUpkeep")] static class P_Gratis1{ static void Postfix(MonsterScriptableObject __instance, ref int __result){ if(Modelos.Nosso(__instance)) __result=0; } }
 [HarmonyPatch(typeof(MonsterScriptableObject),"get_soulUpkeep")] static class P_Gratis2{ static void Postfix(MonsterScriptableObject __instance, ref int __result){ if(Modelos.Nosso(__instance)) __result=0; } }
 [HarmonyPatch(typeof(MonsterScriptableObject),"get_description")] static class P_MonstroDesc{ static void Postfix(MonsterScriptableObject __instance, ref string __result){ MonstroNovo m; if(__instance!=null&&Modelos.PorId.TryGetValue(__instance.id,out m)&&m.Descricao.Length>0) __result=m.Descricao; } }
-[HarmonyPatch(typeof(Enemy),"LoadMonsterData")] static class P_MonstroCorpo{ static void Postfix(Enemy __instance){ try{ Modelos.AplicarNoInimigo(__instance); }catch(Exception e){ Plugin.Log.LogError("RIP: modelo do monstro: "+e); } } }
-[HarmonyPatch(typeof(Enemy),"DropXP")] static class P_MonstroXP{ static void Postfix(Enemy __instance){ try{ Modelos.BonusXP(__instance); }catch(Exception e){ Plugin.Log.LogError("RIP: bônus de XP: "+e); } } }
+[HarmonyPatch(typeof(Enemy),"LoadMonsterData")] static class P_MonstroCorpo{ static void Postfix(Enemy __instance){ try{ Modelos.AplicarNoInimigo(__instance); }catch(Exception e){ Debug.LogError("RIP: erro em modelo do monstro: "+e); } } }
+[HarmonyPatch(typeof(Enemy),"DropXP")] static class P_MonstroXP{ static void Postfix(Enemy __instance){ try{ Modelos.BonusXP(__instance); }catch(Exception e){ Debug.LogError("RIP: erro em bônus de XP: "+e); } } }
 /* saves antigos: quando a lista de monstros do jogador fica pronta, entrega o que faltar */
-public class VigiaMonstros : MonoBehaviour { float prox; void Update(){ if(Time.unscaledTime<prox) return; prox=Time.unscaledTime+2f; try{ var p=Player.Instance; if(p!=null&&p.monsters!=null&&p.monsters.all!=null&&p.monsters.all.Count>0) Modelos.Entregar(p.monsters); }catch{} } }
+public class VigiaMonstros : MonoBehaviour { float prox; void Update(){ if(Time.unscaledTime<prox) return; prox=Time.unscaledTime+2f; try{ var p=Player.Instance; if(p==null) return; if(p.monsters!=null&&p.monsters.all!=null&&p.monsters.all.Count>0) Modelos.Entregar(p.monsters); if(GameManager.state.ToString()=="IN_GAME"&&p.research!=null) Itens.Liberar(p.research); }catch(Exception e){ Seguro.Rodar("vigia",()=>{ throw e; }); } } }
 }

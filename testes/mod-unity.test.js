@@ -47,7 +47,7 @@ const g=Mod.gerar(map,spec,{jogo:"C:\\Jogos\\X",dataDir:"X_Data",data:"2026-12-2
 const cs=g.arquivos["Plugin.cs"];
 test("C# usa os nomes descobertos",()=>cs.includes("Catalogo.porId.Add(it.Id,g)")&&cs.includes("Catalogo.porId.ContainsKey(item.Id)")&&!cs.includes("Catalogo.porId[it.Id]=g")&&cs.includes("g.ficha.cost=it.Preco")&&cs.includes("g.ficha.unlocked=true"));
 test("C# usa a lista principal descoberta (tudo), nunca 'all' fixo",()=>d.registro.principal==="tudo"&&cs.includes("Catalogo.tudo.Add(g)")&&cs.includes("foreach(var g in Catalogo.tudo)")&&!cs.includes("Catalogo.all"));
-test("C# registra nas outras listas do banco",()=>cs.includes("if(!Catalogo.base.Contains(g)) Catalogo.base.Add(g);"));
+test("C# registra nas outras listas do banco",()=>cs.includes("if(Catalogo.base!=null&&!Catalogo.base.Contains(g)) Catalogo.base.Add(g);"));
 test("C# entra depois do Load do banco",()=>cs.includes('[HarmonyPatch(typeof(Catalogo),"Load")]'));
 test("C# libera no Init e no Load da pesquisa",()=>cs.includes('[HarmonyPatch(typeof(Pesquisa),"Init")]')&&cs.includes('[HarmonyPatch(typeof(Pesquisa),"Load")]')&&cs.includes("p.unlockedPecaIDs.Add"));
 test("C# acessa lista privada do menu por Traverse",()=>cs.includes('Traverse.Create(__instance).Field("allPecas")'));

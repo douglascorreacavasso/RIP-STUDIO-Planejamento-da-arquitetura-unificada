@@ -21,7 +21,7 @@ const TIPOS=[
  ['disco',/enospc|disk (is )?full|sem espaço|not enough space|no space left|espa[cç]o (sufic|em disco|livre)|disco cheio/i],
  ['caminho',/enametoolong|path too long|caminho (muito longo|inválido)|illegal characters|caractere inválido/i],
  ['permissao',/eperm|eacces|acesso negado|access (is )?denied|permission denied|operation not permitted|somente leitura|read-only/i],
- ['em-uso',/ebusy|being used by another|em uso|sharing violation|resource busy|arquivo bloqueado/i],
+ ['em-uso',/ebusy|unknown: unknown error, (copyfile|open|unlink|rename)|being used by another|em uso|sharing violation|resource busy|arquivo bloqueado/i],
  ['ferramenta',/is not recognized|não é reconhecido|command not found|spawn \S+ enoent|não encontrad[oa] no pc|sdk .net|dotnet.*(não|not) (encontrado|found)|python não encontrado/i],
  ['rede',/enotfound|eai_again|econnreset|econnrefused|etimedout|socket hang up|getaddrinfo|network|rede indisponível|http 5\d\d|status 5\d\d/i],
  ['tempo',/tempo esgotado|timed? ?out|prazo excedido|não registrou|em \d+ minutos|demorou demais/i],
@@ -66,6 +66,7 @@ E['baixar-oficial']={tipos:['arquivo-ausente','hash'],custo:3,async executar(s,c
  if(await ctx.sha256(tmp)!==art.sha256){await ctx.apagar(tmp);return {ok:false,nota:'download com SHA-256 diferente (descartado)'}}
  await ctx.mover(tmp,s.alvo);return {ok:true,nota:'baixado da fonte oficial e SHA-256 conferido'}}}
 E['esperar-repetir']={tipos:['em-uso','rede','tempo','git-lock','desconhecido'],custo:1,repetidora:true,async executar(s,ctx){await ctx.esperar(ctx.tentativa*1500);return {ok:true,repetir:true,nota:'esperei '+(ctx.tentativa*1.5)+' s para repetir'}}}
+E['fechar-quem-usa']={tipos:['em-uso'],custo:0.5,async executar(s,ctx){if(!ctx.fecharQuemUsa)return {ok:false,nota:'não sei quem está usando o arquivo'};const n=await ctx.fecharQuemUsa(s);return n>0?{ok:true,nota:'fechei '+n+' processo(s) do teste que seguravam o arquivo'}:{ok:false,nota:'nenhum processo do RIP está usando o arquivo'}}}
 E['tirar-lock-velho']={tipos:['git-lock'],custo:1,async executar(s,ctx){
  const lock=s.alvo&&/\.lock$/.test(s.alvo)?s.alvo:(await ctx.acharLocks(s)).shift();if(!lock)return {ok:false,nota:'lock não encontrado'}
  if(await ctx.processoAtivo('git'))return {ok:false,nota:'há um git rodando; não mexo no lock'}

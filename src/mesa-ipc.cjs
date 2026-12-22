@@ -206,7 +206,7 @@ module.exports=win=>{
  if(key==='bancadaParar7'){const pr=globalThis.__ripBancada;if(pr){pr.kill();globalThis.__ripBancada=null;return true}return false}
  if(key==='bancadaAbrir7'){const dir=casos.locais(app).dossies,alvo=p.resolve(String(d.saida||''));if(!alvo.startsWith(p.join(dir,'bancada-')))throw Error('Pasta fora dos dossiês');return shell.openPath(alvo)}
  if(key==='continuarCaso7'){
-  const o={httrack:'testar o espelho no CIS e gerar o instalador do CIS',videohunter:'testar o BAIXAR VIDEOS e gerar o instalador da versão total',dungeon:'compilar o mod, criar uma CÓPIA do jogo em Documentos\\RIP\\Clones, instalar nela o BepInEx e o mod, e abrir a cópia do jogo para conferir se o mod carregou (o jogo original não é alterado)'}
+  const o={httrack:'testar o espelho no CIS e gerar o instalador do CIS',videohunter:'testar o BAIXAR VIDEOS e gerar o instalador da versão total',dungeon:'compilar o mod, criar uma CÓPIA do jogo em Documentos\\RIP\\Clones, instalar nela o BepInEx e o mod, e testar o mod dentro da arena: o jogo roda SEM abrir janela, com saves isolados, e o RIP confere loja, construção, combate e salvar/carregar (o jogo original não é alterado)'}
   if(!o[d.id])throw Error('Caso desconhecido')
   if((await perguntar(win,{type:'question',buttons:['Cancelar','Continuar'],defaultId:1,cancelId:0,message:'Continuar até terminar?',detail:'O RIP vai '+o[d.id]+'. Só faz os passos que ainda faltam e mostra tudo no registro.'})).response!==1)return null
   return casos.continuar(app,d.id,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t)})

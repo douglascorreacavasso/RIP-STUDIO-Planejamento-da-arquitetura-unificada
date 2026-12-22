@@ -36,14 +36,16 @@ const app={getPath:k=>({documents:docs,downloads:down,appData:ad,userData:ud})[k
  mk(p.join(L.mod,'Plugin.cs'),'//');mk(p.join(L.mod,'caveirona.png'),'png');mk(p.join(L.mod,'as_porta.png'),'png')
  const dll=p.join(L.mod,'bin','Release','netstandard2.1','RipMod.dungeon-tycoon-caveira-as.dll');mk(dll,'dll')
  assert.equal(I.dllMod(L),dll)
- I.instalarMod(L,dll,log)
+ await I.instalarMod(L,dll,log)
  for(const f of ['RipMod.dungeon-tycoon-caveira-as.dll','caveirona.png','as_porta.png'])assert(fs.existsSync(p.join(L.clone,'BepInEx','plugins','RipMod',f)),f)
  mk(L.bepZip,'zip falso')
  await assert.rejects(I.instalarBep(L,log),/não confere/)
  r=await casos.listar(app)
  const d2=r.casos[2],est=t=>d2.passos.find(s=>s.titulo===t).estado
  assert.equal(est('Cópia do jogo criada'),'ok');assert.equal(est('Mod compilado'),'ok');assert.equal(est('Mod instalado na cópia'),'ok')
- assert.equal(est('Carregador de mods (BepInEx) na cópia'),'pendente');assert.equal(est('Testado no jogo'),'pendente')
+ assert.equal(est('Carregador de mods (BepInEx) na cópia'),'pendente');assert.equal(est('Testado na arena'),'pendente')
+ // regressão 22/12: "mod carregado" no registro NÃO basta (o jogo ficava numa tela escura)
+ mk(p.join(L.clone,'BepInEx','LogOutput.log'),'RIP: mod carregado com 4 itens');r=await casos.listar(app);assert.equal(r.casos[2].passos.find(s=>s.titulo==='Testado na arena').estado,'pendente')
  // decisão "não" conta como passo resolvido
  await casos.decidir(app,'videohunter','nao')
  r=await casos.listar(app);assert.equal(r.casos[1].passos.find(s=>s.titulo==='Subir no GitHub?').estado,'ok')

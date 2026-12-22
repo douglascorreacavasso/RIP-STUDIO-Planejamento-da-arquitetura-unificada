@@ -14,7 +14,7 @@ const MSG={
  'arquivo-ausente':[s=>'Pacote do '+s.nome.split('_')[0]+' não encontrado em '+s.win,s=>"ENOENT: no such file or directory, open '"+s.win+"'",s=>'Cannot find file '+s.win,s=>'O arquivo '+s.win+' não existe',s=>'Missing '+s.nome+' at '+s.win,s=>'Arquivo ausente: '+s.win],
  'hash':[s=>'O pacote '+s.nome+' não confere (SHA-256 diferente). Não instalei.',s=>'checksum mismatch for '+s.win,s=>'Arquivo corrompido: '+s.win],
  'git-lock':[s=>"fatal: Unable to create '"+s.repo+"/.git/index.lock': File exists.",s=>'Another git process seems to be running in this repository'],
- 'em-uso':[s=>"EBUSY: resource busy or locked, open '"+s.win+"'",s=>'The process cannot access the file because it is being used by another process: '+s.win,s=>'Arquivo em uso: '+s.win],
+ 'em-uso':[s=>"EBUSY: resource busy or locked, open '"+s.win+"'",s=>'The process cannot access the file because it is being used by another process: '+s.win,s=>'Arquivo em uso: '+s.win,s=>"UNKNOWN: unknown error, copyfile 'C:\\\\obra\\\\a.dll' -> '"+s.win+"'"],
  'rede':[s=>'getaddrinfo ENOTFOUND github.com',s=>'read ECONNRESET',s=>'socket hang up',s=>'connect ETIMEDOUT 140.82.112.3:443',s=>'Rede indisponível'],
  'tempo':[s=>'Em 2 minutos o jogo não registrou o mod. Veja '+s.win,s=>'Operation timed out after 30000 ms',s=>'Prazo excedido'],
  'ferramenta':[s=>"'"+s.ferr+"' is not recognized as an internal or external command",s=>'spawn '+s.ferr+' ENOENT',s=>(s.ferr==='python'?'Python não encontrado no PC (py ou python).':s.ferr==='dotnet'?'O SDK .NET não foi encontrado (dotnet)':"'"+s.ferr+"' não é reconhecido como um comando interno")],
@@ -54,7 +54,7 @@ function gerar(seed,opc={}){
  }
  if(falha==='hash'){mundo.fs[alvo]={sha:'corrompido'};const temGit=mundo.repos.length&&r()<0.4;if(temGit)mundo.historico[repo+'/'+alvo.slice(repo.length+1)]={commit:'abc1234',sha:shaOk};possivel=!!((art&&mundo.online&&!mundo.downloadCorrompido)||temGit)}
  if(falha==='git-lock'){const lock=repo+'/.git/index.lock';mundo.fs[lock]={sha:'',idade:r()<0.7?30:0.5};mundo.processos.git=r()<0.2;if(mundo.processos.git){mundo.travadoAte=2+Math.floor(r()*3)};possivel=true}
- if(falha==='em-uso'){mundo.travado=true;mundo.travadoAte=r()<0.85?1+Math.floor(r()*3):999;possivel=mundo.travadoAte<4}
+ if(falha==='em-uso'){mundo.travado=true;mundo.travadoAte=r()<0.6?1+Math.floor(r()*3):999;mundo.presoPorNos=mundo.travadoAte===999&&r()<0.7;possivel=mundo.travadoAte<4||mundo.presoPorNos}
  if(falha==='rede'){possivel=mundo.online}
  if(falha==='tempo'){mundo.travado=true;mundo.travadoAte=r()<0.8?1+Math.floor(r()*3):999;possivel=mundo.travadoAte<4}
  if(falha==='ferramenta'){const inst=r()<0.5;if(inst)mundo.instalacoes[ferr]=['C:/Program Files/'+ferr+'/'+ferr+'.exe'];if(inst)mundo.fs['C:/Program Files/'+ferr+'/'+ferr+'.exe']=mk();const alt={python:'py',powershell:'pwsh'}[ferr];if(alt&&r()<0.5)mundo.path[alt]=true;possivel=inst||!!(alt&&mundo.path[alt])}

@@ -1,0 +1,227 @@
+/* Código C# da ARENA: o mod se testa sozinho dentro do jogo, sem janela e com saves isolados.
+   O RIP abre a cópia com:  DungeonTycoon.exe -batchmode -ripArena <pasta>
+   Cada etapa grava progresso; no fim sai arena-relatorio.json + fotos. Fonte legível: é exatamente o Arena.cs gerado. */
+(function(){const codigo=String.raw`// Gerado pelo RIP (core/mod-unity-arena.js). Só entra em ação quando o RIP abre o jogo com -ripArena <pasta>.
+using System; using System.Collections; using System.Collections.Generic; using System.IO; using System.Linq; using System.Reflection;
+using BepInEx; using HarmonyLib; using UnityEngine; using Newtonsoft.Json.Linq;
+
+namespace RipMod {
+using GridObjects = Pooling.GridObjects;
+/* Saves da cópia ficam na pasta da cópia: um save com itens do mod trava o jogo original (que não conhece os ids). */
+public static class SavesIsolados {
+ public static string Pasta;
+ public static void Ligar(Harmony h){
+  var t=AccessTools.TypeByName("LHSaveLoadManager"); var m=t!=null?AccessTools.PropertyGetter(t,"savesPath"):null; if(m==null) return;
+  var raiz=Path.GetFullPath(Path.Combine(Application.dataPath,".."));
+  if(Arena.Ativa) Pasta=Path.Combine(Arena.Pasta,"saves");
+  else {
+   Pasta=Path.Combine(raiz,"RIP_saves");
+   if(!Directory.Exists(Pasta)){ Directory.CreateDirectory(Pasta); var o=Path.Combine(Application.persistentDataPath,"saves"); if(Directory.Exists(o)) foreach(var f in Directory.GetFiles(o)) File.Copy(f,Path.Combine(Pasta,Path.GetFileName(f)),false); }
+  }
+  Directory.CreateDirectory(Pasta);
+  h.Patch(m,new HarmonyMethod(typeof(SavesIsolados),"Trocar"));
+  Plugin.Log.LogInfo("RIP: saves da cópia em "+Pasta);
+ }
+ static bool Trocar(ref string __result){ __result=Pasta; return false; }
+}
+
+public class Arena : MonoBehaviour {
+ static string _p; static bool _l;
+ public static string Pasta { get { if(!_l){ _l=true; var a=Environment.GetCommandLineArgs(); int i=Array.IndexOf(a,"-ripArena"); if(i>=0&&i+1<a.Length) _p=a[i+1]; } return _p; } }
+ public static bool Ativa { get { return !string.IsNullOrEmpty(Pasta); } }
+ readonly JArray provas=new JArray(), erros=new JArray(), fotos=new JArray(), notas=new JArray(); string etapa="início"; bool falhaFatal; float t0;
+ readonly HashSet<string> vistos=new HashSet<string>(); Room sala; readonly Dictionary<int,GridObject> feitos=new Dictionary<int,GridObject>(); Dictionary<int,int> posses;
+
+ public static void Ligar(){ Directory.CreateDirectory(Pasta); var g=new GameObject("RIP_Arena"); g.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(g); g.AddComponent<Arena>(); }
+ void Awake(){ t0=Time.realtimeSinceStartup; Application.runInBackground=true; Application.targetFrameRate=60; QualitySettings.vSyncCount=0; Application.logMessageReceived+=Ouvir; Gravar(false); }
+ void Start(){ StartCoroutine(Tudo()); }
+ void Ouvir(string msg,string pilha,LogType tipo){
+  if(tipo!=LogType.Exception&&tipo!=LogType.Assert&&!(tipo==LogType.Error&&msg.Contains("RIP"))) return;
+  var k=msg+"|"+(pilha??"").Split('\n')[0]; if(!vistos.Add(k)||erros.Count>60) return;
+  erros.Add(new JObject{["etapa"]=etapa,["msg"]=msg,["pilha"]=(pilha??"").Trim(),["doMod"]=(pilha??"").Contains("RipMod")||msg.Contains("RIP")}); Gravar(false);
+ }
+ void Prova(bool ok,string nome,string det){ provas.Add(new JObject{["etapa"]=etapa,["nome"]=nome,["ok"]=ok,["detalhe"]=det}); Plugin.Log.LogInfo("ARENA "+(ok?"OK ":"FALHOU ")+nome+" · "+det); Gravar(false); }
+ void Nota(string s){ notas.Add(s); Plugin.Log.LogInfo("ARENA nota · "+s); }
+ void Gravar(bool fim){
+  try{ var o=new JObject{["schema"]="rip-arena/1",["fim"]=fim,["etapa"]=etapa,["segundos"]=Time.realtimeSinceStartup-t0,["provas"]=provas,["erros"]=erros,["fotos"]=fotos,["notas"]=notas};
+   var f=Path.Combine(Pasta,"arena-relatorio.json"); File.WriteAllText(f+".tmp",o.ToString()); if(File.Exists(f)) File.Delete(f); File.Move(f+".tmp",f); }catch{}
+ }
+ IEnumerator Etapa(string nome,IEnumerator corpo,float limite){
+  etapa=nome; Gravar(false); float ini=Time.realtimeSinceStartup;
+  while(true){ bool tem; try{ tem=corpo.MoveNext(); }catch(Exception e){ erros.Add(new JObject{["etapa"]=nome,["msg"]=e.GetType().Name+": "+e.Message,["pilha"]=e.StackTrace,["doMod"]=true}); Prova(false,nome,"quebrou: "+e.GetType().Name+": "+e.Message); yield break; }
+   if(!tem) yield break;
+   if(Time.realtimeSinceStartup-ini>limite){ Prova(false,nome,"passou de "+limite+" s sem terminar"); yield break; }
+   yield return corpo.Current; }
+ }
+ static bool EmJogo { get { return GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null&&Player.Instance!=null; } }
+ static object Pausa(float s){ return new WaitForSecondsRealtime(s); }
+
+ IEnumerator Tudo(){
+  yield return Etapa("menu principal",Menu(),90); if(falhaFatal||GameManager.state.ToString()!="MAIN_MENU"){ if(!provas.Any(p=>(string)p["nome"]=="menu principal"&&!(bool)p["ok"])) Prova(false,"menu principal","o jogo não chegou ao menu"); yield return Fim(); yield break; }
+  yield return Etapa("jogo novo",Novo(),90); if(!EmJogo){ Prova(false,"jogo novo","a partida não começou"); yield return Fim(); yield break; }
+  yield return Etapa("catálogo e loja",Loja(),40);
+  yield return Etapa("monstros grátis",Gratis(),20);
+  yield return Etapa("construir itens",Construir(),90);
+  yield return Etapa("caveirona morde",Morder(),40);
+  yield return Etapa("porta do ás gira",Porta(),20);
+  yield return Etapa("monstros em combate",Combate(),150);
+  yield return Etapa("painéis",Paineis(),30);
+  yield return Etapa("salvar e carregar",Salvar(),150);
+  yield return Fim();
+ }
+ IEnumerator Fim(){ etapa="fim"; Gravar(true); yield return Pausa(0.5f); Application.logMessageReceived-=Ouvir; Application.Quit(); yield return Pausa(3f); System.Diagnostics.Process.GetCurrentProcess().Kill(); }
+
+ IEnumerator Menu(){
+  while(GameManager.state.ToString()!="MAIN_MENU") yield return Pausa(0.25f);
+  int n=Itens.Lista.Count(i=>GridObjects.byID!=null&&GridObjects.byID.ContainsKey(i.Id)&&GridObjects.availableContent!=null&&GridObjects.availableContent.Any(g=>g!=null&&g.info.id==i.Id));
+  Prova(true,"menu principal","o jogo carregou inteiro e chegou ao menu");
+  Prova(n==Itens.Lista.Length,"itens no catálogo",n+" de "+Itens.Lista.Length+" itens registrados depois da revalidação do jogo");
+  int m=Modelos.Monstros.Count(x=>Pooling.Monsters.byID.ContainsKey(x.Id)&&Pooling.Monsters.availableContent.Any(y=>y!=null&&y.id==x.Id));
+  Prova(m==Modelos.Monstros.Count,"monstros no catálogo",m+" de "+Modelos.Monstros.Count);
+ }
+ IEnumerator Novo(){
+  var d=new Game.GameData(); d.scene=Pooling.Scenes.byId.Keys.OrderBy(k=>k).First(); d.tutorial=false;
+  GameManager.Instance.LoadGame(d,"Arena do RIP");
+  while(!EmJogo) yield return Pausa(0.25f);
+  yield return Pausa(2.5f); Prova(true,"jogo novo","partida nova em jogo (cenário "+d.scene+")");
+  sala=Dungeon.Instance.objects.rooms.FirstOrDefault(r=>r!=null); Nota("sala inicial: "+(sala!=null?sala.size.ToString():"nenhuma"));
+  yield return Foto("01-jogo-novo",sala!=null?sala.gameObject:null,1.2f);
+ }
+ IEnumerator Loja(){
+  Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
+  var bm=Game.Instance.ui.buildMenu; bm.gameObject.SetActive(true); yield return null; yield return null;
+  foreach(var it in Itens.Lista){
+   GridObject g; if(!GridObjects.byID.TryGetValue(it.Id,out g)){ Prova(false,"loja: "+it.Nome,"não está no catálogo"); continue; }
+   AccessTools.Method(typeof(BuildMenu),"SetCategory").Invoke(bm,new object[]{g.info.category}); yield return null;
+   bool achou=false; string preco="";
+   foreach(var b in (IEnumerable)Traverse.Create(bm).Field("buttons").GetValue()){ var bt=b as Component; if(bt==null) continue; var tr=Traverse.Create(b); var rg=tr.Field("relatedGridObject").GetValue<GridObject>(); if(rg==null||rg.info.id!=it.Id) continue; var tx=tr.Field("objectName").GetValue(); var nm=tx!=null?(string)Traverse.Create(tx).Property("text").GetValue():""; achou=nm==it.Nome&&g.info.icon!=null; preco=g.info.price+" moedas, nome \""+nm+"\""; }
+   Prova(achou&&g.info.price==it.Preco,"loja: "+it.Nome,achou?preco:"o botão não apareceu na aba "+g.info.category);
+  }
+ }
+ static Dictionary<int,int> Contar(){ return Player.Instance.monsters.all.Where(x=>x!=null).GroupBy(x=>x.id).ToDictionary(x=>x.Key,x=>x.Count()); }
+ IEnumerator Gratis(){
+  yield return Pausa(2.5f); posses=Contar();
+  foreach(var m in Modelos.Monstros){ int q; posses.TryGetValue(m.Id,out q); var s=Player.Instance.monsters.all.FirstOrDefault(x=>x!=null&&x.id==m.Id); Prova(q==1&&s!=null&&s.moneyUpkeep==0&&s.soulUpkeep==0,"grátis: "+m.Nome,q+" na coleção desde o início, manutenção "+(s!=null?s.moneyUpkeep+" moedas / "+s.soulUpkeep+" almas":"?")); }
+ }
+ /* ---------- construção ---------- */
+ static Grid Chao { get { return Dungeon.Instance.objects.grid; } }
+ static List<Vector2Int> Ocupa(Vector2Int p,Vector2Int s,Quaternion q,bool inwall){ return Preview.Position.GetOccupiedCells(p,s,q,inwall).Item1; }
+ bool Vaga(Room r,GridObject g,out Vector2Int onde,out Quaternion rot){
+  var cel=new HashSet<Vector2Int>(r.cells.Select(c=>c.GetPosition()));
+  var centro=new Vector2((float)cel.Average(c=>c.x),(float)cel.Average(c=>c.y));
+  foreach(var p in cel.OrderBy(c=>((Vector2)c-centro).sqrMagnitude)) foreach(var ang in new[]{0f,90f}){ var q=Quaternion.Euler(0,ang,0); var oc=Ocupa(p,g.size,q,false); if(oc.Count==0) continue;
+   if(oc.All(o=>cel.Contains(o)&&Chao.IsInGrid(o)&&Preview.Room.IsInsideRoom(Chao,o)&&Chao.GetCellFromGridPosition(o).cellObject==null)){ onde=p; rot=q; return true; } }
+  onde=default(Vector2Int); rot=Quaternion.identity; return false;
+ }
+ GridObject Por(GridObject modelo,Vector2Int p,Quaternion q){ var g=Chao.BuildObject(modelo,p,q,true); if(g!=null&&!Dungeon.Instance.objects.all.Contains(g)) Dungeon.Instance.objects.AddObject(g,true); return g; }
+ Room NovaSala(int lado){
+  var ms=GridObjects.all.OfType<Room>().Where(r=>r.placeable||true).OrderBy(r=>Mathf.Abs(Mathf.Min(r.size.x,r.size.y)-lado)).ToList(); int W=Chao.gridWidth,H=Chao.gridHeight;
+  foreach(var m in ms.Take(3)) for(int x=0;x<W;x++) for(int y=0;y<H;y++){ var p=new Vector2Int(x,y); List<Vector2Int> oc; try{ oc=Ocupa(p,m.size,Quaternion.identity,false); }catch{ continue; }
+   if(oc.Count==0||!oc.All(o=>Chao.IsInGrid(o)&&Chao.GetCellFromGridPosition(o).GetRoomsCellIsIn().Count==0)) continue;
+   var r=Por(m,p,Quaternion.identity) as Room; if(r!=null){ Nota("sala extra "+m.size+" em "+p); return r; } }
+  return null;
+ }
+ GridObject PorNaSala(GridObject g){ Vector2Int p; Quaternion q; foreach(var r in Dungeon.Instance.objects.rooms.ToList()) if(r!=null&&Vaga(r,g,out p,out q)) return Por(g,p,q); var n=NovaSala(Mathf.Max(g.size.x,g.size.y)+4); if(n!=null&&Vaga(n,g,out p,out q)) return Por(g,p,q); return null; }
+ GridObject PorPorta(GridObject g){
+  foreach(var r in Dungeon.Instance.objects.rooms.ToList()) foreach(var c in r.cells) foreach(var ang in new[]{0,90,180,270}){ var p=c.GetPosition(); var q=Quaternion.Euler(0,ang,0); var oc=Ocupa(p,g.size,q,false); if(oc.Count==0||!oc.All(o=>Chao.IsInGrid(o))) continue;
+   if(!oc.All(o=>{ var w=Chao.GetCellFromGridPosition(o).cellObject as Wall; return w!=null&&!w.HasDoor()&&!w.IsCorner(); })) continue;
+   if(!Preview.Position.IsValidDoorPosition(Chao,p,g.size.x,ang)) continue;
+   return Por(g,p,q); }
+  return null;
+ }
+ IEnumerator Construir(){
+  foreach(var it in Itens.Lista){
+   GridObject m; if(!GridObjects.byID.TryGetValue(it.Id,out m)) continue; GridObject g=null; string err="";
+   try{ g=m is Door?PorPorta(m):PorNaSala(m); }catch(Exception e){ err=e.GetType().Name+": "+e.Message; erros.Add(new JObject{["etapa"]=etapa,["msg"]=it.Nome+": "+err,["pilha"]=e.StackTrace,["doMod"]=true}); }
+   yield return Pausa(0.6f);
+   if(g==null){ Prova(false,"construir: "+it.Nome,err.Length>0?err:"não coube (tamanho "+m.size+")"); continue; }
+   feitos[it.Id]=g; int vis=g.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
+   Prova(g.isBuilt&&vis>0,"construir: "+it.Nome,"construído em "+g.buildPosition+", ocupa "+g.size+", "+vis+" peças visíveis");
+   yield return Foto("02-"+it.Id,g.gameObject,it.Visual=="modelo3d"?1.0f:1.6f);
+  }
+ }
+ static Hero Guerreiro(){ return Game.Instance.heroGenerator.SpawnHeroWithLevel(3); }
+ IEnumerator Segurar(Entity e,Vector3 p,float s,Func<bool> pronto){ float f=Time.realtimeSinceStartup+s; while(Time.realtimeSinceStartup<f&&e!=null&&!pronto()){ e.transform.position=p; yield return null; } }
+ IEnumerator Morder(){
+  var it=Itens.Lista.FirstOrDefault(i=>i.Comportamento=="morder-se-demorar"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"mordida","a armadilha não foi construída"); yield break; }
+  Game.Instance.gameMode=Game.GameMode.PLAY; Game.Instance.dateTimeManager.timeMode=DateTimeManager.TimeMode.Default; yield return Pausa(0.5f);
+  var h=Guerreiro(); yield return Pausa(0.5f); float v0=h.health.value; h.health.maxValue=Mathf.Max(h.health.maxValue,500); h.health.value=h.health.maxValue; v0=h.health.value; float ini=Time.time;
+  yield return Segurar(h,g.transform.position+Vector3.up*0.1f,1.2f,()=>false); float v1=h.health.value; yield return Foto("03-caveirona-boca",g.gameObject,1.6f);
+  yield return Segurar(h,g.transform.position+Vector3.up*0.1f,8f,()=>h.health.value<v1-1f);
+  Prova(h!=null&&h.health.value<v1-1f,"mordida","vida do guerreiro "+v0.ToString("0")+" → "+(h!=null?h.health.value.ToString("0"):"?")+" depois de "+(Time.time-ini).ToString("0.0")+" s em cima");
+  if(h!=null) h.transform.position=sala!=null?sala.centerPosition:h.transform.position; yield return Pausa(0.3f);
+ }
+ IEnumerator Porta(){
+  var it=Itens.Lista.FirstOrDefault(i=>i.Visual=="carta-porta"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"porta gira","a porta não foi construída"); yield break; }
+  var c=g.GetComponent<CartaGira>(); var a=c.cartas[0].localEulerAngles.y; Traverse.Create(g).Field("open").SetValue(true); yield return Pausa(1.2f); var b=c.cartas[0].localEulerAngles.y; Traverse.Create(g).Field("open").SetValue(false);
+  Prova(Mathf.Abs(Mathf.DeltaAngle(a,b))>90f,"porta gira","carta de "+a.ToString("0")+"° para "+b.ToString("0")+"° ao abrir");
+ }
+ static int Tam(Spawner s){ return Convert.ToInt32(Traverse.Create(s).Field("spawnerSize").GetValue()); }
+ IEnumerator Combate(){
+  Game.Instance.dateTimeManager.timeMode=DateTimeManager.TimeMode.Default;
+  foreach(var m in Modelos.Monstros){
+   var dados=Player.Instance.monsters.all.FirstOrDefault(x=>x!=null&&x.id==m.Id); if(dados==null){ Prova(false,"combate: "+m.Nome,"o jogador não tem o monstro"); continue; }
+   Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.3f);
+   var tipo=GridObjects.all.OfType<Spawner>().FirstOrDefault(s=>s.GetType()==typeof(Spawner)&&Tam(s)==dados.size&&s.isBossSpawner==(dados.rarity==MonsterScriptableObject.Rarity.Boss))??GridObjects.all.OfType<Spawner>().FirstOrDefault(s=>Tam(s)==dados.size);
+   if(tipo==null){ Prova(false,"combate: "+m.Nome,"não há gerador do tamanho "+dados.size); continue; }
+   var sp=PorNaSala(tipo) as Spawner; yield return Pausa(0.4f); if(sp==null){ Prova(false,"combate: "+m.Nome,"o gerador "+tipo.name+" não coube"); continue; }
+   sp.AssignMonster(dados,false); Game.Instance.gameMode=Game.GameMode.PLAY; yield return Pausa(0.3f);
+   var go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); if(go==null){ sp.Spawn(false); go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); }
+   yield return Pausa(1f); var e=go!=null?go.GetComponent<Enemy>():null; if(e==null){ Prova(false,"nasce: "+m.Nome,"o gerador não soltou o monstro"); continue; }
+   var corpo=e.model!=null?e.model:e.transform; var rip=RModelo.Caixa(corpo.gameObject,corpo,true); var orig=RModelo.Caixa(corpo.gameObject,corpo,false); float razao=rip.size.y/Mathf.Max(0.01f,orig.size.y);
+   int pecas=go.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
+   Prova(pecas>0,"nasce: "+m.Nome,"modelo 3D com "+pecas+" peças, altura "+razao.ToString("0.00")+"× a do monstro normal");
+   if(m.Gigante){ Prova(razao>1.8f&&razao<2.2f,"tamanho 2×: "+m.Nome,razao.ToString("0.00")+"×"); Prova(Mathf.Abs(e.health.maxValue-dados.defense*2f)<1f,"vida 2×: "+m.Nome,e.health.maxValue+" (normal "+dados.defense+")"); var dm=Traverse.Create(e).Property("Damage").GetValue(); Prova(Mathf.Abs(Convert.ToSingle(dm)-dados.attack)<1f,"ataque igual: "+m.Nome,dm+" (normal "+dados.attack+")"); }
+   yield return Foto("04-"+m.Modelo,go,1.5f);
+   /* 3 guerreiros batem; o último dá o golpe final. Conta a XP que o jogo cria para cada um. */
+   var hs=new List<Hero>(); for(int i=0;i<3;i++){ hs.Add(Guerreiro()); } yield return Pausa(0.4f);
+   var antes=new HashSet<int>(UnityEngine.Object.FindObjectsOfType<XPDrop>().Select(x=>x.GetInstanceID())); int loot=e.loot.value; float vida=e.health.maxValue;
+   e.TakeDamage(vida*0.2f,hs[0],false); e.TakeDamage(vida*0.2f,hs[1],false); e.TakeDamage(vida*2f,hs[2],false);
+   var novos=UnityEngine.Object.FindObjectsOfType<XPDrop>().Where(x=>!antes.Contains(x.GetInstanceID())).ToList(); var por=hs.Select(h=>novos.Where(x=>Traverse.Create(x).Field("to").GetValue<Entity>()==h).Sum(x=>Traverse.Create(x).Field("xp").GetValue<float>())).ToArray();
+   var txt=string.Join(" / ",por.Select(x=>x.ToString("0")).ToArray())+" XP para os 3 guerreiros (valor do monstro: "+loot+")";
+   if(m.Gigante) Prova(por.All(x=>x>=loot-0.5f)&&loot>0,"XP bônus para todos: "+m.Nome,txt); else Prova(por.Any(x=>x>0)||loot==0,"derrota: "+m.Nome,txt);
+   yield return Pausa(1.2f); Prova(e==null||!e.isAlive,"morre: "+m.Nome,"derrotado sem erro");
+  }
+  Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
+ }
+ IEnumerator Paineis(){
+  var ui=Game.Instance.ui; 
+  foreach(var par in new[]{ new KeyValuePair<string,Component>("bestiário",ui.bestiaryPanel), new KeyValuePair<string,Component>("monstros",ui.monstersPanel) }){
+   int n0=erros.Count; par.Value.gameObject.SetActive(true); yield return Pausa(0.8f);
+   if(par.Key=="bestiário"){ AccessTools.Method(typeof(BestiaryPanel),"LoadUIObjects").Invoke(par.Value,null); yield return Pausa(0.3f); }
+   par.Value.gameObject.SetActive(false); yield return null; Prova(erros.Count==n0,"painel "+par.Key,erros.Count==n0?"abriu sem erro":"deu erro ao abrir");
+  }
+ }
+ IEnumerator Salvar(){
+  int itensAntes=feitos.Values.Count(g=>g!=null); posses=Contar(); bool salvo=false; int arq0=Directory.GetFiles(SavesIsolados.Pasta).Length;
+  SaveLoadUtils.SaveGame("Arena do RIP",false,()=>salvo=true); while(!salvo) yield return Pausa(0.25f); yield return Pausa(1f);
+  Prova(Directory.GetFiles(SavesIsolados.Pasta).Length>arq0,"salvar","partida salva na pasta isolada da arena");
+  var s=SaveLoadUtils.GetSavesOrderedByDate().FirstOrDefault(); if(s==null){ Prova(false,"carregar","o save não apareceu na lista"); yield break; }
+  GameManager.Instance.LoadSave(s); yield return Pausa(1f);
+  while(!(EmJogo&&Modelos.SaveCarregado)) yield return Pausa(0.25f); yield return Pausa(5f);
+  var dep=Contar(); bool igual=Modelos.Monstros.All(m=>dep.ContainsKey(m.Id)&&dep[m.Id]==1);
+  Prova(igual,"carregar: monstros",string.Join(", ",Modelos.Monstros.Select(m=>m.Nome+" ×"+(dep.ContainsKey(m.Id)?dep[m.Id]:0)).ToArray())+" (tem que ser ×1, sem duplicar)");
+  int volta=Dungeon.Instance.objects.all.Where(g=>g!=null&&Itens.PorId.ContainsKey(g.info.id)).Count(); Prova(volta==itensAntes,"carregar: itens",volta+" de "+itensAntes+" itens do mod voltaram do save");
+  int lib=Itens.Criados.Count(g=>Player.Instance.research.unlockedGridObjects.Contains(g)); Prova(lib==Itens.Lista.Length,"carregar: loja",lib+" de "+Itens.Lista.Length+" itens continuam liberados");
+  var r=Dungeon.Instance.objects.rooms.FirstOrDefault(x=>x!=null); yield return Foto("05-depois-de-carregar",r!=null?r.gameObject:null,1.2f);
+ }
+ /* foto por câmera própria (o jogo está sem janela) */
+ IEnumerator Foto(string nome,GameObject alvo,float folga){
+  yield return null; try{ Tirar(nome,alvo,folga); }catch(Exception e){ Nota("foto "+nome+" falhou: "+e.Message); }
+ }
+ void Tirar(string nome,GameObject alvo,float folga){
+  var b=new Bounds(alvo!=null?alvo.transform.position:Vector3.zero,Vector3.one); bool tem=false;
+  if(alvo!=null) foreach(var r in alvo.GetComponentsInChildren<MeshRenderer>()){ if(!r.enabled||RModelo.Pular(r)) continue; if(!tem){ b=r.bounds; tem=true; } else b.Encapsulate(r.bounds); }
+  var go=new GameObject("RIP_CamFoto"); var cam=go.AddComponent<Camera>(); var mc=CameraController.Instance!=null?CameraController.Instance.Camera:Camera.main; if(mc!=null) cam.CopyFrom(mc);
+  cam.enabled=false; cam.orthographic=false; cam.fieldOfView=35f; float raio=Mathf.Clamp(b.extents.magnitude,0.6f,60f)*folga; var dir=new Vector3(-0.7f,0.85f,-0.9f).normalized; float dist=raio/Mathf.Sin(35f*0.5f*Mathf.Deg2Rad);
+  go.transform.position=b.center+dir*dist; go.transform.rotation=Quaternion.LookRotation(-dir); cam.nearClipPlane=0.05f; cam.farClipPlane=dist*6f+50f;
+  var rt=new RenderTexture(960,600,24); cam.targetTexture=rt; cam.Render(); var ant=RenderTexture.active; RenderTexture.active=rt; var t=new Texture2D(960,600,TextureFormat.RGB24,false); t.ReadPixels(new Rect(0,0,960,600),0,0); t.Apply(); RenderTexture.active=ant; cam.targetTexture=null;
+  File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); fotos.Add(nome+".png"); Destroy(t); rt.Release(); Destroy(rt); Destroy(go);
+ }
+}
+/* sem janela o jogo se acha "sem foco" e pausa: na arena esse aviso é ignorado */
+[HarmonyPatch(typeof(DateTimeManager),"ValidateFocus")] static class P_ArenaFoco{ static bool Prefix(){ return !Arena.Ativa; } }
+}
+`;
+if(typeof module!=="undefined"&&module.exports)module.exports={codigo};else globalThis.RIPModUnityArena={codigo};
+})();
