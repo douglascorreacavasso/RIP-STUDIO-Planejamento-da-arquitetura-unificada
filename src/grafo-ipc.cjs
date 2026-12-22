@@ -1,3 +1,4 @@
+const {perguntar}=require('./dialogo-ipc.cjs');
 "use strict";
 const {ipcMain,app,dialog,BrowserWindow,shell}=require("electron"),path=require("node:path"),fs=require("node:fs"),{pathToFileURL}=require("node:url");
 const F=require("./grafo-fontes.cjs");
@@ -13,7 +14,7 @@ function registerGrafo(){
  ipcMain.handle("rip:grafo-nerael",async(e,grafo)=>{guard(e);
   const dir=nerael();if(!fs.existsSync(dir))throw Error("Pasta do NERAEL não encontrada: "+dir);
   const win=BrowserWindow.fromWebContents(e.sender);
-  const r=await dialog.showMessageBox(win,{type:"question",buttons:["Cancelar","Exportar"],defaultId:1,cancelId:0,message:"Espelhar o grafo do RIP no NERAEL?",detail:"Grava um pacote de intercâmbio em\n"+path.join(dir,"ENTRADA_RIP")+"\nO cérebro (.ngb) não é alterado: o NERAEL importa quando você mandar."});
+  const r=await perguntar(win,{type:"question",buttons:["Cancelar","Exportar"],defaultId:1,cancelId:0,message:"Espelhar o grafo do RIP no NERAEL?",detail:"Grava um pacote de intercâmbio em\n"+path.join(dir,"ENTRADA_RIP")+"\nO cérebro (.ngb) não é alterado: o NERAEL importa quando você mandar."});
   if(r.response!==1)return null;
   const pac=F.pacoteNerael(grafo,"RIP Studio");fs.mkdirSync(path.join(dir,"ENTRADA_RIP"),{recursive:true});
   const arq=path.join(dir,"ENTRADA_RIP","rip-grafo-"+new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")+".json");

@@ -149,6 +149,34 @@
    "label": "Dungeon Tycoon (mod)",
    "count": 1,
    "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/rip-reativo",
+   "type": "tema",
+   "label": "O RIP nunca achou o erro antes do Doug: verificações nasciam do palpite do Claude",
+   "count": 1,
+   "last": 1797913309947
+  },
+  {
+   "id": "tema:licao/rip-sem-comando",
+   "type": "tema",
+   "label": "Falta comando único de desafio e laço lacuna→conserto→reverificar dentro do RIP",
+   "count": 1,
+   "last": 1797913309947
+  },
+  {
+   "id": "tema:licao/rip-autoteste-ui",
+   "type": "tema",
+   "label": "Falta autoteste da própria interface (erro bar is not defined só no teste real)",
+   "count": 1,
+   "last": 1797913309947
+  },
+  {
+   "id": "tema:licao/rip-licoes-consumidas",
+   "type": "tema",
+   "label": "Lições do grafo precisam virar checklist obrigatório antes de clonar",
+   "count": 1,
+   "last": 1797913309947
   }
  ],
  "edges": [
@@ -368,6 +396,34 @@
    "type": "licao",
    "count": 1,
    "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/rip-reativo",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797913309947
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/rip-sem-comando",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797913309947
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/rip-autoteste-ui",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797913309947
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/rip-licoes-consumidas",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797913309947
   }
  ],
  "events": [

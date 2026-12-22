@@ -84,8 +84,8 @@ function recipes9(){
     const out=C.execute(project.graph).outputs
     result.textContent=JSON.stringify(Object.fromEntries(r.mapping.map(m=>[m.field,out.find(x=>x.id===m.output).value])),null,2)
    }
-   panel.append(bar(b('Simular localmente',run),b('Abrir no fluxo',()=>{
-    run();if(!confirm('Trocar o fluxo atual e criar um ponto de restauração em memória?'))return
+   panel.append(bar(b('Simular localmente',run),b('Abrir no fluxo',async ()=>{
+    run();if(!(await ripConfirmar('Trocar o fluxo atual e criar um ponto de restauração em memória?')))return
     projectHistory=H.save(projectHistory,state,'Antes da receita',Date.now())
     state=C.project({...state,graph:project.graph,layout:project.layout});linkSource=null;debugSession=null;host.closest('dialog').close();show('flow')
    }),b('Remover',()=>{items.splice(items.indexOf(r),1);localStorage.setItem('ripRecipes9',JSON.stringify(items));draw()})),result)
@@ -758,8 +758,8 @@ function designer(a,invoke){
   if(!items.length)return status('Inclua um componente')
   const name='Tela.cs'
   let old
-  if(!a.list.includes('Tela.cs')&&a.list.some(n=>/\.cs$/i.test(n))&&!confirm('Este projeto já contém C#. Tela.cs cria uma entrada Main. Confira se já existe outra antes de compilar. Continuar?'))return
-  if(a.list.includes(name)){old=await invoke('read',{name});if(!old.text.startsWith('// RIP • layout ')||!confirm('Atualizar Tela.cs com backup? Serão mantidos os trechos entre início e fim dos eventos dos itens preservados.'))return}
+  if(!a.list.includes('Tela.cs')&&a.list.some(n=>/\.cs$/i.test(n))&&!(await ripConfirmar('Este projeto já contém C#. Tela.cs cria uma entrada Main. Confira se já existe outra antes de compilar. Continuar?')))return
+  if(a.list.includes(name)){old=await invoke('read',{name});if(!old.text.startsWith('// RIP • layout ')||!(await ripConfirmar('Atualizar Tela.cs com backup? Serão mantidos os trechos entre início e fim dos eventos dos itens preservados.')))return}
   else {a.list=await invoke('new',{name});old=await invoke('read',{name})}
   const text=formCode(items,old.text.replace(/\r/g,''))
   await invoke('save',{name,before:old.before,text})
@@ -1111,7 +1111,7 @@ let photoDraft=null,img,boxes=[],lang='C#',notes=''
 function photo(){
  const preview=el('canvas'),pair=el('div',undefined,'pair'),c=el('canvas'),g=c.getContext('2d'),flow=el('section'),code=el('pre'),info=el('p',notes),select=el('select')
  for(let n of ['C#','VB'])select.append(el('option',n))
- select.value=lang;select.onchange=()=>{if(photoDraft&&!confirm('Descartar o rascunho para trocar de linguagem?')){select.value=lang;return}photoDraft=null;lang=select.value;update()}
+ select.value=lang;select.onchange=async ()=>{if(photoDraft&&!(await ripConfirmar('Descartar o rascunho para trocar de linguagem?'))){select.value=lang;return}photoDraft=null;lang=select.value;update()}
  function payload(){return {lang,boxes}}
  let photoEditor,photoModel,base='',ticket=0
  async function update(){
@@ -1146,7 +1146,7 @@ function photo(){
   edit(host){
    const pane=el('div',undefined,'photoEditor7')
    const warning=el('p','Edições mantidas nesta sessão. Gerar .exe usa o código editado. Salve uma cópia antes de trocar de foto.')
-   host.append(bar(b('Baixar fonte',()=>download(lang==='VB'?'Replica.vb':'Replica.cs',photoModel.getValue(),'text/plain')),b('Usar código da imagem',()=>{if(photoDraft&&!confirm('Descartar edições deste código?'))return;photoModel.setValue(base);photoDraft=null;warning.textContent='Código sincronizado.'})),warning,pane)
+   host.append(bar(b('Baixar fonte',()=>download(lang==='VB'?'Replica.vb':'Replica.cs',photoModel.getValue(),'text/plain')),b('Usar código da imagem',async ()=>{if(photoDraft&&!(await ripConfirmar('Descartar edições deste código?')))return;photoModel.setValue(base);photoDraft=null;warning.textContent='Código sincronizado.'})),warning,pane)
    photoModel=RIPMonaco.editor.createModel(photoDraft?.text??base,lang==='VB'?'vb':'csharp')
    photoEditor=RIPMonaco.editor.create(pane,{theme:'vs-dark',automaticLayout:true,model:photoModel})
    if(photoDraft&&photoDraft.base!==base)warning.textContent='Rascunho anterior à última alteração visual. Revise as mudanças ou use o código da imagem.'
@@ -1180,7 +1180,7 @@ function photo(){
  if(!file||file.size>20000000||!/^image\/(png|jpeg|webp)$/.test(file.type))throw Error('Use PNG, JPEG ou WebP até 20 MB')
  const pic=await createImageBitmap(file)
  if(Math.max(pic.width,pic.height)>4096||Math.min(pic.width,pic.height)<24)throw Error('Use imagem de 24 a 4096 px')
- if(photoDraft&&!confirm('Trocar a foto e descartar o rascunho de código?'))return
+ if(photoDraft&&!(await ripConfirmar('Trocar a foto e descartar o rascunho de código?')))return
  photoDraft=null;trace7('foto',null,'Imagem aberta',pic.width+' × '+pic.height,'imagem')
  img=pic;boxes=[];info.textContent=notes='';refresh()
  }
@@ -1188,7 +1188,7 @@ function photo(){
  drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0]).catch(e=>status(e.message))}
  function raw(){if(!img)throw Error('Selecione uma foto');const tmp=el('canvas');tmp.width=img.width;tmp.height=img.height;tmp.getContext('2d').drawImage(img,0,0);return tmp.toDataURL()}
  async function scan(){
- if(boxes.length&&!confirm('Substituir as áreas pela nova análise?'))return
+ if(boxes.length&&!(await ripConfirmar('Substituir as áreas pela nova análise?')))return
  info.textContent='Analisando…'
  try{const r=await call('scan',{img:raw()});boxes=r.boxes.map((rect,i)=>({rect,text:'Área '+(i+1),action:'Clique '+(i+1)}))
  trace7('foto',null,'Análise de regiões',boxes.length+' regiões','imagem');info.textContent=notes=boxes.length+' regiões detectadas. Clique para editar.'

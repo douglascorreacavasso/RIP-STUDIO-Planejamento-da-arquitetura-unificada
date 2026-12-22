@@ -1,4 +1,5 @@
 'use strict'
+const {perguntar}=require('./dialogo-ipc.cjs')
 const {ipcMain,dialog,app,shell,Menu}=require('electron'),fs=require('fs'),p=require('path'),o=require('./oficina.cjs'),photo=require('./foto.cjs'),{spawn}=require('child_process')
 const study=require("./estudo.cjs"),casos=require("./casos.cjs")
 module.exports=win=>{
@@ -45,7 +46,7 @@ module.exports=win=>{
  if(key==='integrateLogo'){
  const a=logoSessions.get(d.id)
  if(!a)throw Error('Escolha o projeto')
- if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Integrar'],defaultId:0,cancelId:0,message:'Integrar o logotipo ao projeto?',detail:a.root+'\n\nO RIP salvará PNG e ICO com backup e atualizará a imagem reconhecida. Recompile para atualizar o executável.'})).response!==1)return
+ if((await perguntar(win,{type:'question',buttons:['Cancelar','Integrar'],defaultId:0,cancelId:0,message:'Integrar o logotipo ao projeto?',detail:a.root+'\n\nO RIP salvará PNG e ICO com backup e atualizará a imagem reconhecida. Recompile para atualizar o executável.'})).response!==1)return
  const result=logo.apply(a.root,d.img,a.version)
  a.version=result.version;record(a.root,'Logotipo integrado')
  return result
@@ -134,7 +135,7 @@ module.exports=win=>{
   if(service)throw Error('Pare a instância atual primeiro.')
   if(!fs.existsSync(bin)||!fs.existsSync(cli))throw Error('Instale Node.js com npm em Arquivos de Programas.')
   if(d.action==='install'){
-   if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Instalar'],message:'Instalar n8n com npm para este perfil do RIP?',detail:dir+' • Requer internet e executa a instalação dos pacotes do n8n.'})).response!==1)return 'Cancelado'
+   if((await perguntar(win,{type:'question',buttons:['Cancelar','Instalar'],message:'Instalar n8n com npm para este perfil do RIP?',detail:dir+' • Requer internet e executa a instalação dos pacotes do n8n.'})).response!==1)return 'Cancelado'
    fs.mkdirSync(dir,{recursive:true})
    await new Promise((ok,no)=>{const child=spawn(bin,[cli,'install','--prefix',dir,'--no-audit','--no-fund','n8n'],{windowsHide:true,cwd:dir,stdio:'ignore',timeout:600000});child.once('error',no);child.once('exit',code=>code===0?ok():no(Error('Falha do npm. Confira a rede e a versão do Node.')))})
    return 'Instalado. Clique em Iniciar.'
@@ -186,12 +187,12 @@ module.exports=win=>{
  if(key==='continuarCaso7'){
   const o={httrack:'testar o espelho no CIS e gerar o instalador do CIS',videohunter:'testar o BAIXAR VIDEOS e gerar o instalador da versão total',dungeon:'compilar o mod, criar uma CÓPIA do jogo em Documentos\\RIP\\Clones, instalar nela o BepInEx e o mod, e abrir a cópia do jogo para conferir se o mod carregou (o jogo original não é alterado)'}
   if(!o[d.id])throw Error('Caso desconhecido')
-  if((await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Continuar'],defaultId:1,cancelId:0,message:'Continuar até terminar?',detail:'O RIP vai '+o[d.id]+'. Só faz os passos que ainda faltam e mostra tudo no registro.'})).response!==1)return null
+  if((await perguntar(win,{type:'question',buttons:['Cancelar','Continuar'],defaultId:1,cancelId:0,message:'Continuar até terminar?',detail:'O RIP vai '+o[d.id]+'. Só faz os passos que ainda faltam e mostra tudo no registro.'})).response!==1)return null
   return casos.continuar(app,d.id,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t)})
  }
  if(key==='decidirCaso7'){
   if(!['sim','nao'].includes(d.resp))throw Error('Resposta inválida')
-  if(d.resp==='sim'&&(await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Subir'],defaultId:1,cancelId:0,message:'Subir para o GitHub?',detail:'O RIP vai rodar "git push origin HEAD" no repositório deste caso.'})).response!==1)return null
+  if(d.resp==='sim'&&(await perguntar(win,{type:'question',buttons:['Cancelar','Subir'],defaultId:1,cancelId:0,message:'Subir para o GitHub?',detail:'O RIP vai rodar "git push origin HEAD" no repositório deste caso.'})).response!==1)return null
   return casos.decidir(app,d.id,d.resp,t=>{if(!win.isDestroyed())win.webContents.send('rip:caso-log',t)})
  }
  if(key==='githubDesktop7'){
@@ -270,7 +271,7 @@ module.exports=win=>{
  else{
  const changes=key==='save'?[d]:session.plan?.files
  if(!changes?.length)throw Error('Analise o projeto primeiro')
- if(key==='apply'&&(await dialog.showMessageBox(win,{type:'question',buttons:['Cancelar','Melhorar'],message:'Alterar '+changes.length+' arquivos com backup?',detail:changes.slice(0,20).map(f=>f.name).join('\n')})).response!==1)return
+ if(key==='apply'&&(await perguntar(win,{type:'question',buttons:['Cancelar','Melhorar'],message:'Alterar '+changes.length+' arquivos com backup?',detail:changes.slice(0,20).map(f=>f.name).join('\n')})).response!==1)return
  receipt=o.transaction(root,changes);undo.push(receipt)
  if(key==='apply')fs.writeFileSync(p.join(receipt.dir,'analise.json'),JSON.stringify(session.plan.findings,null,2))
  }
