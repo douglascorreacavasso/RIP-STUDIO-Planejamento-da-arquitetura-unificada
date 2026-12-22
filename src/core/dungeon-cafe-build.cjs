@@ -3,7 +3,7 @@ const fs=require("node:fs"),p=require("node:path"),cp=require("node:child_proces
 const DLLS=["Assembly-CSharp","UnityEngine","UnityEngine.CoreModule","UnityEngine.ImageConversionModule","UnityEngine.PhysicsModule","Newtonsoft.Json"];
 const MODS=["BepInEx","0Harmony"];
 const SOURCES=["Arena.cs","Modelos.cs","Plugin.cs"];
-const select=kind=>kind==="qa8"?{m:require("./dungeon-reparo-8-receita.cjs"),key:"reparo-qa-8"}:kind==="qa7"?{m:require("./dungeon-reparo-7-receita.cjs"),key:"reparo-qa-7"}:kind==="qa6"?{m:require("./dungeon-reparo-6-receita.cjs"),key:"reparo-qa-6"}:kind==="qa5"?{m:require("./dungeon-reparo-5-receita.cjs"),key:"reparo-qa-5"}:kind==="smoke"?{m:require("./dungeon-corneta-smoke-receita.cjs"),key:"corneta-smoke-v1"}:kind==="qa4"?{m:require("./dungeon-reparo-4-receita.cjs"),key:"reparo-qa-4"}:kind==="qa3"?{m:require("./dungeon-reparo-3-receita.cjs"),key:"reparo-qa-3"}:kind==="reparo"?{m:require("./dungeon-reparo-qa-receita.cjs"),key:"reparo-qa-v1"}:kind==="corneta"?{m:require("./dungeon-corneta-receita.cjs"),key:"corneta-lab-v1"}:kind==="sala"?{m:require("./dungeon-cafe-sala-receita.cjs"),key:"cafe-sala-v1"}:kind==="monstros"?{m:require("./dungeon-monstros-receita.cjs"),key:"monstros-legados-v1"}:kind==="porta"?{m:require("./dungeon-porta-receita.cjs"),key:"porta-as-v1"}:{m:R,key:"cafe-geometria-v1"};
+const select=kind=>kind==="qa9"?{m:require("./dungeon-reparo-9-receita.cjs"),key:"reparo-qa-9"}:kind==="qa8"?{m:require("./dungeon-reparo-8-receita.cjs"),key:"reparo-qa-8"}:kind==="qa7"?{m:require("./dungeon-reparo-7-receita.cjs"),key:"reparo-qa-7"}:kind==="qa6"?{m:require("./dungeon-reparo-6-receita.cjs"),key:"reparo-qa-6"}:kind==="qa5"?{m:require("./dungeon-reparo-5-receita.cjs"),key:"reparo-qa-5"}:kind==="smoke"?{m:require("./dungeon-corneta-smoke-receita.cjs"),key:"corneta-smoke-v1"}:kind==="qa4"?{m:require("./dungeon-reparo-4-receita.cjs"),key:"reparo-qa-4"}:kind==="qa3"?{m:require("./dungeon-reparo-3-receita.cjs"),key:"reparo-qa-3"}:kind==="reparo"?{m:require("./dungeon-reparo-qa-receita.cjs"),key:"reparo-qa-v1"}:kind==="corneta"?{m:require("./dungeon-corneta-receita.cjs"),key:"corneta-lab-v1"}:kind==="sala"?{m:require("./dungeon-cafe-sala-receita.cjs"),key:"cafe-sala-v1"}:kind==="monstros"?{m:require("./dungeon-monstros-receita.cjs"),key:"monstros-legados-v1"}:kind==="porta"?{m:require("./dungeon-porta-receita.cjs"),key:"porta-as-v1"}:{m:R,key:"cafe-geometria-v1"};
 const plan=(root,kind)=>{const r=select(kind);return S.summary(S.plan(root,r.m.generate(root,r.key)));};
 function installRef(base,folder,name,dest){
  const src=p.join(base,folder,name+".dll");
@@ -22,7 +22,7 @@ function execute(clone,source,bancada,reviewed,kind){
  const staged=S.stage(s,doc,b,reviewed),ws=p.join(b,staged.workspace);
  S.verify(ws);
  const refs=p.join(ws,"assemblies-da-copia");fs.mkdirSync(refs);
- const references=[...(kind==="corneta"||kind==="reparo"||kind==="qa3"||kind==="qa4"||kind==="smoke"||kind==="qa5"||kind==="qa6"||kind==="qa7"||kind==="qa8"?[...DLLS,"UnityEngine.IMGUIModule"]:DLLS).map(n=>installRef(cl,p.join("DungeonTycoon_Data","Managed"),n,refs)),...MODS.map(n=>installRef(cl,p.join("BepInEx","core"),n,refs))];
+ const references=[...(kind==="corneta"||kind==="reparo"||kind==="qa3"||kind==="qa4"||kind==="smoke"||kind==="qa5"||kind==="qa6"||kind==="qa7"||kind==="qa8"||kind==="qa9"?[...DLLS,"UnityEngine.IMGUIModule"]:DLLS).map(n=>installRef(cl,p.join("DungeonTycoon_Data","Managed"),n,refs)),...MODS.map(n=>installRef(cl,p.join("BepInEx","core"),n,refs))];
  const dotnet=p.join(process.env.ProgramFiles||"C:\\Program Files","dotnet","dotnet.exe");
  if(!fs.existsSync(dotnet))throw Error("SDK .NET do Windows ausente.");
  const config=p.join(ws,"NuGet.Config");
@@ -51,9 +51,9 @@ function execute(clone,source,bancada,reviewed,kind){
  const baseline=build("antes"),candidate=build("candidato");
  const math=p.join(ws,"provas-matematicas");fs.mkdirSync(math);
  fs.writeFileSync(p.join(math,"Provas.csproj"),'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup></Project>');
- const pure=kind==="porta"||kind==="monstros"||kind==="sala"||kind==="corneta"||kind==="reparo"||kind==="qa3"||kind==="qa4"||kind==="smoke"||kind==="qa5"||kind==="qa6"||kind==="qa7"||kind==="qa8"?recipe.m.LIMITES:R.LIMITES.slice(0,R.LIMITES.indexOf("public sealed class"));
+ const pure=kind==="porta"||kind==="monstros"||kind==="sala"||kind==="corneta"||kind==="reparo"||kind==="qa3"||kind==="qa4"||kind==="smoke"||kind==="qa5"||kind==="qa6"||kind==="qa7"||kind==="qa8"||kind==="qa9"?recipe.m.LIMITES:R.LIMITES.slice(0,R.LIMITES.indexOf("public sealed class"));
  fs.writeFileSync(p.join(math,"CafeLimitesRIP.cs"),"using System;\n"+pure);
- fs.writeFileSync(p.join(math,"Program.cs"),kind==="porta"||kind==="monstros"||kind==="sala"||kind==="corneta"||kind==="reparo"||kind==="qa3"||kind==="qa4"||kind==="smoke"||kind==="qa5"||kind==="qa6"||kind==="qa7"||kind==="qa8"?recipe.m.MATH:`
+ fs.writeFileSync(p.join(math,"Program.cs"),kind==="porta"||kind==="monstros"||kind==="sala"||kind==="corneta"||kind==="reparo"||kind==="qa3"||kind==="qa4"||kind==="smoke"||kind==="qa5"||kind==="qa6"||kind==="qa7"||kind==="qa8"||kind==="qa9"?recipe.m.MATH:`
 using System;
 class Provas{
  static int n; static void A(bool ok){if(!ok) throw new Exception("Caso "+(n+1)); n++;}
@@ -80,7 +80,7 @@ class Provas{
  if(fs.realpathSync(decoded)!==decoded||fs.statSync(decoded).size>100000)throw Error("Configuracao runtime divergente.");
  const runtime=p.join(runtimeDir,"rip-monstros.json");fs.copyFileSync(decoded,runtime,fs.constants.COPYFILE_EXCL);
  const result={runtimeConfig:{sha:S.digest(fs.readFileSync(runtime)),name:"rip-monstros.json"},grupo:doc.group,workspace:staged.workspace,arquivos:staged.files.map(f=>f.path),referenciasDaCopia:references,
-   baseline,candidate,pureChecks:kind==="qa7"||kind==="qa8"?"6/6":kind==="qa6"?"3/3":kind==="qa5"?"5/5":kind==="smoke"?"4/4":kind==="qa4"?"6/6":kind==="qa3"?"4/4":kind==="corneta"?"13/13":kind==="porta"||kind==="monstros"?"8/8":kind==="reparo"?"8/8":"10/10",mathSteps,cloneModificado:false,unityExecutado:false,sources:S.verify(ws),
+   baseline,candidate,pureChecks:kind==="qa9"?"5/5":kind==="qa7"||kind==="qa8"||kind==="qa9"?"6/6":kind==="qa6"?"3/3":kind==="qa5"?"5/5":kind==="smoke"?"4/4":kind==="qa4"?"6/6":kind==="qa3"?"4/4":kind==="corneta"?"13/13":kind==="porta"||kind==="monstros"?"8/8":kind==="reparo"?"8/8":"10/10",mathSteps,cloneModificado:false,unityExecutado:false,sources:S.verify(ws),
    limites:kind==="corneta"?["botao disponivel apenas com -ripCornetaLab; nao executado no Unity","estoque do acampamento e dano de armadilha nativa somente","limite de alimento, spawn paralelo em plataforma e atributos x3 nao foram ativados por falta de prova semantica"]:kind==="sala"?["molde nativo 6x6 precisa existir no catalogo real", "perimetro e encaixe externo aguardam Unity; assentos e efeitos inalterados"]:kind==="monstros"?["valida dimensoes visuais planejadas de tres itens legados", "sem prova de colisor, divisao, ouro ou novos monstros em runtime"]:kind==="porta"?["prova visual e animacao nativa dependem de rodar Unity", "a fonte se abstem sem dobradica nativa medida; outras mecanicas intactas"]:["sem prova visual da porta/muro em runtime","encaixe exterior continua bloqueado pela regra Room","ainda sem paredes nativas instaladas, rota de assentos ou efeitos"]};
  fs.writeFileSync(p.join(ws,kind==="corneta"?"compilacao-corneta.json":kind==="sala"?"compilacao-sala.json":kind==="monstros"?"compilacao-monstros.json":kind==="porta"?"compilacao-porta.json":"compilacao-cafe.json"),JSON.stringify(result,null,2));return result;
 }

@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test"), a=require("node:assert/strict"), {propose:L}=require("../src/core/room-luminous-candidates.cjs");
+const mesh=(v,mat)=>({v,mat});
+const node=(i,t,nome)=>({pai:i===0?-1:0,t,r:[0,0,0,1],s:[1,1,1],malha:i===0?0:1,nome});
+const build=(y,colors=true,n=3)=>({nos:[node(0,[0,0,0],"room"),...Array.from({length:n},(_,i)=>node(i+1,[.4*i,y,0],"placeholder"+i))],malhas:[[mesh([-1,0,-1,1,2,1],0)],[mesh([0,0,0,.05,.05,.05],0),mesh([0,0,0,.05,.05,.05],1)]],mats:[{emissao:[0,0,0]},{emissao:[colors?1:0,0,0]}]});
+test("emissive elevated repeats are candidates only",()=>a.equal(L(build(1.6))[0].ids.length,3));
+test("never asserts native light or import",()=>a.equal(L(build(1.6))[0].native,false));
+test("low place refuses",()=>a.deepEqual(L(build(.2)),[]));
+test("nonemission refuses",()=>a.deepEqual(L(build(1.6,false)),[]));
+test("single decorative item refuses",()=>a.deepEqual(L(build(1.6,true,1)),[]));
+test("does not use names",()=>{const m=build(1.6),n=structuredClone(m);n.nos.forEach((v,i)=>v.nome="other"+i);a.deepEqual(L(m),L(n));});
+test("uses aligned roots regardless of group",()=>{const m=build(1.6);m.nos.forEach(n=>n.pai=-1);a.equal(L(m)[0].ids.length,3);});
+test("nonaligned roots refuse",()=>{const m=build(1.6);m.nos.forEach(n=>n.pai=-1);m.nos.slice(1).forEach((n,i)=>n.t[2]=.4*i);a.deepEqual(L(m),[]);});
