@@ -77,7 +77,7 @@ function animDe(e,soEste){const lista=[];try{for(const a of e.getAnimations())li
 function infoAnim([a,onde]){const t=a.effect&&a.effect.getTiming?a.effect.getTiming():{};let quadros=[];try{quadros=a.effect.getKeyframes().map(limpaQuadro)}catch(_){}
  const tipo=a.constructor&&a.constructor.name||'Animation';
  return {tipo,onde,nome:a.animationName||a.transitionProperty||a.id||'(Web Animations em JS)',alvo:a.effect&&a.effect.target?idDe(a.effect.target):null,alvoDesc:a.effect&&a.effect.target?desc(a.effect.target)+(a.effect.pseudoElement||''):'',
-  duracao:t.duration,atraso:t.delay,repeticoes:t.iterations,curva:t.easing,direcao:t.direction,preenchimento:t.fill,estado:a.playState,progresso:a.effect&&a.effect.getComputedTiming?+(a.effect.getComputedTiming().progress||0).toFixed(3):null,quadros,pseudo:a.effect&&a.effect.pseudoElement||''}}
+  duracao:t.duration,atraso:t.delay,repeticoes:t.iterations,curva:t.easing!=='linear'?t.easing:((quadros[0]&&quadros[0].easing)||'linear'),direcao:t.direction,preenchimento:t.fill,estado:a.playState,progresso:a.effect&&a.effect.getComputedTiming?+(a.effect.getComputedTiming().progress||0).toFixed(3):null,quadros,pseudo:a.effect&&a.effect.pseudoElement||''}}
 function regrasDe(e){const out=[];const kf={};const visitar=(regras,folha)=>{for(const r of regras){try{
   if(r.type===1){let casa=false;try{casa=e.matches(r.selectorText.replace(/::?(before|after|placeholder|selection|marker)/g,''))}catch(_){}
    if(casa){const s=r.style;const temAnim=/animation|transition|transform|opacity|filter|clip-path|offset|rotate|scale|translate/.test(r.style.cssText);out.push({seletor:r.selectorText,folha,texto:r.cssText.slice(0,700),anima:temAnim,pseudo:/::?(before|after)/.test(r.selectorText),props:[...s].slice(0,40)})}}

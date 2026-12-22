@@ -1206,7 +1206,6 @@ function photo(){
 const startPage=location.hash.slice(1)
 show(startPage==='guia'?'home':startPage||'home')
 if(startPage==='guia')guide()
-})();
 
 /* ===================== AULA AO VIVO (alpha 10) =====================
    O site roda de verdade (scripts, CSS, animações). Você usa normalmente, congela, aponta a animação
@@ -1347,3 +1346,4 @@ function experimentosEstaticos10(n,w){
  add('Esconder',{visibility:'hidden'})
  return out
 }
+})();
