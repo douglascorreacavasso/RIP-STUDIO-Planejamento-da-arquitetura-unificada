@@ -42,6 +42,9 @@ try{
  else if(mode==="receita-reparo"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"reparo");
  else if(mode==="compilar-reparo"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"reparo");
  else if(mode==="preparar-qa-reparo"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-reparo-qa.json");
+ else if(mode==="receita-qa3"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"qa3");
+ else if(mode==="compilar-qa3"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"qa3");
+ else if(mode==="preparar-qa3"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-qa3.json");
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
  if(mode!=="rodar-qa-local")console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}
