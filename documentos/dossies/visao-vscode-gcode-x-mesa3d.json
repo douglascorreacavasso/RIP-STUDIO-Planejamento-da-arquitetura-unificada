@@ -1,0 +1,195 @@
+{
+ "schema": "rip-visao-vscode/1",
+ "arquivo": "20261201_182347_cubo.gcode",
+ "quando": "2026-12-22T03:47:10.184Z",
+ "extensoes": {
+  "lakesidedigital.gcode-toolpath-viewer-1.0.0": {
+   "controles": [
+    "View",
+    "Top view (XY)",
+    "3D view: drag to orbit",
+    "Front view (XZ)",
+    "Side view (YZ)",
+    "Color",
+    "Color by move type",
+    "Feed rate heatmap",
+    "Color by tool",
+    "Color by Z height",
+    "Color by layer",
+    "Show rapid / travel moves",
+    "Fit to window (or double-click)",
+    "Statistics and run time",
+    "Get Pro",
+    "Unlock with Pro",
+    "Play / pause",
+    "1000",
+    "Playback speed"
+   ],
+   "funcoes": [
+    "vista-cima",
+    "vista-3d",
+    "vista-frente",
+    "vista-lado",
+    "cor-tipo",
+    "cor-velocidade",
+    "cor-ferramenta",
+    "cor-altura",
+    "cor-camada",
+    "camada",
+    "deslocamentos",
+    "ajustar",
+    "estatisticas",
+    "reproduzir",
+    "busca-tempo",
+    "vel-reproducao"
+   ]
+  },
+  "mm-lab.3mf-gcode-preview-0.7.0": {
+   "controles": [
+    "Select plate",
+    "Structure",
+    "Fit view",
+    "Top view",
+    "3D",
+    "Zoom out",
+    "Zoom (%)",
+    "Zoom in",
+    "Reload",
+    "Upper displayed layer",
+    "Lower displayed layer",
+    "Upper layer number",
+    "Lower layer number",
+    "on",
+    "Filament\nLine",
+    "Feature\nSpeed\nTool",
+    "Play toolpaths",
+    "1",
+    "i\nDetails"
+   ],
+   "funcoes": [
+    "placa",
+    "ajustar",
+    "vista-cima",
+    "vista-3d",
+    "zoom",
+    "recarregar",
+    "camada",
+    "reproduzir",
+    "so-camada",
+    "cor-tipo"
+   ]
+  },
+  "pavver.gcode-genius-0.1.6": {
+   "controles": [],
+   "funcoes": []
+  },
+  "thingraph.gcode-viewer-1.3.0": {
+   "controles": [
+    "Canvas menu",
+    "Fit camera to scene or selected object.",
+    "✕",
+    "About",
+    ""
+   ],
+   "funcoes": [
+    "ajustar"
+   ]
+  },
+  "zovo.zovo-gcode-viewer-0.2.8": {
+   "controles": [
+    "Fit the toolpath in view (F)",
+    "Angled view",
+    "View from above",
+    "View from the front",
+    "Color by",
+    "Show travel moves (T)",
+    "Show only the current layer (S)",
+    "Build plate grid (G)",
+    "Read as",
+    "Show or hide the stats panel (P)",
+    "Job report, Zovo Pro, 1 free try",
+    "Compare two G-code files, Zovo Pro, 1 free try",
+    "Folder summary, Zovo Pro, 1 free try",
+    "Resume from a layer, Zovo Pro, 1 free try",
+    "Flow check, Zovo Pro, 1 free try",
+    "Get Zovo Pro",
+    "Close Pro tools row",
+    "Previous layer (Down arrow)",
+    "Layer",
+    "Next layer (Up arrow)",
+    "Open the text at the first line of this layer",
+    "Copy the stats as text",
+    "Play the print as an animation (Space)",
+    "Playback speed",
+    "Print progress",
+    "Rate or review this extension on Open VSX",
+    "Other free extensions by Zovo",
+    "Zovo Pro: USD 19 once, for the Pro tools in every Zovo extension",
+    "Pay for Zovo Pro with PayPal (USD 19)",
+    "Hide these links"
+   ],
+   "funcoes": [
+    "ajustar",
+    "vista-3d",
+    "vista-cima",
+    "vista-frente",
+    "deslocamentos",
+    "so-camada",
+    "camada",
+    "grade",
+    "placa",
+    "ler-como",
+    "estatisticas",
+    "relatorio",
+    "comparar",
+    "pasta",
+    "retomar-camada",
+    "fluxo",
+    "reproduzir",
+    "vel-reproducao",
+    "busca-tempo"
+   ]
+  }
+ },
+ "programa": {
+  "paginas": [
+   "ferramentas-gcode.html",
+   "index.html"
+  ],
+  "funcoes": [
+   "ajustar",
+   "busca-tempo",
+   "camada",
+   "captura",
+   "comparar",
+   "cor-altura",
+   "cor-camada",
+   "cor-ferramenta",
+   "cor-tipo",
+   "cor-velocidade",
+   "deslocamentos",
+   "estatisticas",
+   "fluxo",
+   "grade",
+   "ler-como",
+   "pasta",
+   "recarregar",
+   "relatorio",
+   "reproduzir",
+   "retomar-camada",
+   "so-camada",
+   "vel-reproducao",
+   "vista-3d",
+   "vista-cima",
+   "vista-frente",
+   "vista-lado",
+   "zoom"
+  ]
+ },
+ "faltam": {
+  "placa": [
+   "mm-lab",
+   "zovo"
+  ]
+ }
+}
