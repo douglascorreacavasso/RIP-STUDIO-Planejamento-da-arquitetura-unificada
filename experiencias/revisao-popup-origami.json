@@ -1,0 +1,351 @@
+{
+  "origami": "c6d26d7df8c22c0488c831f4afeea99caf8f5c5a",
+  "limiteArquivo": "AST acima do orçamento",
+  "revisao": [
+    {
+      "funcao": "resolverV",
+      "linha": 22,
+      "nos": 523,
+      "chamadas": 57,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "cortaCola",
+      "linha": 38,
+      "nos": 178,
+      "chamadas": 7,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "resolverCena",
+      "linha": 43,
+      "nos": 275,
+      "chamadas": 15,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "poligonos3D",
+      "linha": 50,
+      "nos": 170,
+      "chamadas": 11,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "conferir",
+      "linha": 106,
+      "nos": 651,
+      "chamadas": 37,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "ajustar",
+      "linha": 119,
+      "nos": 334,
+      "chamadas": 17,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "abasPolis",
+      "linha": 608,
+      "nos": 357,
+      "chamadas": 21,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "moldeSVG180",
+      "linha": 617,
+      "nos": 1177,
+      "chamadas": 77,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "soltas",
+      "linha": 649,
+      "nos": 407,
+      "chamadas": 14,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    },
+    {
+      "funcao": "enfeite2D",
+      "linha": 658,
+      "nos": 448,
+      "chamadas": 19,
+      "escopo": "estrutura sintática; não resolve escopos, dependências, chamadas, execução ou tipos; omite valores literais e destinos de importação"
+    }
+  ],
+  "casos": [
+    {
+      "id": "controle",
+      "observado": {
+        "poligonos": 2,
+        "nan": false,
+        "avisosGraves": 0
+      },
+      "defeito": false
+    },
+    {
+      "id": "angulo-invalido",
+      "observado": {
+        "poligonos": 2,
+        "nan": true,
+        "avisosGraves": 0
+      },
+      "defeito": true
+    },
+    {
+      "id": "contorno-vazio",
+      "observado": {
+        "poligonos": 0,
+        "nan": false,
+        "avisosGraves": 0
+      },
+      "defeito": true
+    },
+    {
+      "id": "contorno-colinear",
+      "observado": {
+        "poligonos": 2,
+        "nan": false,
+        "avisosGraves": 0
+      },
+      "defeito": true
+    },
+    {
+      "id": "contorno-ausente",
+      "observado": {
+        "erro": "TypeError"
+      },
+      "defeito": true
+    },
+    {
+      "id": "vinco-invalido",
+      "observado": {
+        "poligonos": 0,
+        "nan": false,
+        "avisosGraves": 0
+      },
+      "defeito": true
+    }
+  ],
+  "resumo": {
+    "enabled": true,
+    "nodes": 9,
+    "edges": 8,
+    "events": 6,
+    "types": {
+      "projeto": 1,
+      "curso": 1,
+      "arquivo": 1,
+      "evidencia": 6
+    },
+    "lastEvent": "evidence"
+  },
+  "memoria": {
+    "schema": "rip-learning-graph/1",
+    "version": 1,
+    "enabled": true,
+    "nodes": [
+      {
+        "id": "project:origami",
+        "type": "projeto",
+        "label": "ORIGAMI",
+        "count": 6,
+        "last": 1797937200005
+      },
+      {
+        "id": "course:popup-v1",
+        "type": "curso",
+        "label": "Curso popup-v1",
+        "count": 6,
+        "last": 1797937200005
+      },
+      {
+        "id": "file:9826f8bb",
+        "type": "arquivo",
+        "label": "Arquivo 9826f8bb",
+        "count": 6,
+        "last": 1797937200005
+      },
+      {
+        "id": "evidence:11a558af",
+        "type": "evidencia",
+        "label": "Evidência 11a558af",
+        "count": 1,
+        "last": 1797937200000
+      },
+      {
+        "id": "evidence:60a6e72c",
+        "type": "evidencia",
+        "label": "Evidência 60a6e72c",
+        "count": 1,
+        "last": 1797937200001
+      },
+      {
+        "id": "evidence:3a114851",
+        "type": "evidencia",
+        "label": "Evidência 3a114851",
+        "count": 1,
+        "last": 1797937200002
+      },
+      {
+        "id": "evidence:3856930f",
+        "type": "evidencia",
+        "label": "Evidência 3856930f",
+        "count": 1,
+        "last": 1797937200003
+      },
+      {
+        "id": "evidence:de7dadab",
+        "type": "evidencia",
+        "label": "Evidência de7dadab",
+        "count": 1,
+        "last": 1797937200004
+      },
+      {
+        "id": "evidence:ba0c0f4d",
+        "type": "evidencia",
+        "label": "Evidência ba0c0f4d",
+        "count": 1,
+        "last": 1797937200005
+      }
+    ],
+    "edges": [
+      {
+        "from": "course:popup-v1",
+        "to": "project:origami",
+        "type": "curso-do-projeto",
+        "count": 6,
+        "last": 1797937200005
+      },
+      {
+        "from": "file:9826f8bb",
+        "to": "project:origami",
+        "type": "arquivo-do-projeto",
+        "count": 6,
+        "last": 1797937200005
+      },
+      {
+        "from": "course:popup-v1",
+        "to": "evidence:11a558af",
+        "type": "fundamenta-se-em",
+        "count": 1,
+        "last": 1797937200000
+      },
+      {
+        "from": "course:popup-v1",
+        "to": "evidence:60a6e72c",
+        "type": "fundamenta-se-em",
+        "count": 1,
+        "last": 1797937200001
+      },
+      {
+        "from": "course:popup-v1",
+        "to": "evidence:3a114851",
+        "type": "fundamenta-se-em",
+        "count": 1,
+        "last": 1797937200002
+      },
+      {
+        "from": "course:popup-v1",
+        "to": "evidence:3856930f",
+        "type": "fundamenta-se-em",
+        "count": 1,
+        "last": 1797937200003
+      },
+      {
+        "from": "course:popup-v1",
+        "to": "evidence:de7dadab",
+        "type": "fundamenta-se-em",
+        "count": 1,
+        "last": 1797937200004
+      },
+      {
+        "from": "course:popup-v1",
+        "to": "evidence:ba0c0f4d",
+        "type": "fundamenta-se-em",
+        "count": 1,
+        "last": 1797937200005
+      }
+    ],
+    "events": [
+      {
+        "id": "event:0:67ee921b",
+        "kind": "evidence",
+        "at": 1797937200000,
+        "nodes": [
+          "project:origami",
+          "course:popup-v1",
+          "file:9826f8bb",
+          "evidence:11a558af"
+        ],
+        "outcome": "controle",
+        "source": "hip-ast + ORIGAMI runtime"
+      },
+      {
+        "id": "event:1:4a8e4f0c",
+        "kind": "evidence",
+        "at": 1797937200001,
+        "nodes": [
+          "project:origami",
+          "course:popup-v1",
+          "file:9826f8bb",
+          "evidence:60a6e72c"
+        ],
+        "outcome": "angulo-invalido",
+        "source": "hip-ast + ORIGAMI runtime"
+      },
+      {
+        "id": "event:2:3432bc2b",
+        "kind": "evidence",
+        "at": 1797937200002,
+        "nodes": [
+          "project:origami",
+          "course:popup-v1",
+          "file:9826f8bb",
+          "evidence:3a114851"
+        ],
+        "outcome": "contorno-vazio",
+        "source": "hip-ast + ORIGAMI runtime"
+      },
+      {
+        "id": "event:3:30487196",
+        "kind": "evidence",
+        "at": 1797937200003,
+        "nodes": [
+          "project:origami",
+          "course:popup-v1",
+          "file:9826f8bb",
+          "evidence:3856930f"
+        ],
+        "outcome": "contorno-colinear",
+        "source": "hip-ast + ORIGAMI runtime"
+      },
+      {
+        "id": "event:4:60979a6f",
+        "kind": "evidence",
+        "at": 1797937200004,
+        "nodes": [
+          "project:origami",
+          "course:popup-v1",
+          "file:9826f8bb",
+          "evidence:de7dadab"
+        ],
+        "outcome": "contorno-ausente",
+        "source": "hip-ast + ORIGAMI runtime"
+      },
+      {
+        "id": "event:5:4953fbc0",
+        "kind": "evidence",
+        "at": 1797937200005,
+        "nodes": [
+          "project:origami",
+          "course:popup-v1",
+          "file:9826f8bb",
+          "evidence:ba0c0f4d"
+        ],
+        "outcome": "vinco-invalido",
+        "source": "hip-ast + ORIGAMI runtime"
+      }
+    ]
+  }
+}
