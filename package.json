@@ -8,7 +8,7 @@
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node testes/arena.test.cjs && node testes/casos.test.cjs && node testes/desafios10.test.cjs && node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js && node testes/data.test.js && node testes/debug-formula.test.js && node testes/vision.test.js && node testes/web-history.test.js && node testes/n8n.test.js && node testes/neural.test.js && node testes/companion.test.js && node testes/academy-expansion.test.js && node testes/batch.test.js && node testes/sql-query.test.js && node testes/tables.test.js && node testes/ast.test.js && node testes/architecture.test.js && node testes/vault.test.js && node testes/qa.test.js && node testes/benchmark.test.js && node testes/jobs.test.js && node testes/guarded-change.test.js && node testes/tracking.test.js && node testes/retrieval.test.js && node testes/ollama.test.js && node testes/semantic.test.js && node testes/editor-tabs.test.js && node testes/curriculum.test.js && node testes/learning-graph.test.js && node testes/cloner.test.js && node testes/github.test.js && node testes/observacao.test.js && node testes/melhorias.test.js && node testes/deepclone.test.js && node testes/browser-ext.test.js && node testes/mod-unity.test.js && node testes/oficina.test.js && node testes/project-icon.test.js",
+    "test": "node testes/arena.test.cjs && node testes/casos.test.cjs && node testes/desafios10.test.cjs && node testes/core.test.js && node testes/expanded.test.js && node testes/advanced.test.js && node testes/runtime.test.js && node testes/library.test.js && node testes/academy.test.js && node testes/data.test.js && node testes/debug-formula.test.js && node testes/vision.test.js && node testes/web-history.test.js && node testes/n8n.test.js && node testes/neural.test.js && node testes/companion.test.js && node testes/academy-expansion.test.js && node testes/batch.test.js && node testes/sql-query.test.js && node testes/tables.test.js && node testes/ast.test.js && node testes/architecture.test.js && node testes/vault.test.js && node testes/qa.test.js && node testes/benchmark.test.js && node testes/jobs.test.js && node testes/guarded-change.test.js && node testes/tracking.test.js && node testes/retrieval.test.js && node testes/ollama.test.js && node testes/semantic.test.js && node testes/editor-tabs.test.js && node testes/curriculum.test.js && node testes/learning-graph.test.js && node testes/cloner.test.js && node testes/github.test.js && node testes/observacao.test.js && node testes/melhorias.test.js && node testes/deepclone.test.js && node testes/browser-ext.test.js && node testes/mod-unity.test.js && node testes/oficina.test.js && node testes/project-icon.test.js && node testes/visao.test.mjs",
     "dist": "electron-builder --config instaladores/builder.json",
     "test:ui": "electron testes/ui-smoke.cjs",
     "build:editor": "node scripts/build-editor.cjs",
@@ -27,5 +27,8 @@
     "acorn": "8.15.0",
     "yauzl": "2.10.0",
     "buffer-crc32": "0.2.13"
+  },
+  "optionalDependencies": {
+    "puppeteer-core": "^24.0.0"
   }
 }

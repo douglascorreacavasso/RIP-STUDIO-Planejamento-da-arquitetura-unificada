@@ -79,6 +79,76 @@
    "label": "mesa3d",
    "count": 1,
    "last": 1797896820202
+  },
+  {
+   "id": "tema:licao/visao-tela-real",
+   "type": "tema",
+   "label": "Erro do RIP: comparava código e popup em texto; agora abre a TELA REAL da original e da minha num navegador e aperta os botões",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/visao-comportamento",
+   "type": "tema",
+   "label": "Não basta o botão existir: medir o que ele muda (pausado, tempo, mudo, volume, índice 1/5)",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/visao-hover-modal",
+   "type": "tema",
+   "label": "Componentes que só aparecem no hover e dentro do reprodutor também contam",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/visao-espremido",
+   "type": "tema",
+   "label": "Controle que existe mas some espremido (largura 0) é lacuna — a visão viu o volume sumir",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/visao-efeito-colateral",
+   "type": "tema",
+   "label": "Não copiar efeito colateral da biblioteca da original (video.js pausa ao clicar na barra)",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/aula-ao-vivo",
+   "type": "tema",
+   "label": "Aula: o site tem que RODAR (animações, JS); congelar, quadro a quadro, apontar e ver @keyframes/regra/JS que dispara",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/experimentos-contexto",
+   "type": "tema",
+   "label": "Experimentos da prévia variam com o elemento (animação, texto, botão, imagem, layout) — nada fixo como +2px",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "tema:licao/modelo3d-jogo",
+   "type": "tema",
+   "label": "Jogo 3D aceita modelos de verdade: converter glTF/blend, montar com o material do próprio jogo, animar nós",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "projeto:aula-visual",
+   "type": "projeto",
+   "label": "Aula visual (MYSITE)",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "id": "projeto:dungeon-tycoon",
+   "type": "projeto",
+   "label": "Dungeon Tycoon (mod)",
+   "count": 1,
+   "last": 1797910395983
   }
  ],
  "edges": [
@@ -186,6 +256,118 @@
    "type": "licao",
    "count": 1,
    "last": 1797896820202
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/visao-tela-real",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/visao-comportamento",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/visao-hover-modal",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/visao-espremido",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/visao-efeito-colateral",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/aula-ao-vivo",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/experimentos-contexto",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:licoes-desafios",
+   "to": "tema:licao/modelo3d-jogo",
+   "type": "aprendeu",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/visao-tela-real",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/visao-comportamento",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/visao-hover-modal",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/visao-espremido",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:ext-video-hunter",
+   "to": "tema:licao/visao-efeito-colateral",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:aula-visual",
+   "to": "tema:licao/aula-ao-vivo",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:aula-visual",
+   "to": "tema:licao/experimentos-contexto",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
+  },
+  {
+   "from": "projeto:dungeon-tycoon",
+   "to": "tema:licao/modelo3d-jogo",
+   "type": "licao",
+   "count": 1,
+   "last": 1797910395983
   }
  ],
  "events": [
@@ -197,6 +379,16 @@
     "projeto:licoes-desafios"
    ],
    "outcome": "8 lições dos testes reais do Doug (21/12)",
+   "source": "rip:licoes"
+  },
+  {
+   "id": "ev-licoes2-mxy5fg3z",
+   "kind": "evidence",
+   "at": 1797910395983,
+   "nodes": [
+    "projeto:licoes-desafios"
+   ],
+   "outcome": "visão: 14 lacunas (0.6.2) → 0 (0.6.3); aula ao vivo; modelos 3D no jogo",
    "source": "rip:licoes"
   }
  ]

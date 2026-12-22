@@ -21,6 +21,13 @@ function write(d,prefix){
  fs.writeFileSync(prefix+".md",md.join("\n"));
  console.log("OK "+prefix+".md | "+d.nome+" | motor: "+d.motor.length+" peças | grafo "+g.nodes.length+" nós");
 }
+if(input==="visao"){
+ /* node ext-run.js visao <original> <minha> <armazenamento-da-original> [--saida p] [--hls-local p]
+    abre as telas reais das duas num Chromium, aperta os botões e compara o que aparece e o que muda (precisa de puppeteer-core) */
+ const {spawnSync}=require("node:child_process");
+ const r=spawnSync(process.execPath,[path.join(__dirname,"src","visao","comparar-extensoes.mjs"),...process.argv.slice(3)],{stdio:"inherit",env:{...process.env,ELECTRON_RUN_AS_NODE:"1"}});
+ process.exit(r.status==null?1:r.status);
+}
 if(input==="arena"){
  /* node ext-run.js arena <pasta-da-minha-extensao> <pasta Local Extension Settings\<id-da-original>> [trecho-do-host] [--saida p] */
  const args=process.argv.slice(3),i=args.indexOf("--saida"),out=i>=0?args.splice(i,2)[1]:path.join(__dirname,"rip-arena");
