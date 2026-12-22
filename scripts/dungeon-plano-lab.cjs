@@ -9,6 +9,8 @@ try{
  else if(mode==="plano"&&root&&doc&&!lab)out=S.summary(S.plan(root,read()));
  else if(mode==="bancada"&&root&&doc&&lab&&hash)out=S.stage(root,read(),lab,hash);
  else if(mode==="conferir"&&root&&!doc)out=S.verify(root);
+ else if(mode==="receita-cafe"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root);
+ else if(mode==="compilar-cafe"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash);
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
  console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}
