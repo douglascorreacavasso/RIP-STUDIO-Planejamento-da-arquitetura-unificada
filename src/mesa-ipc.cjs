@@ -3,6 +3,7 @@ const {perguntar}=require('./dialogo-ipc.cjs')
 const {ipcMain,dialog,app,shell,Menu}=require('electron'),fs=require('fs'),p=require('path'),o=require('./oficina.cjs'),photo=require('./foto.cjs'),{spawn}=require('child_process')
 const study=require("./estudo.cjs"),casos=require("./casos.cjs")
 module.exports=win=>{
+ const trailReviewed=new Map();
  const logoSessions=new Map(),sessions=new Map(),events=p.join(app.getPath('userData'),'oficina.json')
  const lab=require('./lab9.cjs'),scores=new Map(),config9=p.join(app.getPath('userData'),'modulos9.json')
  const active=fs.existsSync(config9)?JSON.parse(fs.readFileSync(config9,'utf8')):{}
@@ -166,6 +167,22 @@ module.exports=win=>{
   return {root,id,...map}
  }
  if(key==='aulaviva7'){const s=sessions.get(d.id);if(!s?.readOnly)throw Error('Abra o projeto na aula');return require('./aula-viva.cjs').liberar(d.id,s.root)}
+ if(key==='trilhas10'||key==='trilha-feedback10'){
+  const expected=require("node:url").pathToFileURL(p.join(__dirname,"interface/app.html")).href
+  if(e.senderFrame.url.split("#")[0]!==expected)throw Error("Origem da trilha não autorizada")
+  const s=sessions.get(d.id);if(!s?.readOnly)throw Error("Abra o projeto na aula")
+  const sys=require("./trilha-sessao.cjs")
+  if(key==='trilhas10'){
+   const r=sys.scan(s.root,s.map.files,d.name,d.control,d.graph)
+   trailReviewed.set(d.id,new Map(r.candidates.map(c=>[c.reviewId,c])))
+   while(trailReviewed.size>12)trailReviewed.delete(trailReviewed.keys().next().value)
+   return r
+  }
+  const c=trailReviewed.get(d.id)?.get(d.reviewId)
+  if(!c)throw Error("Trilha não está na análise atual")
+  const safeProject="mesa"+require("crypto").createHash("sha256").update(s.root.toLowerCase()).digest("hex").slice(0,20)
+  return sys.review(d.graph,c,d.decision,safeProject)
+ }
  if(key==='docs7'||key==='vscode7'){
   const s=sessions.get(d.id)
   if(!s?.readOnly||!s.map.files.includes(d.name))throw Error('Arquivo fora do projeto')

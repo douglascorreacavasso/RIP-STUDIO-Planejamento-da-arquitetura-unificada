@@ -1313,6 +1313,22 @@ function aulaViva10({middle,detail,map,name,docs,excerpt,voltar}){
   if(disparos.length&&clique)detail.append(el('p','Sequência: você clicou em '+clique.alvoDesc+' → o JS trocou as classes → o CSS começou a animação.'))
   for(const l of info.lacos){const t=trechoEm(l.arquivo,l.linha,l.coluna);detail.append(el('p','Movimento por JavaScript (requestAnimationFrame) — '+l.quadros+' quadros pedidos:'));if(t)excerpt('LAÇO DE ANIMAÇÃO  •  '+l.funcao,...t)}
   if(!disparos.length&&!info.lacos.length)detail.append(el('p',regras.length?'A regra vale desde o carregamento (sem gatilho de JS visto). Para animações que só começam no clique, recarregue, use o site e aponte de novo.':'Nenhum gatilho visto ainda.'))
+  if(info.idAttr&&/^[A-Za-z][\w:-]{0,79}$/.test(info.idAttr))detail.append(b("Trilha estática: controle → evento → código",async()=>{
+   const panel=el('section');detail.append(panel)
+   try{
+    const r=await call("trilhas10",{id:map.id,name,control:info.idAttr,graph:learningGraph})
+    if(ultimoInfo!==info)return
+    panel.append(el('p',r.status==="abster"?r.reason:"Candidatos sintáticos: nenhum código foi executado pela análise. Não confirma que o gatilho causou a animação."))
+    for(const x of r.candidates){
+     const pos=(a)=>a.file+":"+a.line+":"+a.column;
+     const row=bar(el("span",x.event+" | "+pos(x.control)+" -> "+pos(x.handler)+" -> "+pos(x.implementation)))
+     if(!x.feedback.accepted&&!x.feedback.rejected)for(const [label,decision] of [["Confirmar evidência","aceita"],["Descartar","rejeitada"]])row.append(b(label,async()=>{
+      try{const g=await call("trilha-feedback10",{id:map.id,reviewId:x.reviewId,decision,graph:learningGraph});const merged=LG.merge(learningGraph,g);learningGraph=merged.grafo;localStorage.setItem("rip-learning-graph-v1",JSON.stringify(learningGraph));row.append(el('small','Revisão registrada no grafo.'))}catch(e){status(e.message)}
+     }))
+     panel.append(row)
+    }
+   }catch(e){panel.append(el('p',e.message))}
+  }))
   // 04 editar
   const editavel=info.animacoes.filter(a=>a.tipo!=='Animation')
   if(editavel.length){detail.append(el('small','04   •   EDITAR AO VIVO'));for(const a of editavel.slice(0,2))detail.append(editor(a,info))}
