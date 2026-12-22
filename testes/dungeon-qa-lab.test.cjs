@@ -1,0 +1,15 @@
+"use strict";
+const fs=require("node:fs"),p=require("node:path"),o=require("node:os"),c=require("node:crypto"),A=require("node:assert/strict"),S=require("../src/core/dungeon-qa-lab.cjs");
+const root=fs.mkdtempSync(p.join(o.tmpdir(),"rip-dungeon-qa-fixture-")),base=p.join(root,"pacote"),game=p.join(base,"jogo");
+const dll="jogo/BepInEx/plugins/RipMod/RipMod.dungeon-tycoon-caveira-as.dll",f=[dll,...Array.from({length:22},(_,i)=>"jogo/data"+i)];
+const digest=x=>c.createHash("sha256").update(x).digest("hex");
+const write=rel=>{const n=p.join(base,rel),v=Buffer.from("fixture only: "+rel);fs.mkdirSync(p.dirname(n),{recursive:true});fs.writeFileSync(n,v);return {path:rel,bytes:v.length,sha:digest(v)};};
+const files=f.map(write),receipt={schema:"rip-dungeon-qa/1",candidate:files[0].sha,files,custody:{fonte:1,plugins:1,saves:1,arena:1}};
+const ack=p.join(base,"recebimento.json"),save=x=>fs.writeFileSync(ack,JSON.stringify(x));
+save(receipt);const r=S.report(root);A.equal(r.files,23);A.equal(r.candidate,files[0].sha);A(!r.started&&r.profileIsolatedBySandbox&&!r.sandboxHasNetwork);
+fs.mkdirSync(p.join(game,"RIP_saves"));A.throws(()=>S.report(root),/Estado de runtime/);fs.rmdirSync(p.join(game,"RIP_saves"));
+fs.writeFileSync(p.join(base,dll),"bad");A.throws(()=>S.report(root),/difere/);write(dll);
+save({...receipt,files:[...files,{path:"../irrelevante",sha:"a".repeat(64),bytes:0}]});A.throws(()=>S.report(root),/difere/);
+save(receipt);
+if(!r.sandboxAvailable)A.throws(()=>S.preflight(root),/Sandbox indisponivel/);
+console.log(JSON.stringify({fixture:true,files:23,savesRejeitados:true,binarioCorrompidoRejeitado:true,traversalRejeitado:true,naoIniciado:true}));

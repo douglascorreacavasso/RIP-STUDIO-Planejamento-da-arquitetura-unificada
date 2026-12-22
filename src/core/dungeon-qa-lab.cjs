@@ -1,0 +1,128 @@
+"use strict";
+const fs=require("node:fs"),p=require("node:path"),os=require("node:os"),c=require("node:crypto"),cp=require("node:child_process");
+const NAME="RipMod.dungeon-tycoon-caveira-as.dll";
+const GAME=["DungeonTycoon.exe","UnityPlayer.dll","UnityCrashHandler64.exe","winhttp.dll",".doorstop_version","doorstop_config.ini","DungeonTycoon_Data","D3D12","MonoBleedingEdge"];
+const CORE=["BepInEx/core","BepInEx/plugins/RipMod"];
+const VERIFY=["fonte","plugins","saves","arena"];
+const pathEq=(a,b)=>p.resolve(a).toLowerCase()===p.resolve(b).toLowerCase();
+const esc=s=>s.replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[x]);
+function chk(f){
+ const st=fs.lstatSync(f);
+ if(st.isSymbolicLink()||!pathEq(fs.realpathSync(f),f))throw Error("Origem ou destino redirecionado.");
+ return st;
+}
+function sha(f){
+ const st=chk(f);if(!st.isFile())throw Error("Arquivo regular esperado.");
+ const h=c.createHash("sha256"),buf=Buffer.allocUnsafe(1024*1024),fd=fs.openSync(f,"r");
+ try{let n;while((n=fs.readSync(fd,buf,0,buf.length,null))>0)h.update(buf.subarray(0,n));}finally{fs.closeSync(fd);}
+ return h.digest("hex");
+}
+function fileTo(f,target,records){
+ const st=chk(f);
+ if(st.isDirectory()){
+  fs.mkdirSync(target,{recursive:true});
+  for(const n of fs.readdirSync(f))fileTo(p.join(f,n),p.join(target,n),records);
+ }else if(st.isFile()){
+  fs.mkdirSync(p.dirname(target),{recursive:true});
+  const old=sha(f);fs.copyFileSync(f,target,fs.constants.COPYFILE_EXCL);
+  if(old!==sha(target))throw Error("Copia nao confere.");
+  records.push({target,sha:old,bytes:st.size});
+ }else throw Error("Tipo de arquivo nao suportado.");
+}
+function inside(base,ref){
+ const d=p.relative(base,ref);return !!d&&!p.isAbsolute(d)&&d!==".."&&!d.startsWith(".."+p.sep);
+}
+function custody(base,clone,source){
+ const dirs={fonte:source,plugins:p.join(clone,"BepInEx","plugins"),saves:p.join(clone,"RIP_saves"),arena:p.join(clone,"RIP_arena")};
+ const out={};
+ for(const k of VERIFY){
+  const a=JSON.parse(fs.readFileSync(p.join(base,k+".sha256.json"),"utf8"));
+  if(!Array.isArray(a)||!a.length||!Array.isArray(a[0]))throw Error("Manifesto de custodia invalido.");
+  for(const [name,bytes,digest] of a){
+   const f=p.resolve(dirs[k],name);
+   if(!inside(dirs[k],f)||chk(f).size!==bytes||sha(f)!==digest)throw Error("Arquivo protegido mudou: "+k);
+  }
+  out[k]=a.length;
+ }
+ return out;
+}
+const GUEST=`
+"use strict";
+const fs=require("fs"),p=require("path"),c=require("crypto");
+const ingress="C:\\\\RIP_QA_INPUT",results="C:\\\\RIP_QA_OUT",local="C:\\\\RIP_QA_RUN";
+const digest=f=>c.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+(async()=>{
+ const r=JSON.parse(fs.readFileSync(p.join(ingress,"recebimento.json"),"utf8"));
+ if(p.resolve(process.cwd()).startsWith(ingress)===false||process.env.USERPROFILE?.toLowerCase().startsWith("c:\\\\users\\\\wdagutilityaccount")!==true)throw Error("Executar somente no perfil descartavel do Windows Sandbox.");
+ if(fs.existsSync(local))throw Error("Raiz de execucao reutilizada.");
+ fs.cpSync(p.join(ingress,"jogo"),local,{recursive:true,errorOnExist:true,force:false});
+ const dll=p.join(local,"BepInEx","plugins","RipMod","RipMod.dungeon-tycoon-caveira-as.dll");
+ if(digest(dll)!==r.candidate||fs.existsSync(p.join(local,"RIP_saves")))throw Error("DLL ou isolamento de saves divergiu.");
+ const a=require(p.join(ingress,"arena.cjs"));
+ const j=await a.rodarArena({clone:local,exe:p.join(local,"DungeonTycoon.exe"),dll,rodadaSeparada:true,limite:240000});
+ const summary={status:j.ok?"arena-aprovou":"arena-nao-aprovou",certas:j.certas,total:j.total,motivo:j.motivo,candidate:r.candidate,separatedProfile:true,sharedHostSaves:false};
+ fs.writeFileSync(p.join(results,"resultado.json"),JSON.stringify(summary,null,2),{flag:"wx"});
+ for(const n of ["arena-relatorio.json","selo.json"]){const f=p.join(j.pasta,n);if(fs.existsSync(f))fs.copyFileSync(f,p.join(results,n),fs.constants.COPYFILE_EXCL);}
+})().catch(e=>{fs.writeFileSync(p.join(results,"falha.json"),JSON.stringify({error:e.message,launchedUnknown:true}),{flag:"wx"});process.exitCode=1;});
+`;
+function report(out){
+ const r=JSON.parse(fs.readFileSync(p.join(out,"pacote","recebimento.json"),"utf8"));
+ if(r.schema!=="rip-dungeon-qa/1"||!Array.isArray(r.files)||r.files.length<20)throw Error("Recibo de QA invalido.");
+ const begin=p.join(out,"pacote");
+ for(const v of r.files){
+  const f=p.resolve(begin,v.path);
+  if(!inside(begin,f)||chk(f).size!==v.bytes||sha(f)!==v.sha)throw Error("Pacote QA difere: "+v.path);
+ }
+ const game=p.join(begin,"jogo");
+ if(["RIP_saves","RIP_arena","BepInEx/config"].some(n=>fs.existsSync(p.join(game,n))))throw Error("Estado de runtime vazou para o pacote.");
+ const dll=p.join(game,"BepInEx/plugins/RipMod",NAME);
+ if(sha(dll)!==r.candidate)throw Error("DLL QA divergente.");
+ const sandbox=p.join(process.env.SystemRoot||"C:\\Windows","System32","WindowsSandbox.exe");
+ return {schema:r.schema,candidate:r.candidate,files:r.files.length,bytes:r.files.reduce((a,b)=>a+b.bytes,0),
+  custody:r.custody,sandboxAvailable:fs.existsSync(sandbox),profileIsolatedBySandbox:true,sandboxHasNetwork:false,started:false};
+}
+function prepare(root,repo,parent){
+ if(process.platform!=="win32")throw Error("QA requer o Windows onde a copia foi criada.");
+ const clone=p.join(os.homedir(),"Documents","RIP","Clones","Dungeon Tycoon - Caveirona e Porta do As"),safe=fs.realpathSync(clone);
+ if(!pathEq(safe,clone))throw Error("Copia funcional redirecionada.");
+ const b=fs.realpathSync(root),out=fs.realpathSync(parent);
+ if(inside(safe,out)||pathEq(safe,out))throw Error("Destino nao pode ser o clone funcional.");
+ const proof=JSON.parse(fs.readFileSync(p.join(b,"prova-corneta.json"),"utf8"));
+ if(!/^rip-dungeon-plano-[a-z0-9]+$/i.test(proof.workspace)||proof.pureChecks!=="13/13"||!proof.candidate?.steps?.every(s=>s.ok))throw Error("Prova da DLL candidata ausente.");
+ const target=p.join(b,"staging-composto",proof.workspace,"build-candidato","bin","Release","netstandard2.1",NAME);
+ if(sha(target)!==proof.candidate.sha)throw Error("SHA da candidata nao corresponde a prova.");
+ const ctl=p.resolve(repo,"mods","dungeon-tycoon"),before=custody(b,safe,ctl);
+ if(fs.statfsSync(out).bavail*fs.statfsSync(out).bsize<3_000_000_000)throw Error("Espaco insuficiente para QA.");
+ const ini=fs.readFileSync(p.join(safe,"doorstop_config.ini"),"utf8");
+ if(!/^enabled\s*=\s*true\s*$/im.test(ini)||!/^target_assembly\s*=\s*BepInEx[\\/]core[\\/]BepInEx\.Preloader\.dll\s*$/im.test(ini))throw Error("Carregador nao coincide com o da copia autorizada.");
+ const q=fs.mkdtempSync(p.join(out,"rip-dungeon-qa-")),input=p.join(q,"pacote"),result=p.join(q,"resultado"),game=p.join(input,"jogo");
+ fs.mkdirSync(result);fs.mkdirSync(game,{recursive:true});
+ const records=[];
+ for(const n of [...GAME,...CORE]){
+  if(n==="BepInEx/plugins/RipMod"){
+   const sub=p.join(safe,n),dest=p.join(game,n);chk(sub);
+   for(const name of fs.readdirSync(sub))if(name!==(NAME))fileTo(p.join(sub,name),p.join(dest,name),records);
+   fileTo(target,p.join(dest,NAME),records);
+  }else{
+   const source=p.join(safe,n);if(!fs.existsSync(source)&&["D3D12","UnityCrashHandler64.exe"].includes(n))continue;
+   fileTo(source,p.join(game,n),records);
+  }
+ }
+ fileTo(process.execPath,p.join(input,"node.exe"),records);
+ fileTo(p.join(__dirname,"..","arena.cjs"),p.join(input,"arena.cjs"),records);
+ const entry=p.join(input,"runner.cjs");fs.writeFileSync(entry,GUEST,{flag:"wx"});records.push({target:entry,sha:sha(entry),bytes:fs.statSync(entry).size});
+ const after=custody(b,safe,ctl);if(JSON.stringify(before)!==JSON.stringify(after))throw Error("Custodia mudou.");
+ const xml='<Configuration><Networking>Disable</Networking><vGPU>Disable</vGPU><ProtectedClient>Enable</ProtectedClient><ClipboardRedirection>Disable</ClipboardRedirection><PrinterRedirection>Disable</PrinterRedirection><AudioInput>Disable</AudioInput><VideoInput>Disable</VideoInput><MemoryInMB>4096</MemoryInMB><MappedFolders>'+
+ '<MappedFolder><HostFolder>'+esc(input)+'</HostFolder><SandboxFolder>C:\\RIP_QA_INPUT</SandboxFolder><ReadOnly>true</ReadOnly></MappedFolder>'+
+ '<MappedFolder><HostFolder>'+esc(result)+'</HostFolder><SandboxFolder>C:\\RIP_QA_OUT</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder>'+
+ '</MappedFolders><LogonCommand><Command>cmd.exe /d /c cd /d C:\\RIP_QA_INPUT &amp;&amp; C:\\RIP_QA_INPUT\\node.exe C:\\RIP_QA_INPUT\\runner.cjs</Command></LogonCommand></Configuration>';
+ fs.writeFileSync(p.join(q,"Dungeon-QA-Isolado.wsb"),xml,{flag:"wx"});
+ fs.writeFileSync(p.join(input,"recebimento.json"),JSON.stringify({schema:"rip-dungeon-qa/1",candidate:proof.candidate.sha,custody:after,files:records.map(x=>({path:p.relative(input,x.target).split(p.sep).join("/"),sha:x.sha,bytes:x.bytes}))},null,2),{flag:"wx"});
+ return {...report(q),workbench:p.basename(q),config:"Dungeon-QA-Isolado.wsb"};
+}
+function preflight(folder){
+ const q=fs.realpathSync(folder),r=report(q);
+ if(!r.sandboxAvailable)throw Error("Windows Sandbox indisponivel; nao executar no perfil compartilhado.");
+ return {...r,workspace:p.basename(q),pending:"Abrir Dungeon-QA-Isolado.wsb com aprovacao tecnica; somente isso inicia a Arena isolada."};
+}
+module.exports={prepare,report,preflight};

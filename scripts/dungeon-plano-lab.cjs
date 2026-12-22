@@ -35,6 +35,9 @@ try{
   if(!Array.isArray(x.routes)||x.routes.length>12||!Array.isArray(x.links)||x.links.length>12||x.links.some(v=>!Array.isArray(v)||v.length!==2))throw Error("Fixture invalida.");
   out={fixtureOnly:true,routes:x.routes.map(id=>e.ruta(id)),links:x.links.map(([a,b])=>e.connect(a,b)),runtime:false};
  }
+ else if(mode==="preparar-qa"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab);
+ else if(mode==="conferir-qa"&&root&&!doc)out=require("../src/core/dungeon-qa-lab.cjs").report(root);
+ else if(mode==="preflight-qa"&&root&&!doc)out=require("../src/core/dungeon-qa-lab.cjs").preflight(root);
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
  console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}
