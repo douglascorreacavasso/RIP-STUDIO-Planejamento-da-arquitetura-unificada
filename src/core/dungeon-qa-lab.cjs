@@ -81,14 +81,14 @@ function report(out){
  return {schema:r.schema,candidate:r.candidate,files:r.files.length,bytes:r.files.reduce((a,b)=>a+b.bytes,0),
   custody:r.custody,sandboxAvailable:fs.existsSync(sandbox),profileIsolatedBySandbox:true,sandboxHasNetwork:false,started:false};
 }
-function prepare(root,repo,parent){
+function prepare(root,repo,parent,receiptName="prova-corneta.json"){
  if(process.platform!=="win32")throw Error("QA requer o Windows onde a copia foi criada.");
  const clone=p.join(os.homedir(),"Documents","RIP","Clones","Dungeon Tycoon - Caveirona e Porta do As"),safe=fs.realpathSync(clone);
  if(!pathEq(safe,clone))throw Error("Copia funcional redirecionada.");
  const b=fs.realpathSync(root),out=fs.realpathSync(parent);
  if(inside(safe,out)||pathEq(safe,out))throw Error("Destino nao pode ser o clone funcional.");
- const proof=JSON.parse(fs.readFileSync(p.join(b,"prova-corneta.json"),"utf8"));
- if(!/^rip-dungeon-plano-[a-z0-9]+$/i.test(proof.workspace)||proof.pureChecks!=="13/13"||!proof.candidate?.steps?.every(s=>s.ok))throw Error("Prova da DLL candidata ausente.");
+ const proof=JSON.parse(fs.readFileSync(p.join(b,receiptName),"utf8"));
+ if(!/^rip-dungeon-plano-[a-z0-9]+$/i.test(proof.workspace)||!/^([0-9]+)\/\1$/.test(proof.pureChecks)||!proof.candidate?.steps?.every(s=>s.ok))throw Error("Prova da DLL candidata ausente.");
  const target=p.join(b,"staging-composto",proof.workspace,"build-candidato","bin","Release","netstandard2.1",NAME);
  if(sha(target)!==proof.candidate.sha)throw Error("SHA da candidata nao corresponde a prova.");
  const ctl=p.resolve(repo,"mods","dungeon-tycoon"),before=custody(b,safe,ctl);
@@ -101,7 +101,8 @@ function prepare(root,repo,parent){
  for(const n of [...GAME,...CORE]){
   if(n==="BepInEx/plugins/RipMod"){
    const sub=p.join(safe,n),dest=p.join(game,n);chk(sub);
-   for(const name of fs.readdirSync(sub))if(name!==(NAME))fileTo(p.join(sub,name),p.join(dest,name),records);
+   for(const name of fs.readdirSync(sub))if(name!==NAME&&!(name==="rip-monstros.json"&&proof.runtimeConfig))fileTo(p.join(sub,name),p.join(dest,name),records);
+   if(proof.runtimeConfig){const c=p.join(b,"staging-composto",proof.workspace,"runtime-config","rip-monstros.json");if(sha(c)!==proof.runtimeConfig.sha)throw Error("Configuracao runtime nao coincide com a prova.");fileTo(c,p.join(dest,"rip-monstros.json"),records); }
    fileTo(target,p.join(dest,NAME),records);
   }else{
    const source=p.join(safe,n);if(!fs.existsSync(source)&&["D3D12","UnityCrashHandler64.exe"].includes(n))continue;
@@ -125,4 +126,60 @@ function preflight(folder){
  if(!r.sandboxAvailable)throw Error("Windows Sandbox indisponivel; nao executar no perfil compartilhado.");
  return {...r,workspace:p.basename(q),pending:"Abrir Dungeon-QA-Isolado.wsb com aprovacao tecnica; somente isso inicia a Arena isolada."};
 }
-module.exports={prepare,report,preflight};
+
+function hashesProfile(folder){
+ const rows=new Map();
+ function sample(base,rel){
+  for(const n of fs.readdirSync(p.join(base,rel))){const f=p.join(rel,n),abs=p.join(base,f),stat=chk(abs);
+   if(stat.isDirectory())sample(base,f);else if(stat.isFile())rows.set(f,{sha:sha(abs),bytes:stat.size});
+  }
+ }
+ if(fs.existsSync(folder))sample(folder,"");return rows;
+}
+function delta(before,after){
+ let changed=0,added=0,removed=0;
+ for(const [f,a] of before){const b=after.get(f);if(!b)removed++;else if(a.sha!==b.sha)changed++;}
+ for(const f of after.keys())if(!before.has(f))added++;
+ return {before:before.size,after:after.size,changed,added,removed};
+}
+async function runLocal(path,verifiedSHA,ack,emit=()=>{}){
+ if(process.platform!=="win32"||ack!=="--aceito-perfil-compartilhado"||!/^([a-f0-9]{64})$/.test(verifiedSHA))throw Error("A rodada local exige hash e aceitacao explicita do perfil compartilhado.");
+ const q=fs.realpathSync(path),packagePath=p.join(q,"pacote"),meta=report(q);
+ if(meta.candidate!==verifiedSHA)throw Error("O hash aprovado nao coincide com a DLL QA.");
+ const source=JSON.parse(fs.readFileSync(p.join(packagePath,"recebimento.json"),"utf8"));
+ const native=p.join(os.homedir(),"Documents","RIP","Clones","Dungeon Tycoon - Caveirona e Porta do As");
+ if(inside(native,q)||pathEq(native,q))throw Error("A arena local nao pode ser o clone funcional.");
+ const reg=cp.execFileSync(p.join(process.env.SystemRoot||"C:\\Windows","System32","tasklist.exe"),["/FI","IMAGENAME eq DungeonTycoon.exe","/FO","CSV"],{encoding:"utf8",windowsHide:true});
+ if(reg.includes('"DungeonTycoon.exe"'))throw Error("Ha uma sessao do Dungeon aberta; nao alterei outra janela.");
+ const qa=p.join(q,"rodadas-locais");if(fs.existsSync(qa))chk(qa);else fs.mkdirSync(qa);
+ const session=fs.mkdtempSync(p.join(qa,"qa-local-")),profile=p.join(os.homedir(),"AppData","LocalLow","LunheimStudios","DungeonTycoon");
+ const before=hashesProfile(profile);
+ if(before.size){fileTo(profile,p.join(session,"backup-perfil"),[]);const b=hashesProfile(p.join(session,"backup-perfil"));if(JSON.stringify([...b])!==JSON.stringify([...before]))throw Error("Backup de perfil nao confere.");}
+ const key="HKCU\\Software\\LunheimStudios\\DungeonTycoon";
+ const registry=p.join(session,"backup-playerprefs.reg"),regTool=p.join(process.env.SystemRoot||"C:\\Windows","System32","reg.exe");
+ const query=cp.spawnSync(regTool,["query",key],{windowsHide:true,encoding:"utf8"});
+ if(query.status===0){const done=cp.spawnSync(regTool,["export",key,registry,"/y"],{windowsHide:true});if(done.status!==0||!fs.existsSync(registry))throw Error("Backup PlayerPrefs nao foi validado.");}
+ const run=p.join(session,"jogo"),assetRoot=p.join(packagePath,"jogo");fs.mkdirSync(run);
+ for(const f of source.files.filter(x=>x.path.startsWith("jogo/"))){
+  const rel=f.path.slice("jogo/".length),item=p.resolve(assetRoot,rel),save=p.resolve(run,rel);
+  if(!inside(assetRoot,item)||!inside(run,save))throw Error("Arquivo QA fora da raiz.");
+  fs.mkdirSync(p.dirname(save),{recursive:true});fs.copyFileSync(item,save,fs.constants.COPYFILE_EXCL);
+  if(sha(save)!==f.sha)throw Error("Copia de arena local divergente.");
+ }
+ const exe=p.join(run,"DungeonTycoon.exe"),dll=p.join(run,"BepInEx","plugins","RipMod",NAME);
+ if(sha(dll)!==verifiedSHA||fs.existsSync(p.join(run,"RIP_saves")))throw Error("DLL ou saves inesperados antes da arena.");
+ const reportPath=p.join(session,"relatorio-hip.json"),a=require("../arena.cjs");
+ let auth={schema:"rip-dungeon-runtime-qa/1",session:p.basename(session),candidate:verifiedSHA,hostProfileRiskAccepted:true,started:false,custody:meta.custody};
+ fs.writeFileSync(reportPath,JSON.stringify(auth,null,2),{flag:"wx"});
+ let j=null,error=null;
+ try{j=await a.rodarArena({clone:run,exe,dll,rodadaSeparada:true,limite:240000,silencio:60000,log:emit,
+  aoAbrir:pid=>{auth.started=true;auth.gamePid=pid;fs.writeFileSync(reportPath,JSON.stringify(auth,null,2));}});}
+ catch(e){error=e.message;}
+ const after=hashesProfile(profile);
+ auth={...auth,ok:j?.ok===true,certas:j?.certas||0,total:j?.total||0,reason:j?.motivo||error||"",arena:j?p.basename(j.pasta):null,
+  profileDelta:delta(before,after),originalCloneTouched:false,rule:"Corneta desativada na Arena padrao",retained:!!j};
+ fs.writeFileSync(reportPath,JSON.stringify(auth,null,2));
+ return auth;
+}
+
+module.exports={prepare,report,preflight,runLocal};

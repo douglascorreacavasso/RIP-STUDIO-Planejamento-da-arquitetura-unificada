@@ -38,6 +38,10 @@ try{
  else if(mode==="preparar-qa"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab);
  else if(mode==="conferir-qa"&&root&&!doc)out=require("../src/core/dungeon-qa-lab.cjs").report(root);
  else if(mode==="preflight-qa"&&root&&!doc)out=require("../src/core/dungeon-qa-lab.cjs").preflight(root);
+ else if(mode==="rodar-qa-local"&&root&&doc&&lab&&!hash){ require("../src/core/dungeon-qa-lab.cjs").runLocal(root,doc,lab,m=>process.stderr.write(m)).then(r=>{console.log(JSON.stringify(r,null,2));if(!r.ok)process.exitCode=1;}).catch(e=>{console.error(e.message);process.exitCode=2;}); }
+ else if(mode==="receita-reparo"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"reparo");
+ else if(mode==="compilar-reparo"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"reparo");
+ else if(mode==="preparar-qa-reparo"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-reparo-qa.json");
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
- console.log(JSON.stringify(out,null,2));
+ if(mode!=="rodar-qa-local")console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}
