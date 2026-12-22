@@ -142,7 +142,7 @@ function delta(before,after){
  for(const f of after.keys())if(!before.has(f))added++;
  return {before:before.size,after:after.size,changed,added,removed};
 }
-async function runLocal(path,verifiedSHA,ack,emit=()=>{}){
+async function runLocal(path,verifiedSHA,ack,emit=()=>{},testeCorneta=false){
  if(process.platform!=="win32"||ack!=="--aceito-perfil-compartilhado"||!/^([a-f0-9]{64})$/.test(verifiedSHA))throw Error("A rodada local exige hash e aceitacao explicita do perfil compartilhado.");
  const q=fs.realpathSync(path),packagePath=p.join(q,"pacote"),meta=report(q);
  if(meta.candidate!==verifiedSHA)throw Error("O hash aprovado nao coincide com a DLL QA.");
@@ -172,14 +172,51 @@ async function runLocal(path,verifiedSHA,ack,emit=()=>{}){
  let auth={schema:"rip-dungeon-runtime-qa/1",session:p.basename(session),candidate:verifiedSHA,hostProfileRiskAccepted:true,started:false,custody:meta.custody};
  fs.writeFileSync(reportPath,JSON.stringify(auth,null,2),{flag:"wx"});
  let j=null,error=null;
- try{j=await a.rodarArena({clone:run,exe,dll,rodadaSeparada:true,limite:240000,silencio:60000,log:emit,
+ try{j=await a.rodarArena({clone:run,exe,dll,rodadaSeparada:true,testeCorneta,limite:240000,silencio:60000,log:emit,
   aoAbrir:pid=>{auth.started=true;auth.gamePid=pid;fs.writeFileSync(reportPath,JSON.stringify(auth,null,2));}});}
  catch(e){error=e.message;}
  const after=hashesProfile(profile);
  auth={...auth,ok:j?.ok===true,certas:j?.certas||0,total:j?.total||0,reason:j?.motivo||error||"",arena:j?p.basename(j.pasta):null,
-  profileDelta:delta(before,after),originalCloneTouched:false,rule:"Corneta desativada na Arena padrao",retained:!!j};
+  profileDelta:delta(before,after),originalCloneTouched:false,rule:testeCorneta?"Corneta amostra nativa no maximo 2 por opcao":"Corneta desativada na Arena padrao",retained:!!j};
  fs.writeFileSync(reportPath,JSON.stringify(auth,null,2));
  return auth;
 }
 
-module.exports={prepare,report,preflight,runLocal};
+
+function exportPartial(qRoot,receiptFile,folder,ack){
+ if(ack!=="--versao-parcial")throw Error("Informe expressamente que esta e a versao parcial.");
+ const q=fs.realpathSync(qRoot),expected=p.join(os.homedir(),"Documents","RIP","Clones"),parent=fs.realpathSync(p.dirname(folder));
+ if(!pathEq(parent,expected)||!/^Dungeon Tycoon - RIP Editado Parcial [0-9]{8}$/.test(p.basename(folder))||fs.existsSync(folder))throw Error("Informe uma pasta nova de entrega RIP Parcial padronizada.");
+ const packageProof=report(q),packagePath=p.join(q,"pacote"),m=JSON.parse(fs.readFileSync(p.join(packagePath,"recebimento.json"),"utf8"));
+ const checked=JSON.parse(fs.readFileSync(receiptFile,"utf8"));
+ if(!checked.ok||!checked.started||checked.certas<50||checked.certas!==checked.total||checked.candidate!==packageProof.candidate||!/^qa-local-[a-z0-9]+$/i.test(checked.session)||!/^RIP_arena_rodada_[a-z0-9]+$/i.test(checked.arena))throw Error("Arena real aprovada para a mesma DLL e mesma QA obrigatoria.");
+ const arena=p.join(q,"rodadas-locais",checked.session,"jogo",checked.arena),selo=JSON.parse(fs.readFileSync(p.join(arena,"selo.json"),"utf8"));
+ if(!selo.ok||selo.sha!==checked.candidate||selo.certas!==checked.certas||selo.total!==checked.total)throw Error("Selo real ou hash distinto.");
+ const protectedClone=p.join(expected,"Dungeon Tycoon - Caveirona e Porta do As");
+ if(pathEq(folder,protectedClone)||inside(protectedClone,folder))throw Error("Entrega nao substitui o clone funcional.");
+ fs.mkdirSync(folder);
+ const source=p.join(packagePath,"jogo");let copied=0,bytes=0;
+ for(const v of m.files){
+  if(!v.path.startsWith("jogo/"))continue;
+  const rel=v.path.slice("jogo/".length),a=p.resolve(source,rel),b=p.resolve(folder,rel);
+  if(!inside(source,a)||!inside(folder,b)||/^RIP_saves|^RIP_arena/i.test(rel))throw Error("Arquivo fora da entrega.");
+  fs.mkdirSync(p.dirname(b),{recursive:true});fs.copyFileSync(a,b,fs.constants.COPYFILE_EXCL);
+  if(sha(b)!==v.sha)throw Error("Copia nao verificou.");copied++;bytes+=v.bytes;
+ }
+ const exe=p.join(folder,"DungeonTycoon.exe"),dll=p.join(folder,"BepInEx","plugins","RipMod",NAME);
+ if(sha(dll)!==checked.candidate)throw Error("DLL nao conferiu antes da liberacao.");
+ fs.mkdirSync(p.join(folder,"RIP_saves"));
+ const data={status:"versao-jogavel-parcial",exe:"DungeonTycoon.exe",version:"RIP-Dungeon-QA6-parcial",candidate:checked.candidate,arena:{passed:checked.certas,total:checked.total},files:copied,bytes,saves:"RIP_saves vazio e separado",windowsProfile:"LocalLow e PlayerPrefs do jogo continuam compartilhados",started:false,rollback:"Use o clone funcional anterior; ele nao foi modificado."};
+ fs.writeFileSync(p.join(folder,"RIP-VERSAO-PARCIAL.json"),JSON.stringify(data,null,2),{flag:"wx"});
+ fs.writeFileSync(p.join(folder,"LEIA-ME-RIP.txt"),[
+ "RIP — Dungeon Tycoon editado parcial (QA6)", "Inicie DungeonTycoon.exe nesta pasta. Nao execute o original ou outro atalho.",
+ "Esta pasta ganhou o subconjunto validado pela Arena real "+checked.certas+"/"+checked.total+": Cafe 8x6 com paredes nativas e interior visivel, Porta do As e dobradica, Caveirona, escalas visuais legadas e save/carregamento QA.",
+ "Nao homologados: encaixe completo interno/externo, assentos e colisao, recuperacao/estoque do Cafe, corredores, Corneta 200/500 em carga e divisao dos novos monstros.",
+ "RIP_saves comeca vazio nesta copia. Configuracoes gerais LocalLow e PlayerPrefs podem continuar compartilhadas. Nao copie saves de outro clone sem backup.",
+ "Rollback: feche esta copia e use a pasta do clone funcional anterior. Ele foi preservado. Nenhuma rotina de rollback remove esta pasta automaticamente.",
+ "DLL SHA-256: "+checked.candidate
+ ].join("\r\n")+"\r\n",{flag:"wx"});
+ return data;
+}
+
+module.exports={prepare,report,preflight,runLocal,exportPartial};

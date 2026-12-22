@@ -45,6 +45,23 @@ try{
  else if(mode==="receita-qa3"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"qa3");
  else if(mode==="compilar-qa3"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"qa3");
  else if(mode==="preparar-qa3"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-qa3.json");
+ else if(mode==="receita-qa4"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"qa4");
+ else if(mode==="compilar-qa4"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"qa4");
+ else if(mode==="preparar-qa4"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-qa4.json");
+ else if(mode==="receita-corneta-smoke"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"smoke");
+ else if(mode==="compilar-corneta-smoke"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"smoke");
+ else if(mode==="preparar-qa-smoke"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-qa-smoke.json");
+ else if(mode==="rodar-qa-smoke"&&root&&doc&&lab&&!hash){require("../src/core/dungeon-qa-lab.cjs").runLocal(root,doc,lab,m=>process.stderr.write(m),true).then(r=>{console.log(JSON.stringify(r,null,2));if(!r.ok)process.exitCode=1;}).catch(e=>{console.error(e.message);process.exitCode=2;});}
+ else if(mode==="receita-qa5"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"qa5");
+ else if(mode==="compilar-qa5"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"qa5");
+ else if(mode==="preparar-qa5"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-qa5.json");
+ else if(mode==="receita-qa6"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"qa6");
+ else if(mode==="compilar-qa6"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"qa6");
+ else if(mode==="preparar-qa6"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-qa6.json");
+ else if(mode==="receita-qa7"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"qa7");
+ else if(mode==="compilar-qa7"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"qa7");
+ else if(mode==="preparar-qa7"&&root&&doc&&lab&&!hash)out=require("../src/core/dungeon-qa-lab.cjs").prepare(root,doc,lab,"prova-qa7.json");
+ else if(mode==="exportar-clone-parcial"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-qa-lab.cjs").exportPartial(root,doc,lab,hash);
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
- if(mode!=="rodar-qa-local")console.log(JSON.stringify(out,null,2));
+ if(!["rodar-qa-local","rodar-qa-smoke"].includes(mode))console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}

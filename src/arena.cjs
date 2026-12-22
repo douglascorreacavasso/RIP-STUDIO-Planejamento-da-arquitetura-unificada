@@ -49,7 +49,7 @@ function julgar(rel){
 /* selo: só vale para a DLL exata que foi testada */
 function selo(clone,dllInstalada){const s=lerJson(p.join(pastaArena(clone),'selo.json'));return s&&s.sha&&s.sha===sha(dllInstalada)?s:null}
 
-async function rodarArena({clone,exe,dll,log=()=>{},aoAbrir=()=>{},silencio=120000,limite=720000,spawnFn=spawn,rodadaSeparada=false}){
+async function rodarArena({clone,exe,dll,log=()=>{},aoAbrir=()=>{},silencio=120000,limite=720000,spawnFn=spawn,rodadaSeparada=false,testeCorneta=false}){
  const safe=fs.realpathSync(clone);let dir
  if(rodadaSeparada){
   const exeReal=fs.realpathSync(exe),dllReal=fs.realpathSync(dll),dr=p.relative(safe,dllReal);
@@ -65,7 +65,7 @@ async function rodarArena({clone,exe,dll,log=()=>{},aoAbrir=()=>{},silencio=1200
  }
  const relF=p.join(dir,'arena-relatorio.json'),jogoLog=p.join(dir,'jogo.log')
  log('Arena: abrindo a cópia SEM janela (nada aparece na sua tela) e com saves isolados…\n')
- const pr=spawnFn(exe,['-batchmode','-ripArena',dir,'-logFile',jogoLog],{cwd:clone,stdio:'ignore',windowsHide:true});if(!Number.isSafeInteger(pr.pid))throw Error('O Windows nao iniciou a copia');aoAbrir(pr.pid)
+ const pr=spawnFn(exe,['-batchmode','-ripArena',dir,'-logFile',jogoLog,...(testeCorneta&&rodadaSeparada?['-ripCornetaSmoke']:[])],{cwd:clone,stdio:'ignore',windowsHide:true});if(!Number.isSafeInteger(pr.pid))throw Error('O Windows nao iniciou a copia');aoAbrir(pr.pid)
  let saiu=null;pr.on('exit',c=>saiu=c==null?-1:c);pr.on('error',e=>{saiu='erro: '+e.message})
  const t0=Date.now();let vistas=0,etapa='',mudou=Date.now(),tam='',rel=null
  for(;;){
