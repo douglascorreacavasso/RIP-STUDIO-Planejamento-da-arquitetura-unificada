@@ -117,7 +117,8 @@ public class AnimadorRip : MonoBehaviour {
   }
  }
  Quaternion baseRot=Quaternion.identity; bool baseOk;
- void Start(){ if(!baseOk){ baseRot=transform.localRotation; baseOk=true; } }
+ void Start(){ if(!baseOk){ baseRot=transform.localRotation; base0=transform.localPosition; /* depois do ajuste ao chão */ baseOk=true; } }
+ public void Repouso(){ Restaurar(); transform.localPosition=base0; if(baseOk) transform.localRotation=baseRot; }
  void Restaurar(){ for(int i=0;i<nos.Length;i++){ nos[i].localPosition=r0p[i]; nos[i].localRotation=r0r[i]; nos[i].localScale=r0s[i]; } }
  void Amostrar(Clipe c,float t){
   foreach(var k in c.canais){ int n=k.t.Length; if(n==0) continue; int i=0; while(i<n-1&&k.t[i+1]<t) i++; int j=Mathf.Min(i+1,n-1);
@@ -161,6 +162,8 @@ public static class Modelos {
  static bool Pronto(){ return GameManager.state.ToString()=="IN_GAME"&&(!Game.loadedGame||SaveCarregado); }
  public static bool Nosso(MonsterScriptableObject m){ return m!=null&&PorId.ContainsKey(m.id); }
  /* troca o corpo do monstro pelo modelo 3D, ajusta tamanho e vida */
+ /* altura do monstro normal no instante da troca: o corpo original respira/pula, medir depois dava 1,77× a 1,82× ao acaso */
+ public static readonly Dictionary<int,float> AlturaNormal=new Dictionary<int,float>();
  public static void AplicarNoInimigo(Enemy e){
   var dados=e.myMonsterData; MonstroNovo m; if(dados==null||!PorId.TryGetValue(dados.id,out m)) return;
   var corpo=e.model!=null?e.model:e.transform;
@@ -170,7 +173,7 @@ public static class Modelos {
    var mat=rend!=null?rend.sharedMaterial:null;
    foreach(var r in corpo.GetComponentsInChildren<Renderer>(true)) if(!RModelo.Pular(r)&&!r.name.StartsWith("RIP_")) r.enabled=false;
    var go=mdl.Montar(corpo,mat); go.transform.localRotation=Quaternion.Euler(0,m.GiroY,0);
-   var nat=RModelo.Caixa(go,corpo,true); float alt0=Mathf.Max(orig.size.y,0.3f), altN=Mathf.Max(nat.size.y,1e-3f);
+   var nat=RModelo.Caixa(go,corpo,true); float alt0=Mathf.Max(orig.size.y,0.3f); AlturaNormal[e.GetInstanceID()]=alt0; float altN=Mathf.Max(nat.size.y,1e-3f);
    float k=alt0/altN*(m.Gigante?2f:1f)*m.Escala; go.transform.localScale=Vector3.one*k;
    nat=RModelo.Caixa(go,corpo,true); go.transform.localPosition+=new Vector3(orig.center.x-nat.center.x,orig.min.y-nat.min.y,orig.center.z-nat.center.z);
    try{ Traverse.Create(e).Field("_cachedRenderers").SetValue(go.GetComponentsInChildren<MeshRenderer>(true)); }catch{}
@@ -180,17 +183,19 @@ public static class Modelos {
   if(m.Gigante&&e.health!=null){ e.health.maxValue*=2f; e.health.value=e.health.maxValue; e.baseMaxHealth=Mathf.RoundToInt(e.health.maxValue); }
  }
  /* gigantes: além da XP normal (dividida pelo dano), cada guerreiro que bateu ganha a XP inteira como bônus */
+ /* o jogo solta a XP ANTES de anotar quem deu o golpe final: sem isto, quem derrota o gigante ficava sem bônus */
+ public static readonly Dictionary<Enemy,Entity> UltimoGolpe=new Dictionary<Enemy,Entity>();
  public static void BonusXP(Enemy e){
   var dados=e.myMonsterData; MonstroNovo m; if(dados==null||!PorId.TryGetValue(dados.id,out m)||!m.Gigante) return;
   int loot=0; try{ loot=e.loot.value; }catch{} if(loot<=0||e.xpDropPrefab==null) return;
   var dano=Traverse.Create(e).Field("damageByInstigator").GetValue<Dictionary<Entity,float>>(); if(dano==null) return;
   var calc=AccessTools.Method(typeof(Enemy),"CalculateXPDrops"); var tipoBundle=AccessTools.TypeByName("XPDropBundle");
   var fRar=AccessTools.Field(tipoBundle,"rarity"); var fXp=AccessTools.Field(tipoBundle,"xp"); int n=0;
-  foreach(var kv in dano.ToList()){
-   if(kv.Key==null||kv.Value<=0||!(kv.Key is Hero)) continue;
+  var quem=dano.Where(kv=>kv.Key!=null&&kv.Value>0&&kv.Key is Hero).Select(kv=>kv.Key).ToList(); Entity fim; if(UltimoGolpe.TryGetValue(e,out fim)&&fim is Hero&&!quem.Contains(fim)) quem.Add(fim);
+  foreach(var h in quem){
    var lista=(System.Collections.IEnumerable)calc.Invoke(e,new object[]{loot});
    foreach(var b in lista){ var go=UnityEngine.Object.Instantiate(e.xpDropPrefab.gameObject,e.transform.position+Vector3.up*1.5f,Quaternion.identity); var xd=go.GetComponent<XPDrop>(); if(xd==null) continue;
-    xd.Set((XPDrop.Rarity)fRar.GetValue(b),kv.Key,Convert.ToSingle(fXp.GetValue(b))); }
+    xd.Set((XPDrop.Rarity)fRar.GetValue(b),h,Convert.ToSingle(fXp.GetValue(b))); }
    n++;
   }
   if(n>0) Plugin.Log.LogInfo("RIP: "+m.Nome+" derrotado — bônus de "+loot+" XP para cada um dos "+n+" guerreiros que atacaram");
@@ -203,7 +208,7 @@ public static class Modelos {
   var m=mdl.Montar(go.transform,rend!=null?rend.sharedMaterial:null,it.SemParedes?(Func<string,bool>)(n=>n.StartsWith("wall",StringComparison.OrdinalIgnoreCase)):null);
   m.transform.localRotation=Quaternion.Euler(0,it.GiroY,0);
   var nat=RModelo.Caixa(m,go.transform,true); float lado0=Mathf.Max(orig.size.x,orig.size.z,0.5f), ladoN=Mathf.Max(nat.size.x,nat.size.z,1e-3f);
-  m.transform.localScale=Vector3.one*(lado0/ladoN);
+  m.transform.localScale=Vector3.one*(lado0/ladoN*it.Fator);
   nat=RModelo.Caixa(m,go.transform,true); m.transform.localPosition+=new Vector3(orig.center.x-nat.center.x,orig.min.y-nat.min.y,orig.center.z-nat.center.z);
   var anim=m.GetComponent<AnimadorRip>(); if(anim!=null) anim.enabled=false;
  }
@@ -215,6 +220,7 @@ public static class Modelos {
 [HarmonyPatch(typeof(MonsterScriptableObject),"get_soulUpkeep")] static class P_Gratis2{ static void Postfix(MonsterScriptableObject __instance, ref int __result){ if(Modelos.Nosso(__instance)) __result=0; } }
 [HarmonyPatch(typeof(MonsterScriptableObject),"get_description")] static class P_MonstroDesc{ static void Postfix(MonsterScriptableObject __instance, ref string __result){ MonstroNovo m; if(__instance!=null&&Modelos.PorId.TryGetValue(__instance.id,out m)&&m.Descricao.Length>0) __result=m.Descricao; } }
 [HarmonyPatch(typeof(Enemy),"LoadMonsterData")] static class P_MonstroCorpo{ static void Postfix(Enemy __instance){ try{ Modelos.AplicarNoInimigo(__instance); }catch(Exception e){ Debug.LogError("RIP: erro em modelo do monstro: "+e); } } }
+[HarmonyPatch(typeof(Enemy),"TakeDamage")] static class P_UltimoGolpe{ static void Prefix(Enemy __instance, Entity instigator){ if(__instance!=null&&instigator!=null&&Modelos.Nosso(__instance.myMonsterData)) Modelos.UltimoGolpe[__instance]=instigator; } static void Postfix(Enemy __instance){ if(__instance!=null) Modelos.UltimoGolpe.Remove(__instance); } }
 [HarmonyPatch(typeof(Enemy),"DropXP")] static class P_MonstroXP{ static void Postfix(Enemy __instance){ try{ Modelos.BonusXP(__instance); }catch(Exception e){ Debug.LogError("RIP: erro em bônus de XP: "+e); } } }
 /* saves antigos: quando a lista de monstros do jogador fica pronta, entrega o que faltar */
 public class VigiaMonstros : MonoBehaviour { float prox; void Update(){ if(Time.unscaledTime<prox) return; prox=Time.unscaledTime+2f; try{ var p=Player.Instance; if(p==null) return; if(p.monsters!=null&&p.monsters.all!=null&&p.monsters.all.Count>0) Modelos.Entregar(p.monsters); if(GameManager.state.ToString()=="IN_GAME"&&p.research!=null) Itens.Liberar(p.research); }catch(Exception e){ Seguro.Rodar("vigia",()=>{ throw e; }); } } }

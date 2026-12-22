@@ -1,7 +1,7 @@
 {
  "slug": "dungeon-tycoon-caveira-as",
  "titulo": "Caveirona, Porta do Ás, monstros 3D e Café (RIP)",
- "versao": "1.2.0",
+ "versao": "1.3.0",
  "itens": [
   {
    "id": 910001,
@@ -55,7 +55,11 @@
    "categoria": "Decoration",
    "base": {
     "tipo": "GridObject"
-   }
+   },
+   "tamanho": [
+    6,
+    6
+   ]
   },
   {
    "id": 910004,
@@ -68,7 +72,11 @@
    "categoria": "Decoration",
    "base": {
     "tipo": "GridObject"
-   }
+   },
+   "tamanho": [
+    6,
+    6
+   ]
   }
  ],
  "monstros": [

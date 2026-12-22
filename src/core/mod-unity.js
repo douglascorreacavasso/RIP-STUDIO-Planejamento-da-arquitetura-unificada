@@ -81,6 +81,7 @@ function createModUnity(){
    for(const fl of it.base.excluirSeVerdadeiro||[])if(!sub||!sub.flags.includes(fl))throw Error("campo "+fl+" não existe em "+it.base.tipo);
    if(!["caveira-tochas","caveira-boca","carta-porta","modelo3d","nenhum"].includes(it.visual||"nenhum"))throw Error("visual desconhecido: "+it.visual);
    if(it.visual==="modelo3d"&&!/^[\w-]{1,40}$/.test(it.modelo||""))throw Error("modelo3d precisa de modelo (nome do .rmodelo.json, sem extensão)");
+   if(it.tamanho&&!(Array.isArray(it.tamanho)&&it.tamanho.length===2&&it.tamanho.every(n=>Number.isInteger(n)&&n>=1&&n<=12)))throw Error("tamanho deve ser [largura, fundo] de 1 a 12 em "+it.nome);
    if(it.visual==="caveira-boca"&&!/^[\w.-]+\.png$/i.test(it.mundoAberta||""))throw Error("caveira-boca precisa de mundoAberta (.png da boca aberta)");
    if(it.visual==="carta-porta"){const pt=by(it.base.tipo);if(!pt||!pt.fields.some(f=>f.name==="open"&&f.type==="bool"))throw Error("carta-porta precisa de tipo-base com campo open:bool");}
    const cp=it.comportamento;
@@ -111,7 +112,7 @@ function createModUnity(){
  function gerar(map,spec,opts={}){
   const d=discover(map);validar(spec,d);
   const R=d.registro,F=d.ficha,U=d.desbloqueio,M=d.menu,X=R.item;
-  const itens=spec.itens.map(it=>"new ItemNovo{Id="+it.id+",Nome="+cs(it.nome)+",Descricao="+cs(it.descricao||"")+",Preco="+it.preco+",Icone="+cs(it.icone)+",Mundo="+cs(it.mundo||it.icone)+",Visual="+cs(it.visual||"nenhum")+",Modelo="+cs(it.modelo||"")+",SemParedes="+(it.semParedes?"true":"false")+",BaseMaior="+(it.visual==="modelo3d"?"true":"false")+",GiroY="+(+(it.giroY||0))+"f"+",Categoria="+cs(it.categoria)+",BaseTipo="+cs(it.base.tipo)+",BaseCampo="+cs(it.base.campo||"")+",BaseValor="+cs(it.base.valor||"")+",Excluir=new string[]{"+(it.base.excluirSeVerdadeiro||[]).map(cs).join(",")+"},MundoAberta="+cs(it.mundoAberta||"")+",Comportamento="+cs(it.comportamento?it.comportamento.tipo:"")+(it.comportamento?",TempoLimite="+it.comportamento.tempoLimite+"f,Recarga="+it.comportamento.recarga+"f,MultDano="+it.comportamento.multiplicadorDano+"f,Tag="+cs(it.comportamento.alvo.tag):"")+"}").join(",\n   ");
+  const itens=spec.itens.map(it=>"new ItemNovo{Id="+it.id+",Nome="+cs(it.nome)+",Descricao="+cs(it.descricao||"")+",Preco="+it.preco+",Icone="+cs(it.icone)+",Mundo="+cs(it.mundo||it.icone)+",Visual="+cs(it.visual||"nenhum")+",Modelo="+cs(it.modelo||"")+",SemParedes="+(it.semParedes?"true":"false")+",BaseMaior="+(it.visual==="modelo3d"?"true":"false")+",GiroY="+(+(it.giroY||0))+"f"+(it.tamanho?",Largura="+it.tamanho[0]+",Fundo="+it.tamanho[1]:"")+",Categoria="+cs(it.categoria)+",BaseTipo="+cs(it.base.tipo)+",BaseCampo="+cs(it.base.campo||"")+",BaseValor="+cs(it.base.valor||"")+",Excluir=new string[]{"+(it.base.excluirSeVerdadeiro||[]).map(cs).join(",")+"},MundoAberta="+cs(it.mundoAberta||"")+",Comportamento="+cs(it.comportamento?it.comportamento.tipo:"")+(it.comportamento?",TempoLimite="+it.comportamento.tempoLimite+"f,Recarga="+it.comportamento.recarga+"f,MultDano="+it.comportamento.multiplicadorDano+"f,Tag="+cs(it.comportamento.alvo.tag):"")+"}").join(",\n   ");
   const modelos=(spec.monstros||[]).length>0||spec.itens.some(i=>i.visual==="modelo3d");
   const comport=spec.itens.filter(i=>i.comportamento);
   const alvoClasse=comport.length?comport[0].comportamento.alvo.classe:null;
@@ -132,7 +133,7 @@ public class Plugin : BaseUnityPlugin {
 }
 /* RIP-ARENA-v1 · erro dentro do mod nunca pode interromper o jogo: registra e segue */
 public static class Seguro { static readonly HashSet<string> ditos=new HashSet<string>(); public static void Rodar(string onde,Action f){ try{ f(); }catch(Exception e){ if(ditos.Add(onde+e.GetType().Name)) Debug.LogError("RIP: erro em "+onde+": "+e); } } }
-public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY; }
+public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY, Fator=1f; public int Largura, Fundo; }
 
 public static class Itens {
  public static readonly ItemNovo[] Lista = new ItemNovo[]{
@@ -186,6 +187,8 @@ public static class Itens {
    }
    g.${F.campo}.id=it.Id; g.${F.campo}.${F.preco}=it.Preco; g.${F.campo}.${F.liberado}=true;${F.dlc?` g.${F.campo}.${F.dlc}=null;`:""}
    var tx=Textura(it.Icone); if(tx!=null) g.${F.campo}.${F.icone}=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
+   /* cenário maior que o objeto-base: muda quantos quadrados ocupa e a colisão junto */
+   if(it.Largura>0){ var ft=Traverse.Create(g).Field("size"); if(ft.FieldExists()){ var s0=ft.GetValue<Vector2Int>(); it.Fator=Mathf.Max(it.Largura,it.Fundo)/(float)Mathf.Max(1,Mathf.Max(s0.x,s0.y)); ft.SetValue(new Vector2Int(it.Largura,it.Fundo)); foreach(var bc in go.GetComponentsInChildren<BoxCollider>(true)){ bc.size=Vector3.Scale(bc.size,new Vector3(it.Fator,1f,it.Fator)); bc.center=Vector3.Scale(bc.center,new Vector3(it.Fator,1f,it.Fator)); } } }
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
    ${R.classe}.${R.principal}.Add(g); ${adds} ${R.classe}.${R.byId}.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
@@ -235,7 +238,7 @@ public static class Visuais {
    }
    ${alvoClasse?`if(it.Comportamento=="morder-se-demorar"){
     var m=go.AddComponent<Mandibula>();
-    m.tempoLimite=it.TempoLimite; m.recarga=it.Recarga; m.tagAlvo=it.Tag; m.placa=placa.transform; m.olhar=olhar; m.olhos=luzes.ToArray();
+    m.tempoLimite=it.TempoLimite; m.recarga=it.Recarga; m.tagAlvo=it.Tag; m.alcance=Mathf.Max(b.size.x,b.size.z,0.8f)*0.5f+0.35f; m.placa=placa.transform; m.olhar=olhar; m.olhos=luzes.ToArray();
     m.mat=placa.GetComponent<MeshRenderer>().sharedMaterial; m.fechada=tx; m.aberta=Itens.Textura(it.MundoAberta);
     var basico=go.GetComponent<${spec.itens.find(i=>i.comportamento).base.tipo}>(); m.dano=(basico!=null?basico.damage:10)*it.MultDano;
    }`:""}
@@ -260,6 +263,7 @@ public static class Visuais {
   if(mat.HasProperty("_Color")) mat.SetColor("_Color",Color.white);
   if(mat.HasProperty("_EmissionColor")){ mat.EnableKeyword("_EMISSION"); mat.SetTexture("_EmissionMap",tx); mat.SetColor("_EmissionColor",new Color(0.35f,0.35f,0.35f)); }
   if(mat.HasProperty("_Cutoff")){ mat.SetFloat("_AlphaClip",1f); mat.SetFloat("_Cutoff",0.5f); mat.EnableKeyword("_ALPHATEST_ON"); }
+  if(mat.HasProperty("_Cull")) mat.SetFloat("_Cull",0f); /* visível dos dois lados */
   r.sharedMaterial=mat; r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
   return q;
  }
@@ -281,30 +285,37 @@ ${alvoClasse?`/* Caveirona: abre a boca e encara quem chega; quem demora mais qu
 public class Mandibula : MonoBehaviour {
  public float tempoLimite=2.5f, recarga=3f, dano=30f; public string tagAlvo="Hero";
  public Texture2D aberta, fechada; public Material mat; public Transform placa; public Olhar olhar; public Light[] olhos;
- readonly Dictionary<Collider,float> dentro=new Dictionary<Collider,float>();
+ /* RIP-PRESENCA-v1: quem está em cima é medido pela posição (4× por segundo), não pelos eventos de colisão:
+    o guerreiro anda com o próprio navegador do jogo e entra/sai do gatilho a toda hora, o que zerava o relógio da mordida. */
+ readonly Dictionary<${alvoClasse},float> dentro=new Dictionary<${alvoClasse},float>(), visto=new Dictionary<${alvoClasse},float>();
+ public float alcance=0.85f; const float Tolerancia=0.6f;
+ static ${alvoClasse}[] todos=new ${alvoClasse}[0]; static float lidoEm=-1f; float olharEm;
+ static ${alvoClasse}[] Todos(){ if(Time.unscaledTime-lidoEm>0.2f||Time.unscaledTime<lidoEm){ lidoEm=Time.unscaledTime; todos=UnityEngine.Object.FindObjectsOfType<${alvoClasse}>(); } return todos; }
  float pronto; bool aberto;
  bool Construida(){ var g=GetComponent<${X}>(); if(g==null) return false; var v=Traverse.Create(g).Property("isBuilt").GetValue(); return v is bool b && b; }
  void Start(){ var r=placa!=null?placa.GetComponent<MeshRenderer>():null; if(r!=null) mat=r.material; /* material próprio desta cópia */ Trocar(fechada); aberto=false; }
- void OnTriggerEnter(Collider c){ if(c==null||!c.CompareTag(tagAlvo)||!Construida()) return; if(!dentro.ContainsKey(c)) dentro[c]=Time.time; Abrir(); }
- void OnTriggerExit(Collider c){ if(c!=null) dentro.Remove(c); if(dentro.Count==0){ Fechar(); if(olhar!=null) olhar.enabled=true; } }
+ bool EmCima(${alvoClasse} h){ if(h==null||!h.isAlive||!h.gameObject.activeInHierarchy) return false; var d=h.transform.position-transform.position; return Mathf.Abs(d.x)<=alcance&&Mathf.Abs(d.z)<=alcance&&Mathf.Abs(d.y)<=2f; }
+ void Medir(){
+  if(Time.unscaledTime<olharEm) return; olharEm=Time.unscaledTime+0.2f; if(!Construida()){ dentro.Clear(); visto.Clear(); return; }
+  foreach(var h in Todos()) if(EmCima(h)){ visto[h]=Time.time; if(!dentro.ContainsKey(h)) dentro[h]=Time.time; }
+  foreach(var k in dentro.Keys.Where(k=>k==null||!k.isAlive||!visto.ContainsKey(k)||Time.time-visto[k]>Tolerancia).ToList()){ dentro.Remove(k); visto.Remove(k); }
+ }
  void Update(){
-  if(dentro.Count==0) return;
-  foreach(var k in dentro.Keys.Where(k=>k==null||!k.gameObject.activeInHierarchy).ToList()) dentro.Remove(k);
-  if(dentro.Count==0){ Fechar(); if(olhar!=null) olhar.enabled=true; return; }
-  var alvo=dentro.Keys.First();
+  Medir();
+  if(dentro.Count==0){ if(aberto) Fechar(); if(olhar!=null&&!olhar.enabled) olhar.enabled=true; return; }
+  var alvo=dentro.Keys.FirstOrDefault(k=>k!=null); if(alvo==null) return;
   if(placa!=null){ if(olhar!=null) olhar.enabled=false; var d=placa.position-alvo.transform.position; d.y=0; if(d.sqrMagnitude>0.001f) placa.rotation=Quaternion.Slerp(placa.rotation,Quaternion.LookRotation(d),Time.deltaTime*6f); }
   if(Time.time<pronto) return;
-  var lentos=dentro.Where(kv=>Time.time-kv.Value>=tempoLimite).Select(kv=>kv.Key).ToList();
+  var lentos=dentro.Where(kv=>kv.Key!=null&&Time.time-kv.Value>=tempoLimite).Select(kv=>kv.Key).ToList();
   if(lentos.Count==0){ Abrir(); return; }
   Fechar(); pronto=Time.time+recarga;
-  foreach(var c in lentos){
-   var h=c.GetComponentInParent<${alvoClasse}>();
-   if(h!=null&&h.isAlive){ h.TakeDamage(dano,null,false); Plugin.Log.LogInfo("RIP: Caveirona mordeu "+h.name+" ("+dano+")"); }
-   dentro[c]=Time.time+recarga;
+  foreach(var h in lentos){
+   if(h.isAlive){ h.TakeDamage(dano,null,false); Plugin.Log.LogInfo("RIP: Caveirona mordeu "+h.name+" ("+dano+")"); }
+   dentro[h]=Time.time+recarga;
   }
-  foreach(var l in olhos) if(l!=null) l.intensity*=1.8f;
-  StartCoroutine(Reabrir());
+  StartCoroutine(Brilho()); StartCoroutine(Reabrir());
  }
+ System.Collections.IEnumerator Brilho(){ var a=olhos.Select(l=>l!=null?l.range:0f).ToArray(); foreach(var l in olhos) if(l!=null) l.range*=1.8f; yield return new WaitForSeconds(0.5f); for(int i=0;i<olhos.Length;i++) if(olhos[i]!=null) olhos[i].range=a[i]; }
  System.Collections.IEnumerator Reabrir(){ yield return new WaitForSeconds(0.7f); if(dentro.Count>0) Abrir(); }
  void Abrir(){ if(aberto) return; aberto=true; Trocar(aberta); }
  void Fechar(){ aberto=false; Trocar(fechada); }

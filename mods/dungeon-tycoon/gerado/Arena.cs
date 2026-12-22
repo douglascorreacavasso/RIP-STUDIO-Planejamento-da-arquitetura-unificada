@@ -134,10 +134,11 @@ public class Arena : MonoBehaviour {
    if(g==null){ Prova(false,"construir: "+it.Nome,err.Length>0?err:"não coube (tamanho "+m.size+")"); continue; }
    feitos[it.Id]=g; int vis=g.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
    Prova(g.isBuilt&&vis>0,"construir: "+it.Nome,"construído em "+g.buildPosition+", ocupa "+g.size+", "+vis+" peças visíveis");
-   yield return Foto("02-"+it.Id,g.gameObject,it.Visual=="modelo3d"?1.0f:1.6f);
+   yield return Foto("02-"+it.Id,g.gameObject,it.Visual=="modelo3d"?1.05f:2.2f,true);
   }
  }
- static Hero Guerreiro(){ return Game.Instance.heroGenerator.SpawnHeroWithLevel(3); }
+ /* a lista de guerreiros do jogo só enche quando o dia começa: na arena ela é preenchida antes */
+ static Hero Guerreiro(){ var hg=Traverse.Create(Game.Instance.heroGenerator); var pool=hg.Field("currentSpawnPool").GetValue<List<Hero>>(); if(pool==null){ pool=new List<Hero>(); hg.Field("currentSpawnPool").SetValue(pool); } if(pool.Count==0) foreach(var c in new[]{"warriorPrefab","rangerPrefab"}){ var x=hg.Field(c).GetValue<Hero>(); if(x!=null) pool.Add(x); } return Game.Instance.heroGenerator.SpawnHeroWithLevel(3); }
  IEnumerator Segurar(Entity e,Vector3 p,float s,Func<bool> pronto){ float f=Time.realtimeSinceStartup+s; while(Time.realtimeSinceStartup<f&&e!=null&&!pronto()){ e.transform.position=p; yield return null; } }
  IEnumerator Morder(){
   var it=Itens.Lista.FirstOrDefault(i=>i.Comportamento=="morder-se-demorar"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"mordida","a armadilha não foi construída"); yield break; }
@@ -165,13 +166,13 @@ public class Arena : MonoBehaviour {
    sp.AssignMonster(dados,false); Game.Instance.gameMode=Game.GameMode.PLAY; yield return Pausa(0.3f);
    var go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); if(go==null){ sp.Spawn(false); go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); }
    yield return Pausa(1f); var e=go!=null?go.GetComponent<Enemy>():null; if(e==null){ Prova(false,"nasce: "+m.Nome,"o gerador não soltou o monstro"); continue; }
-   var corpo=e.model!=null?e.model:e.transform; var rip=RModelo.Caixa(corpo.gameObject,corpo,true); var orig=RModelo.Caixa(corpo.gameObject,corpo,false); float razao=rip.size.y/Mathf.Max(0.01f,orig.size.y);
+   var corpo=e.model!=null?e.model:e.transform; var anr=corpo.GetComponentInChildren<AnimadorRip>(); if(anr!=null){ anr.enabled=false; anr.Repouso(); } var rip=RModelo.Caixa(corpo.gameObject,corpo,true); var orig=RModelo.Caixa(corpo.gameObject,corpo,false); if(anr!=null) anr.enabled=true; float altNormal; if(!Modelos.AlturaNormal.TryGetValue(e.GetInstanceID(),out altNormal)) altNormal=orig.size.y; float razao=rip.size.y/Mathf.Max(0.01f,altNormal);
    int pecas=go.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
    Prova(pecas>0,"nasce: "+m.Nome,"modelo 3D com "+pecas+" peças, altura "+razao.ToString("0.00")+"× a do monstro normal");
    if(m.Gigante){ Prova(razao>1.8f&&razao<2.2f,"tamanho 2×: "+m.Nome,razao.ToString("0.00")+"×"); Prova(Mathf.Abs(e.health.maxValue-dados.defense*2f)<1f,"vida 2×: "+m.Nome,e.health.maxValue+" (normal "+dados.defense+")"); var dm=Traverse.Create(e).Property("Damage").GetValue(); Prova(Mathf.Abs(Convert.ToSingle(dm)-dados.attack)<1f,"ataque igual: "+m.Nome,dm+" (normal "+dados.attack+")"); }
-   yield return Foto("04-"+m.Modelo,go,1.5f);
    /* 3 guerreiros batem; o último dá o golpe final. Conta a XP que o jogo cria para cada um. */
    var hs=new List<Hero>(); for(int i=0;i<3;i++){ hs.Add(Guerreiro()); } yield return Pausa(0.4f);
+   hs[0].transform.position=e.transform.position+new Vector3(1.3f,0,-0.6f); yield return null; yield return Foto("04-"+m.Modelo,go,1.8f,true);
    var antes=new HashSet<int>(UnityEngine.Object.FindObjectsOfType<XPDrop>().Select(x=>x.GetInstanceID())); int loot=e.loot.value; float vida=e.health.maxValue;
    e.TakeDamage(vida*0.2f,hs[0],false); e.TakeDamage(vida*0.2f,hs[1],false); e.TakeDamage(vida*2f,hs[2],false);
    var novos=UnityEngine.Object.FindObjectsOfType<XPDrop>().Where(x=>!antes.Contains(x.GetInstanceID())).ToList(); var por=hs.Select(h=>novos.Where(x=>Traverse.Create(x).Field("to").GetValue<Entity>()==h).Sum(x=>Traverse.Create(x).Field("xp").GetValue<float>())).ToArray();
@@ -203,19 +204,25 @@ public class Arena : MonoBehaviour {
   var r=Dungeon.Instance.objects.rooms.FirstOrDefault(x=>x!=null); yield return Foto("05-depois-de-carregar",r!=null?r.gameObject:null,1.2f);
  }
  /* foto por câmera própria (o jogo está sem janela) */
- IEnumerator Foto(string nome,GameObject alvo,float folga){
-  yield return null; try{ Tirar(nome,alvo,folga); }catch(Exception e){ Nota("foto "+nome+" falhou: "+e.Message); }
+ IEnumerator Foto(string nome,GameObject alvo,float folga,bool provar=false){
+  yield return null; try{ float v=Tirar(nome,alvo,folga,provar); if(provar) Prova(v>0.004f,"aparece na imagem: "+nome,(v*100f).ToString("0.0")+"% dos pixels da foto são do objeto novo"); }catch(Exception e){ Nota("foto "+nome+" falhou: "+e.Message); if(provar) Prova(false,"aparece na imagem: "+nome,"não consegui fotografar: "+e.Message); }
  }
- void Tirar(string nome,GameObject alvo,float folga){
-  var b=new Bounds(alvo!=null?alvo.transform.position:Vector3.zero,Vector3.one); bool tem=false;
-  if(alvo!=null) foreach(var r in alvo.GetComponentsInChildren<MeshRenderer>()){ if(!r.enabled||RModelo.Pular(r)) continue; if(!tem){ b=r.bounds; tem=true; } else b.Encapsulate(r.bounds); }
-  var go=new GameObject("RIP_CamFoto"); var cam=go.AddComponent<Camera>(); var mc=CameraController.Instance!=null?CameraController.Instance.Camera:Camera.main; if(mc!=null) cam.CopyFrom(mc);
-  cam.enabled=false; cam.orthographic=false; cam.fieldOfView=35f; float raio=Mathf.Clamp(b.extents.magnitude,0.6f,60f)*folga; var dir=new Vector3(-0.7f,0.85f,-0.9f).normalized; float dist=raio/Mathf.Sin(35f*0.5f*Mathf.Deg2Rad);
+ static Color32[] Clique(Camera cam,RenderTexture rt,Texture2D t){ cam.targetTexture=rt; cam.Render(); var ant=RenderTexture.active; RenderTexture.active=rt; t.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0); t.Apply(); RenderTexture.active=ant; cam.targetTexture=null; return t.GetPixels32(); }
+ float Tirar(string nome,GameObject alvo,float folga,bool provar){
+  var b=new Bounds(alvo!=null?alvo.transform.position:Vector3.zero,Vector3.one); bool tem=false; var rip=new List<Renderer>();
+  if(alvo!=null) foreach(var r in alvo.GetComponentsInChildren<MeshRenderer>()){ if(!r.enabled||RModelo.Pular(r)) continue; if(r.name.StartsWith("RIP_")) rip.Add(r); if(!tem){ b=r.bounds; tem=true; } else b.Encapsulate(r.bounds); }
+  var go=new GameObject("RIP_CamFoto"); var cam=go.AddComponent<Camera>(); var mc=CameraController.Instance!=null?CameraController.Instance.Camera:Camera.main; Vector3 dir=new Vector3(-0.7f,0.85f,-0.9f).normalized;
+  if(mc!=null){ cam.CopyFrom(mc); var f=mc.transform.forward; dir=(new Vector3(-f.x,0,-f.z).normalized+Vector3.up*0.75f).normalized; } /* mesmo lado de onde o jogador olha */
+  cam.enabled=false; cam.orthographic=false; cam.fieldOfView=35f; float raio=Mathf.Clamp(b.extents.magnitude,0.6f,60f)*folga; float dist=raio/Mathf.Sin(35f*0.5f*Mathf.Deg2Rad);
   go.transform.position=b.center+dir*dist; go.transform.rotation=Quaternion.LookRotation(-dir); cam.nearClipPlane=0.05f; cam.farClipPlane=dist*6f+50f;
-  var rt=new RenderTexture(960,600,24); cam.targetTexture=rt; cam.Render(); var ant=RenderTexture.active; RenderTexture.active=rt; var t=new Texture2D(960,600,TextureFormat.RGB24,false); t.ReadPixels(new Rect(0,0,960,600),0,0); t.Apply(); RenderTexture.active=ant; cam.targetTexture=null;
-  File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); fotos.Add(nome+".png"); Destroy(t); rt.Release(); Destroy(rt); Destroy(go);
+  if(alvo!=null) foreach(var o in alvo.GetComponentsInChildren<Olhar>()) o.transform.rotation=Quaternion.LookRotation(o.transform.position-go.transform.position);
+  var rt=new RenderTexture(960,600,24); var t=new Texture2D(960,600,TextureFormat.RGB24,false); var a=Clique(cam,rt,t); File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); fotos.Add(nome+".png"); float frac=0;
+  if(provar){ foreach(var r in rip) r.enabled=false; var c=Clique(cam,rt,t); foreach(var r in rip) r.enabled=true; int n=0; for(int i=0;i<a.Length;i++) if(Mathf.Abs(a[i].r-c[i].r)+Mathf.Abs(a[i].g-c[i].g)+Mathf.Abs(a[i].b-c[i].b)>40) n++; frac=n/(float)a.Length; }
+  Destroy(t); rt.Release(); Destroy(rt); Destroy(go); return frac;
  }
 }
+/* sem janela não existe mouse: o zoom do jogo daria erro a cada quadro */
+[HarmonyPatch(typeof(CameraController),"HandleZoom")] static class P_ArenaZoom{ static bool Prefix(){ return !Arena.Ativa; } }
 /* sem janela o jogo se acha "sem foco" e pausa: na arena esse aviso é ignorado */
 [HarmonyPatch(typeof(DateTimeManager),"ValidateFocus")] static class P_ArenaFoco{ static bool Prefix(){ return !Arena.Ativa; } }
 }
