@@ -14,5 +14,7 @@ copy /y "caveirona.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as
 copy /y "caveira_fechada.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
 copy /y "caveira_aberta.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
 copy /y "as_porta.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "cafe.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "cafe_aberto.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
 echo [RIP] OK: mod instalado em %JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as >> compilar.log
 exit /b 0
