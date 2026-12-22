@@ -1,0 +1,5 @@
+# Plano transacional do Dungeon: bancada
+A ferramenta registra os seis grupos de aceites e prepara até três arquivos por rodada. Não interpreta texto livre para produzir mecânica, não altera a fonte original ou o clone, não compila e não executa Unity. O programa só gera a proposta para uma área separada, com bytes de origem e candidato conferidos e manifesto assinado por hash. Use apenas propostas autorizadas e revisadas.
+Comandos: node scripts/dungeon-plano-lab.cjs requisitos; plano FONTE SOLICITACAO; bancada FONTE SOLICITACAO LAB HASH; conferir PASTA. Execute node testes/dungeon-plano-lab.test.cjs para verificar o fluxo nativo.
+A prova Windows aplicou um lote sintético de 2 arquivos apenas em bancada, confirmou originais, hashes antes/depois, rejeição de hash obsoleto, diretório fora do catálogo, lote de 4 e evidência adulterada. Nenhuma melhoria de gameplay foi homologada.
+Próximo portão: conectar a preparação a uma compilação que referencia somente o clone, exigir testes específicos do grupo e promover apenas após prova real e aprovação do controle da interface. A arena do jogo original fica fora do fluxo.

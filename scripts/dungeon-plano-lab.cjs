@@ -1,0 +1,14 @@
+"use strict";
+const fs=require("node:fs"),S=require("../src/core/dungeon-plano-lab.cjs");
+const [mode,root,doc,lab,hash,...extra]=process.argv.slice(2);
+try{
+ if(extra.length||!mode)throw Error("Uso: requisitos | plano FONTE SOLICITACAO | bancada FONTE SOLICITACAO LAB HASH | conferir PASTA");
+ const read=()=>{if(!doc||fs.statSync(doc).size>1700000)throw Error("Solicitacao ausente ou muito grande.");return JSON.parse(fs.readFileSync(doc,"utf8").replace(/^\uFEFF/,""));};
+ let out;
+ if(mode==="requisitos"&&!root)out=S.manifest;
+ else if(mode==="plano"&&root&&doc&&!lab)out=S.summary(S.plan(root,read()));
+ else if(mode==="bancada"&&root&&doc&&lab&&hash)out=S.stage(root,read(),lab,hash);
+ else if(mode==="conferir"&&root&&!doc)out=S.verify(root);
+ else throw Error("Parametros invalidos. Nenhum procedimento executado.");
+ console.log(JSON.stringify(out,null,2));
+}catch(e){console.error(e.message);process.exitCode=2;}
