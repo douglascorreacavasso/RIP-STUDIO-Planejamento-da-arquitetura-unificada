@@ -167,6 +167,14 @@ module.exports=win=>{
   return {root,id,...map}
  }
  if(key==='aulaviva7'){const s=sessions.get(d.id);if(!s?.readOnly)throw Error('Abra o projeto na aula');return require('./aula-viva.cjs').liberar(d.id,s.root)}
+ if(key==="trilha-tk-lab"||key==="trilha-tk-revisao"){
+  const expected=require("node:url").pathToFileURL(p.join(__dirname,"interface/app.html")).href
+  if(e.senderFrame.url.split("#")[0]!==expected)throw Error("Origem nao autorizada")
+  const s=sessions.get(d.id);if(!s?.readOnly)throw Error("Abra a fonte em uma sessao de aula")
+  const tk=require("./trilha-tk-sessao.cjs")
+  if(key==="trilha-tk-lab")return tk.scan(s.root,s.map.files,d.name,d.control,d.history)
+  return tk.review(s.root,s.map.files,d.name,d.control,d.history,d.reviewId,d.decision)
+ }
  if(key==='trilhas10'||key==='trilha-feedback10'){
   const expected=require("node:url").pathToFileURL(p.join(__dirname,"interface/app.html")).href
   if(e.senderFrame.url.split("#")[0]!==expected)throw Error("Origem da trilha não autorizada")

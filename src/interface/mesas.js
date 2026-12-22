@@ -814,6 +814,29 @@ async function classRoom(session){
   }
   if(!/\.html?$/i.test(name)){
    const symbols=map.symbols.filter(s=>s[0]===name),list=el('div',undefined,'tree')
+   if(/\.py$/i.test(name)){
+    const block=el("details"),field=el("input"),results=el("div"),sessionId=map.id
+    let history=LG.empty(),seq=0
+    field.placeholder="Texto literal ou nome do widget, por exemplo: Salvar"
+    block.append(el("summary","Laboratorio Tk: widget, command e callback"),field,b("Investigar fonte",async()=>{
+     const token=++seq,control=field.value.trim();results.replaceChildren()
+     if(!control)return
+     try{
+      const r=await call("trilha-tk-lab",{id:sessionId,name,control,history})
+      if(token!==seq)return
+      results.append(el("p",r.reason||"Evidencia estatica; nenhum comando executado. Revisoes apenas em memoria."))
+      for(const x of r.candidates){
+       const loc=y=>y.file+":"+y.line+":"+y.column
+       const line=bar(el("span",loc(x.control)+" -> command "+loc(x.handler)+" -> "+x.implementation.name+" "+loc(x.implementation)))
+       for(const [label,decision] of [["Confirmar evidencia","aceita"],["Descartar","rejeitada"]]){
+        const btn=b(label,async()=>{try{history=await call("trilha-tk-revisao",{id:sessionId,name,control,history,reviewId:x.reviewId,decision});line.append(el("small","Revisao registrada em memoria."));for(const el of line.querySelectorAll("button"))el.disabled=true}catch(e){results.append(el("p",e.message))}})
+        btn.disabled=!!(x.feedback.accepted||x.feedback.rejected);line.append(btn)
+       }
+       results.append(line)
+      }
+     }catch(e){if(token===seq)results.append(el("p",e.message))}
+    }),results);middle.append(block)
+   }
    middle.append(el('h3',name),list)
    const focus=i=>{detail.replaceChildren();excerpt('FONTE',name,i+1,lines[0][1].slice(i,i+10).join('\n'))}
    for(const [,symbol] of symbols)list.append(b(symbol,()=>focus(Math.max(0,lines[0][1].findIndex(x=>x.includes(symbol))))))
