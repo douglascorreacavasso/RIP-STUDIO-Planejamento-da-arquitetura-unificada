@@ -164,6 +164,7 @@ module.exports=win=>{
   sessions.set(id,{root,map,readOnly:true});gather8(root,map)
   return {root,id,...map}
  }
+ if(key==='aulaviva7'){const s=sessions.get(d.id);if(!s?.readOnly)throw Error('Abra o projeto na aula');return require('./aula-viva.cjs').liberar(d.id,s.root)}
  if(key==='docs7'||key==='vscode7'){
   const s=sessions.get(d.id)
   if(!s?.readOnly||!s.map.files.includes(d.name))throw Error('Arquivo fora do projeto')

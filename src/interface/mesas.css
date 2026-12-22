@@ -211,3 +211,16 @@ body .layout #workspace:has(.desk7){padding-top:0}
 .entry5 small.caso5lang{background:#2d2a4a;color:#c7b8ff}.entry5 small.caso5lang.lJS{background:#4a4220;color:#ffe08a}.entry5 small.caso5lang.lPython{background:#1d3550;color:#9cc8ff}
 .caso5gh{width:18px;height:18px;fill:#56707f!important;stroke:none!important;opacity:.75}.caso5gh.ok{opacity:1}.caso5gh.ok{fill:#d7e6f2}.caso5gh path{stroke:none}
 .recent5 .caso5row button.caso5pasta{margin:10px 0 10px 8px;border:1px solid #2a5a66;border-radius:8px;padding:0 14px;color:#d7e6f2}
+
+/* Aula ao vivo */
+.study7 iframe.vivo10{zoom:1;width:100%;height:calc(100vh - 520px);min-height:300px;background:#000}
+.guia10{font-size:12px;color:#9fd8cf;margin:6px 0}
+.tempo10{max-height:190px;overflow:auto;border:1px solid #2d4255;border-radius:10px;padding:4px;background:#0c1b26}
+.ev10{display:flex;gap:8px;width:100%;text-align:left;margin:2px 0;padding:3px 8px;font-size:12px;border-radius:6px;background:transparent;border:0}
+.ev10:hover{background:#163246}.ev10 .t10{color:#58dac8;min-width:44px;font-family:Consolas}.ev10 em{color:#ffb22e;font-style:normal}
+.ev10.fraco10{opacity:.55}.ev10.t-animacao span:nth-child(2){color:#ffd38a}.ev10.t-js-classe span:nth-child(2){color:#9cc3ff}.ev10.t-clique span:nth-child(2){color:#fff}
+.anim10{border:1px solid #3a5a52;border-radius:10px;padding:8px 10px;margin:8px 0;background:#0f2a2a}.anim10 p{font-size:12px;margin:4px 0}.anim10 input[type=range]{flex:1}
+.kf10{width:100%;font:12px Consolas;border-collapse:collapse}.kf10 td{border-top:1px solid #23404a;padding:3px 4px;vertical-align:top}.kf10 td:first-child{color:#58dac8;width:44px}
+.edit10{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:6px 0}.edit10 label{display:flex;flex-direction:column;font-size:12px;gap:2px}.edit10 input{width:90px}.edit10 textarea{width:100%;font:12px Consolas;background:#0b1820;color:#d6edf7;border:1px solid #2d4255;border-radius:8px}
+.porque10{font-size:12px;color:#ffd38a}
+.edit10 strong{width:100%;color:#ffd38a}

@@ -819,9 +819,10 @@ async function classRoom(session){
    for(const [,symbol] of symbols)list.append(b(symbol,()=>focus(Math.max(0,lines[0][1].findIndex(x=>x.includes(symbol))))))
    list.append(el('pre',src.slice(0,60000)));focus(0);return
   }
+  if(aulaModo10==='vivo')return aulaViva10({middle,detail,map,name,docs,excerpt,voltar:()=>{aulaModo10='estatica';screen(name)}})
   const frame=el('iframe'),tools=bar(),select=el('select'),count=el('span')
   frame.setAttribute('sandbox','allow-same-origin');frame.title='Prévia estática sem execução dos scripts do projeto'
-  middle.append(tools,frame,el('p','Simulação estática • clique em um elemento para estudar o código. Scripts, imagens externas e cenas 3D ficam desligados.'))
+  middle.append(tools,frame,el('p','Prévia estática • clique em um elemento para estudar o código. Para ver animações e scripts funcionando, use “▶ Ao vivo”.'))
   const d=frame.contentDocument;if(!d)throw Error('Prévia indisponível')
   const tmpl=d.createElement('template'),targets=[],lineAt=[],tags='button|a|input|select|textarea|canvas|label|h[1-4]|summary'
   let line=1,last=0
@@ -856,7 +857,7 @@ async function classRoom(session){
    panel.append(b('Fechar',()=>panel.close()),el('h2','Verificação da prévia'),el('p',visible+' visíveis  ·  '+enabled+' visíveis e habilitados  ·  '+named+' com texto ou rótulo entre '+targets.length+' elementos. Selecione uma linha para estudar o código. Sem executar scripts.'),rows)
    W.append(panel);panel.onclose=()=>panel.remove();panel.showModal()
   })
-  tools.append(audit);walkthrough9(frame,tools,targets,focus,label,name,lineAt)
+  tools.append(b('▶ Ao vivo (com animações)',()=>{aulaModo10='vivo';screen(name)}),audit);walkthrough9(frame,tools,targets,focus,label,name,lineAt)
   function focus(index){
    if(!targets.length){detail.textContent='Sem controles estáticos mapeados.';return}
    const n=targets[(index+targets.length)%targets.length];targets[current]?.style.removeProperty('outline');targets[current]?.removeAttribute('data-active7')
@@ -884,8 +885,8 @@ async function classRoom(session){
    if(id==='btSalvar'&&event?.[2].includes('S.salvar()'))detail.append(el('p','O clique chama S.salvar(). A função grava o projeto como JSON no armazenamento local. Para alterar o tempo do aviso, troque 1500 por 3000 no setTimeout da linha '+event[1]+'.'))
    if(tab)detail.append(el('p','O clique lê data-a = “'+n.dataset.a+'” e passa esse valor a abrir. Observe as condições que ocultam ou mostram cada painel.'))
    const px=parseFloat(d.defaultView.getComputedStyle(n).fontSize)||14
-   detail.scrollTop=0;const resize=b('Testar +2 px',()=>{n.style.setProperty('font-size',(px+2)+'px','important');resize.textContent=px+' → '+(px+2)+' px'})
-   detail.append(el('small','EXPERIMENTE NA PRÉVIA'),bar(resize,b('Trocar com o próximo',()=>{const other=n.nextElementSibling;if(other?.hasAttribute('data-rip7'))n.before(other);else status('Sem vizinho direto para trocar')}),b('Restaurar',()=>screen(name))),el('p','Ajuste font-size no seletor do elemento. Para alterar a ordem, mova a marcação completa entre os irmãos.'),el('code','code --goto "'+map.root+'\\'+name+':'+line+'"'))
+   detail.scrollTop=0;const exps=experimentosEstaticos10(n,d.defaultView).map(([r,css])=>b(r,()=>{for(const [k,v] of Object.entries(css))n.style.setProperty(k,v,'important');status(r+' → '+Object.entries(css).map(([k,v])=>k+': '+v).join('; '))}))
+   detail.append(el('small','EXPERIMENTE NA PRÉVIA (escolhidos para este '+n.tagName.toLowerCase()+')'),bar(...exps,b('Trocar com o próximo',()=>{const other=n.nextElementSibling;if(other?.hasAttribute('data-rip7'))n.before(other);else status('Sem vizinho direto para trocar')}),b('Restaurar',()=>screen(name))),el('p','Cada botão muda só a prévia. Para animações e scripts use “▶ Ao vivo”.'),el('code','code --goto "'+map.root+'\\'+name+':'+line+'"'))
    learn({kind:'evidence',projectId:'mesa'+LG.hash(map.root),projectLabel:map.root.split(/[\\/]/).pop(),file:name,evidence:'L'+line+' '+label(n),topic:'aula visual'})
   }
   select.onchange=()=>focus(+select.value)
@@ -1206,3 +1207,143 @@ const startPage=location.hash.slice(1)
 show(startPage==='guia'?'home':startPage||'home')
 if(startPage==='guia')guide()
 })();
+
+/* ===================== AULA AO VIVO (alpha 10) =====================
+   O site roda de verdade (scripts, CSS, animações). Você usa normalmente, congela, aponta a animação
+   e o RIP mostra: de onde vem (@keyframes, regra, JS que dispara), a linha no arquivo e como editar ao vivo. */
+let aulaModo10='vivo',ouvinteAula10=null
+function aulaViva10({middle,detail,map,name,docs,excerpt,voltar}){
+ const src=docs[name]
+ const linhasDe=f=>(docs[f]||'').split(/\r?\n/)
+ // acha um texto num arquivo e devolve [arquivo, linha, trecho]; em arquivo minificado recorta em volta da coluna
+ function achar(arquivo,teste,col){
+  const fs=arquivo?[arquivo]:Object.keys(docs)
+  for(const f of fs){const rows=linhasDe(f);for(let i=0;i<rows.length;i++){const r=rows[i];const pos=typeof teste==='string'?r.indexOf(teste):r.search(teste);if(pos<0)continue
+   const c=col!=null?col:pos;const trecho=r.length>400?(c>160?'…':'')+r.slice(Math.max(0,c-160),c+360)+'…':rows.slice(i,i+4).join('\n');return [f,i+1,trecho]}}
+  return null
+ }
+ function trechoEm(arquivo,linha,col){const rows=linhasDe(arquivo);const r=rows[linha-1];if(r==null)return null;const t=r.length>400?(col>160?'…':'')+r.slice(Math.max(0,col-160),col+360)+'…':rows.slice(Math.max(0,linha-2),linha+3).join('\n');return [arquivo,linha,t]}
+ const tools=bar(),tools2=bar(),frame=el('iframe'),guia=el('p','1 · Use o site normalmente (clique em Iniciar etc.).   2 · Quando a animação aparecer, ⏸ Congelar.   3 · Apontar e clique nela — ou clique numa linha de “O que aconteceu”.','guia10')
+ const linhaTempo=el('div',undefined,'tempo10'),contagem=el('span','')
+ frame.className='vivo10';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock');frame.allow='autoplay; fullscreen';frame.title='Prévia ao vivo: o site roda como no navegador'
+ let modo='usar',pausado=false,cliques=[],ultimoClique=0,ultimoInfo=null,eventos=[]
+ const cmd=m=>frame.contentWindow&&frame.contentWindow.postMessage(Object.assign({rip:'aula'},m),'*')
+ const bUsar=b('🖱 Usar o site',()=>setModo('usar')),bApontar=b('🎯 Apontar elemento',()=>setModo('apontar'))
+ function setModo(m){modo=m;bUsar.classList.toggle('accent',m==='usar');bApontar.classList.toggle('accent',m==='apontar');cmd({cmd:'modo',modo:m})}
+ const bPausa=b('⏸ Congelar',()=>{pausado=!pausado;cmd({cmd:pausado?'pausar':'tocar'});bPausa.textContent=pausado?'▶ Continuar':'⏸ Congelar'})
+ const vel=el('select');for(const v of [0.1,0.25,0.5,1,2])vel.append(Object.assign(el('option',v===1?'Velocidade normal':'Velocidade ×'+v),{value:v}));vel.value=1;vel.onchange=()=>cmd({cmd:'velocidade',vel:+vel.value})
+ const passo=b('+1 quadro',()=>{if(!pausado){pausado=true;cmd({cmd:'pausar'});bPausa.textContent='▶ Continuar'}cmd({cmd:'passo',ms:50})});passo.title='Avança 50 ms com tudo congelado'
+ const repetir=b('↻ Repetir em câmera lenta',()=>{const c=cliques.slice();carregar(()=>{vel.value=0.25;cmd({cmd:'velocidade',vel:0.25});cmd({cmd:'repetir',cliques:c})})});repetir.title='Recarrega o site e refaz os seus cliques a 25% da velocidade'
+ tools.append(bUsar,bApontar,bPausa,passo,vel)
+ tools2.append(repetir,b('Recarregar',()=>carregar()),b('Desfazer edições',()=>cmd({cmd:'desfazer'})),b('Prévia estática',voltar),contagem)
+ middle.append(tools,tools2,guia,frame,el('small','O QUE ACONTECEU (clique numa linha para ver o código e o elemento)'),linhaTempo)
+ let aoCarregar=null
+ function carregar(depois){eventos=[];linhaTempo.replaceChildren();cliques=[];aoCarregar=depois||null;pausado=false;bPausa.textContent='⏸ Congelar';frame.src=frame.dataset.base+name.split('/').map(encodeURIComponent).join('/')+'?rip='+Date.now()}
+ function mostrarEvento(ev){
+  const ult=linhaTempo.lastElementChild
+  if(ult&&ult.dataset.texto===ev.texto){const n=+ult.dataset.n+1;ult.dataset.n=n;ult.querySelector('em').textContent=' ×'+n;return}
+  const icone={clique:'🖱',classe:'🏷',['js-classe']:'⚙',animacao:'🎞',transicao:'〰',laco:'🔁',timer:'⏱',['estilo-js']:'🔁',atributo:'·',erro:'⚠',repeticao:'↻'}[ev.tipo]||'·'
+  const it=b('',()=>{if(ev.alvo!=null){setModo('apontar');cmd({cmd:'realcar',alvo:ev.alvo});cmd({cmd:'info',alvo:ev.alvo})}if(ev.origem)mostrarOrigem(ev)})
+  it.className='ev10 t-'+ev.tipo;it.dataset.texto=ev.texto;it.dataset.n=1
+  it.append(el('span',(ev.t/1000).toFixed(2)+'s','t10'),el('span',icone+'  '+ev.texto),el('em',''))
+  if(['atributo'].includes(ev.tipo))it.classList.add('fraco10')
+  linhaTempo.append(it);if(linhaTempo.children.length>500)linhaTempo.firstChild.remove();linhaTempo.scrollTop=linhaTempo.scrollHeight
+ }
+ function mostrarOrigem(ev){
+  const o=ev.origem,t=trechoEm(o.arquivo,o.linha,o.coluna)
+  detail.replaceChildren(el('h3','⚙  '+ev.texto),el('p','Esta linha do JavaScript rodou durante a animação.'))
+  if(t)excerpt('JAVASCRIPT  •  função '+o.funcao,...t);else detail.append(el('p',o.arquivo+' L'+o.linha+' (arquivo fora dos lidos pela aula)'))
+  if(ev.classe){const r=[...Object.keys(docs)].filter(f=>/\.css$/i.test(f)).map(f=>achar(f,new RegExp('\\.'+ev.classe.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w-])'))).filter(Boolean)
+   if(r.length){detail.append(el('small','O QUE A CLASSE .'+ev.classe+' FAZ NO CSS'));for(const x of r.slice(0,3))excerpt('REGRA',...x)}}
+ }
+ function cartaoAnimacao(a,info){
+  const box=el('div',undefined,'anim10')
+  const dur=typeof a.duracao==='number'?(a.duracao/1000)+'s':a.duracao
+  box.append(el('strong',(a.tipo==='CSSTransition'?'Transição de ':a.tipo==='CSSAnimation'?'Animação CSS “':'Animação JS “')+a.nome+(a.tipo==='CSSTransition'?'':'”')),
+   el('p',[a.onde!=='este'?'em '+a.alvoDesc+' ('+a.onde+')':'neste elemento'+(a.pseudo?' '+a.pseudo:''),'duração '+dur,'atraso '+((a.atraso||0)/1000)+'s','repete '+(a.repeticoes===Infinity?'sem parar':a.repeticoes+'×'),'curva '+a.curva,a.direcao!=='normal'?'direção '+a.direcao:'',a.estado==='paused'?'congelada':a.estado==='finished'?'terminou':'tocando'].filter(Boolean).join('  ·  ')))
+  // linha do tempo da animação: arrastar = ver cada quadro
+  const regua=el('input');regua.type='range';regua.min=0;regua.max=1000;regua.value=Math.round((a.progresso||0)*1000);regua.title='Arraste para ver cada quadro desta animação'
+  regua.oninput=()=>{pausado=true;bPausa.textContent='▶ Continuar';cmd({cmd:'quadro',alvo:a.alvo,fracao:regua.value/1000})}
+  box.append(bar(el('span','Quadro'),regua,b('↺ Tocar de novo',()=>cmd({cmd:'reiniciar',alvo:a.alvo}))))
+  if(a.quadros&&a.quadros.length){const t=el('table',undefined,'kf10');for(const q of a.quadros){const tr=el('tr');tr.append(el('td',Math.round((q.offset??0)*100)+'%'),el('td',Object.entries(q).filter(([k])=>!['offset','easing'].includes(k)).map(([k,v])=>k+': '+v).join('; ')+(q.easing&&q.easing!=='linear'?'  (curva '+q.easing+')':'')));t.append(tr)}box.append(t)}
+  return box
+ }
+ function editor(a,info){
+  const box=el('div',undefined,'edit10'),css={}
+  const campo=(rot,prop,val,tipo='text')=>{const i=el('input');i.type=tipo;i.value=val;i.oninput=()=>{css[prop]=i.value};const l=el('label',rot);l.append(i);return l}
+  const curva=el('select');for(const c of ['ease','linear','ease-in','ease-out','ease-in-out','cubic-bezier(.34,1.56,.64,1)','steps(6)'])curva.append(el('option',c));if(![...curva.options].some(o=>o.value===a.curva))curva.prepend(el('option',a.curva));curva.value=a.curva;curva.onchange=()=>{css['animation-timing-function']=curva.value}
+  const pre=a.tipo==='CSSTransition'?'transition':'animation'
+  box.append(el('strong','Editar “'+a.nome+'”'+(a.onde!=='este'?' em '+a.alvoDesc:'')),campo('Duração (s)',pre+'-duration',(a.duracao||0)/1000,'number'),campo('Atraso (s)',pre+'-delay',(a.atraso||0)/1000,'number'))
+  if(pre==='animation'){box.append(campo('Repetições',pre+'-iteration-count',a.repeticoes===Infinity?'infinite':a.repeticoes));const l=el('label','Curva');l.append(curva);box.append(l)}
+  const aplicar=b('Aplicar na prévia',()=>{const c={};for(const [k,v] of Object.entries(css))c[k]=/duration|delay/.test(k)?(v+'s'):v;cmd({cmd:'estilo',alvo:a.alvo,css:c,reiniciar:true});mostrarCSS(c,a,info)})
+  box.append(aplicar)
+  const kf=info.keyframes[a.nome]
+  if(kf&&kf[0]){const ta=el('textarea');ta.value=kf[0].texto.replace(/\{ /,'{\n  ').replace(/\} /g,'}\n  ').replace(/; /g,';\n    ');ta.rows=8;ta.spellcheck=false
+   box.append(el('small','EDITAR OS QUADROS (@keyframes) — muda só na prévia'),ta,bar(b('Aplicar quadros',()=>cmd({cmd:'keyframes',alvo:a.alvo,nome:a.nome,texto:ta.value.replace(/\s+/g,' ')})),b('Copiar',()=>navigator.clipboard?.writeText(ta.value))))}
+  return box
+ }
+ function mostrarCSS(c,a,info){
+  const regra=info.regras.filter(r=>r.anima).pop()
+  const txt=(regra?regra.seletor:info.caminho)+' {\n'+Object.entries(c).map(([k,v])=>'  '+k+': '+v+';').join('\n')+'\n}'
+  detail.append(el('small','PARA MANTER NO SEU CSS'),el('pre',txt))
+  if(regra){const onde=achar(regra.folha.startsWith('(')?name:regra.folha,regra.seletor.split(',')[0].trim());if(onde)excerpt('ONDE MUDAR (regra original)',...onde)}
+ }
+ function renderInfo(info){
+  ultimoInfo=info;detail.replaceChildren();detail.scrollTop=0
+  detail.append(el('h3','➜  '+info.desc),el('p',info.caminho+'  •  '+info.tipo+(info.texto?'  •  “'+info.texto.slice(0,40)+'”':'')))
+  if(info.camadas&&info.camadas.length>1){const c=bar(el('span','Camadas aqui:'));for(const k of info.camadas.slice(0,8)){const x=b(k.desc+(k.anim?' 🎞':''),()=>{cmd({cmd:'realcar',alvo:k.id});cmd({cmd:'info',alvo:k.id})});if(k.id===info.id)x.classList.add('accent');c.append(x)}detail.append(c)}
+  // 01 elemento
+  if(info.fonte){const f=info.fonte.arquivo||name,l=info.fonte.linha,rows=linhasDe(f),r=rows[l-1]||''
+   const tag=info.idAttr?r.indexOf('id="'+info.idAttr+'"'):-1
+   excerpt('01   •   ELEMENTO'+(info.fonte.doMesmo?'':' (criado por JS dentro deste trecho)'),f,l,r.length>400?r.slice(Math.max(0,tag-120),tag+260):rows.slice(l-1,l+3).join('\n'))}
+  else detail.append(el('small','01   •   ELEMENTO'),el('p','Criado pelo JavaScript na hora (não está escrito no HTML). Veja abaixo quem cria/anima.'))
+  // 02 animações
+  detail.append(el('small','02   •   ANIMAÇÕES'))
+  if(!info.animacoes.length)detail.append(el('p',info.lacos.length?'Sem animação CSS aqui — o movimento vem do JavaScript (veja 03).':'Nenhuma animação neste elemento agora. Dica: use o site até a animação aparecer, ⏸ Congelar, e aponte de novo — ou escolha outra camada acima.'))
+  for(const a of info.animacoes){detail.append(cartaoAnimacao(a,info))
+   const kf=info.keyframes[a.nome];if(kf){const onde=achar(null,'@keyframes '+a.nome);if(onde)excerpt('ONDE ESTÃO OS QUADROS  •  @keyframes '+a.nome,...onde)}}
+  const regras=info.regras.filter(r=>r.anima)
+  if(regras.length){detail.append(el('small','REGRAS CSS QUE LIGAM O MOVIMENTO NESTE ELEMENTO'));for(const r of regras.slice(-4)){const onde=achar(r.folha.startsWith('(')?name:r.folha,r.seletor.split(',')[0].trim());if(onde)excerpt(r.seletor.slice(0,70),...onde);else detail.append(el('pre',r.texto))}}
+  // 03 o que dispara
+  detail.append(el('small','03   •   O QUE DISPARA'))
+  const classes=new Set();for(const r of regras)for(const m of r.seletor.matchAll(/\.([\w-]+)/g))if(!info.classes.includes(m[1])||true)classes.add(m[1])
+  const disparos=eventos.filter(e=>e.tipo==='js-classe'&&classes.has(e.classe))
+  const visto=new Set()
+  for(const d of disparos){if(visto.has(d.texto))continue;visto.add(d.texto);const t=trechoEm(d.origem.arquivo,d.origem.linha,d.origem.coluna);detail.append(el('p','A classe .'+d.classe+' (usada na regra acima) é colocada pelo JS:'));if(t)excerpt('JS  •  '+d.origem.funcao,...t)}
+  const clique=[...eventos].reverse().find(e=>e.tipo==='clique')
+  if(disparos.length&&clique)detail.append(el('p','Sequência: você clicou em '+clique.alvoDesc+' → o JS trocou as classes → o CSS começou a animação.'))
+  for(const l of info.lacos){const t=trechoEm(l.arquivo,l.linha,l.coluna);detail.append(el('p','Movimento por JavaScript (requestAnimationFrame) — '+l.quadros+' quadros pedidos:'));if(t)excerpt('LAÇO DE ANIMAÇÃO  •  '+l.funcao,...t)}
+  if(!disparos.length&&!info.lacos.length)detail.append(el('p',regras.length?'A regra vale desde o carregamento (sem gatilho de JS visto). Para animações que só começam no clique, recarregue, use o site e aponte de novo.':'Nenhum gatilho visto ainda.'))
+  // 04 editar
+  const editavel=info.animacoes.filter(a=>a.tipo!=='Animation')
+  if(editavel.length){detail.append(el('small','04   •   EDITAR AO VIVO'));for(const a of editavel.slice(0,2))detail.append(editor(a,info))}
+  // 05 experimentos que fazem sentido para este elemento
+  if(info.experimentos.length){detail.append(el('small','05   •   EXPERIMENTE NA PRÉVIA (escolhidos para este '+info.tipo+')'))
+   const grupos={};for(const x of info.experimentos)(grupos[x.grupo]=grupos[x.grupo]||[]).push(x)
+   for(const [g,xs] of Object.entries(grupos)){const r=bar(el('span',g));for(const x of xs){const bt=b(x.rotulo,()=>{cmd({cmd:'estilo',alvo:info.id,css:x.css,reiniciar:g==='animação'});detail.querySelector('.porque10').textContent='Na prévia: '+x.porque+'.  Para manter, copie: '+Object.entries(x.css).map(([k,v])=>k+': '+v).join('; ')});bt.title=x.porque;r.append(bt)}detail.append(r)}
+   detail.append(el('p','Cada botão muda só a prévia. “Desfazer edições” volta ao original.','porque10'))}
+  learn({kind:'evidence',projectId:'mesa'+LG.hash(map.root),projectLabel:map.root.split(/[\\/]/).pop(),file:name,evidence:info.desc+' · '+info.animacoes.map(a=>a.nome).join(', '),topic:'aula ao vivo'})
+ }
+ if(ouvinteAula10)removeEventListener('message',ouvinteAula10)
+ ouvinteAula10=ev=>{if(ev.source!==frame.contentWindow)return;const m=ev.data;if(!m||m.rip!=='aula')return
+  if(m.tipo==='pronto'){setModo(modo);if(aoCarregar){const f=aoCarregar;aoCarregar=null;setTimeout(f,150)}}
+  else if(m.tipo==='evento'){const e=m.evento;eventos.push(e);if(e.tipo==='clique'&&modo==='usar'){const agora=Date.now();cliques.push({seletor:e.seletor,dt:cliques.length?agora-ultimoClique:600});ultimoClique=agora}
+   mostrarEvento(e);const n=eventos.filter(x=>x.tipo==='animacao').length;contagem.textContent=n?n+' animações vistas':''}
+  else if(m.tipo==='selecionado')renderInfo(m.info)
+  else if(m.tipo==='erro')status(m.texto)}
+ addEventListener('message',ouvinteAula10)
+ return call('aulaviva7',{id:map.id}).then(base=>{frame.dataset.base=base;carregar();setModo('usar')})
+}
+/* experimentos da prévia estática também variam conforme o elemento (antes era sempre “+2 px”) */
+function experimentosEstaticos10(n,w){
+ const c=w.getComputedStyle(n),px=v=>parseFloat(v)||0,t=n.tagName.toLowerCase(),out=[]
+ const add=(r,css)=>out.push([r,css])
+ const ehBotao=/^(button|a|summary|label)$/.test(t)||c.cursor==='pointer',ehCampo=/^(input|select|textarea)$/.test(t)
+ if(n.textContent.trim()&&!ehCampo){const f=px(c.fontSize);add('Texto '+f+' → '+Math.round(f*1.25)+' px',{'font-size':Math.round(f*1.25)+'px'});add(c.fontWeight>=600?'Peso normal':'Negrito',{'font-weight':c.fontWeight>=600?'400':'700'})}
+ if(ehBotao){add(px(c.borderRadius)>10?'Cantos retos':'Cantos redondos',{'border-radius':px(c.borderRadius)>10?'2px':'999px'});add('Mais espaço interno',{padding:(px(c.paddingTop)+6)+'px '+(px(c.paddingLeft)+12)+'px'});add('Brilho',{'box-shadow':'0 0 16px '+c.color})}
+ if(ehCampo){add('Campo mais alto',{'min-height':(px(c.height)+10)+'px'});add('Borda destacada',{border:'2px solid #ffb22e'})}
+ if(/flex|grid/.test(c.display)){add('Mais espaço entre itens',{gap:(px(c.gap)+14)+'px'});if(/flex/.test(c.display))add(c.flexDirection.startsWith('row')?'Empilhar':'Lado a lado',{'flex-direction':c.flexDirection.startsWith('row')?'column':'row'})}
+ if(t==='canvas'||t==='h1'||t==='h2')add('Girar 5°',{transform:'rotate(5deg)'})
+ add('Esconder',{visibility:'hidden'})
+ return out
+}
