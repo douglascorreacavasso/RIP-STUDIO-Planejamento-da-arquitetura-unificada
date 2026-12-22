@@ -184,6 +184,27 @@ module.exports=win=>{
   if(!alvo)throw Error('Pasta não registrada')
   return casos.revelar(shell,alvo)
  }
+ // BANCADA-IPC-v1: bancada de estresse em processo separado (não trava a janela); progresso em 'rip:bancada'
+ if(key==='bancadaAlvos7'){let al={};try{al=require('../testes/fuzz/alvos.cjs')}catch{};return {alvos:['autocura',...Object.entries(al).flatMap(([g,o])=>Object.keys(o).map(k=>'fuzz:'+g+'.'+k))],rodando:!!globalThis.__ripBancada}}
+ if(key==='bancada7'){
+  if(globalThis.__ripBancada)throw Error('Já tem uma bancada rodando. Pare ela antes.')
+  let al={};try{al=require('../testes/fuzz/alvos.cjs')}catch{};const alvo=String(d.alvo||'autocura'),cen=Math.max(100,Math.min(1000000,Math.round(+d.cenarios||50000))),cic=Math.max(1,Math.min(50,Math.round(+d.ciclos||5)))
+  let args
+  if(alvo==='autocura')args=['autocura']
+  else{const m=/^fuzz:(\w+)\.(\w+)$/.exec(alvo);if(!m||!al[m[1]]||typeof al[m[1]][m[2]]!=='function')throw Error('Alvo desconhecido');args=['fuzz',p.join(__dirname,'..','testes','fuzz','alvos.cjs'),m[1]+'.'+m[2],'--aridade',/record|merge/.test(m[2])?'2':'1']}
+  const saida=p.join(casos.locais(app).dossies,'bancada-'+alvo.replace(/\W+/g,'-')+'-'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19))
+  args=[p.join(__dirname,'bancada','bancada.cjs'),...args,'--cenarios',String(cen),'--ciclos',String(cic),'--saida',saida]
+  if(alvo==='autocura')args.push('--politica',p.join(app.getPath('userData'),'autocura-politica.json'))
+  const pr=spawn(process.execPath,args,{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true});globalThis.__ripBancada=pr
+  const env=t=>{if(!win.isDestroyed())win.webContents.send('rip:bancada',t)}
+  env({tipo:'inicio',alvo,cenarios:cen,ciclos:cic,saida})
+  let buf='';const ler=x=>{buf+=x.toString();const partes=buf.split(/[\r\n]/);buf=partes.pop();for(const l of partes)if(l.trim())env({tipo:'linha',linha:l})}
+  pr.stdout.on('data',ler);pr.stderr.on('data',ler)
+  pr.on('close',code=>{globalThis.__ripBancada=null;let rel='';try{rel=fs.readFileSync(p.join(saida,'RELATORIO.md'),'utf8')}catch{}env({tipo:'fim',code,saida,relatorio:rel.slice(0,20000)})})
+  return {ok:true,saida}
+ }
+ if(key==='bancadaParar7'){const pr=globalThis.__ripBancada;if(pr){pr.kill();globalThis.__ripBancada=null;return true}return false}
+ if(key==='bancadaAbrir7'){const dir=casos.locais(app).dossies,alvo=p.resolve(String(d.saida||''));if(!alvo.startsWith(p.join(dir,'bancada-')))throw Error('Pasta fora dos dossiês');return shell.openPath(alvo)}
  if(key==='continuarCaso7'){
   const o={httrack:'testar o espelho no CIS e gerar o instalador do CIS',videohunter:'testar o BAIXAR VIDEOS e gerar o instalador da versão total',dungeon:'compilar o mod, criar uma CÓPIA do jogo em Documentos\\RIP\\Clones, instalar nela o BepInEx e o mod, e abrir a cópia do jogo para conferir se o mod carregou (o jogo original não é alterado)'}
   if(!o[d.id])throw Error('Caso desconhecido')

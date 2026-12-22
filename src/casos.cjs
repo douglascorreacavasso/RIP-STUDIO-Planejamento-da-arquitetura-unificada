@@ -8,6 +8,18 @@ const quando=f=>{try{return fs.statSync(f).mtimeMs}catch{return 0}}
 const data=ms=>ms?new Date(ms).toLocaleString('pt-BR'):''
 const BEP_SHA='41a089e5b1b1f0713b331346baf6677b1184c69eabebf51101097954e854c749'
 const BEP_ZIP='BepInEx_win_x64_5.4.23.3.zip'
+// RIP-AUTOCURA-v1: cada passo do "Continuar" roda dentro da autocura (src/bancada/autocura.cjs).
+// Se falhar, o RIP classifica o erro, tenta consertos (procurar o arquivo, restaurar do git,
+// baixar a versão oficial conferindo o SHA, tirar lock velho, achar a ferramenta…) e repete.
+// O que deu certo/errado fica na política aprendida (userData/autocura-politica.json).
+const cura=require('./bancada/autocura.cjs'),{ctxReal}=require('./bancada/autocura-ctx.cjs')
+function politicaDe(L){const f=p.join(p.dirname(L.estado),'autocura-politica.json');let pol={};try{pol=JSON.parse(fs.readFileSync(f,'utf8'))}catch{try{pol=JSON.parse(fs.readFileSync(p.join(__dirname,'bancada','autocura-politica.json'),'utf8'))}catch{}}return {pol,salvar(){try{fs.mkdirSync(p.dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(pol))}catch{}}}}
+async function passoCurado(L,log,nome,fn,alvo){
+ const P=politicaDe(L)
+ const ctx=ctxReal({log,raizes:[L.rip,L.docs,p.dirname(L.jogo),L.clone].filter(existe),temporarios:[],
+  regenerar:async s=>{if(s.tipo==='arquivo-ausente'&&s.alvo&&s.alvo.startsWith(L.mod)){try{await compilarMod(L,log);return existe(s.alvo)}catch{return false}}return false}})
+ try{return await cura.executarComCura(nome,fn,ctx,{politica:P.pol,alvo:alvo?()=>alvo:null})}finally{P.salvar()}
+}
 
 function achar(dir,re,prof=4){
  if(!existe(dir)||prof<0)return []
@@ -222,22 +234,22 @@ async function continuar(app,id,log=()=>{}){
  const E=lerEstado(L),feito=t=>c.passos.find(s=>s.titulo===t)?.estado==='ok'
  log('▶ '+c.nome+': continuando de '+c.feitos+'/'+c.passos.length+' passos\n')
  if(id==='httrack'){
-  log('\n— Testando o espelho no CIS\n');E.testes.cis=await testarCis(L,log);salvarEstado(L,E)
+  log('\n— Testando o espelho no CIS\n');E.testes.cis=await passoCurado(L,log,'Testar o CIS',()=>testarCis(L,log));salvarEstado(L,E)
   if(!E.testes.cis.ok)throw Error('Os testes do CIS falharam: '+E.testes.cis.resumo)
   if(!feito('Instalador do CIS')){log('\n— Gerando o instalador do CIS\n');exigir(await ps(p.join(L.cis,'ferramentas_instalador','gerar_instalador.ps1'),log),'Gerar o instalador do CIS')}
  }
  if(id==='videohunter'){
-  log('\n— Testando o BAIXAR VIDEOS\n');E.testes.bv=await testarBv(L,log);salvarEstado(L,E)
+  log('\n— Testando o BAIXAR VIDEOS\n');E.testes.bv=await passoCurado(L,log,'Testar o BAIXAR VIDEOS',()=>testarBv(L,log));salvarEstado(L,E)
   if(!E.testes.bv.ok)throw Error('Os testes do BAIXAR VIDEOS falharam: '+E.testes.bv.resumo)
   if(!feito('Instalador da versão total')){log('\n— Gerando o instalador\n');exigir(await ps(p.join(L.ext,'instalador-unico','GERAR_INSTALADOR.ps1'),log),'Gerar o instalador do BAIXAR VIDEOS')}
  }
  if(id==='dungeon'){
   let dll=dllMod(L)
-  if(!feito('Mod compilado')){log('\n— Compilando o mod\n');dll=await compilarMod(L,log)}
-  if(!feito('Cópia do jogo criada')){log('\n— Criando a cópia do jogo\n');await copiarJogo(L,log)}
-  if(!feito('Carregador de mods (BepInEx) na cópia')){log('\n— Instalando o BepInEx na cópia\n');await instalarBep(L,log)}
-  log('\n— Instalando o mod na cópia\n');instalarMod(L,dll,log)
-  if(!feito('Testado no jogo')){log('\n— Testando no jogo\n');await testarNoJogo(L,log)}
+  if(!feito('Mod compilado')){log('\n— Compilando o mod\n');dll=await passoCurado(L,log,'Compilar o mod',()=>compilarMod(L,log))}
+  if(!feito('Cópia do jogo criada')){log('\n— Criando a cópia do jogo\n');await passoCurado(L,log,'Copiar o jogo',()=>copiarJogo(L,log))}
+  if(!feito('Carregador de mods (BepInEx) na cópia')){log('\n— Instalando o BepInEx na cópia\n');await passoCurado(L,log,'Instalar o BepInEx',()=>instalarBep(L,log),L.bepZip)}
+  log('\n— Instalando o mod na cópia\n');await passoCurado(L,log,'Instalar o mod',async()=>instalarMod(L,dll||dllMod(L),log))
+  if(!feito('Testado no jogo')){log('\n— Testando no jogo\n');await passoCurado(L,log,'Testar no jogo',()=>testarNoJogo(L,log))}
  }
  ;({casos}=await listar(app));c=casos.find(x=>x.id===id)
  const falta=c.passos.filter(s=>s.estado!=='ok')
@@ -252,4 +264,4 @@ async function decidir(app,id,resp,log=()=>{}){
  if(r.ok){delete E.decisoes[id];salvarEstado(L,E)}
  return {...r,repo:repos[id]}
 }
-module.exports={listar,revelar,continuar,decidir,noGitHub,locais,BEP_SHA,_interno:{copiarJogo,instalarMod,instalarBep,dllMod}}
+module.exports={listar,revelar,continuar,decidir,noGitHub,locais,BEP_SHA,_interno:{copiarJogo,instalarMod,instalarBep,dllMod,passoCurado}}

@@ -42,3 +42,35 @@
 8. **Conversor de modelos 3D na interface** (arrastar .gltf/.glb/.blend) — hoje é script em `ferramentas/modelo3d`.
 9. **Painel de honestidade**: o que não foi possível verificar em cada rodada (ex.: teste no seu Opera, rodar no jogo).
 10. Janelas de confirmação no estilo do RIP — **feito em 22/12** (sem caixa branca do Windows).
+
+## Adendo 22/12 · autocura e bancada de estresse (depois do erro do BepInEx)
+
+**O que aconteceu:** no "Continuar", o passo do BepInEx parou porque o zip tinha sumido (ele só estava versionado em outro branch e se perdeu na troca de branch). O RIP só sabia lançar o erro.
+
+**O que entrou:**
+- `src/bancada/autocura.cjs`: classifica o erro (12 tipos) e tenta consertos em ordem aprendida: procurar uma cópia nos locais conhecidos, restaurar do histórico do git, baixar a versão oficial conferindo o SHA-256, tirar lock velho do git, achar a ferramenta instalada, tirar somente-leitura, limpar temporários, regenerar o que é gerado, esperar e repetir. Quando não dá, explica tudo o que tentou.
+- O "Continuar até terminar" (`src/casos.cjs`) roda todos os passos dentro da autocura. Cada conserto que deu certo ou errado vai para `userData/autocura-politica.json`.
+- `src/bancada/bancada.cjs`: bancada de estresse com worker_threads (~75% dos núcleos), confere a RAM livre, detecta GPU, mostra % concluído e tempo estimado, e grava o relatório de pontos fracos. Os atacantes distorcem as mensagens (cortadas, em maiúsculas, com pilha, via IPC, com aspas e barras trocadas…), e os pesos se adaptam ao que mais derruba.
+- Fuzz com vigia: entradas hostis em qualquer função. Se um laço infinito travar o trabalhador, a bancada mata, registra a entrada e continua.
+- Tela "Bancada de estresse" (menu lateral e aba Melhorias): rodar N testes, parar, ver % e tempo estimado, e abrir o relatório.
+
+**Números honestos (50.000 cenários, 5 ciclos, 3 núcleos):**
+- antes das correções: 65,7% consertados;
+- depois: 97,5–99,0% dos consertáveis consertados, 99,9% classificados e 100% dos impossíveis explicados;
+- a ordem aprendida não ganhou da ordem fixa nos cenários novos (99,1% × 99,1%), porque a ordem fixa já ficou boa.
+
+**Pontos fracos que a própria bancada achou:**
+- regex de "espaço suficiente", "não registrou", mensagens cortadas;
+- caminho com `\` × `/` e maiúsculas;
+- caminho UNC `\\servidor`;
+- lock do git preso atrás do "esperar";
+- "regenerar" dizendo que consertou sem consertar;
+- a bancada travava com laço síncrono;
+- `cloner.classifyStrings` quebrava com item que não é texto.
+
+Todos foram corrigidos e cobertos em `testes/autocura.test.cjs`.
+
+**Limites:**
+- a GPU não acelera esses alvos, que são lógicos e de CPU;
+- a bancada conserta a ordem dos consertos e acha bugs, mas não reescreve código sozinha;
+- o mundo dos cenários é simulado, então o real (internet, Windows) só é provado no PC do Doug.

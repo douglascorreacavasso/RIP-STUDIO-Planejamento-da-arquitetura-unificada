@@ -113,7 +113,8 @@ function createCloner(){
   dados:["assets","asset","bundle","ress","resource","dll","pak","asar","jar","bytes","unity","unity3d","prefab","dat","db","sqlite","so","pyd"]};
  function classifyStrings(strs){
   const c={urls:[],caminhos:[],interface:[]};let outros=0;
-  for(const s of strs){
+  if(!Array.isArray(strs))strs=strs==null?[]:[strs];
+  for(let s of strs){if(typeof s!=='string'){if(s==null)continue;s=String(s);}
    if(/^(https?:\/\/|www\.)/i.test(s)){if(c.urls.length<100)c.urls.push(s.slice(0,120));}
    else if(/[\\/]/.test(s)&&/\.[a-z0-9]{1,6}$/i.test(s)){if(c.caminhos.length<100)c.caminhos.push(s.slice(0,120));}
    else if(s.includes(" ")&&/[A-Za-z]/.test(s)){if(c.interface.length<100)c.interface.push(s.slice(0,120));}

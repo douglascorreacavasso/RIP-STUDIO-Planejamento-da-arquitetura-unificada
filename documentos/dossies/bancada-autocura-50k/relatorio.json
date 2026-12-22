@@ -1,0 +1,780 @@
+{
+ "schema": "rip-bancada-autocura/1",
+ "quando": "2026-12-22T04:36:13.597Z",
+ "cenarios": 50000,
+ "ciclos": 5,
+ "recursos": {
+  "cpus": 4,
+  "trabalhadores": 3,
+  "livreMB": 3464,
+  "gpu": null,
+  "usoGpu": "não detectada"
+ },
+ "segundos": 6.935,
+ "ciclosDetalhe": [
+  {
+   "ciclo": 1,
+   "segundos": 1.322,
+   "cenarios": 10000,
+   "consertouPossiveis": 0.989961279219848,
+   "classificouCerto": 0.9996,
+   "explicouImpossiveis": 1,
+   "tentativasMedias": 1.946,
+   "porFalha": {
+    "arquivo-ausente": {
+     "n": 853,
+     "possiveis": 553,
+     "consertou": 0.976491862567812,
+     "classificou": 1
+    },
+    "em-uso": {
+     "n": 809,
+     "possiveis": 687,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "permissao": {
+     "n": 821,
+     "possiveis": 764,
+     "consertou": 0.9921465968586387,
+     "classificou": 1
+    },
+    "caminho": {
+     "n": 842,
+     "possiveis": 739,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "git-lock": {
+     "n": 820,
+     "possiveis": 820,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "tempo": {
+     "n": 825,
+     "possiveis": 647,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "compilacao": {
+     "n": 800,
+     "possiveis": 297,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "rede": {
+     "n": 872,
+     "possiveis": 681,
+     "consertou": 0.9882525697503671,
+     "classificou": 1
+    },
+    "hash": {
+     "n": 844,
+     "possiveis": 305,
+     "consertou": 0.8819672131147541,
+     "classificou": 1
+    },
+    "desconhecido": {
+     "n": 845,
+     "possiveis": 416,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "disco": {
+     "n": 852,
+     "possiveis": 541,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "ferramenta": {
+     "n": 817,
+     "possiveis": 523,
+     "consertou": 0.9866156787762906,
+     "classificou": 0.9951040391676866
+    }
+   },
+   "porAtaque": {
+    "nenhum": {
+     "n": 1097,
+     "classificou": 1,
+     "consertou": 0.993421052631579
+    },
+    "aspas": {
+     "n": 1099,
+     "classificou": 1,
+     "consertou": 0.9960159362549801
+    },
+    "duplo": {
+     "n": 1125,
+     "classificou": 1,
+     "consertou": 0.9949431099873578
+    },
+    "prefixoPt": {
+     "n": 1135,
+     "classificou": 1,
+     "consertou": 0.9987146529562982
+    },
+    "cortado": {
+     "n": 1089,
+     "classificou": 0.9963269054178145,
+     "consertou": 0.9569190600522193
+    },
+    "maiusculas": {
+     "n": 1133,
+     "classificou": 1,
+     "consertou": 0.987146529562982
+    },
+    "pilha": {
+     "n": 1121,
+     "classificou": 1,
+     "consertou": 0.9950248756218906
+    },
+    "barras": {
+     "n": 1110,
+     "classificou": 1,
+     "consertou": 0.9933949801849405
+    },
+    "ipc": {
+     "n": 1091,
+     "classificou": 1,
+     "consertou": 0.9936386768447837
+    }
+   },
+   "fraquezas": [
+    {
+     "onde": "conserto de \"hash\"",
+     "taxa": 0.8819672131147541,
+     "amostras": [
+      "O PACOTE SETUP.EXE NÃO CONFERE (SHA-256 DIFERENTE). NÃO INSTALEI. · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "O pacote BepInEx_win_x64_5.4.23.3.zip não confere (SHA-256 diferente). Não instalei. · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "O pacote index.html não confere (SHA-256 diferente). Não instalei. · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0"
+     ]
+    }
+   ]
+  },
+  {
+   "ciclo": 2,
+   "segundos": 0.937,
+   "cenarios": 10000,
+   "consertouPossiveis": 0.9744617668893838,
+   "classificouCerto": 0.9989,
+   "explicouImpossiveis": 1,
+   "tentativasMedias": 1.9222,
+   "porFalha": {
+    "permissao": {
+     "n": 754,
+     "possiveis": 697,
+     "consertou": 0.9713055954088953,
+     "classificou": 1
+    },
+    "compilacao": {
+     "n": 742,
+     "possiveis": 277,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "rede": {
+     "n": 820,
+     "possiveis": 634,
+     "consertou": 0.9968454258675079,
+     "classificou": 1
+    },
+    "hash": {
+     "n": 1409,
+     "possiveis": 523,
+     "consertou": 0.7973231357552581,
+     "classificou": 1
+    },
+    "desconhecido": {
+     "n": 746,
+     "possiveis": 369,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "tempo": {
+     "n": 745,
+     "possiveis": 579,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "em-uso": {
+     "n": 733,
+     "possiveis": 628,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "arquivo-ausente": {
+     "n": 904,
+     "possiveis": 577,
+     "consertou": 0.9445407279029463,
+     "classificou": 0.9966814159292036
+    },
+    "caminho": {
+     "n": 741,
+     "possiveis": 658,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "disco": {
+     "n": 750,
+     "possiveis": 470,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "ferramenta": {
+     "n": 852,
+     "possiveis": 519,
+     "consertou": 0.976878612716763,
+     "classificou": 0.9906103286384976
+    },
+    "git-lock": {
+     "n": 804,
+     "possiveis": 804,
+     "consertou": 1,
+     "classificou": 1
+    }
+   },
+   "porAtaque": {
+    "maiusculas": {
+     "n": 1130,
+     "classificou": 1,
+     "consertou": 0.9837837837837838
+    },
+    "prefixoPt": {
+     "n": 1088,
+     "classificou": 1,
+     "consertou": 0.9863574351978172
+    },
+    "duplo": {
+     "n": 1077,
+     "classificou": 1,
+     "consertou": 0.9838492597577388
+    },
+    "nenhum": {
+     "n": 1105,
+     "classificou": 1,
+     "consertou": 0.9878213802435724
+    },
+    "aspas": {
+     "n": 1110,
+     "classificou": 1,
+     "consertou": 0.9881266490765171
+    },
+    "pilha": {
+     "n": 1066,
+     "classificou": 1,
+     "consertou": 0.9886363636363636
+    },
+    "barras": {
+     "n": 1073,
+     "classificou": 1,
+     "consertou": 0.9892328398384926
+    },
+    "cortado": {
+     "n": 1262,
+     "classificou": 0.991283676703645,
+     "consertou": 0.8805256869772998
+    },
+    "ipc": {
+     "n": 1089,
+     "classificou": 1,
+     "consertou": 0.994579945799458
+    }
+   },
+   "fraquezas": [
+    {
+     "onde": "conserto de \"hash\"",
+     "taxa": 0.7973231357552581,
+     "amostras": [
+      "ARQUIVO CORROMPIDO: D:\\PROJETOS\\MEU JOGO\\BEPINEX_WIN_X64_5.4.23.3.ZIP · tentou baixar-oficial:0,restaurar-git:0,baixar-oficial:0,restaurar-git:0",
+      "O pacote espelho_site.py não confere (SHA-256 diferente). Não instalei. · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "O pacote mod.json não confere (SHA-256 difer · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0"
+     ]
+    },
+    {
+     "onde": "conserto de \"arquivo-ausente\"",
+     "taxa": 0.9445407279029463,
+     "amostras": [
+      "Arquivo ausente: C:\\Program Files\\ · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0",
+      "O arquivo C:\\Program Files\\App\\mods\\_terceiros · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0",
+      "Cannot find file C:\\Program Files\\ · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0"
+     ]
+    }
+   ]
+  },
+  {
+   "ciclo": 3,
+   "segundos": 1.009,
+   "cenarios": 10000,
+   "consertouPossiveis": 0.9876394332227917,
+   "classificouCerto": 0.9981,
+   "explicouImpossiveis": 1,
+   "tentativasMedias": 1.8787,
+   "porFalha": {
+    "git-lock": {
+     "n": 693,
+     "possiveis": 693,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "arquivo-ausente": {
+     "n": 980,
+     "possiveis": 623,
+     "consertou": 0.9646869983948636,
+     "classificou": 0.9918367346938776
+    },
+    "caminho": {
+     "n": 712,
+     "possiveis": 625,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "tempo": {
+     "n": 727,
+     "possiveis": 581,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "compilacao": {
+     "n": 674,
+     "possiveis": 247,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "hash": {
+     "n": 1804,
+     "possiveis": 685,
+     "consertou": 0.9416058394160584,
+     "classificou": 1
+    },
+    "em-uso": {
+     "n": 684,
+     "possiveis": 569,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "disco": {
+     "n": 691,
+     "possiveis": 470,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "desconhecido": {
+     "n": 697,
+     "possiveis": 341,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "ferramenta": {
+     "n": 839,
+     "possiveis": 520,
+     "consertou": 0.975,
+     "classificou": 0.9868891537544696
+    },
+    "rede": {
+     "n": 693,
+     "possiveis": 547,
+     "consertou": 0.9945155393053017,
+     "classificou": 1
+    },
+    "permissao": {
+     "n": 806,
+     "possiveis": 733,
+     "consertou": 0.9945429740791268,
+     "classificou": 1
+    }
+   },
+   "porAtaque": {
+    "cortado": {
+     "n": 1564,
+     "classificou": 0.9878516624040921,
+     "consertou": 0.9490874159462056
+    },
+    "ipc": {
+     "n": 1013,
+     "classificou": 1,
+     "consertou": 0.9928977272727273
+    },
+    "pilha": {
+     "n": 1058,
+     "classificou": 1,
+     "consertou": 0.9971830985915493
+    },
+    "prefixoPt": {
+     "n": 1063,
+     "classificou": 1,
+     "consertou": 0.9971671388101983
+    },
+    "nenhum": {
+     "n": 1056,
+     "classificou": 1,
+     "consertou": 0.9942446043165467
+    },
+    "barras": {
+     "n": 1058,
+     "classificou": 1,
+     "consertou": 0.994269340974212
+    },
+    "maiusculas": {
+     "n": 1080,
+     "classificou": 1,
+     "consertou": 0.994277539341917
+    },
+    "aspas": {
+     "n": 1049,
+     "classificou": 1,
+     "consertou": 0.9927007299270073
+    },
+    "duplo": {
+     "n": 1059,
+     "classificou": 1,
+     "consertou": 0.9956896551724138
+    }
+   },
+   "fraquezas": [
+    {
+     "onde": "conserto de \"hash\"",
+     "taxa": 0.9416058394160584,
+     "amostras": [
+      "O pacote dados.csv não confere (SHA-256 difer · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "O pacote Plugin.cs não confere (SHA-256 diferente). Não instalei. · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "O pacote dados.csv não confere (SHA-256 diferente). Não instalei. | depois: Algo deu errado · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0"
+     ]
+    },
+    {
+     "onde": "conserto de \"arquivo-ausente\"",
+     "taxa": 0.9646869983948636,
+     "amostras": [
+      "Missing mod.json at C:\\Users\\Douglas\\Documents\\RIP\\Clones\\Dungeon Tycoon - · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0",
+      "Arquivo ausente: C:\\Users\\Douglas\\Documents\\RIP\\Clones\\Dungeon Tycoon - Caveirona e  · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0",
+      "Pacote do ação ñ-ascii.png não encontrado em C:\\Users\\Douglas\\Documents\\RIP\\Clones\\Dungeon Tycoon  · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0"
+     ]
+    }
+   ]
+  },
+  {
+   "ciclo": 4,
+   "segundos": 0.915,
+   "cenarios": 10000,
+   "consertouPossiveis": 0.9848862802641233,
+   "classificouCerto": 0.9989,
+   "explicouImpossiveis": 1,
+   "tentativasMedias": 1.8952,
+   "porFalha": {
+    "ferramenta": {
+     "n": 947,
+     "possiveis": 570,
+     "consertou": 0.9719298245614035,
+     "classificou": 0.9883843717001056
+    },
+    "em-uso": {
+     "n": 762,
+     "possiveis": 643,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "arquivo-ausente": {
+     "n": 1008,
+     "possiveis": 657,
+     "consertou": 0.9604261796042618,
+     "classificou": 1
+    },
+    "caminho": {
+     "n": 773,
+     "possiveis": 679,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "rede": {
+     "n": 789,
+     "possiveis": 648,
+     "consertou": 0.9891975308641975,
+     "classificou": 1
+    },
+    "permissao": {
+     "n": 813,
+     "possiveis": 757,
+     "consertou": 0.9920739762219286,
+     "classificou": 1
+    },
+    "desconhecido": {
+     "n": 777,
+     "possiveis": 373,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "hash": {
+     "n": 1101,
+     "possiveis": 414,
+     "consertou": 0.8840579710144928,
+     "classificou": 1
+    },
+    "compilacao": {
+     "n": 783,
+     "possiveis": 267,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "disco": {
+     "n": 761,
+     "possiveis": 467,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "tempo": {
+     "n": 739,
+     "possiveis": 593,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "git-lock": {
+     "n": 747,
+     "possiveis": 747,
+     "consertou": 1,
+     "classificou": 1
+    }
+   },
+   "porAtaque": {
+    "cortado": {
+     "n": 1402,
+     "classificou": 0.9921540656205421,
+     "consertou": 0.9339019189765458
+    },
+    "ipc": {
+     "n": 1089,
+     "classificou": 1,
+     "consertou": 0.9944521497919556
+    },
+    "aspas": {
+     "n": 1079,
+     "classificou": 1,
+     "consertou": 0.990578734858681
+    },
+    "nenhum": {
+     "n": 1060,
+     "classificou": 1,
+     "consertou": 0.9944827586206897
+    },
+    "pilha": {
+     "n": 1092,
+     "classificou": 1,
+     "consertou": 0.9973190348525469
+    },
+    "barras": {
+     "n": 1072,
+     "classificou": 1,
+     "consertou": 0.99581589958159
+    },
+    "prefixoPt": {
+     "n": 1088,
+     "classificou": 1,
+     "consertou": 0.9921363040629095
+    },
+    "maiusculas": {
+     "n": 1076,
+     "classificou": 1,
+     "consertou": 0.9918918918918919
+    },
+    "duplo": {
+     "n": 1042,
+     "classificou": 1,
+     "consertou": 0.9875346260387812
+    }
+   },
+   "fraquezas": [
+    {
+     "onde": "conserto de \"hash\"",
+     "taxa": 0.8840579710144928,
+     "amostras": [
+      "O pacote BepInEx_win_x64_5.4.23.3.zip não confere (SHA-256 · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "Arquivo corrompido: C:\\Program Files\\App\\mods\\_terceiros\\Be · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "Arquivo corrompido: C:\\Program File · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0"
+     ]
+    },
+    {
+     "onde": "conserto de \"arquivo-ausente\"",
+     "taxa": 0.9604261796042618,
+     "amostras": [
+      "Error invoking remote method 'rip:mesa': Error: Pacote do BepInEx não encontrado em C:\\Users\\Douglas\\Documents\\GitHub\\RIP STUDIO — Planejamento da arquitetura u · tentou baixar-oficial:0,restaurar-git:0,procurar-locais:0,regenerar:0,baixar-oficial:0,restaurar-git:0,procurar-locais:0,regenerar:0",
+      "Pacote do biblioteca.dll não encontrado em C:\\Program  · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0",
+      "Arquivo ausente: C:\\Program Files\\App\\mods\\_ · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0"
+     ]
+    }
+   ]
+  },
+  {
+   "ciclo": 5,
+   "segundos": 0.958,
+   "cenarios": 10000,
+   "consertouPossiveis": 0.9753012944502306,
+   "classificouCerto": 0.9986,
+   "explicouImpossiveis": 1,
+   "tentativasMedias": 1.8848,
+   "porFalha": {
+    "em-uso": {
+     "n": 719,
+     "possiveis": 608,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "permissao": {
+     "n": 800,
+     "possiveis": 725,
+     "consertou": 0.9820689655172414,
+     "classificou": 1
+    },
+    "desconhecido": {
+     "n": 713,
+     "possiveis": 351,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "hash": {
+     "n": 1429,
+     "possiveis": 533,
+     "consertou": 0.8086303939962477,
+     "classificou": 1
+    },
+    "rede": {
+     "n": 792,
+     "possiveis": 655,
+     "consertou": 0.9969465648854962,
+     "classificou": 1
+    },
+    "git-lock": {
+     "n": 749,
+     "possiveis": 749,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "disco": {
+     "n": 712,
+     "possiveis": 422,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "tempo": {
+     "n": 737,
+     "possiveis": 590,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "arquivo-ausente": {
+     "n": 950,
+     "possiveis": 621,
+     "consertou": 0.9371980676328503,
+     "classificou": 0.9947368421052631
+    },
+    "compilacao": {
+     "n": 747,
+     "possiveis": 264,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "caminho": {
+     "n": 727,
+     "possiveis": 627,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "ferramenta": {
+     "n": 925,
+     "possiveis": 576,
+     "consertou": 0.9826388888888888,
+     "classificou": 0.9902702702702703
+    }
+   },
+   "porAtaque": {
+    "maiusculas": {
+     "n": 1090,
+     "classificou": 1,
+     "consertou": 0.9849315068493151
+    },
+    "prefixoPt": {
+     "n": 1071,
+     "classificou": 1,
+     "consertou": 0.9888734353268428
+    },
+    "ipc": {
+     "n": 1075,
+     "classificou": 1,
+     "consertou": 0.9916434540389972
+    },
+    "barras": {
+     "n": 1078,
+     "classificou": 1,
+     "consertou": 0.985254691689008
+    },
+    "nenhum": {
+     "n": 1065,
+     "classificou": 1,
+     "consertou": 0.9855643044619422
+    },
+    "aspas": {
+     "n": 1080,
+     "classificou": 1,
+     "consertou": 0.9913544668587896
+    },
+    "pilha": {
+     "n": 1053,
+     "classificou": 1,
+     "consertou": 0.9885877318116976
+    },
+    "cortado": {
+     "n": 1384,
+     "classificou": 0.9898843930635838,
+     "consertou": 0.890728476821192
+    },
+    "duplo": {
+     "n": 1104,
+     "classificou": 1,
+     "consertou": 0.9919463087248322
+    }
+   },
+   "fraquezas": [
+    {
+     "onde": "conserto de \"hash\"",
+     "taxa": 0.8086303939962477,
+     "amostras": [
+      "checksum mismatch for D:\\projetos\\meu jogo\\BepInE · tentou baixar-oficial:0,restaurar-git:0,baixar-oficial:0,restaurar-git:0",
+      "O pacote BepInEx_win_x64_5.4.23.3.zip não confere (SHA-256 diferente). Não instalei.\n    at Object.<anonymous> (C:\\app\\x.js:12:5)\n    at Module._compile (node:i · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+      "Falha no passo: O pacote modelo.gltf não confere (SHA-256 diferente). Não instalei. · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0"
+     ]
+    },
+    {
+     "onde": "conserto de \"arquivo-ausente\"",
+     "taxa": 0.9371980676328503,
+     "amostras": [
+      "Arquivo ausente: C:\\Program Files\\App\\mods\\_ · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0",
+      "ENOENT: no such file or directory, open 'C:\\Program · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0",
+      "ENOENT: no such file or directory, open 'C:\\Program · tentou procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0,procurar-locais:0,restaurar-git:0,baixar-oficial:0,regenerar:0"
+     ]
+    }
+   ]
+  }
+ ],
+ "prova": {
+  "cenarios": 10000,
+  "semAprender": {
+   "consertou": 0.9905322048486588,
+   "tentativas": 1.9329
+  },
+  "aprendido": {
+   "consertou": 0.9905322048486588,
+   "tentativas": 1.9329
+  }
+ },
+ "fraquezasFinais": [
+  {
+   "onde": "conserto de \"hash\"",
+   "taxa": 0.9220338983050848,
+   "amostras": [
+    "O pacote Plugin.cs não confere (SHA-256 difer · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+    "CHECKSUM MISMATCH FOR \\\\SERVIDOR\\COMPARTILHADO\\OBRA\\BEPINEX_WIN_X64_5.4.23.3.ZIP · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0",
+    "Error invoking remote method 'rip:mesa': Error: O pacote dados.csv não confere (SHA-256 diferente). Não instalei. · tentou restaurar-git:0,baixar-oficial:0,restaurar-git:0,baixar-oficial:0"
+   ]
+  }
+ ],
+ "politica": "/sessions/rcw-01hdez2vpjstvmcmupvey3hf/mnt/RIP STUDIO — Planejamento da arquitetura unificada/src/bancada/autocura-politica.json"
+}
