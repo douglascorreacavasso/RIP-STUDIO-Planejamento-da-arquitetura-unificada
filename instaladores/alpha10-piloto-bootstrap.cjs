@@ -1,0 +1,1 @@
+const {app}=require("electron");const p=require("node:path"),fs=require("node:fs");const pilot=p.join(app.getPath("appData"),"RIP Studio Alpha10 Piloto");fs.mkdirSync(pilot,{recursive:true});app.setPath("userData",pilot);app.setPath("sessionData",pilot);require("./src/main.cjs");
