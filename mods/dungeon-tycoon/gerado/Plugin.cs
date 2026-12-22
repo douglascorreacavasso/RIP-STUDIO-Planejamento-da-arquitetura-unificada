@@ -1,22 +1,24 @@
-// Gerado pelo RIP (core/mod-unity.js) em 2026-12-21 a partir do mapa de classes do jogo.
-// Não edite à mão: edite mod.json e gere de novo pelo RIP. Pedido: Caveirona e Porta do Ás (RIP)
+// Gerado pelo RIP (core/mod-unity.js) em 2026-12-22 a partir do mapa de classes do jogo.
+// Não edite à mão: edite mod.json e gere de novo pelo RIP. Pedido: Caveirona, Porta do Ás, monstros 3D e Café (RIP)
 using System; using System.Collections.Generic; using System.IO; using System.Linq;
 using BepInEx; using BepInEx.Logging; using HarmonyLib; using UnityEngine;
 
 namespace RipMod {
 using GridObjects = Pooling.GridObjects;
 using Info = GridObject.Info;
-[BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona e Porta do Ás (RIP)", "1.1.0")]
+[BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona, Porta do Ás, monstros 3D e Café (RIP)", "1.2.0")]
 public class Plugin : BaseUnityPlugin {
  internal static ManualLogSource Log; internal static string Pasta;
- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); new Harmony("rip.mod.dungeon-tycoon-caveira-as").PatchAll(); Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos"); }
+ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); new Harmony("rip.mod.dungeon-tycoon-caveira-as").PatchAll(); gameObject.AddComponent<VigiaMonstros>(); Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
 }
-public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; }
+public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY; }
 
 public static class Itens {
  public static readonly ItemNovo[] Lista = new ItemNovo[]{
-   new ItemNovo{Id=910001,Nome="Caveirona",Descricao="Crânio gigante de olhos flamejantes. Abre a boca e encara quem chega; quem demora a passar leva a mordida. Criada pelo RIP.",Preco=2,Icone="caveirona.png",Mundo="caveira_fechada.png",Visual="caveira-boca",Categoria="Trap",BaseTipo="Trap",BaseCampo="trapType",BaseValor="Spike",Excluir=new string[]{},MundoAberta="caveira_aberta.png",Comportamento="morder-se-demorar",TempoLimite=2.5f,Recarga=3f,MultDano=3f,Tag="Hero"},
-   new ItemNovo{Id=910002,Nome="Porta do Ás",Descricao="Porta em forma de carta: o Ás de espadas. Quando abre, a carta gira. Criada pelo RIP.",Preco=2,Icone="as_porta.png",Mundo="as_porta.png",Visual="carta-porta",Categoria="Door",BaseTipo="Door",BaseCampo="",BaseValor="",Excluir=new string[]{"isEntranceDoor"},MundoAberta="",Comportamento=""}
+   new ItemNovo{Id=910001,Nome="Caveirona",Descricao="Crânio gigante de olhos flamejantes. Abre a boca e encara quem chega; quem demora a passar leva a mordida. Criada pelo RIP.",Preco=2,Icone="caveirona.png",Mundo="caveira_fechada.png",Visual="caveira-boca",Modelo="",SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Trap",BaseTipo="Trap",BaseCampo="trapType",BaseValor="Spike",Excluir=new string[]{},MundoAberta="caveira_aberta.png",Comportamento="morder-se-demorar",TempoLimite=2.5f,Recarga=3f,MultDano=3f,Tag="Hero"},
+   new ItemNovo{Id=910002,Nome="Porta do Ás",Descricao="Porta em forma de carta: o Ás de espadas. Quando abre, a carta gira. Criada pelo RIP.",Preco=2,Icone="as_porta.png",Mundo="as_porta.png",Visual="carta-porta",Modelo="",SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Door",BaseTipo="Door",BaseCampo="",BaseValor="",Excluir=new string[]{"isEntranceDoor"},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910003,Nome="Café isométrico",Descricao="Cenário 3D completo de um café (paredes, balcão, mesas, prateleiras e luzes). Grátis. Trazido pelo RIP a partir do arquivo do Blender.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="modelo3d",Modelo="cafe",SemParedes=false,BaseMaior=true,GiroY=0f,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910004,Nome="Café isométrico (sem paredes)",Descricao="O mesmo café sem as duas paredes do fundo, para encostar nas paredes da sua masmorra e se conectar ao cenário. Grátis.",Preco=0,Icone="cafe_aberto.png",Mundo="cafe_aberto.png",Visual="modelo3d",Modelo="cafe_aberto",SemParedes=false,BaseMaior=true,GiroY=0f,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""}
  };
  public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
  public static readonly List<GridObject> Criados = new List<GridObject>();
@@ -28,6 +30,7 @@ public static class Itens {
   t.filterMode=FilterMode.Point; t.wrapMode=TextureWrapMode.Clamp; return t;
  }
  static GridObject Base(ItemNovo it){
+  GridObject maior=null; int maiorArea=-1;
   foreach(var g in GridObjects.all){
    if(g==null||g.info==null||PorId.ContainsKey(g.info.id)) continue;
    if(g.GetType().Name!=it.BaseTipo) continue;
@@ -35,9 +38,10 @@ public static class Itens {
    var tr=Traverse.Create(g);
    if(it.BaseCampo.Length>0){ var v=tr.Field(it.BaseCampo).GetValue(); if(v==null||v.ToString()!=it.BaseValor) continue; }
    if(it.Excluir.Any(c=>tr.Field(c).GetValue() is bool b && b)) continue;
+   if(it.BaseMaior){ var sz=tr.Field("size").GetValue<Vector2Int>(); int area=sz.x*sz.y; if(maior==null||area>maiorArea){ maior=g; maiorArea=area; } continue; }
    return g;
   }
-  return null;
+  return maior;
  }
  public static void Registrar(){
   if(Criados.Count>0||GridObjects.all==null||GridObjects.all.Count==0) return;
@@ -87,6 +91,7 @@ public static class Itens {
 public static class Visuais {
  public static void Aplicar(GameObject go, ItemNovo it){
   if(it.Visual=="nenhum") return;
+  if(it.Visual=="modelo3d"){ Modelos.AplicarItem(go,it); return; }
   var tx=Itens.Textura(it.Mundo); if(tx==null) return;
   var rend=go.GetComponentsInChildren<MeshRenderer>(true).FirstOrDefault(r=>r.sharedMaterial!=null);
   var b=Limites(go);

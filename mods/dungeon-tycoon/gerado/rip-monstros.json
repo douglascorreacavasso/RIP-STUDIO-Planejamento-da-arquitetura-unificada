@@ -1,0 +1,35 @@
+[
+ {
+  "id": 920001,
+  "nome": "Kraken",
+  "descricao": "Polvo gigante de tentáculos ondulantes. 2× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início.",
+  "modelo": "kraken",
+  "icone": "kraken.png",
+  "gigante": true,
+  "chefe": false,
+  "giroY": 180,
+  "escala": 1
+ },
+ {
+  "id": 920002,
+  "nome": "Tubarão",
+  "descricao": "Tubarão gigante. 2× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início.",
+  "modelo": "tubarao",
+  "icone": "tubarao.png",
+  "gigante": true,
+  "chefe": false,
+  "giroY": 180,
+  "escala": 1
+ },
+ {
+  "id": 920003,
+  "nome": "Arquiteto do Espelho",
+  "descricao": "Chefe de cristal com lâminas de espelho, animado (parado, andando e atacando). Vai no gerador de chefe. Grátis desde o início.",
+  "modelo": "espelho",
+  "icone": "espelho.png",
+  "gigante": false,
+  "chefe": true,
+  "giroY": 180,
+  "escala": 1
+ }
+]

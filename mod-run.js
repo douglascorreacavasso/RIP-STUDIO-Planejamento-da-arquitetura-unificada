@@ -15,12 +15,15 @@ const r=Mod.gerar(map,spec,{jogo:winJogo,dataDir,data:new Date().toISOString().s
 const saida=saidaArg||path.join(pedido,"gerado");
 fs.mkdirSync(saida,{recursive:true});
 for(const [n,c] of Object.entries(r.arquivos))fs.writeFileSync(path.join(saida,n),c);
-for(const f of new Set(spec.itens.flatMap(i=>[i.icone,i.mundo||i.icone,i.mundoAberta].filter(Boolean))))fs.copyFileSync(path.join(pedido,f),path.join(saida,f));
+for(const f of new Set(spec.itens.flatMap(i=>i.visual==="modelo3d"?[i.icone]:[i.icone,i.mundo||i.icone,i.mundoAberta].filter(Boolean)).concat((spec.monstros||[]).map(m=>m.icone))))fs.copyFileSync(path.join(pedido,f),path.join(saida,f));
+/* modelos 3D convertidos pelo RIP (pedido/modelos → gerado/modelos) */
+const pm=path.join(pedido,"modelos");if(fs.existsSync(pm)){fs.mkdirSync(path.join(saida,"modelos"),{recursive:true});for(const f of fs.readdirSync(pm))if(/\.(json|png|jpe?g)$/i.test(f))fs.copyFileSync(path.join(pm,f),path.join(saida,"modelos",f));}
 fs.writeFileSync(path.join(saida,"grafo.json"),JSON.stringify(r.grafo,null,1));
 fs.writeFileSync(path.join(saida,"mapa-classes.json"),JSON.stringify({counts:map.counts,descoberta:r.descoberta},null,1));
 const d=r.descoberta;
 fs.writeFileSync(path.join(saida,"AULA.md"),["# "+r.aula.titulo,"",...r.aula.passos.map(p=>"- "+p),"","## Itens",
- ...spec.itens.map(i=>"- **"+i.nome+"** (id "+i.id+") · "+i.categoria+" · preço "+i.preco+" · base "+i.base.tipo+(i.base.campo?" "+i.base.campo+"="+i.base.valor:"")+" · "+i.descricao),"",
+ ...spec.itens.map(i=>"- **"+i.nome+"** (id "+i.id+") · "+i.categoria+" · preço "+i.preco+" · base "+i.base.tipo+(i.base.campo?" "+i.base.campo+"="+i.base.valor:"")+(i.visual==="modelo3d"?" · modelo 3D "+i.modelo:"")+" · "+i.descricao),"",
+ ...((spec.monstros||[]).length?["## Monstros (grátis desde o início)",...spec.monstros.map(m=>"- **"+m.nome+"** (id "+m.id+") · modelo 3D "+m.modelo+(m.gigante?" · gigante: 2× tamanho, 2× vida, mesmo ataque, XP bônus inteira para cada guerreiro que bateu":"")+(m.chefe?" · chefe (vai no gerador de chefe)":"")+" · "+(m.descricao||"")),""]:[]),
  "## Como instalar","1. BepInEx 5 (x64) extraído na pasta do jogo (winhttp.dll ao lado do .exe).","2. Dê dois cliques em COMPILAR_E_INSTALAR.bat (precisa do SDK .NET). Veja compilar.log.","3. Abra o jogo. O log do mod fica em BepInEx/LogOutput.log (procure por \"RIP:\").","",
  "## Como desinstalar","Apague a pasta BepInEx/plugins/RipMod."+spec.slug+". Saves que usaram os itens novos precisam do mod para carregar."].join("\n"));
 console.log("OK "+saida+" | "+map.counts.types+" classes lidas | banco "+d.registro.classe+" · ficha "+d.ficha.classe+" · desbloqueio "+(d.desbloqueio&&d.desbloqueio.classe)+" · menu "+(d.menu&&d.menu.classe)+" | grafo "+r.grafo.nodes.length+" nós");

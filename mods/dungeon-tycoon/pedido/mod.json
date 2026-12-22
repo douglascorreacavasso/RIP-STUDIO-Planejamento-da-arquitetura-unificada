@@ -1,7 +1,7 @@
 {
  "slug": "dungeon-tycoon-caveira-as",
- "titulo": "Caveirona e Porta do Ás (RIP)",
- "versao": "1.1.0",
+ "titulo": "Caveirona, Porta do Ás, monstros 3D e Café (RIP)",
+ "versao": "1.2.0",
  "itens": [
   {
    "id": 910001,
@@ -43,6 +43,58 @@
      "isEntranceDoor"
     ]
    }
+  },
+  {
+   "id": 910003,
+   "nome": "Café isométrico",
+   "descricao": "Cenário 3D completo de um café (paredes, balcão, mesas, prateleiras e luzes). Grátis. Trazido pelo RIP a partir do arquivo do Blender.",
+   "preco": 0,
+   "icone": "cafe.png",
+   "visual": "modelo3d",
+   "modelo": "cafe",
+   "categoria": "Decoration",
+   "base": {
+    "tipo": "GridObject"
+   }
+  },
+  {
+   "id": 910004,
+   "nome": "Café isométrico (sem paredes)",
+   "descricao": "O mesmo café sem as duas paredes do fundo, para encostar nas paredes da sua masmorra e se conectar ao cenário. Grátis.",
+   "preco": 0,
+   "icone": "cafe_aberto.png",
+   "visual": "modelo3d",
+   "modelo": "cafe_aberto",
+   "categoria": "Decoration",
+   "base": {
+    "tipo": "GridObject"
+   }
+  }
+ ],
+ "monstros": [
+  {
+   "id": 920001,
+   "nome": "Kraken",
+   "descricao": "Polvo gigante de tentáculos ondulantes. 2× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início.",
+   "modelo": "kraken",
+   "icone": "kraken.png",
+   "gigante": true
+  },
+  {
+   "id": 920002,
+   "nome": "Tubarão",
+   "descricao": "Tubarão gigante. 2× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início.",
+   "modelo": "tubarao",
+   "icone": "tubarao.png",
+   "gigante": true
+  },
+  {
+   "id": 920003,
+   "nome": "Arquiteto do Espelho",
+   "descricao": "Chefe de cristal com lâminas de espelho, animado (parado, andando e atacando). Vai no gerador de chefe. Grátis desde o início.",
+   "modelo": "espelho",
+   "icone": "espelho.png",
+   "chefe": true
   }
  ]
 }

@@ -79,6 +79,15 @@ test("alvo sem TakeDamage rejeitado",()=>reject(()=>Mod.gerar(map,{...sp2,itens:
 test("comportamento desconhecido rejeitado",()=>reject(()=>Mod.gerar(map,{...sp2,itens:[{...sp2.itens[0],comportamento:{...comp,tipo:"voar"}}]})));
 test("caveira-boca sem imagem da boca aberta rejeitada",()=>reject(()=>Mod.gerar(map,{...sp2,itens:[{...sp2.itens[0],mundoAberta:""}]})));
 test("carta-porta em base sem campo open rejeitada",()=>reject(()=>Mod.gerar(map,{...sp2,itens:[{...sp2.itens[1],base:{tipo:"Armadilha"}}]})));
+// modelos 3D: cenário como item (modelo3d) e monstros
+const sp3={...spec,itens:[...spec.itens,{id:910009,nome:"Café",descricao:"cenário",preco:0,icone:"cafe.png",visual:"modelo3d",modelo:"cafe",categoria:"Armadilha",base:{tipo:"Armadilha"}}]};
+const g3=Mod.gerar(map,sp3,{});
+test("modelo3d gera Modelos.cs e referência ao Newtonsoft",()=>!!g3.arquivos["Modelos.cs"]&&g3.arquivos["RipMod.teste-mod.csproj"].includes("Newtonsoft.Json")&&g3.arquivos["Plugin.cs"].includes('Visual=="modelo3d"')&&g3.arquivos["Plugin.cs"].includes("BaseMaior=true"));
+test("Modelos.cs tem gigante (2× vida) e bônus de XP por atacante",()=>/maxValue\*=2f/.test(g3.arquivos["Modelos.cs"])&&g3.arquivos["Modelos.cs"].includes("damageByInstigator")&&g3.arquivos["Modelos.cs"].includes("get_moneyUpkeep"));
+test("modelo3d sem nome de modelo rejeitado",()=>reject(()=>Mod.gerar(map,{...sp3,itens:[{...sp3.itens[1],modelo:""}]})));
+test("sem modelos 3D não gera Modelos.cs",()=>!g.arquivos["Modelos.cs"]&&!g.arquivos["RipMod.teste-mod.csproj"].includes("Newtonsoft"));
+test("monstro em jogo sem registro de monstros rejeitado",()=>reject(()=>Mod.gerar(map,{...spec,monstros:[{id:920001,nome:"Kraken",modelo:"kraken",icone:"k.png",gigante:true}]})));
+test("monstro com id repetido de item rejeitado",()=>reject(()=>Mod.gerar(map,{...spec,monstros:[{id:910001,nome:"Kraken",modelo:"kraken",icone:"k.png"}]})));
 const fails=rows.filter(r=>!r.ok);
 for(const r of rows)console.log((r.ok?"PASS ":"FAIL ")+r.name+(r.ok?"":" :: "+r.error));
 console.log(rows.length-fails.length+" testes aprovados");

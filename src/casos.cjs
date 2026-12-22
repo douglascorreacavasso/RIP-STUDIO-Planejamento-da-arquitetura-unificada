@@ -117,10 +117,12 @@ async function listar(app){
  const temClone=existe(p.join(L.clone,'DungeonTycoon.exe'))
  const bep=existe(p.join(L.clone,'BepInEx','core','BepInEx.dll'))&&existe(p.join(L.clone,'winhttp.dll'))
  const modNoClone=existe(p.join(L.clone,'BepInEx','plugins','RipMod',dll?p.basename(dll):'_'))
- const carregou=/RIP: mod carregado/.test(logJogo(L))
+ const carregou=/RIP: mod carregado/.test(logJogo(L))&&(!dll||quando(p.join(L.clone,'BepInEx','LogOutput.log'))>=quando(dll))
+ const lj=logJogo(L),pedido3d=(()=>{try{return JSON.parse(fs.readFileSync(p.join(L.pedido,'mod.json'),'utf8'))}catch{return {}}})(),nMon=(pedido3d.monstros||[]).length
+ const mon3d=carregou&&nMon>0&&(lj.match(/RIP: monstro .* a partir de/g)||[]).length>=nMon
  const H=cabeca(L.rip),ghRip=await noGitHub(L.rip,H.sha,H.branch)
- const dt={id:'dungeon',linguagem:'C#',nome:'Dungeon Tycoon',destino:'cópia do jogo com Caveirona e Porta do Ás',tag:'Mod',doc:2,
-  resumo:'O RIP cria uma CÓPIA do jogo (o original não é tocado) e põe nela um mod: um arquivo extra que o jogo carrega ao abrir e que acrescenta 2 itens novos à loja desde o início, por 2 moedas — a armadilha Caveirona e a Porta do Ás.',
+ const dt={id:'dungeon',linguagem:'C#',nome:'Dungeon Tycoon',destino:'cópia do jogo com Caveirona, Porta do Ás'+(nMon?', '+nMon+' monstros 3D grátis e o Café':''),tag:'Mod',doc:2,
+  resumo:'O RIP cria uma CÓPIA do jogo (o original não é tocado) e põe nela um mod: um arquivo extra que o jogo carrega ao abrir e que acrescenta 2 itens novos à loja desde o início, por 2 moedas — a armadilha Caveirona e a Porta do Ás'+(nMon?' — e, desde o começo e de graça, os monstros 3D Kraken e Tubarão (2× maiores, 2× vida, XP bônus para todos que atacarem), o chefe Arquiteto do Espelho e o cenário 3D do Café (com e sem paredes).':'.'),
   passos:[
    {titulo:'Itens desenhados',estado:ok(existe(p.join(L.pedido,'mod.json'))),detalhe:'Caveirona (crânio que morde quem demora) e Porta do Ás, em pixel art.',caminho:L.pedido,abrir:'pedido'},
    {titulo:'Mod escrito + aula',estado:ok(existe(p.join(L.mod,'Plugin.cs'))),detalhe:'Código do mod (Plugin.cs) e a aula do passo a passo (AULA.md).',caminho:L.mod,abrir:'mod'},
@@ -129,6 +131,7 @@ async function listar(app){
    {titulo:'Carregador de mods (BepInEx) na cópia',estado:ok(bep),detalhe:bep?'Instalado na cópia.':'O RIP instala o BepInEx 5.4.23.3 oficial (conferido por SHA-256) só na cópia.'},
    {titulo:'Mod instalado na cópia',estado:ok(modNoClone),detalhe:modNoClone?'Em BepInEx\\plugins\\RipMod.':'O RIP instala ao continuar.',caminho:p.join(L.clone,'BepInEx','plugins','RipMod'),abrir:modNoClone?'plugin':null},
    {titulo:'Testado no jogo',estado:ok(carregou),detalhe:carregou?'O jogo abriu e registrou "RIP: mod carregado".':'O RIP abre a cópia do jogo e confere no registro se o mod carregou.',caminho:carregou?p.join(L.clone,'BepInEx','LogOutput.log'):null,abrir:carregou?'logjogo':null},
+   ...(nMon?[{titulo:'Monstros 3D e Café no jogo',estado:ok(mon3d),detalhe:mon3d?'O jogo registrou os '+nMon+' monstros novos (modelos 3D).':'Confere no registro do jogo se os monstros e o café entraram.',caminho:carregou?p.join(L.clone,'BepInEx','LogOutput.log'):null,abrir:carregou?'logjogo':null}]:[]),
    passoGit('dungeon',ghRip,E.decisoes.dungeon,H.sha||'',L.rip,H.branch||'atual')],
   pastas:[pasta('clone','Jogo com o mod (cópia)',L.clone),pasta('plugin','Mod instalado na cópia',p.join(L.clone,'BepInEx','plugins','RipMod')),pasta('mod','Código do mod + aula',L.mod),pasta('pedido','Desenhos dos itens',L.pedido),pasta('jogo','Jogo original (referência)',L.jogo,true)]}
  if(dll)pastas.set('dll',dll)
@@ -196,7 +199,8 @@ async function instalarBep(L,log){
 }
 function instalarMod(L,dll,log){
  const dest=p.join(L.clone,'BepInEx','plugins','RipMod');fs.mkdirSync(dest,{recursive:true})
- for(const f of [dll,...fs.readdirSync(L.mod).filter(x=>/\.png$/i.test(x)).map(x=>p.join(L.mod,x))]){fs.copyFileSync(f,p.join(dest,p.basename(f)));log('copiado '+p.basename(f)+'\n')}
+ for(const f of [dll,...fs.readdirSync(L.mod).filter(x=>/\.png$|^rip-monstros\.json$/i.test(x)).map(x=>p.join(L.mod,x))]){fs.copyFileSync(f,p.join(dest,p.basename(f)));log('copiado '+p.basename(f)+'\n')}
+ const mdl=p.join(L.mod,'modelos');if(existe(mdl)){fs.mkdirSync(p.join(dest,'modelos'),{recursive:true});for(const f of fs.readdirSync(mdl))fs.copyFileSync(p.join(mdl,f),p.join(dest,'modelos',f));log('copiados os modelos 3D ('+fs.readdirSync(mdl).length+' arquivos)\n')}
 }
 async function testarNoJogo(L,log){
  const exe=p.join(L.clone,'DungeonTycoon.exe'),logf=p.join(L.clone,'BepInEx','LogOutput.log')

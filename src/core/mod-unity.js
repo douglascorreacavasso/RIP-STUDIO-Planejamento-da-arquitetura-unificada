@@ -79,7 +79,8 @@ function createModUnity(){
    if(!sub&&it.base.tipo!==d.registro.item)throw Error("tipo-base "+it.base.tipo+" não herda de "+d.registro.item);
    if(it.base.campo){const e=sub&&sub.enums.find(x=>x.campo===it.base.campo);if(!e||!e.valores.includes(it.base.valor))throw Error("campo/valor-base inválido: "+it.base.campo+"="+it.base.valor);}
    for(const fl of it.base.excluirSeVerdadeiro||[])if(!sub||!sub.flags.includes(fl))throw Error("campo "+fl+" não existe em "+it.base.tipo);
-   if(!["caveira-tochas","caveira-boca","carta-porta","nenhum"].includes(it.visual||"nenhum"))throw Error("visual desconhecido: "+it.visual);
+   if(!["caveira-tochas","caveira-boca","carta-porta","modelo3d","nenhum"].includes(it.visual||"nenhum"))throw Error("visual desconhecido: "+it.visual);
+   if(it.visual==="modelo3d"&&!/^[\w-]{1,40}$/.test(it.modelo||""))throw Error("modelo3d precisa de modelo (nome do .rmodelo.json, sem extensão)");
    if(it.visual==="caveira-boca"&&!/^[\w.-]+\.png$/i.test(it.mundoAberta||""))throw Error("caveira-boca precisa de mundoAberta (.png da boca aberta)");
    if(it.visual==="carta-porta"){const pt=by(it.base.tipo);if(!pt||!pt.fields.some(f=>f.name==="open"&&f.type==="bool"))throw Error("carta-porta precisa de tipo-base com campo open:bool");}
    const cp=it.comportamento;
@@ -96,13 +97,22 @@ function createModUnity(){
     if(!bt.fields.some(f=>f.name==="damage"&&f.type==="int"&&f.access==="public"))throw Error("tipo-base sem campo público damage:int para calcular a mordida");
    }
   }
+  for(const m of spec.monstros||[]){
+   if(!Number.isSafeInteger(m.id)||m.id<10000||m.id>2000000000)throw Error("id do monstro deve ser inteiro ≥ 10000");
+   if(ids.has(m.id))throw Error("id repetido: "+m.id);ids.add(m.id);
+   if(!/^[\w .,'À-ÿ()!-]{1,40}$/.test(m.nome||""))throw Error("nome de monstro inválido: "+m.nome);
+   if(!/^[\w-]{1,40}$/.test(m.modelo||""))throw Error("monstro "+m.nome+" precisa de modelo (nome do .rmodelo.json)");
+   if(!/^[\w.-]+\.png$/i.test(m.icone||""))throw Error("ícone do monstro deve ser .png simples: "+m.icone);
+   if(!d.candidatos.some(c=>c.classe==="Monsters"))throw Error("o jogo não tem registro de monstros (Monsters) para receber "+m.nome);
+  }
   if(!/^[a-z0-9-]{3,40}$/.test(spec.slug||""))throw Error("slug inválido");
  }
 
  function gerar(map,spec,opts={}){
   const d=discover(map);validar(spec,d);
   const R=d.registro,F=d.ficha,U=d.desbloqueio,M=d.menu,X=R.item;
-  const itens=spec.itens.map(it=>"new ItemNovo{Id="+it.id+",Nome="+cs(it.nome)+",Descricao="+cs(it.descricao||"")+",Preco="+it.preco+",Icone="+cs(it.icone)+",Mundo="+cs(it.mundo||it.icone)+",Visual="+cs(it.visual||"nenhum")+",Categoria="+cs(it.categoria)+",BaseTipo="+cs(it.base.tipo)+",BaseCampo="+cs(it.base.campo||"")+",BaseValor="+cs(it.base.valor||"")+",Excluir=new string[]{"+(it.base.excluirSeVerdadeiro||[]).map(cs).join(",")+"},MundoAberta="+cs(it.mundoAberta||"")+",Comportamento="+cs(it.comportamento?it.comportamento.tipo:"")+(it.comportamento?",TempoLimite="+it.comportamento.tempoLimite+"f,Recarga="+it.comportamento.recarga+"f,MultDano="+it.comportamento.multiplicadorDano+"f,Tag="+cs(it.comportamento.alvo.tag):"")+"}").join(",\n   ");
+  const itens=spec.itens.map(it=>"new ItemNovo{Id="+it.id+",Nome="+cs(it.nome)+",Descricao="+cs(it.descricao||"")+",Preco="+it.preco+",Icone="+cs(it.icone)+",Mundo="+cs(it.mundo||it.icone)+",Visual="+cs(it.visual||"nenhum")+",Modelo="+cs(it.modelo||"")+",SemParedes="+(it.semParedes?"true":"false")+",BaseMaior="+(it.visual==="modelo3d"?"true":"false")+",GiroY="+(+(it.giroY||0))+"f"+",Categoria="+cs(it.categoria)+",BaseTipo="+cs(it.base.tipo)+",BaseCampo="+cs(it.base.campo||"")+",BaseValor="+cs(it.base.valor||"")+",Excluir=new string[]{"+(it.base.excluirSeVerdadeiro||[]).map(cs).join(",")+"},MundoAberta="+cs(it.mundoAberta||"")+",Comportamento="+cs(it.comportamento?it.comportamento.tipo:"")+(it.comportamento?",TempoLimite="+it.comportamento.tempoLimite+"f,Recarga="+it.comportamento.recarga+"f,MultDano="+it.comportamento.multiplicadorDano+"f,Tag="+cs(it.comportamento.alvo.tag):"")+"}").join(",\n   ");
+  const modelos=(spec.monstros||[]).length>0||spec.itens.some(i=>i.visual==="modelo3d");
   const comport=spec.itens.filter(i=>i.comportamento);
   const alvoClasse=comport.length?comport[0].comportamento.alvo.classe:null;
   const basesComport=[...new Set(comport.map(i=>i.base.tipo))];
@@ -118,9 +128,9 @@ ${R.classe==="GridObjects"&&X==="GridObject"&&F.classe==="Info"?"using GridObjec
 [BepInPlugin(${cs("rip.mod."+spec.slug)}, ${cs(spec.titulo)}, ${cs(spec.versao||"1.0.0")})]
 public class Plugin : BaseUnityPlugin {
  internal static ManualLogSource Log; internal static string Pasta;
- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); new Harmony(${cs("rip.mod."+spec.slug)}).PatchAll(); Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos"); }
+ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); new Harmony(${cs("rip.mod."+spec.slug)}).PatchAll(); ${modelos?"gameObject.AddComponent<VigiaMonstros>(); ":""}Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos${modelos?" e \"+Modelos.Monstros.Count+\" monstros novos":""}"); }
 }
-public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; }
+public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY; }
 
 public static class Itens {
  public static readonly ItemNovo[] Lista = new ItemNovo[]{
@@ -136,6 +146,7 @@ public static class Itens {
   t.filterMode=FilterMode.Point; t.wrapMode=TextureWrapMode.Clamp; return t;
  }
  static ${X} Base(ItemNovo it){
+  ${X} maior=null; int maiorArea=-1;
   foreach(var g in ${R.classe}.${R.principal}){
    if(g==null||g.${F.campo}==null||PorId.ContainsKey(g.${F.campo}.id)) continue;
    if(g.GetType().Name!=it.BaseTipo) continue;
@@ -143,9 +154,10 @@ public static class Itens {
    var tr=Traverse.Create(g);
    if(it.BaseCampo.Length>0){ var v=tr.Field(it.BaseCampo).GetValue(); if(v==null||v.ToString()!=it.BaseValor) continue; }
    if(it.Excluir.Any(c=>tr.Field(c).GetValue() is bool b && b)) continue;
+   if(it.BaseMaior){ var sz=tr.Field("size").GetValue<Vector2Int>(); int area=sz.x*sz.y; if(maior==null||area>maiorArea){ maior=g; maiorArea=area; } continue; }
    return g;
   }
-  return null;
+  return maior;
  }
  public static void Registrar(){
   if(Criados.Count>0||${R.classe}.${R.principal}==null||${R.classe}.${R.principal}.Count==0) return;
@@ -193,6 +205,7 @@ ${M?`[HarmonyPatch(typeof(${M.classe}),"Start")] static class P_Menu{ static voi
 public static class Visuais {
  public static void Aplicar(GameObject go, ItemNovo it){
   if(it.Visual=="nenhum") return;
+  if(it.Visual=="modelo3d"){ Modelos.AplicarItem(go,it); return; }
   var tx=Itens.Textura(it.Mundo); if(tx==null) return;
   var rend=go.GetComponentsInChildren<MeshRenderer>(true).FirstOrDefault(r=>r.sharedMaterial!=null);
   var b=Limites(go);
@@ -309,7 +322,7 @@ public class Chama : MonoBehaviour { public Light luz; float b0; void Start(){ b
 }
 `;
   const managed=opts.managed||"$(Jogo)\\"+(opts.dataDir||"Jogo_Data")+"\\Managed";
-  const refs=["Assembly-CSharp","UnityEngine","UnityEngine.CoreModule","UnityEngine.ImageConversionModule","UnityEngine.PhysicsModule"].map(n=>`  <Reference Include="${n}"><HintPath>${managed}\\${n}.dll</HintPath><Private>false</Private></Reference>`).concat(["BepInEx","0Harmony"].map(n=>`  <Reference Include="${n}"><HintPath>$(BepCore)\\${n}.dll</HintPath><Private>false</Private></Reference>`)).join("\n");
+  const refs=["Assembly-CSharp","UnityEngine","UnityEngine.CoreModule","UnityEngine.ImageConversionModule","UnityEngine.PhysicsModule"].concat(modelos?["Newtonsoft.Json"]:[]).map(n=>`  <Reference Include="${n}"><HintPath>${managed}\\${n}.dll</HintPath><Private>false</Private></Reference>`).concat(["BepInEx","0Harmony"].map(n=>`  <Reference Include="${n}"><HintPath>$(BepCore)\\${n}.dll</HintPath><Private>false</Private></Reference>`)).join("\n");
   const csproj=`<Project Sdk="Microsoft.NET.Sdk">
  <PropertyGroup>
   <TargetFramework>netstandard2.1</TargetFramework>
@@ -369,7 +382,9 @@ dotnet build "RipMod.${spec.slug}.csproj" -c Release -o saida-teste -p:BepCore="
 if errorlevel 1 (echo [RIP] COMPILACAO FALHOU >> verificar.log & exit /b 1)
 echo [RIP] COMPILOU OK >> verificar.log
 `;
-  return {descoberta:d,arquivos:{["Plugin.cs"]:code,["RipMod."+spec.slug+".csproj"]:csproj,["COMPILAR_E_INSTALAR.bat"]:bat.replace(/\n/g,"\r\n"),["VERIFICAR_COMPILACAO.bat"]:verificar.replace(/\n/g,"\r\n")},aula:{titulo:"Como o RIP editou "+spec.titulo,passos},grafo};
+  const MODS=modelos?(typeof require==="function"?require("./mod-unity-modelos.js"):globalThis.RIPModUnityModelos):null;
+  const extra=modelos?{["Modelos.cs"]:MODS.codigo,["rip-monstros.json"]:JSON.stringify((spec.monstros||[]).map(m=>({id:m.id,nome:m.nome,descricao:m.descricao||"",modelo:m.modelo,icone:m.icone,gigante:!!m.gigante,chefe:!!m.chefe,giroY:typeof m.giroY==="number"?m.giroY:180,escala:typeof m.escala==="number"?m.escala:1})),null,1)}:{};
+  return {descoberta:d,arquivos:{...extra,["Plugin.cs"]:code,["RipMod."+spec.slug+".csproj"]:csproj,["COMPILAR_E_INSTALAR.bat"]:bat.replace(/\n/g,"\r\n"),["VERIFICAR_COMPILACAO.bat"]:verificar.replace(/\n/g,"\r\n")},aula:{titulo:"Como o RIP editou "+spec.titulo,passos},grafo};
  }
  return {discover,gerar};
 }

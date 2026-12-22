@@ -19,3 +19,4 @@ build/
 *.spec
 __pycache__/
 .rip-*/
+mods/dungeon-tycoon/gerado/modelos/
