@@ -1,0 +1,160 @@
+{
+ "schema": "rip-bancada-autocura/1",
+ "quando": "2026-12-22T04:50:25.827Z",
+ "cenarios": 3000,
+ "ciclos": 1,
+ "recursos": {
+  "cpus": 16,
+  "trabalhadores": 12,
+  "livreMB": 9917,
+  "gpu": "NVIDIA GeForce RTX 3060, 12288 MiB, 9 %",
+  "usoGpu": "detectada, mas estes alvos são lógicos (CPU); a GPU não acelera cenários de erro nem fuzz"
+ },
+ "segundos": 1.085,
+ "ciclosDetalhe": [
+  {
+   "ciclo": 1,
+   "segundos": 0.373,
+   "cenarios": 3000,
+   "consertouPossiveis": 0.9985486211901307,
+   "classificouCerto": 0.9996666666666667,
+   "explicouImpossiveis": 1,
+   "tentativasMedias": 1.9596666666666667,
+   "porFalha": {
+    "arquivo-ausente": {
+     "n": 249,
+     "possiveis": 151,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "em-uso": {
+     "n": 248,
+     "possiveis": 207,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "permissao": {
+     "n": 261,
+     "possiveis": 247,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "caminho": {
+     "n": 236,
+     "possiveis": 210,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "git-lock": {
+     "n": 253,
+     "possiveis": 253,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "tempo": {
+     "n": 243,
+     "possiveis": 188,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "compilacao": {
+     "n": 250,
+     "possiveis": 89,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "rede": {
+     "n": 250,
+     "possiveis": 202,
+     "consertou": 0.9900990099009901,
+     "classificou": 1
+    },
+    "hash": {
+     "n": 250,
+     "possiveis": 82,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "desconhecido": {
+     "n": 261,
+     "possiveis": 119,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "disco": {
+     "n": 258,
+     "possiveis": 162,
+     "consertou": 1,
+     "classificou": 1
+    },
+    "ferramenta": {
+     "n": 241,
+     "possiveis": 157,
+     "consertou": 0.9936305732484076,
+     "classificou": 0.995850622406639
+    }
+   },
+   "porAtaque": {
+    "nenhum": {
+     "n": 310,
+     "classificou": 1,
+     "consertou": 0.9953271028037384
+    },
+    "aspas": {
+     "n": 328,
+     "classificou": 1,
+     "consertou": 1
+    },
+    "duplo": {
+     "n": 342,
+     "classificou": 1,
+     "consertou": 1
+    },
+    "prefixoPt": {
+     "n": 334,
+     "classificou": 1,
+     "consertou": 1
+    },
+    "cortado": {
+     "n": 338,
+     "classificou": 0.9970414201183432,
+     "consertou": 0.9957446808510638
+    },
+    "maiusculas": {
+     "n": 337,
+     "classificou": 1,
+     "consertou": 1
+    },
+    "pilha": {
+     "n": 332,
+     "classificou": 1,
+     "consertou": 1
+    },
+    "barras": {
+     "n": 329,
+     "classificou": 1,
+     "consertou": 0.9954337899543378
+    },
+    "ipc": {
+     "n": 350,
+     "classificou": 1,
+     "consertou": 1
+    }
+   },
+   "fraquezas": []
+  }
+ ],
+ "prova": {
+  "cenarios": 3000,
+  "semAprender": {
+   "consertou": 0.9966682532127559,
+   "tentativas": 1.9136666666666666
+  },
+  "aprendido": {
+   "consertou": 0.9966682532127559,
+   "tentativas": 1.9136666666666666
+  }
+ },
+ "fraquezasFinais": [],
+ "politica": "C:\\Users\\Douglas\\AppData\\Roaming\\RIP Studio\\autocura-politica.json"
+}

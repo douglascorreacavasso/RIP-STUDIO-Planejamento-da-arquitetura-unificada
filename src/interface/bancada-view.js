@@ -1,4 +1,4 @@
-'use strict'
+'use strict';
 // Bancada de estresse: o RIP roda milhares de cenários (autocura) ou entradas hostis (fuzz)
 // contra ele mesmo, em processo separado, com % concluído, tempo estimado e relatório de pontos fracos.
 (()=>{
@@ -30,11 +30,14 @@
   if(m.tipo==='inicio'){ultimaSaida=m.saida;estado={pct:0,linha:'Rodando '+m.alvo+' · '+m.cenarios.toLocaleString('pt-BR')+' cenários em '+m.ciclos+' ciclo(s)…'}}
   if(m.tipo==='linha'){const x=/^(\d+(?:\.\d+)?)% · (.*)$/.exec(m.linha.trim());if(x)estado={pct:+x[1],linha:x[1].replace('.',',')+'% concluído · '+x[2]};else if(out)out.textContent+=m.linha+'\n'}
   if(m.tipo==='fim'){estado={pct:m.code===0?100:estado.pct,linha:m.code===0?'✔ Terminou. Relatório salvo nos dossiês.':'Parou (código '+m.code+').'};if(abrir)abrir.hidden=false
-   if(rel&&m.relatorio){rel.replaceChildren();for(const l of m.relatorio.split('\n')){if(!l.trim())continue;const h=/^#+\s/.test(l);rel.append(E(h?'h3':'p',l.replace(/^#+\s|\*\*/g,''),h?'':'banc11p'))}}
+   if(rel&&m.relatorio){rel.replaceChildren();let tab=null;for(const l of m.relatorio.split('\n')){if(!l.trim()){tab=null;continue}if(/^\|/.test(l)){if(/^\|[-| ]+\|?$/.test(l))continue;const cel=l.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());if(!tab){tab=E('table',null,'banc11t');rel.append(tab);const tr=E('tr');for(const c of cel)tr.append(E('th',c));tab.append(tr)}else{const tr=E('tr');for(const c of cel)tr.append(E('td',c));tab.append(tr)}continue}tab=null;const h=/^#+\s/.test(l);rel.append(E(h?'h3':'p',l.replace(/^#+\s|\*\*/g,''),h?'':'banc11p'))}}
    if(fimEspera){const f=fimEspera;fimEspera=null;f()}}
   pintar()})}
  ouvir()
  window.ripBancadaPainel=painel
- const nav=document.getElementById('nav');if(nav){const b=E('button','Bancada de estresse');b.onclick=()=>{try{show('benchmark')}catch{}};nav.prepend(b)}
- const s0=window.show;if(typeof s0==='function'){window.show=function(v){const r=s0.apply(this,arguments);if(v==='benchmark'){const W=document.getElementById('workspace');if(W&&!W.querySelector('.banc11'))painel(W)}return r}}
+ // A tela aparece sempre que a página 'benchmark' é aberta (ícone na barra lateral, botão em Ferramentas)
+ const injetar=()=>{if(document.body.dataset.page!=='benchmark')return;const vn=document.getElementById('viewname');if(vn&&vn.textContent!=='Bancada de estresse'){vn.textContent='Bancada de estresse';document.title='RIP Studio • Bancada de estresse'}const W=document.getElementById('workspace');if(W&&!W.querySelector('.banc11'))painel(W)}
+ new MutationObserver(injetar).observe(document.body,{attributes:true,attributeFilter:['data-page']})
+ const W0=document.getElementById('workspace');if(W0)new MutationObserver(injetar).observe(W0,{childList:true})
+ injetar()
 })()

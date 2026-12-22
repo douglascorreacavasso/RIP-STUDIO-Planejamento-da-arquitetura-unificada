@@ -17,7 +17,7 @@ function decorate(){
  const rail=$('nav');if(!rail)return;if(['perguntas','ajuda'].includes(current)){rail.querySelectorAll('.railextra').forEach(x=>x.remove());return}
  const groups=[
  ['ACERVO',[['history','Histórico','M4 5V11H10 M4 11A8 8 0 1 1 5 17M12 7V12L15 14'],['queue','Fila de trabalho','M3 6H5M9 6H21M3 12H5M9 12H21M3 18H5M9 18H21']]],
- ['ANÁLISE',[['n8n','Hub n8n','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],['perguntas','Perguntas','M3 4H21V17H10L4 21V17H3ZM7 9H17M7 13H13'],['learning-graph','Grafo','M5 5L19 9L12 20ZM3 3H7V7H3ZM17 7H21V11H17ZM10 18H14V22H10Z'],['flow','Fluxograma','M3 3H9V9H3ZM15 15H21V21H15ZM9 6H18V15'],['qa','Testes','M9 3H15M10 3V10L4 20H20L14 10V3M8 14H16']]],
+ ['ANÁLISE',[['n8n','Hub n8n','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],['perguntas','Perguntas','M3 4H21V17H10L4 21V17H3ZM7 9H17M7 13H13'],['learning-graph','Grafo','M5 5L19 9L12 20ZM3 3H7V7H3ZM17 7H21V11H17ZM10 18H14V22H10Z'],['flow','Fluxograma','M3 3H9V9H3ZM15 15H21V21H15ZM9 6H18V15'],['qa','Testes','M9 3H15M10 3V10L4 20H20L14 10V3M8 14H16'],['benchmark','Bancada de estresse','M3 20H21M6 20V12M11 20V6M16 20V9M21 4L17 8L13 5L6 11']]],
  ['AMBIENTE',[['github','GitHub',paths.github],['ferramentas','Ferramentas',icons.ferramentas],['vault','Configurações','M2 7H9M15 7H22M9 4H15V10H9ZM2 17H5M11 17H22M5 14H11V20H5Z'],['ajuda','Ajuda','M8 7A4 4 0 1 1 14 11L12 13V15M12 19V20']]]]
  rail.replaceChildren()
  for(const [name,items] of groups){
@@ -521,7 +521,7 @@ show=function(v){
  if(v==='melhorias'){$('viewname').textContent='Programa existente • Melhorias';W.prepend(b('Voltar ao programa existente',()=>show('replicar')))}
  if(v==='home')start()
  if(names8[v]){$('viewname').textContent=names8[v];document.title='RIP Studio • '+names8[v]}
- if(v==='ferramentas')W.prepend(bar(b('n8n',n8nPanel),b('Biblioteca',()=>show('acervo')),b('Salvar projeto',()=>$('save').click()),b('Abrir projeto',()=>$('load').click())))
+ if(v==='ferramentas')W.prepend(bar(b('Bancada de estresse',()=>show('benchmark')),b('n8n',n8nPanel),b('Biblioteca',()=>show('acervo')),b('Salvar projeto',()=>$('save').click()),b('Abrir projeto',()=>$('load').click())))
  if(v==='lessons')W.prepend(bar(b('Estudar projeto',()=>W.querySelector('.class7')?.scrollIntoView()),b('Cursos anteriores',()=>{const d=W.querySelector('details:not(.tree details)');if(d){d.open=true;d.scrollIntoView()}})))
 
  if(['history','learning-graph'].includes(v)){let panel=el('section',undefined,'archive');if(v==='home')W.firstChild.after(panel);else W.prepend(panel);if(v==='learning-graph')graph(panel);else historyPanel(panel).catch(e=>status(e.message))}

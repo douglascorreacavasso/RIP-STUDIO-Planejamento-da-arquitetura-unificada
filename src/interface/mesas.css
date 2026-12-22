@@ -232,3 +232,4 @@ body .layout #workspace:has(.desk7){padding-top:0}
 .banc11b{height:12px;border-radius:6px;background:rgba(127,127,127,.2);overflow:hidden;margin:10px 0 4px}.banc11b i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .3s}
 .banc11i{font-variant-numeric:tabular-nums;font-weight:600}.banc11o{max-height:220px;overflow:auto;white-space:pre-wrap;font-size:12px}
 .banc11r h3{margin:12px 0 4px}.banc11p{margin:2px 0;font-size:13px}
+.banc11t{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:4px 0 8px}.banc11t th,.banc11t td{border:1px solid var(--line,#2a3446);padding:3px 10px;text-align:right}.banc11t th{opacity:.8;font-weight:600}
