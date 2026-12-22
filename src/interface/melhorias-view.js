@@ -36,6 +36,21 @@ function render(){
  const pTxt=mk("strong",st.pontos+" pontos · nível "+M.nivel(st.pontos));
  placar.append(mk("div","PLACAR","side-sub"),pTxt,mk("div","+100 pontos = próximo nível · aulas valem 40–60 pontos · nada é enviado para fora","ex-note"));
  W.append(placar);
+ if(window.Oficina){
+  const box=mk("section",undefined,"card"),log=mk("div"),state=mk("p","Consulta e arena do mod instalado na copia. Nao altera o original nem promove o selo anterior.")
+  const probe=btn("Conferir copia do Dungeon",async()=>{
+   try{const r=await Oficina.call("dungeon-rodada75-identificar",{});log.replaceChildren()
+    log.append(mk("p",r.executavel+" / "+r.mod+" | selo historico "+(r.historico?r.historico.certas+"/"+r.historico.total:"sem selo")))
+    for(const f of r.pendencias)log.append(mk("p","Pendente: "+f))
+   }catch(e){state.textContent=e.message}
+  })
+  const run=btn("Rodar arena nova da copia",async()=>{
+   run.disabled=true
+   try{const r=await Oficina.call("dungeon-rodada75-arena",{});state.textContent=r?(r.ok?"Arena concluida: ":"Arena nao aprovada: ")+r.certas+"/"+r.total+". "+r.motivo+" Evidencia: "+r.pasta+" ("+r.fotos+" fotos). Novos requisitos nao homologados.":"Arena cancelada."}
+   catch(e){state.textContent=e.message}finally{run.disabled=false}
+  })
+  box.append(mk("h2","Dungeon Tycoon | oficina da copia"),state,probe,run,log);W.append(box)
+ }
  const cols=mk("div",undefined,"obs-cols");
  /* 1 · análise */
  const c1=mk("div",undefined,"card obscol");

@@ -220,6 +220,29 @@ module.exports=win=>{
   pr.on('close',code=>{globalThis.__ripBancada=null;let rel='';try{rel=fs.readFileSync(p.join(saida,'RELATORIO.md'),'utf8')}catch{}env({tipo:'fim',code,saida,relatorio:rel.slice(0,20000)})})
   return {ok:true,saida}
  }
+ if(key==="dungeon-rodada75-identificar"||key==="dungeon-rodada75-arena"){
+  const expected=require("node:url").pathToFileURL(p.join(__dirname,"interface/app.html")).href
+  if(e.senderFrame.url.split("#")[0]!==expected)throw Error("Origem nao autorizada")
+  const a=require("./arena.cjs"),appdocs=fs.realpathSync(app.getPath("documents")),dir=p.join(appdocs,"RIP","Clones","Dungeon Tycoon - Caveirona e Porta do As")
+  if(fs.realpathSync(dir)!==dir)throw Error("A pasta da copia foi redirecionada")
+  const exe=p.join(dir,"DungeonTycoon.exe"),modHome=p.join(dir,"BepInEx","plugins","RipMod")
+  if(fs.realpathSync(exe)!==exe||fs.realpathSync(modHome)!==modHome)throw Error("Arquivo fora da copia")
+  const mods=fs.readdirSync(modHome).filter(n=>/^RipMod\.dungeon-tycoon-caveira-as\.dll$/i.test(n))
+  if(mods.length!==1)throw Error("DLL do mod candidata ausente")
+  const dll=p.join(modHome,mods[0]);if(fs.realpathSync(dll)!==dll)throw Error("Mod redirecionado")
+  if(key==="dungeon-rodada75-identificar"){
+   const old=a.selo(dir,dll)
+   return {copia:true,executavel:p.basename(exe),mod:p.basename(dll),historico:old?{ok:old.ok,certas:old.certas,total:old.total}:null,
+    pendencias:["Cafeteria: paredes nativas, encaixe interno/externo, portas menores, colisoes e quatro assentos","Cafeteria: recuperacao 2x, comida 5x, janela e iluminacao","Porta do As: revestimento nas duas faces da porta normal","Corredores: especial 50 moedas, sem teto e cinco integraveis","Corneta: 200/500, tres niveis, efeitos temporarios e restauracao","Monstros: 3x, tres geracoes, XP e ouro crescentes; preservar calibracoes antigas como opcoes"]}
+  }
+  if(globalThis.__ripDungeon75)throw Error("Uma arena da copia ja esta aberta")
+  if((await a.abertosDe(dir)).length)throw Error("A copia ja esta em uso; feche manualmente antes de testar")
+  if((await perguntar(win,{type:"question",buttons:["Cancelar","Rodar na copia"],defaultId:0,cancelId:0,message:"Rodar nova arena apenas na copia?",detail:"Usa a DLL atual sem instalar nem compilar. Nao valida automaticamente os novos requisitos."})).response!==1)return null
+  globalThis.__ripDungeon75=true
+  try{const t=await a.rodarArena({clone:dir,exe,dll,rodadaSeparada:true,limite:240000,log:m=>{if(!win.isDestroyed())win.webContents.send("rip:caso-log",m)}})
+   return {ok:t.ok,certas:t.certas||0,total:t.total||0,motivo:String(t.motivo||"").slice(0,280),pasta:p.basename(t.pasta),fotos:t.fotos.length}}
+  finally{globalThis.__ripDungeon75=false}
+ }
  if(key==='bancadaParar7'){const pr=globalThis.__ripBancada;if(pr){pr.kill();globalThis.__ripBancada=null;return true}return false}
  if(key==='bancadaAbrir7'){const dir=casos.locais(app).dossies,alvo=p.resolve(String(d.saida||''));if(!alvo.startsWith(p.join(dir,'bancada-')))throw Error('Pasta fora dos dossiês');return shell.openPath(alvo)}
  if(key==='continuarCaso7'){
