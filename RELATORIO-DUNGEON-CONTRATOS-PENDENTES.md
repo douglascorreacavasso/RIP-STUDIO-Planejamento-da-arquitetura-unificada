@@ -1,0 +1,5 @@
+# Contratos de bancada: divisão e corredores
+A mesma CLI do HIP ganhou `provar-novos-monstros FIXTURE.json` e `provar-corredores FIXTURE.json`. São modelos de regras testáveis, não código instalado no jogo.
+Novos monstros: escala inicial 3, duas criações por morte até a terceira geração (1,2,4,8; total 15), recompensas de XP e ouro crescentes, sem pagamento de evento repetido e recusa a identificador legado. Não se alterou o pool Unity: o Spawner conhecido tem um único slot e não se provou como registrar duas entidades independentes sem efeitos de save/loot.
+Corredores: um especial de 50, cinco normais acopláveis, teto proibido e portas externas ajustáveis não apagáveis no modelo. A rota especial fica no mesmo corredor e desativa-se quando qualquer ponta está sobreposta. Normais nunca teleportam. Não se provou um ativo de geometria nativa correspondente, nem o vínculo da rota com navegação Unity.
+O teste Windows executou a própria CLI com fixtures e rejeitou sobreposição, formas incompatíveis e portas deletáveis. Não compilou/interagiu com jogo nesta etapa, não mexeu no clone nem declarou homologação.

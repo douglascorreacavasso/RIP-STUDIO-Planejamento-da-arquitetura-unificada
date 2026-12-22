@@ -20,6 +20,21 @@ try{
  else if(mode==="compilar-sala"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"sala");
  else if(mode==="receita-corneta"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"corneta");
  else if(mode==="compilar-corneta"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"corneta");
+ else if(mode==="provar-novos-monstros"&&root&&!doc){
+  if(fs.statSync(root).size>32768)throw Error("Fixture extensa.");
+  const x=JSON.parse(fs.readFileSync(root,"utf8").replace(/^\uFEFF/,""));
+  const e=require("../src/core/dungeon-regras-bancada.cjs").policyMonsters(x);
+  const queue=[e.first],defeats=[];
+  while(queue.length){const n=queue.shift(),step=e.death(n.id);defeats.push({creature:n,reward:step.reward,children:step.spawn.length});queue.push(...step.spawn);}
+  out={fixtureOnly:true,defeats,stats:e.stats(),duplicate:e.death(e.first.id),runtime:false};
+ }
+ else if(mode==="provar-corredores"&&root&&!doc){
+  if(fs.statSync(root).size>32768)throw Error("Fixture extensa.");
+  const x=JSON.parse(fs.readFileSync(root,"utf8").replace(/^\uFEFF/,""));
+  const e=require("../src/core/dungeon-regras-bancada.cjs").corridors(x.corridors);
+  if(!Array.isArray(x.routes)||x.routes.length>12||!Array.isArray(x.links)||x.links.length>12||x.links.some(v=>!Array.isArray(v)||v.length!==2))throw Error("Fixture invalida.");
+  out={fixtureOnly:true,routes:x.routes.map(id=>e.ruta(id)),links:x.links.map(([a,b])=>e.connect(a,b)),runtime:false};
+ }
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
  console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}
