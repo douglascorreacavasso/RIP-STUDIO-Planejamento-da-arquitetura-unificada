@@ -3,7 +3,8 @@ const fs=require("node:fs"),p=require("node:path"),cp=require("node:child_proces
 const DLLS=["Assembly-CSharp","UnityEngine","UnityEngine.CoreModule","UnityEngine.ImageConversionModule","UnityEngine.PhysicsModule","Newtonsoft.Json"];
 const MODS=["BepInEx","0Harmony"];
 const SOURCES=["Arena.cs","Modelos.cs","Plugin.cs"];
-const plan=root=>S.summary(S.plan(root,R.generate(root,"cafe-geometria-v1")));
+const select=kind=>kind==="porta"?{m:require("./dungeon-porta-receita.cjs"),key:"porta-as-v1"}:{m:R,key:"cafe-geometria-v1"};
+const plan=(root,kind)=>{const r=select(kind);return S.summary(S.plan(root,r.m.generate(root,r.key)));};
 function installRef(base,folder,name,dest){
  const src=p.join(base,folder,name+".dll");
  if(fs.realpathSync(src)!==src||!fs.statSync(src).isFile())throw Error("Referencia ausente ou externa: "+name);
@@ -11,13 +12,13 @@ function installRef(base,folder,name,dest){
  if(S.digest(fs.readFileSync(target))!==S.digest(b))throw Error("Referencia copiada divergiu: "+name);
  return {name,sha:S.digest(b)};
 }
-function execute(clone,source,bancada,reviewed){
+function execute(clone,source,bancada,reviewed,kind){
  if(process.platform!=="win32")throw Error("Receita validada apenas no Windows do clone.");
  const cl=fs.realpathSync(clone),authorized=p.join(require("node:os").homedir(),"Documents","RIP","Clones","Dungeon Tycoon - Caveirona e Porta do As");
  if(cl.toLowerCase()!==authorized.toLowerCase())throw Error("Apenas a copia Dungeon autorizada, nunca o diretorio do jogo original.");
  const b=fs.realpathSync(bancada);
  const relative=p.relative(cl,b);if(!(relative===".."||relative.startsWith(".."+p.sep)||p.isAbsolute(relative)))throw Error("Bancada nao pode estar dentro do clone.");
- const s=fs.realpathSync(source),doc=R.generate(s,"cafe-geometria-v1");
+ const s=fs.realpathSync(source),recipe=select(kind),doc=recipe.m.generate(s,recipe.key);
  const staged=S.stage(s,doc,b,reviewed),ws=p.join(b,staged.workspace);
  S.verify(ws);
  const refs=p.join(ws,"assemblies-da-copia");fs.mkdirSync(refs);
@@ -50,9 +51,9 @@ function execute(clone,source,bancada,reviewed){
  const baseline=build("antes"),candidate=build("candidato");
  const math=p.join(ws,"provas-matematicas");fs.mkdirSync(math);
  fs.writeFileSync(p.join(math,"Provas.csproj"),'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup></Project>');
- const pure=R.LIMITES.slice(0,R.LIMITES.indexOf("public sealed class"));
+ const pure=kind==="porta"?recipe.m.LIMITES:R.LIMITES.slice(0,R.LIMITES.indexOf("public sealed class"));
  fs.writeFileSync(p.join(math,"CafeLimitesRIP.cs"),"using System;\n"+pure);
- fs.writeFileSync(p.join(math,"Program.cs"),`
+ fs.writeFileSync(p.join(math,"Program.cs"),kind==="porta"?recipe.m.MATH:`
 using System;
 class Provas{
  static int n; static void A(bool ok){if(!ok) throw new Exception("Caso "+(n+1)); n++;}
@@ -75,9 +76,9 @@ class Provas{
   command("provas","build",["build","Provas.csproj","--no-restore",...flags],math),
   command("provas","executar",[p.join(math,"bin","Debug","net10.0","Provas.dll")],math)];
  const result={grupo:doc.group,workspace:staged.workspace,arquivos:staged.files.map(f=>f.path),referenciasDaCopia:references,
-   baseline,candidate,pureChecks:"10/10",mathSteps,cloneModificado:false,unityExecutado:false,sources:S.verify(ws),
-   limites:["sem prova visual da porta/muro em runtime","encaixe exterior continua bloqueado pela regra Room","ainda sem paredes nativas instaladas, rota de assentos ou efeitos"]};
- fs.writeFileSync(p.join(ws,"compilacao-cafe.json"),JSON.stringify(result,null,2));return result;
+   baseline,candidate,pureChecks:kind==="porta"?"8/8":"10/10",mathSteps,cloneModificado:false,unityExecutado:false,sources:S.verify(ws),
+   limites:kind==="porta"?["prova visual e animacao nativa dependem de rodar Unity", "a fonte se abstem sem dobradica nativa medida; outras mecanicas intactas"]:["sem prova visual da porta/muro em runtime","encaixe exterior continua bloqueado pela regra Room","ainda sem paredes nativas instaladas, rota de assentos ou efeitos"]};
+ fs.writeFileSync(p.join(ws,kind==="porta"?"compilacao-porta.json":"compilacao-cafe.json"),JSON.stringify(result,null,2));return result;
 }
 module.exports={plan,execute};
 

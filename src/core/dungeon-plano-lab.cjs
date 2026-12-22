@@ -69,4 +69,32 @@ function verify(folder){
  if(digest(JSON.stringify([m.group,sig]))!==m.signature)throw Error("Assinatura do manifesto divergente.");
  return {files:seen.size,beforeRestorable:true,candidateVerified:true,execution:false};
 }
-module.exports={KIND,manifest,plan,summary,stage,verify,digest};
+
+function compose(source,checkpoint,parent){
+ const root=fs.realpathSync(source),delta=fs.realpathSync(checkpoint),out=fs.realpathSync(parent);
+ const relative=p.relative(root,out);
+ if(!relative||(!p.isAbsolute(relative)&&relative!==".."&&!relative.startsWith(".."+p.sep)))throw Error("Composicao nao pode ficar na fonte original.");
+ verify(delta);
+ const m=JSON.parse(fs.readFileSync(p.join(delta,"manifesto.json"),"utf8")),paths=new Set(FILES),byPath=new Map(m.files.map(x=>[x.path,x]));
+ const staged=new Map();
+ // Validate all preimages before allocating the output snapshot.
+ for(const name of paths){
+  const original=fs.readFileSync(pathInside(root,name)),edit=byPath.get(name);
+  if(edit&&digest(original)!==edit.before)throw Error("Checkpoint nao pertence a este pai: "+name);
+  const data=edit?fs.readFileSync(pathInside(p.join(delta,"candidato"),name)):original;
+  if(edit&&digest(data)!==edit.after)throw Error("Checkpoint alterado: "+name);
+  staged.set(name,data);
+ }
+ const folder=fs.mkdtempSync(p.join(out,"rip-dungeon-fonte-composta-"));
+ const files=[];
+ for(const [name,data] of staged){
+  const target=p.join(folder,name);fs.mkdirSync(p.dirname(target),{recursive:true});fs.writeFileSync(target,data,{flag:"wx"});
+  const hash=digest(fs.readFileSync(target));if(hash!==digest(data))throw Error("Copia composta divergente.");
+  files.push({path:name,sha256:hash});
+ }
+ const receipt={schema:"rip-dungeon-composicao/1",grupo:m.group,delta:m.signature,files,workspace:p.basename(folder),semExecucao:true};
+ fs.writeFileSync(p.join(folder,"composicao.json"),JSON.stringify(receipt,null,2),{flag:"wx"});
+ return receipt;
+}
+
+module.exports={KIND,manifest,plan,summary,stage,verify,digest,compose};

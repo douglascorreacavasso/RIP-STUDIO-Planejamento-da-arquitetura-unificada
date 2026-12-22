@@ -11,6 +11,9 @@ try{
  else if(mode==="conferir"&&root&&!doc)out=S.verify(root);
  else if(mode==="receita-cafe"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root);
  else if(mode==="compilar-cafe"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash);
+ else if(mode==="receita-porta"&&root&&!doc)out=require("../src/core/dungeon-cafe-build.cjs").plan(root,"porta");
+ else if(mode==="compilar-porta"&&root&&doc&&lab&&hash)out=require("../src/core/dungeon-cafe-build.cjs").execute(doc,root,lab,hash,"porta");
+ else if(mode==="compor-checkpoint"&&root&&doc&&lab&&!hash)out=S.compose(root,doc,lab);
  else throw Error("Parametros invalidos. Nenhum procedimento executado.");
  console.log(JSON.stringify(out,null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}
