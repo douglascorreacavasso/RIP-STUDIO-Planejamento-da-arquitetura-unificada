@@ -298,6 +298,11 @@ function videoView(){
   const report=await V.reviewVisual(fa,fb,{threshold:t,janusRunner:globalThis.RIPLocalJanus?.review});
   if(result.isConnected&&a.value===ia&&b.value===ib&&Number(threshold.value)===t)result.textContent=JSON.stringify(report,null,2);
  }));
+ controls.append(button("Revisão interior sintética (experimental)",async ()=>{
+  const [fa,fb]=V.interiorSample();
+  const report=await V.reviewVisual(fa,fb,{threshold:30,janusRunner:globalThis.RIPLocalJanus?.review,interiorReview:true,synthetic:true});
+  if(result.isConnected){result.textContent=JSON.stringify(report,null,2);heat.replaceChildren(paintFrame(fa),paintFrame(fb));}
+ }));
  const tracksOut=elem("pre","Nenhum rastreamento executado."),overlay=elem("div",undefined,"grid");let tracked=null;
  W.append(elem("h2","Rastreamento de regiões · hipóteses"),elem("p","Compara regiões de contraste em quadros consecutivos por distância, tamanho e cor. Empates e ausências não são forçados. Não reconhece pessoas ou objetos semanticamente."),button("Rastrear regiões",()=>{tracked=null;overlay.replaceChildren();const r=TR.track(videoFrames,{threshold:Number(threshold.value)});tracked=r;tracksOut.textContent=JSON.stringify({schema:r.schema,frames:r.frames,trackCount:r.tracks.length,transitions:r.transitions,scope:r.scope},null,2);for(const [i,f] of videoFrames.entries()){const canvas=paintFrame(f),ctx=canvas.getContext("2d");ctx.lineWidth=1.5;ctx.strokeStyle="#ffb000";ctx.fillStyle="#ffb000";ctx.font="11px sans-serif";for(const t of r.tracks){const o=t.observations.find(o=>o.frame===i);if(!o)continue;const x=o.x*f.width/100,y=o.y*f.height/100;ctx.strokeRect(x,y,o.w*f.width/100,o.h*f.height/100);ctx.fillText("#"+t.id,x,Math.max(11,y-2));}const card=elem("div",undefined,"card");card.append(elem("h3","Associações · "+(i+1)),canvas);overlay.append(card);}}),button("Exportar rastreamento JSON",async ()=>{if(!tracked)throw Error("Rastreie primeiro");if((await ripConfirmar("Exportar geometria, cores e tempos das regiões detectadas?")))download("rastreamento.rip.json",JSON.stringify(tracked));}),tracksOut,overlay);
 }
