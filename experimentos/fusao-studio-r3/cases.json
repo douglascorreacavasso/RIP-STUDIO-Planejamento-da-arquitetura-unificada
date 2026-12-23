@@ -1,0 +1,3542 @@
+{
+  "development": [
+    {
+      "family": "flat-low",
+      "seed": 1017301,
+      "image_sha256": "43dca5b68754cdaa6db9c1168767950cb7269da4cd80ab0d40d53df7aaec803c",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          1,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          1,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 1017410,
+      "image_sha256": "b3d4a311484c2f17ec7a459ae7cb1f3e8d7bd762a141ba3dd75156b9e2e1fc28",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999996,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999996,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 1017519,
+      "image_sha256": "5fcdfadb0e385ecf10e40bbe94a3f21a564096e430fa008a0d0f307f2763a5f8",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          0.9999999999999998,
+          0.9999999999999998
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          0.9999999999999998,
+          0.9999999999999998
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 2.842170943040401e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 1017628,
+      "image_sha256": "17eb1079c69359439f58aa534668358e656a5be389dacf96d500d080ee71d508",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 7.105427357601002e-15
+    },
+    {
+      "family": "gradient-low",
+      "seed": 1027308,
+      "image_sha256": "564ecb1baaebef36a06f9fe69072bcc17f4aa29672f7139456b110ad5b547046",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          0.9999999999999997,
+          0.9999999999999993,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.212025284767151,
+      "noise": 1.9746835231781006
+    },
+    {
+      "family": "gradient-low",
+      "seed": 1027417,
+      "image_sha256": "8c355d07d5b0a0b7b0cc55c0b9d656c5220925b55f7a2b6d5a83be1b038bd130",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          1,
+          1,
+          0.9999999999999998
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.550000071525574,
+      "noise": 2.200000047683716
+    },
+    {
+      "family": "gradient-low",
+      "seed": 1027526,
+      "image_sha256": "6e50477583383ffd6d3997682932de06c5675ccfa50bdb90a3a44a3596d29148",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.431528687477112,
+      "noise": 2.121019124984741
+    },
+    {
+      "family": "gradient-low",
+      "seed": 1027635,
+      "image_sha256": "fa5e876b5efa124f5aac215d1b34705ce79ce58c3c060af8daa2862771b8c545",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          1,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.592760980129242,
+      "noise": 1.5618406534194946
+    },
+    {
+      "family": "outline-low",
+      "seed": 1037315,
+      "image_sha256": "97bc8581e8493576bbd0076da10ef726c9cfbfd5d0aff51fd85824a041f4a8b9",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          1,
+          0.9999999999999996,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.0730337500572205,
+      "noise": 1.882022500038147
+    },
+    {
+      "family": "outline-low",
+      "seed": 1037424,
+      "image_sha256": "a04f2632a0ada9686feedf9c808cfecfa626e91bd6984fb2a6fa96e03545b742",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.6766992807388306,
+      "noise": 1.6177995204925537
+    },
+    {
+      "family": "outline-low",
+      "seed": 1037533,
+      "image_sha256": "0439b123967eccef56814e68e023c11385f7f534774c6d48fb20edbdefb74c79",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.98305082321167,
+      "noise": 1.8220338821411133
+    },
+    {
+      "family": "outline-low",
+      "seed": 1037642,
+      "image_sha256": "442713cecbff4c4b235090c95e72df9de246dbd6abe88e9dbc8a185304cb3d47",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.6785466074943542,
+      "noise": 1.6190310716629028
+    },
+    {
+      "family": "high-control",
+      "seed": 1047322,
+      "image_sha256": "5ee99818b3367c23c66ee5eb5ac4380c773e2d483eb93124d7938237060f266b",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999998
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999998
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999998
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 1047431,
+      "image_sha256": "8fd9ba1594cd5e0dadaeb38c86f64a22c0f473bc9f4202e277535e03874ef69d",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999997,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999997,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999997,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 7.105427357601002e-15
+    },
+    {
+      "family": "high-control",
+      "seed": 1047540,
+      "image_sha256": "df1ee6761964a361ab00ab9d9a57d10bc5f85edbcb03c67a4cd0ed4b55ef507d",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 1047649,
+      "image_sha256": "1028e7d9b5caec02e5ada63435643a99f118b0d4e7a64f077de6d92ddec8ac21",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          0.9999999999999998,
+          0.9999999999999997,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          0.9999999999999998,
+          0.9999999999999997,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          0.9999999999999998,
+          0.9999999999999997,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 1057329,
+      "image_sha256": "4663fa05bbca023dbdf13d1058b905f24475ee74f477556646ec8bd4eac1c3ec",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.526289463043213,
+      "noise": 2.8508596420288086
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 1057438,
+      "image_sha256": "9e0eb1d09394c0ea2a0afd6b0d3c8e8f8e0e10ba434adbb989dfaeff74de975a",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.938976287841797,
+      "noise": 3.1259841918945312
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 1057547,
+      "image_sha256": "c0c2994bfad3da2014404d00d914c4c9ba04fcf44afd1aaf512b83072ab492d7",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.431102514266968,
+      "noise": 2.7874016761779785
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 1057656,
+      "image_sha256": "26baa9b1d7993decb30d65a29b62fa304db280faabf45bf601c180af5721fd3b",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.785928010940552,
+      "noise": 3.023952007293701
+    },
+    {
+      "family": "invisible",
+      "seed": 1067336,
+      "image_sha256": "e56d4a93a59f1ec06f74e4c2a5f66f41543c6f672bd674d13433a521918d7984",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.545917272567749
+    },
+    {
+      "family": "invisible",
+      "seed": 1067445,
+      "image_sha256": "4c7e6b761bc1d7b322dbaa2757850db0a395732f796f1f1a759feda72fd1c874",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5476892590522766
+    },
+    {
+      "family": "invisible",
+      "seed": 1067554,
+      "image_sha256": "f336184dd5279bb20ff962a29e4acda1a38ba8c1baba6b74e09b9aa78377d781",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5285887718200684
+    },
+    {
+      "family": "invisible",
+      "seed": 1067663,
+      "image_sha256": "788f586870b0a3b110614fcc3a4bf7206e50978b78426459ca5f97eddfa5e2f4",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5447154641151428
+    }
+  ],
+  "holdout": [
+    {
+      "family": "flat-low",
+      "seed": 2017319,
+      "image_sha256": "99077f6abebd3b39ee979affa36f959426425a411eb440cf2e0a90b0a2779455",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          0.9999999999999997,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          0.9999999999999997,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2017432,
+      "image_sha256": "58189aa6ba425e226a76b901d73bb2592b051588cc0ac9673cbc25e3ee580f6b",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2017545,
+      "image_sha256": "c5e8fd093756020b6a7b473df0379aaaab34f2091c3eb8dd70b10769dad31959",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.000000000000001,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.000000000000001,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2017658,
+      "image_sha256": "ab5f64f8f02e5d526feaafcfcbb486a6d9b4be2d9089bc0fd901e53c9624c4ae",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          0.9999999999999993,
+          0.999999999999999
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          0.9999999999999993,
+          0.999999999999999
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2017771,
+      "image_sha256": "d96a69047aabf8db76bab3c9edd4e5abb9f9ecf0a570ea8c183feacaf56eb41f",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2017884,
+      "image_sha256": "feba4b4663b77f60e87bed16e82becdc190379a3df391d55cd6dbb02741d6e7b",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.000000000000001,
+          1,
+          0.9999999999999997,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.000000000000001,
+          1,
+          0.9999999999999997,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2017997,
+      "image_sha256": "6cbb2eb50636baa08890ce1e4fc2bb2fe311ae9f288f026a4d908978132d0819",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          0.9999999999999998,
+          0.9999999999999993
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          0.9999999999999998,
+          0.9999999999999993
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2018110,
+      "image_sha256": "6ec58ae00e0c72785d0a370091a1571f05a4362a2386b272a04d3e883c14d05d",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          0.9999999999999998,
+          0.9999999999999996,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          0.9999999999999998,
+          0.9999999999999996,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2018223,
+      "image_sha256": "fa4b8dcbb862a8eefed19e4d78eebfd590f426d511ebd77e32adfa980c056129",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          1,
+          0.9999999999999997,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          1,
+          0.9999999999999997,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2018336,
+      "image_sha256": "473998200407e4179d04da1fdf3783f5c72ff504b2141816f8fd73ea0c74498d",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2018449,
+      "image_sha256": "2f288ce23cfbfbe42c199adb84a10f3fdcf5f701a801f5bfeded1c0dd8ef0f9c",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          1,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          1,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 2.842170943040401e-14
+    },
+    {
+      "family": "flat-low",
+      "seed": 2018562,
+      "image_sha256": "859994bf7a4de377f35cb83a0d6e7c0a8c5951a290a4b9280b0e655e00846b62",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000002,
+          0.9999999999999994,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000002,
+          0.9999999999999994,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2027328,
+      "image_sha256": "4780f3a6e1bd84bb71863af0b60d37a8100f609e448c59b5906f42458e6539e1",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.215517163276672,
+      "noise": 1.9770114421844482
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2027441,
+      "image_sha256": "02660800b04fdab9aec7499507d8563cc57b2576579ad615a59b441b77b1dd83",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999988
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.25,
+      "noise": 2
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2027554,
+      "image_sha256": "b023be91fcf3bca9ac1754d9d81ae58f8be7a5c78700ba7994de73330e12cbdd",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          1,
+          0.9999999999999998
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.377845525741577,
+      "noise": 2.0852303504943848
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2027667,
+      "image_sha256": "cee054912c76d39d3fd2b1deb1c83acd91687a993cc8f8981522702c18776163",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.035714209079742,
+      "noise": 1.8571428060531616
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2027780,
+      "image_sha256": "ebf7e580cb40ddaf4496d80cb4a621ae31625b7d3a56ac5cd488b26d0ab93b6e",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.857545256614685,
+      "noise": 1.73836350440979
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2027893,
+      "image_sha256": "4f1a58b6ebe11b99a7e7199b7065f811fa66a000f7e2bdeb7a69350168430ddd",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.909990668296814,
+      "noise": 1.773327112197876
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2028006,
+      "image_sha256": "e2ebbf6426fe5219518c4572caad001d9f0e46df95e486ded7a02cf5060009d5",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.608777344226837,
+      "noise": 1.572518229484558
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2028119,
+      "image_sha256": "f27989b30f5de63a9927782d317723827b829d00191a8c96cdfb2b2dd4752a6e",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999997,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.875,
+      "noise": 1.75
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2028232,
+      "image_sha256": "e02f12b27359a0a3a69a09e70e865d023176077c4acf3ee1f7592a707930f36e",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.111271679401398,
+      "noise": 1.9075144529342651
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2028345,
+      "image_sha256": "f6f3c8d15c477fe3ea9082678629796414d8249b178e5b736a0183e4f210d5dd",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000013,
+          1.0000000000000004,
+          1.0000000000000002,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.796881914138794,
+      "noise": 1.6979212760925293
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2028458,
+      "image_sha256": "ce148f8bd216784f1c823b198d40175fe78fa76755cd04fee9831cd3784e3f4f",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          1,
+          0.9999999999999997,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.133233606815338,
+      "noise": 1.922155737876892
+    },
+    {
+      "family": "gradient-low",
+      "seed": 2028571,
+      "image_sha256": "bad7a9c7aed9aa0dd5be4590d94f0c766726ac0b1a3e4502d73ace00d9901363",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          0.9999999999999997,
+          0.9999999999999996,
+          0.9999999999999994,
+          0.9999999999999994
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.60195517539978,
+      "noise": 2.2346367835998535
+    },
+    {
+      "family": "outline-low",
+      "seed": 2037337,
+      "image_sha256": "cd20616e9a0b451aa18e6567b70ef3fb9864212d17173e01253209cbee6bface",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.124999940395355,
+      "noise": 1.9166666269302368
+    },
+    {
+      "family": "outline-low",
+      "seed": 2037450,
+      "image_sha256": "93db735b231ce1f22d9c353ad065ba7d4556395bb5617186990e70c298955299",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          1.0000000000000002,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.177449285984039,
+      "noise": 1.9516328573226929
+    },
+    {
+      "family": "outline-low",
+      "seed": 2037563,
+      "image_sha256": "63029eb0d85f8846fc38ebf829c57987abacf92f74f61330b4c4b8556503beca",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          0.9999999999999996,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.156000554561615,
+      "noise": 1.9373337030410767
+    },
+    {
+      "family": "outline-low",
+      "seed": 2037676,
+      "image_sha256": "460c8c2ce33e854666747d88fcc4e76d990e9160a404e22b3da4f9c5bd8bc795",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          1,
+          0.9999999999999993
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.321417927742004,
+      "noise": 2.047611951828003
+    },
+    {
+      "family": "outline-low",
+      "seed": 2037789,
+      "image_sha256": "8ea794d804b8c60dc1bd1fd71a7cf12b7773930f9cef307874a15c29084e07c2",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999998,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.7581615447998047,
+      "noise": 1.6721076965332031
+    },
+    {
+      "family": "outline-low",
+      "seed": 2037902,
+      "image_sha256": "0accba5a319e66e93a5c447a1ee6af80f2c231f84573230ee46bc589a57338a9",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          0.9999999999999997,
+          0.9999999999999993,
+          0.9999999999999987
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.374003887176514,
+      "noise": 2.082669258117676
+    },
+    {
+      "family": "outline-low",
+      "seed": 2038015,
+      "image_sha256": "efbb14c9b4c9cb7ea84a0131c421572699f32899386868b6792d7bbdf156d0df",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          1,
+          1,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.592105269432068,
+      "noise": 1.561403512954712
+    },
+    {
+      "family": "outline-low",
+      "seed": 2038128,
+      "image_sha256": "fc1b76fcc9f62b06e2ce478356cb132fdb7db862cdc36535d964ba650ae725be",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000002,
+          0.9999999999999997,
+          0.9999999999999994,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.205678641796112,
+      "noise": 1.9704524278640747
+    },
+    {
+      "family": "outline-low",
+      "seed": 2038241,
+      "image_sha256": "8b99fa55d6e9fb287cffc651e48c6fc0dae22d4f93ad8d93789efb8216b290b1",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          0.9999999999999997,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.422131299972534,
+      "noise": 2.1147541999816895
+    },
+    {
+      "family": "outline-low",
+      "seed": 2038354,
+      "image_sha256": "bcb40ad04bd01afae20b2b25554077bf6417778f831235b999a83ba681af043b",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1,
+          0.9999999999999998,
+          0.9999999999999997,
+          0.9999999999999993
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.088983058929443,
+      "noise": 1.892655372619629
+    },
+    {
+      "family": "outline-low",
+      "seed": 2038467,
+      "image_sha256": "b27d55bc0bce5ae0e289db2a491c163b9a6f306835f38aa0290a49846071b525",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.100210964679718,
+      "noise": 1.900140643119812
+    },
+    {
+      "family": "outline-low",
+      "seed": 2038580,
+      "image_sha256": "d451836094d2304f60861ec60a4cbd5f230568480c16f17d532da9d62b40482b",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "ious": [],
+        "abstain": true
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1.0000000000000004,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 4.255566477775574,
+      "noise": 2.003710985183716
+    },
+    {
+      "family": "high-control",
+      "seed": 2047346,
+      "image_sha256": "f3b11febb7c65fd738987e2556c9df1d4ef94226c502686c913d3ac1b6d689c1",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          0.9999999999999998,
+          0.9999999999999998,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          0.9999999999999998,
+          0.9999999999999998,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          0.9999999999999998,
+          0.9999999999999998,
+          0.9999999999999996
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2047459,
+      "image_sha256": "037b572f26882f33b0751ac10c7ddd8176347bf3391a1717fc05921ce53f5f0b",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2047572,
+      "image_sha256": "be8f12257616a193823bb1ca42dbd936a19c880afe9752de7ca2d169ef24e0f9",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1.0000000000000007,
+          1.0000000000000004,
+          1
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1.0000000000000007,
+          1.0000000000000004,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1.0000000000000007,
+          1.0000000000000004,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2047685,
+      "image_sha256": "29021e8436b4003aafe5358a0ebcc8fb3779f9561c93b498659a39065048336c",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2047798,
+      "image_sha256": "6ca668e8a787d15dd73d5e81cce1ed8641426868608529ab5f1fd90408212cfe",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1.0000000000000002,
+          1
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1.0000000000000002,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1.0000000000000002,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 0
+    },
+    {
+      "family": "high-control",
+      "seed": 2047911,
+      "image_sha256": "bb02c28bd4622df7dd1f0d9cafb07a1b3484577ba3bf2c9f64ea4f27f39f8485",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000004,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2048024,
+      "image_sha256": "851e1f0ee2358e34762b6195625a3c99148a4bbbb70bf33a94ab6f36246720b9",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          0.9999999999999998,
+          0.9999999999999993,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          0.9999999999999998,
+          0.9999999999999993,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          0.9999999999999998,
+          0.9999999999999993,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 7.105427357601002e-15
+    },
+    {
+      "family": "high-control",
+      "seed": 2048137,
+      "image_sha256": "481bce8e62d68442e45b67c4ad0757b188956314e4dff67fd3da789a65ed34a6",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1.0000000000000002,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1.0000000000000002,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000009,
+          1.0000000000000002,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2048250,
+      "image_sha256": "f9a566c049b908fd931eebb6bc16b72149696a623397f905f9e7ceb36f68c34e",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999998,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999998,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1,
+          0.9999999999999998,
+          0.9999999999999991
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 0
+    },
+    {
+      "family": "high-control",
+      "seed": 2048363,
+      "image_sha256": "f33c779778f81d39e1b8b6ab045ed6f3701129fc52a1a4db9b934452148a7412",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          1,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          1,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000004,
+          1.0000000000000002,
+          1,
+          0.9999999999999992
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2048476,
+      "image_sha256": "f84b125523304a7df58d77a87173df4137803011a6810588aa5c5faf789f9a45",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          1
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "high-control",
+      "seed": 2048589,
+      "image_sha256": "877012cae516aaae38e1a78492f07f7d9c9ccde167bbb0eb7db4c1671a130b6f",
+      "truth": 4,
+      "latent": 0,
+      "A": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "A5": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "ious": [
+          1.0000000000000007,
+          1.0000000000000004,
+          1,
+          0.9999999999999997
+        ],
+        "abstain": false
+      },
+      "B_state": "review_required",
+      "threshold": 3.5,
+      "noise": 1.4210854715202004e-14
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2057355,
+      "image_sha256": "66878eb91bfd712d07989772408fbd2b0de514b9f082790faf9910e611210c2b",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.220818758010864,
+      "noise": 2.647212505340576
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2057468,
+      "image_sha256": "184bc7095e003824b7079da879133e32ac9a26aee8a16f2a0db5c242627bb5f6",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.887930989265442,
+      "noise": 3.091953992843628
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2057581,
+      "image_sha256": "57f5cdf8073aabd23a43ae4a68a11e1732f1ac5538a136e8e9c6a1073e0981d1",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.6662009954452515,
+      "noise": 2.944133996963501
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2057694,
+      "image_sha256": "2eb23b0ed785f910385d50db9f4fbd3d23bcab836ce00082b9cfbc59871641bc",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.477544069290161,
+      "noise": 2.8183627128601074
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2057807,
+      "image_sha256": "062e57df15e336b69e7e535b4e0ec76ac55b0c83a752e055aedf87485cd21fb2",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.896341323852539,
+      "noise": 3.0975608825683594
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2057920,
+      "image_sha256": "c42664eaffe2797116d7b52508b2233d6cc3135ffd958f8d499f496cb72568d3",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.797770857810974,
+      "noise": 3.0318472385406494
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2058033,
+      "image_sha256": "dd64ad2a00e843ae70e20305f38fac813c2c7d5b51210388492c4a825416082f",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.405512809753418,
+      "noise": 2.7703418731689453
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2058146,
+      "image_sha256": "da6406529f4b45dbbb47c2172ce51ec22bc71c3384185ee79d0d939178cc3888",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.597514271736145,
+      "noise": 2.8983428478240967
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2058259,
+      "image_sha256": "cae16c8548088d228119089221586a5fb7b4325df70d79b3457f9a77ada54480",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.584355711936951,
+      "noise": 2.889570474624634
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2058372,
+      "image_sha256": "8a31a57432bfca65efeeeab19f40d3da66cd782e70736d9d93f29e05b168501f",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 6.050000071525574,
+      "noise": 3.200000047683716
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2058485,
+      "image_sha256": "7e756b396877d65740c606fbbdfa122173de1b2027eb36e1ba13790c475b3a97",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 5.94038462638855,
+      "noise": 3.126923084259033
+    },
+    {
+      "family": "blank-gradient",
+      "seed": 2058598,
+      "image_sha256": "b4bb978e5977b38ed3b8c0fdbb8e7a56b4e01c248f5107325a3fe0318d569e75",
+      "truth": 0,
+      "latent": 0,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 6.035397052764893,
+      "noise": 3.1902647018432617
+    },
+    {
+      "family": "invisible",
+      "seed": 2067364,
+      "image_sha256": "30533e658f07d2af708362c3ce697d5271e6804a48fa1607157293e5c3e67e2a",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5454545617103577
+    },
+    {
+      "family": "invisible",
+      "seed": 2067477,
+      "image_sha256": "48202037c206b898d9b90a606839ea362334494a02cbc259d8af2016355cf28b",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5287356376647949
+    },
+    {
+      "family": "invisible",
+      "seed": 2067590,
+      "image_sha256": "6129515f50d9c975dd7399199e884707be5a002b850047d18ec59464aa28fe29",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5411570072174072
+    },
+    {
+      "family": "invisible",
+      "seed": 2067703,
+      "image_sha256": "38ef6ab7ed42b50b6a398d211c5895f4885c71d2cb554b48f63e586a9fd7290a",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.530434787273407
+    },
+    {
+      "family": "invisible",
+      "seed": 2067816,
+      "image_sha256": "3f7bbbd9dbe09a24344a8b141a52d761e405a05c81c25c625681b3cb5bf8add7",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5396825671195984
+    },
+    {
+      "family": "invisible",
+      "seed": 2067929,
+      "image_sha256": "f0fa198696af7c54e2a9500f1050a05fb6e3aaadd4d3e85c99c1e1d406903338",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5483871102333069
+    },
+    {
+      "family": "invisible",
+      "seed": 2068042,
+      "image_sha256": "585864ecba0b055e7a0da835211f57fa65c8f9d10fc975bfab1830a519a687e5",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5378634929656982
+    },
+    {
+      "family": "invisible",
+      "seed": 2068155,
+      "image_sha256": "227fa1639233aba5c0d6063e30b8d6f681f98e5ebf8e7a7a6080c39bd5e0174b",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5471698045730591
+    },
+    {
+      "family": "invisible",
+      "seed": 2068268,
+      "image_sha256": "1112bd29f03bc4046be62f5be7fda48b216c485369cda10ee17123ffd3e14131",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5411764979362488
+    },
+    {
+      "family": "invisible",
+      "seed": 2068381,
+      "image_sha256": "b0bd6b81adc550e167ab24e1c74d8c6331d4ea7c79bcc5d1251a10f0064e04cb",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5333333611488342
+    },
+    {
+      "family": "invisible",
+      "seed": 2068494,
+      "image_sha256": "395dcf6dab1cac87fa2638b9f1911cbdda495db4feff73dd3aee672de1dc390a",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.5433526039123535
+    },
+    {
+      "family": "invisible",
+      "seed": 2068607,
+      "image_sha256": "ae06e0c5a0bbb4a6968f0ef783990dc4b7317ba6e69d111920e97326f20bf835",
+      "truth": 0,
+      "latent": 4,
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ious": [],
+        "abstain": false
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ious": [],
+        "abstain": true
+      },
+      "B_state": "abstain_signal",
+      "threshold": 3.5,
+      "noise": 0.545917272567749
+    }
+  ]
+}

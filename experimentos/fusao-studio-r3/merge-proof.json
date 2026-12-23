@@ -1,0 +1,556 @@
+{
+  "sources": [
+    {
+      "schema": "fusion.source/1",
+      "id": "A",
+      "name": "Synthetic A",
+      "nodes": [
+        {
+          "id": "menu",
+          "role": "navegacao",
+          "text": "Menu",
+          "box": [
+            0.0625,
+            0.08035714285714286,
+            0.2916666666666667,
+            0.17857142857142858
+          ],
+          "color": "#5b636f",
+          "parent": null,
+          "source": "A"
+        },
+        {
+          "id": "save",
+          "role": "acao",
+          "text": "Salvar",
+          "box": [
+            0.5763888888888888,
+            0.08035714285714286,
+            0.2986111111111111,
+            0.17857142857142858
+          ],
+          "color": "#5c6570",
+          "parent": null,
+          "source": "A"
+        },
+        {
+          "id": "search",
+          "role": "campo:search",
+          "text": "Buscar",
+          "box": [
+            0.0625,
+            0.5446428571428571,
+            0.3125,
+            0.21428571428571427
+          ],
+          "color": "#5a656d",
+          "parent": null,
+          "source": "A"
+        }
+      ]
+    },
+    {
+      "schema": "fusion.source/1",
+      "id": "B",
+      "name": "Synthetic B",
+      "nodes": [
+        {
+          "id": "menu",
+          "role": "navegacao",
+          "text": "Menu",
+          "box": [
+            0.0625,
+            0.08035714285714286,
+            0.2916666666666667,
+            0.17857142857142858
+          ],
+          "color": "#5b636f",
+          "parent": null,
+          "source": "B"
+        },
+        {
+          "id": "save",
+          "role": "acao",
+          "text": "Salvar",
+          "box": [
+            0.5763888888888888,
+            0.08035714285714286,
+            0.2986111111111111,
+            0.17857142857142858
+          ],
+          "color": "#616975",
+          "parent": null,
+          "source": "B"
+        },
+        {
+          "id": "history",
+          "role": "texto",
+          "text": "Histórico",
+          "box": [
+            0.5763888888888888,
+            0.5446428571428571,
+            0.2916666666666667,
+            0.21428571428571427
+          ],
+          "color": "#5a6670",
+          "parent": null,
+          "source": "B"
+        }
+      ]
+    }
+  ],
+  "analysis": {
+    "schema": "fusion.analysis/1",
+    "sources": [
+      {
+        "schema": "fusion.source/1",
+        "id": "A",
+        "name": "Synthetic A",
+        "nodes": [
+          {
+            "id": "menu",
+            "role": "navegacao",
+            "text": "Menu",
+            "box": [
+              0.0625,
+              0.08035714285714286,
+              0.2916666666666667,
+              0.17857142857142858
+            ],
+            "color": "#5b636f",
+            "parent": null,
+            "source": "A"
+          },
+          {
+            "id": "save",
+            "role": "acao",
+            "text": "Salvar",
+            "box": [
+              0.5763888888888888,
+              0.08035714285714286,
+              0.2986111111111111,
+              0.17857142857142858
+            ],
+            "color": "#5c6570",
+            "parent": null,
+            "source": "A"
+          },
+          {
+            "id": "search",
+            "role": "campo:search",
+            "text": "Buscar",
+            "box": [
+              0.0625,
+              0.5446428571428571,
+              0.3125,
+              0.21428571428571427
+            ],
+            "color": "#5a656d",
+            "parent": null,
+            "source": "A"
+          }
+        ]
+      },
+      {
+        "schema": "fusion.source/1",
+        "id": "B",
+        "name": "Synthetic B",
+        "nodes": [
+          {
+            "id": "menu",
+            "role": "navegacao",
+            "text": "Menu",
+            "box": [
+              0.0625,
+              0.08035714285714286,
+              0.2916666666666667,
+              0.17857142857142858
+            ],
+            "color": "#5b636f",
+            "parent": null,
+            "source": "B"
+          },
+          {
+            "id": "save",
+            "role": "acao",
+            "text": "Salvar",
+            "box": [
+              0.5763888888888888,
+              0.08035714285714286,
+              0.2986111111111111,
+              0.17857142857142858
+            ],
+            "color": "#616975",
+            "parent": null,
+            "source": "B"
+          },
+          {
+            "id": "history",
+            "role": "texto",
+            "text": "Histórico",
+            "box": [
+              0.5763888888888888,
+              0.5446428571428571,
+              0.2916666666666667,
+              0.21428571428571427
+            ],
+            "color": "#5a6670",
+            "parent": null,
+            "source": "B"
+          }
+        ]
+      }
+    ],
+    "units": [
+      {
+        "id": "semantic:acao|salvar",
+        "variants": [
+          {
+            "id": "save",
+            "role": "acao",
+            "text": "Salvar",
+            "box": [
+              0.5763888888888888,
+              0.08035714285714286,
+              0.2986111111111111,
+              0.17857142857142858
+            ],
+            "color": "#5c6570",
+            "parent": null,
+            "source": "A"
+          },
+          {
+            "id": "save",
+            "role": "acao",
+            "text": "Salvar",
+            "box": [
+              0.5763888888888888,
+              0.08035714285714286,
+              0.2986111111111111,
+              0.17857142857142858
+            ],
+            "color": "#616975",
+            "parent": null,
+            "source": "B"
+          }
+        ],
+        "refs": [
+          "A:save",
+          "B:save"
+        ]
+      },
+      {
+        "id": "semantic:campo:search|buscar",
+        "variants": [
+          {
+            "id": "search",
+            "role": "campo:search",
+            "text": "Buscar",
+            "box": [
+              0.0625,
+              0.5446428571428571,
+              0.3125,
+              0.21428571428571427
+            ],
+            "color": "#5a656d",
+            "parent": null,
+            "source": "A"
+          }
+        ],
+        "refs": [
+          "A:search"
+        ]
+      },
+      {
+        "id": "semantic:navegacao|menu",
+        "variants": [
+          {
+            "id": "menu",
+            "role": "navegacao",
+            "text": "Menu",
+            "box": [
+              0.0625,
+              0.08035714285714286,
+              0.2916666666666667,
+              0.17857142857142858
+            ],
+            "color": "#5b636f",
+            "parent": null,
+            "source": "A"
+          },
+          {
+            "id": "menu",
+            "role": "navegacao",
+            "text": "Menu",
+            "box": [
+              0.0625,
+              0.08035714285714286,
+              0.2916666666666667,
+              0.17857142857142858
+            ],
+            "color": "#5b636f",
+            "parent": null,
+            "source": "B"
+          }
+        ],
+        "refs": [
+          "A:menu",
+          "B:menu"
+        ]
+      },
+      {
+        "id": "semantic:texto|historico",
+        "variants": [
+          {
+            "id": "history",
+            "role": "texto",
+            "text": "Histórico",
+            "box": [
+              0.5763888888888888,
+              0.5446428571428571,
+              0.2916666666666667,
+              0.21428571428571427
+            ],
+            "color": "#5a6670",
+            "parent": null,
+            "source": "B"
+          }
+        ],
+        "refs": [
+          "B:history"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "semantic:acao|salvar",
+        "kind": "variant",
+        "label": "Salvar",
+        "options": [
+          {
+            "id": "A:save",
+            "name": "Usar A · #5c6570"
+          },
+          {
+            "id": "B:save",
+            "name": "Usar B · #616975"
+          }
+        ],
+        "refs": [
+          "A:save",
+          "B:save"
+        ]
+      }
+    ],
+    "readCount": 6
+  },
+  "merged": {
+    "schema": "fusion.proposal/1",
+    "nodes": [
+      {
+        "id": "semantic:acao|salvar",
+        "role": "acao",
+        "text": "Salvar",
+        "box": [
+          0.5763888888888888,
+          0.08035714285714286,
+          0.2986111111111111,
+          0.17857142857142858
+        ],
+        "color": "#5c6570",
+        "refs": [
+          "A:save",
+          "B:save"
+        ],
+        "selected": "A:save"
+      },
+      {
+        "id": "semantic:campo:search|buscar",
+        "role": "campo:search",
+        "text": "Buscar",
+        "box": [
+          0.0625,
+          0.5446428571428571,
+          0.3125,
+          0.21428571428571427
+        ],
+        "color": "#5a656d",
+        "refs": [
+          "A:search"
+        ],
+        "selected": "A:search"
+      },
+      {
+        "id": "semantic:navegacao|menu",
+        "role": "navegacao",
+        "text": "Menu",
+        "box": [
+          0.0625,
+          0.08035714285714286,
+          0.2916666666666667,
+          0.17857142857142858
+        ],
+        "color": "#5b636f",
+        "refs": [
+          "A:menu",
+          "B:menu"
+        ],
+        "selected": "A:menu"
+      },
+      {
+        "id": "semantic:texto|historico",
+        "role": "texto",
+        "text": "Histórico",
+        "box": [
+          0.5763888888888888,
+          0.5446428571428571,
+          0.2916666666666667,
+          0.21428571428571427
+        ],
+        "color": "#5a6670",
+        "refs": [
+          "B:history"
+        ],
+        "selected": "B:history"
+      }
+    ],
+    "issues": [],
+    "ready": true,
+    "readCount": 6,
+    "uniqueCount": 4,
+    "sourceIds": [
+      "A",
+      "B"
+    ],
+    "scope": "declared_visual_layout_only_no_behavior"
+  },
+  "contract": {
+    "schema": "fusion.rip-review/1",
+    "semantic": {
+      "schema": "fusion.proposal/1",
+      "nodes": [
+        {
+          "id": "semantic:acao|salvar",
+          "role": "acao",
+          "text": "Salvar",
+          "box": [
+            0.5763888888888888,
+            0.08035714285714286,
+            0.2986111111111111,
+            0.17857142857142858
+          ],
+          "color": "#5c6570",
+          "refs": [
+            "A:save",
+            "B:save"
+          ],
+          "selected": "A:save"
+        },
+        {
+          "id": "semantic:campo:search|buscar",
+          "role": "campo:search",
+          "text": "Buscar",
+          "box": [
+            0.0625,
+            0.5446428571428571,
+            0.3125,
+            0.21428571428571427
+          ],
+          "color": "#5a656d",
+          "refs": [
+            "A:search"
+          ],
+          "selected": "A:search"
+        },
+        {
+          "id": "semantic:navegacao|menu",
+          "role": "navegacao",
+          "text": "Menu",
+          "box": [
+            0.0625,
+            0.08035714285714286,
+            0.2916666666666667,
+            0.17857142857142858
+          ],
+          "color": "#5b636f",
+          "refs": [
+            "A:menu",
+            "B:menu"
+          ],
+          "selected": "A:menu"
+        },
+        {
+          "id": "semantic:texto|historico",
+          "role": "texto",
+          "text": "Histórico",
+          "box": [
+            0.5763888888888888,
+            0.5446428571428571,
+            0.2916666666666667,
+            0.21428571428571427
+          ],
+          "color": "#5a6670",
+          "refs": [
+            "B:history"
+          ],
+          "selected": "B:history"
+        }
+      ],
+      "issues": [],
+      "ready": true,
+      "readCount": 6,
+      "uniqueCount": 4,
+      "sourceIds": [
+        "A",
+        "B"
+      ],
+      "scope": "declared_visual_layout_only_no_behavior"
+    },
+    "ripProject": {
+      "schema": "rip-project/1",
+      "graph": {
+        "nodes": [],
+        "edges": []
+      },
+      "cells": [
+        {
+          "x": 57.638888888888886,
+          "y": 8.035714285714286,
+          "w": 29.86111111111111,
+          "h": 17.857142857142858,
+          "text": "Salvar",
+          "color": "#5c6570"
+        },
+        {
+          "x": 6.25,
+          "y": 54.46428571428571,
+          "w": 31.25,
+          "h": 21.428571428571427,
+          "text": "Buscar",
+          "color": "#5a656d"
+        },
+        {
+          "x": 6.25,
+          "y": 8.035714285714286,
+          "w": 29.166666666666668,
+          "h": 17.857142857142858,
+          "text": "Menu",
+          "color": "#5b636f"
+        },
+        {
+          "x": 57.638888888888886,
+          "y": 54.46428571428571,
+          "w": 29.166666666666668,
+          "h": 21.428571428571427,
+          "text": "Histórico",
+          "color": "#5a6670"
+        }
+      ],
+      "code": "",
+      "layout": {}
+    },
+    "htmlPreview": "<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><title>RIP — protótipo estático</title><style>body{margin:0;background:#161e32;color:white}main{position:relative;width:100vw;height:100vh}section{position:absolute;box-sizing:border-box;border:1px solid #888;overflow:hidden;padding:4px;white-space:pre-wrap}</style><main><section style=\"left:57.638888888888886%;top:8.035714285714286%;width:29.86111111111111%;height:17.857142857142858%;background:#5c6570\">Salvar</section><section style=\"left:6.25%;top:54.46428571428571%;width:31.25%;height:21.428571428571427%;background:#5a656d\">Buscar</section><section style=\"left:6.25%;top:8.035714285714286%;width:29.166666666666668%;height:17.857142857142858%;background:#5b636f\">Menu</section><section style=\"left:57.638888888888886%;top:54.46428571428571%;width:29.166666666666668%;height:21.428571428571427%;background:#5a6670\">Histórico</section></main></html>",
+    "executed": false,
+    "homologated": false
+  }
+}

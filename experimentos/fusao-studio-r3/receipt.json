@@ -1,0 +1,350 @@
+{
+  "scope": "synthetic geometry; R1 annotation/merge/RIP export; no OCR, inferred action or production",
+  "dev": 24,
+  "hold": 72,
+  "baseline": "RIPVision.regions existing source default threshold45 and sensitivity control threshold5, both same minArea24/limit80",
+  "thresholds": "F1 IoU>=.75; precision/recall micro; exact seed split fixed before run",
+  "devMetrics": {
+    "A": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 48,
+      "abstentions": 20,
+      "precision": 1,
+      "recall": 0.25,
+      "f1": 0.4,
+      "meanMatchedIou": 1
+    },
+    "A5": {
+      "tp": 32,
+      "fp": 22,
+      "fn": 32,
+      "abstentions": 6,
+      "precision": 0.5925925925925926,
+      "recall": 0.5,
+      "f1": 0.5423728813559322,
+      "meanMatchedIou": 1
+    },
+    "B": {
+      "tp": 64,
+      "fp": 0,
+      "fn": 0,
+      "abstentions": 8,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "meanMatchedIou": 1
+    }
+  },
+  "low": {
+    "A": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 144,
+      "abstentions": 36,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "meanMatchedIou": null
+    },
+    "A5": {
+      "tp": 48,
+      "fp": 17,
+      "fn": 96,
+      "abstentions": 16,
+      "precision": 0.7384615384615385,
+      "recall": 0.3333333333333333,
+      "f1": 0.4593301435406699,
+      "meanMatchedIou": 1
+    },
+    "B": {
+      "tp": 144,
+      "fp": 0,
+      "fn": 0,
+      "abstentions": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "meanMatchedIou": 1
+    }
+  },
+  "high": {
+    "A": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "abstentions": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "meanMatchedIou": 1
+    },
+    "A5": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "abstentions": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "meanMatchedIou": 1
+    },
+    "B": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "abstentions": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "meanMatchedIou": 1
+    }
+  },
+  "empty": {
+    "A": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "abstentions": 24,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "meanMatchedIou": null
+    },
+    "A5": {
+      "tp": 0,
+      "fp": 51,
+      "fn": 0,
+      "abstentions": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "meanMatchedIou": null
+    },
+    "B": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "abstentions": 24,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "meanMatchedIou": null
+    }
+  },
+  "byFamily": {
+    "flat-low": {
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 48,
+        "abstentions": 12,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "A5": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "meanMatchedIou": 1
+      },
+      "B": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "meanMatchedIou": 1
+      }
+    },
+    "gradient-low": {
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 48,
+        "abstentions": 12,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 48,
+        "abstentions": 7,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "B": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "meanMatchedIou": 1
+      }
+    },
+    "outline-low": {
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 48,
+        "abstentions": 12,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 48,
+        "abstentions": 9,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "B": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "meanMatchedIou": 1
+      }
+    },
+    "high-control": {
+      "A": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "meanMatchedIou": 1
+      },
+      "A5": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "meanMatchedIou": 1
+      },
+      "B": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "meanMatchedIou": 1
+      }
+    },
+    "blank-gradient": {
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 12,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 27,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 12,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      }
+    },
+    "invisible": {
+      "A": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 12,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "A5": {
+        "tp": 0,
+        "fp": 24,
+        "fn": 0,
+        "abstentions": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      },
+      "B": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstentions": 12,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "meanMatchedIou": null
+      }
+    }
+  },
+  "gates": {
+    "low_recall": true,
+    "low_precision": true,
+    "low_gain": true,
+    "high_nonregression": true,
+    "empty_abstain": true,
+    "outline_recall": true,
+    "merge_integrity": true
+  },
+  "passed": true,
+  "merge": {
+    "raw": 6,
+    "unique": 4,
+    "explicit_conflicts": 1,
+    "unreviewed_export_blocked": true,
+    "overlap_export_blocked": true,
+    "provenance_count": 6,
+    "origins_unchanged": true,
+    "output": "rip-project/1",
+    "executed": false
+  }
+}

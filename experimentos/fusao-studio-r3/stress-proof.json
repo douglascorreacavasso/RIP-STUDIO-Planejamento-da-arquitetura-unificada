@@ -1,0 +1,259 @@
+{
+  "scope": "24 additional stress images outside preregistered clean rectangular domain, no tuning or promotion; near-zero still has latent contrast and false negatives counted; transparency and border contact outside scope.",
+  "byFamily": {
+    "radial-background": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "abstained": 4
+    },
+    "rounded-antialias": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "abstained": 0
+    },
+    "heavy-noise": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "abstained": 4
+    },
+    "border-touch": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "abstained": 0
+    },
+    "transparent-corners": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "abstained": 4
+    },
+    "near-zero": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "abstained": 4
+    }
+  },
+  "records": [
+    {
+      "family": "radial-background",
+      "seed": 4017337,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 7.25
+    },
+    {
+      "family": "radial-background",
+      "seed": 4017464,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 7.25
+    },
+    {
+      "family": "radial-background",
+      "seed": 4017591,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 7.25
+    },
+    {
+      "family": "radial-background",
+      "seed": 4017718,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 7.25
+    },
+    {
+      "family": "rounded-antialias",
+      "seed": 4117340,
+      "state": "review_required",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "threshold": 3.5
+    },
+    {
+      "family": "rounded-antialias",
+      "seed": 4117467,
+      "state": "review_required",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "threshold": 3.5
+    },
+    {
+      "family": "rounded-antialias",
+      "seed": 4117594,
+      "state": "review_required",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "threshold": 3.5
+    },
+    {
+      "family": "rounded-antialias",
+      "seed": 4117721,
+      "state": "review_required",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "threshold": 3.5
+    },
+    {
+      "family": "heavy-noise",
+      "seed": 4217343,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 11.089999914169312
+    },
+    {
+      "family": "heavy-noise",
+      "seed": 4217470,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 10.767491817474365
+    },
+    {
+      "family": "heavy-noise",
+      "seed": 4217597,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 10.522338628768921
+    },
+    {
+      "family": "heavy-noise",
+      "seed": 4217724,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 10.503016710281372
+    },
+    {
+      "family": "border-touch",
+      "seed": 4317346,
+      "state": "review_required",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "threshold": 3.5
+    },
+    {
+      "family": "border-touch",
+      "seed": 4317473,
+      "state": "review_required",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "threshold": 3.5
+    },
+    {
+      "family": "border-touch",
+      "seed": 4317600,
+      "state": "review_required",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "threshold": 3.5
+    },
+    {
+      "family": "border-touch",
+      "seed": 4317727,
+      "state": "review_required",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "threshold": 3.5
+    },
+    {
+      "family": "transparent-corners",
+      "seed": 4417349,
+      "state": "abstain_background",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": null
+    },
+    {
+      "family": "transparent-corners",
+      "seed": 4417476,
+      "state": "abstain_background",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": null
+    },
+    {
+      "family": "transparent-corners",
+      "seed": 4417603,
+      "state": "abstain_background",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": null
+    },
+    {
+      "family": "transparent-corners",
+      "seed": 4417730,
+      "state": "abstain_background",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": null
+    },
+    {
+      "family": "near-zero",
+      "seed": 4517352,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 7.778000354766846
+    },
+    {
+      "family": "near-zero",
+      "seed": 4517479,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 7.8500001430511475
+    },
+    {
+      "family": "near-zero",
+      "seed": 4517606,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 6.813322067260742
+    },
+    {
+      "family": "near-zero",
+      "seed": 4517733,
+      "state": "abstain_signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "threshold": 7.266271352767944
+    }
+  ]
+}
