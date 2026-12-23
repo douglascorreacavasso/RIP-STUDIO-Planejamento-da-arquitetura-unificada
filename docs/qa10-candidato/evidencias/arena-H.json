@@ -1,0 +1,555 @@
+{
+  "provas": [
+    {
+      "etapa": "menu principal",
+      "nome": "menu principal",
+      "ok": true,
+      "detalhe": "o jogo carregou inteiro e chegou ao menu"
+    },
+    {
+      "etapa": "menu principal",
+      "nome": "itens no catálogo",
+      "ok": true,
+      "detalhe": "5 de 5 itens registrados depois da revalidação do jogo"
+    },
+    {
+      "etapa": "menu principal",
+      "nome": "monstros no catálogo",
+      "ok": true,
+      "detalhe": "3 de 3"
+    },
+    {
+      "etapa": "jogo novo",
+      "nome": "jogo novo",
+      "ok": true,
+      "detalhe": "partida nova em jogo (cenário 0)"
+    },
+    {
+      "etapa": "catálogo e loja",
+      "nome": "loja: Caveirona",
+      "ok": true,
+      "detalhe": "2 moedas, nome \"Caveirona\""
+    },
+    {
+      "etapa": "catálogo e loja",
+      "nome": "loja: Porta do Ás",
+      "ok": true,
+      "detalhe": "2 moedas, nome \"Porta do Ás\""
+    },
+    {
+      "etapa": "catálogo e loja",
+      "nome": "loja: Café isométrico",
+      "ok": true,
+      "detalhe": "0 moedas, nome \"Café isométrico\""
+    },
+    {
+      "etapa": "monstros grátis",
+      "nome": "grátis: Kraken",
+      "ok": true,
+      "detalhe": "1 na coleção desde o início, manutenção 0 moedas / 0 almas"
+    },
+    {
+      "etapa": "monstros grátis",
+      "nome": "grátis: Tubarão",
+      "ok": true,
+      "detalhe": "1 na coleção desde o início, manutenção 0 moedas / 0 almas"
+    },
+    {
+      "etapa": "monstros grátis",
+      "nome": "grátis: Arquiteto do Espelho",
+      "ok": true,
+      "detalhe": "1 na coleção desde o início, manutenção 0 moedas / 0 almas"
+    },
+    {
+      "etapa": "construir itens",
+      "nome": "construir: Caveirona",
+      "ok": true,
+      "detalhe": "construído em (24, 4), ocupa (1, 1), 1 peças visíveis"
+    },
+    {
+      "etapa": "construir itens",
+      "nome": "aparece na imagem: 02-910001",
+      "ok": true,
+      "detalhe": "1,9% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "construir itens",
+      "nome": "construir: Porta do Ás",
+      "ok": true,
+      "detalhe": "construído em (20, 1), ocupa (1, 1), 2 peças visíveis"
+    },
+    {
+      "etapa": "construir itens",
+      "nome": "aparece na imagem: 02-910002",
+      "ok": true,
+      "detalhe": "1,4% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "caveirona morde",
+      "nome": "mordida",
+      "ok": true,
+      "detalhe": "vida do guerreiro 500 → 485 depois de 2,6 s em cima"
+    },
+    {
+      "etapa": "porta vestida",
+      "nome": "porta normal: Porta do Ás",
+      "ok": true,
+      "detalhe": "feita da porta normal do jogo (Porta de Madeira, (1, 1)), 2 moedas"
+    },
+    {
+      "etapa": "porta vestida",
+      "nome": "carta cobre: Porta do Ás",
+      "ok": true,
+      "detalhe": "frente 100%, trás 100% da folha"
+    },
+    {
+      "etapa": "porta vestida",
+      "nome": "aparece na imagem: 03-porta-fechada",
+      "ok": true,
+      "detalhe": "4,3% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "porta vestida",
+      "nome": "porta abre: Porta do Ás",
+      "ok": true,
+      "detalhe": "a carta acompanha a porta e gira 90°"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "prévia: Café isométrico",
+      "ok": true,
+      "detalhe": "fica verde encostado na parede, do lado de fora, desenho a 0,0 quadrado do lugar"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "motivo quando não cabe: Café isométrico",
+      "ok": true,
+      "detalhe": "Está por cima de outra sala. Este cômodo fica do lado de fora, encostado na parede"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "prévia terreno livre: Café isométrico",
+      "ok": false,
+      "detalhe": "posição (2, 2) | RIP|Encoste este cômodo na parede de uma sala"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "cômodo: Café isométrico",
+      "ok": true,
+      "detalhe": "construído em (18, 9) girado 0°, ocupa (5, 5) com paredes do jogo em volta, 0 moedas"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "medida da porta: Café isométrico",
+      "ok": true,
+      "detalhe": "porta do cenário 2,00 = porta normal do jogo 2,00"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "não passa do muro: Café isométrico",
+      "ok": true,
+      "detalhe": "cenário com 2,86 de altura, muro com 2,90"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "portas prontas: Café isométrico",
+      "ok": true,
+      "detalhe": "1 de 1 portas já no lugar"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "portas para fora: Café isométrico",
+      "ok": true,
+      "detalhe": "todas viradas para fora"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "porta não se apaga: Café isométrico",
+      "ok": true,
+      "detalhe": "o botão de apagar foi apertado e a porta continuou"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "encaixe: Café isométrico",
+      "ok": true,
+      "detalhe": "a porta abriu o buraco na parede entre 2 salas"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "lugares: Café isométrico",
+      "ok": true,
+      "detalhe": "4 lugares, comida para 50 por dia, energia 100 por vez"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "comida ilimitada: Café isométrico",
+      "ok": true,
+      "detalhe": "estoque continua disponível mesmo acima da capacidade nominal"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "números: Café isométrico",
+      "ok": true,
+      "detalhe": "comida 10 → 50, energia 50 → 100, cura 0 → 1"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "dia em jogo: Café isométrico",
+      "ok": true,
+      "detalhe": "início pelo ciclo diário nativo, sem impedir saída voluntária"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "não atravessa mobília: Café isométrico",
+      "ok": true,
+      "detalhe": "0 de 15 medidas da caminhada caíram dentro de um móvel"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "sentados: Café isométrico",
+      "ok": true,
+      "detalhe": "4 guerreiros andaram da porta até a cadeira e sentaram"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "cura: Café isométrico",
+      "ok": true,
+      "detalhe": "12 pontos de vida recuperados enquanto sentados"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "luz: Café isométrico",
+      "ok": true,
+      "detalhe": "4 luzes de vela, 1 janela iluminando, claridade da sala 100%"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "aparece na imagem: 06-910005",
+      "ok": true,
+      "detalhe": "10,3% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "cômodos 3D",
+      "nome": "girar: Café isométrico",
+      "ok": true,
+      "detalhe": "encaixou em (29, 4) girado 90° com a porta no lugar"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "nasce: Kraken",
+      "ok": true,
+      "detalhe": "modelo 3D com 318 peças, altura 2,00× a do monstro normal"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "tamanho 2×: Kraken",
+      "ok": true,
+      "detalhe": "2,00× a altura do monstro normal"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "vida 2×: Kraken",
+      "ok": true,
+      "detalhe": "40 (normal 20)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "ataque igual: Kraken",
+      "ok": true,
+      "detalhe": "5 (normal 5)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "aparece na imagem: 04-kraken",
+      "ok": true,
+      "detalhe": "0,9% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "XP bônus para todos: Kraken",
+      "ok": true,
+      "detalhe": "21 / 21 / 14 XP para os 3 guerreiros (valor do monstro: 14)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "morre: Kraken",
+      "ok": true,
+      "detalhe": "derrotado sem erro"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "aparece na imagem: 04-kraken-dividido",
+      "ok": true,
+      "detalhe": "0,6% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Kraken geração 2 filho -51018",
+      "ok": true,
+      "detalhe": "ouro enviado 28/28; XP criado 56,0 (mínimo 28)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Kraken geração 2 filho -47150",
+      "ok": true,
+      "detalhe": "ouro enviado 28/28; XP criado 56,0 (mínimo 28)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Kraken geração 3 filho -67876",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Kraken geração 3 filho -64010",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Kraken geração 3 filho -59516",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Kraken geração 3 filho -55650",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "divide: Kraken",
+      "ok": true,
+      "detalhe": "ao morrer vira 2 com 67% do tamanho e 28 de XP e ouro (antes 14); 4 com 33% do tamanho e 42 de XP e ouro (antes 28); no fim sobraram 0"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "ouro nos baús: Kraken",
+      "ok": true,
+      "detalhe": "baú foi de 14 para 150 moedas; capacidade 150"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "nasce: Tubarão",
+      "ok": true,
+      "detalhe": "modelo 3D com 96 peças, altura 2,00× a do monstro normal"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "tamanho 2×: Tubarão",
+      "ok": true,
+      "detalhe": "2,00× a altura do monstro normal"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "vida 2×: Tubarão",
+      "ok": true,
+      "detalhe": "40 (normal 20)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "ataque igual: Tubarão",
+      "ok": true,
+      "detalhe": "5 (normal 5)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "aparece na imagem: 04-tubarao",
+      "ok": true,
+      "detalhe": "1,3% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "XP bônus para todos: Tubarão",
+      "ok": true,
+      "detalhe": "21 / 21 / 14 XP para os 3 guerreiros (valor do monstro: 14)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "morre: Tubarão",
+      "ok": true,
+      "detalhe": "derrotado sem erro"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "aparece na imagem: 04-tubarao-dividido",
+      "ok": true,
+      "detalhe": "1,0% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Tubarão geração 2 filho -81422",
+      "ok": true,
+      "detalhe": "ouro enviado 28/28; XP criado 84,0 (mínimo 28)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Tubarão geração 2 filho -80142",
+      "ok": true,
+      "detalhe": "ouro enviado 28/28; XP criado 56,0 (mínimo 28)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Tubarão geração 3 filho -88084",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Tubarão geração 3 filho -86804",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Tubarão geração 3 filho -84896",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Tubarão geração 3 filho -83616",
+      "ok": true,
+      "detalhe": "ouro enviado 42/42; XP criado 84,0 (mínimo 42)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "divide: Tubarão",
+      "ok": true,
+      "detalhe": "ao morrer vira 2 com 67% do tamanho e 28 de XP e ouro (antes 14); 4 com 33% do tamanho e 42 de XP e ouro (antes 28); no fim sobraram 0"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "ouro nos baús: Tubarão",
+      "ok": true,
+      "detalhe": "baú foi de 14 para 150 moedas; capacidade 150"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "nasce: Arquiteto do Espelho",
+      "ok": true,
+      "detalhe": "modelo 3D com 540 peças, altura 1,00× a do monstro normal"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "aparece na imagem: 04-espelho",
+      "ok": true,
+      "detalhe": "2,1% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "derrota: Arquiteto do Espelho",
+      "ok": true,
+      "detalhe": "278 / 278 / 0 XP para os 3 guerreiros (valor do monstro: 556)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "morre: Arquiteto do Espelho",
+      "ok": true,
+      "detalhe": "derrotado sem erro"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "aparece na imagem: 04-espelho-dividido",
+      "ok": true,
+      "detalhe": "1,6% dos pixels da foto são do objeto novo"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Arquiteto do Espelho geração 2 filho -117826",
+      "ok": true,
+      "detalhe": "ouro enviado 1112/1112; XP criado 1112,0 (mínimo 1112)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Arquiteto do Espelho geração 2 filho -108858",
+      "ok": true,
+      "detalhe": "ouro enviado 1112/1112; XP criado 1112,0 (mínimo 1112)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Arquiteto do Espelho geração 3 filho -156218",
+      "ok": true,
+      "detalhe": "ouro enviado 1668/1668; XP criado 1668,0 (mínimo 1668)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Arquiteto do Espelho geração 3 filho -147250",
+      "ok": true,
+      "detalhe": "ouro enviado 1668/1668; XP criado 1668,0 (mínimo 1668)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Arquiteto do Espelho geração 3 filho -137080",
+      "ok": true,
+      "detalhe": "ouro enviado 1668/1668; XP criado 1668,0 (mínimo 1668)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "recompensa nativa: Arquiteto do Espelho geração 3 filho -128112",
+      "ok": true,
+      "detalhe": "ouro enviado 1668/1668; XP criado 1668,0 (mínimo 1668)"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "divide: Arquiteto do Espelho",
+      "ok": true,
+      "detalhe": "ao morrer vira 2 com 67% do tamanho e 1112 de XP e ouro (antes 556); 4 com 33% do tamanho e 1668 de XP e ouro (antes 1112); no fim sobraram 0"
+    },
+    {
+      "etapa": "monstros em combate",
+      "nome": "ouro nos baús: Arquiteto do Espelho",
+      "ok": false,
+      "detalhe": "baú foi de 150 para 150 moedas; capacidade 150"
+    },
+    {
+      "etapa": "painéis",
+      "nome": "painel bestiário",
+      "ok": true,
+      "detalhe": "abriu sem erro"
+    },
+    {
+      "etapa": "painéis",
+      "nome": "painel monstros",
+      "ok": true,
+      "detalhe": "abriu sem erro"
+    },
+    {
+      "etapa": "salvar e carregar",
+      "nome": "salvar",
+      "ok": true,
+      "detalhe": "partida salva na pasta isolada da arena"
+    },
+    {
+      "etapa": "salvar e carregar",
+      "nome": "carregar: monstros",
+      "ok": true,
+      "detalhe": "Kraken ×1, Tubarão ×1, Arquiteto do Espelho ×1 (tem que ser ×1, sem duplicar)"
+    },
+    {
+      "etapa": "salvar e carregar",
+      "nome": "carregar: itens",
+      "ok": true,
+      "detalhe": "3 de 3 | faltantes:  | extras: "
+    },
+    {
+      "etapa": "salvar e carregar",
+      "nome": "carregar: loja",
+      "ok": true,
+      "detalhe": "3 de 3 itens continuam liberados"
+    },
+    {
+      "etapa": "cômodos depois de carregar",
+      "nome": "voltou do save: Café isométrico",
+      "ok": true,
+      "detalhe": "1 no lugar, com portas e descanso, sem duplicar"
+    }
+  ],
+  "erros": 0,
+  "aprovadas": 89,
+  "rodada": "H",
+  "fim": true,
+  "total": 91
+}

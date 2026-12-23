@@ -42,7 +42,7 @@ function sincronizar(pares,log=()=>{}){
 /* julga o relatório: precisa ter terminado, todas as provas certas e nenhum erro que venha do mod */
 function julgar(rel){
  if(!rel)return {ok:false,motivo:'o jogo não gerou relatório',falhas:[],erros:[]}
- const provas=rel.provas||[],falhas=provas.filter(x=>!x.ok),erros=(rel.erros||[]).filter(e=>e.doMod),outros=(rel.erros||[]).filter(e=>!e.doMod)
+ const provas=rel.provas||[],falhas=provas.filter(x=>!x.ok),erros=(rel.erros||[]).filter(e=>e.doMod||/PathfindingUtils.*ExistsValidPathToObjectCoroutine|ExistsValidPathToObjectCoroutine.*PathfindingUtils/is.test(JSON.stringify(e))),outros=(rel.erros||[]).filter(e=>!erros.includes(e))
  const ok=!!rel.fim&&provas.length>0&&!falhas.length&&!erros.length
  return {ok,total:provas.length,certas:provas.length-falhas.length,falhas,erros,outros,motivo:ok?'':!rel.fim?'parou na etapa "'+rel.etapa+'"':falhas.length?falhas.length+' prova(s) falharam':erros.length?erros.length+' erro(s) vindos do mod':'nenhuma prova rodou'}
 }
