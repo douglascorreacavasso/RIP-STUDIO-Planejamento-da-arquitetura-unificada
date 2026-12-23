@@ -1,0 +1,9 @@
+{
+  "cis_blobs": {
+    "hierarquia_ui.py": "9432924144a508337571ca025aaefe499475a3e9",
+    "interface_modern.py": "5779210ca5d82ebeea3e48d702f592eb88923283"
+  },
+  "rip_core_blob": "31e11a6c05346b9ee18c15709e33dcf18715f675",
+  "fixture_scope": "own declared geometry, not OCR or screenshots",
+  "motrix_candidate": "JANUS 0.1.2 / medidor imagem 0.1.1 pending runtime raster review"
+}
