@@ -242,8 +242,9 @@ module.exports=win=>{
  }
  const dest=await target(key==='video'?'BAIXAR-VIDEOS-051':'Replica')
  if(!dest)return
- if(key==='video')require('./transferir.cjs')(a,dest);else o.replicate(a,dest,!!d.extension)
- const result=open(dest,key==='video'?'Video Hunter → BAIXAR-VIDEOS 0.5.1':'Réplica local');return {...result,profile}
+ let replicaManifest=null
+ if(key==='video')require('./transferir.cjs')(a,dest);else{const cloned=o.replicate(a,dest,!!d.extension,{verified:d.verified===true});if(d.verified===true)replicaManifest=cloned}
+ const result=open(dest,key==='video'?'Video Hunter → BAIXAR-VIDEOS 0.5.1':'Réplica local');return {...result,profile,...(replicaManifest?{replicaManifest}:{})}
  }
  if(key==='scan'){
  const input=photo.png(d.img)
