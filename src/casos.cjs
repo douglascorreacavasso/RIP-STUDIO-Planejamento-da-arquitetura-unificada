@@ -155,7 +155,9 @@ async function listar(app){
  pastas.set('logjogo',p.join(L.clone,'BepInEx','LogOutput.log'))
  dt.final=dt.pastas[0]
  for(const c of [httrack,vh,dt]){c.feitos=c.passos.filter(s=>s.estado==='ok').length;c.completo=c.feitos===c.passos.length}
- return {casos:[httrack,vh,dt,...require('./project-intake.cjs').cards(app,pasta)],pastas,L}
+ let recebidos=[]
+ try{recebidos=require('./project-intake.cjs').cards(app,pasta)}catch(err){const f=pasta('intake-invalid','Dados locais do registro',app.getPath('userData'));recebidos=[{id:'intake-invalid',tag:'Erro de registro',nome:'Registro de projetos',destino:'Revisão necessária',resumo:'Registro inválido; casos originais preservados.',passos:[{titulo:'Leitura do registro',estado:'falha',detalhe:'Arquivo local inválido; não foi substituído.'}],feitos:0,completo:false,registrado:true,pastas:[f],final:f}]}
+ return {casos:[httrack,vh,dt,...recebidos],pastas,L}
 }
 
 function revelar(shell,caminho){
