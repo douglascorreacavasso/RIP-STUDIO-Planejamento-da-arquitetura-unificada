@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-23",
+  "scope": "offline fixture/rebuild/static metadata only, no game launched",
+  "qa18_pure": {
+    "passed": 3000,
+    "total": 3000
+  },
+  "qa19_pure": {
+    "passed": 1858,
+    "total": 1858,
+    "models": 2
+  },
+  "static_native_metadata": {
+    "passed": 23,
+    "total": 23,
+    "global_profile_references": 83,
+    "example": "Game.Start -> UnityEngine.PlayerPrefs.SetInt"
+  },
+  "geometry": [
+    {
+      "radius": 0.25,
+      "old_seats": 4,
+      "new_seats": 4,
+      "new_reachable_cells": 5052
+    },
+    {
+      "radius": 0.35,
+      "old_seats": 3,
+      "new_seats": 4,
+      "new_reachable_cells": 4099
+    },
+    {
+      "radius": 0.45,
+      "old_seats": 2,
+      "new_seats": 4,
+      "new_reachable_cells": 3166
+    }
+  ],
+  "qa18_rebuild_sha256": "ff2b4ce2f36ff1c949e114b9acd208958d933aba15bf13658335a84d14a195c0",
+  "qa19_rebuild_sha256": "adab6d5aa9ce3f3042cdbbd87e0aa4818d78ecc6d38c66d8bfc7fa7744f01108",
+  "qa15_clone_existing_sha256": "2894119bb5c5368c601503728646aa2e4cbbf4769de0b9156a8079e97cc3970b",
+  "key_source_readback": [
+    {
+      "key": "qa18-native/Q18Native.cs",
+      "git_blob": "c1b077a08e5d805edb44845f1a2f31b75fabbd54",
+      "same": true
+    },
+    {
+      "key": "qa18-native/Q18Rules.cs",
+      "git_blob": "38a77ed6f8e141c2861e154aaf97c73b839da864",
+      "same": true
+    },
+    {
+      "key": "qa19-native/Q18Rules.cs",
+      "git_blob": "8cb36aa07dd93923e9882e4cb199e4d64e3ae2e9",
+      "same": true
+    },
+    {
+      "key": "qa19-native/Q19Catalog.cs",
+      "git_blob": "b418303c96a8faacee25c4376c93ae875f965c6e",
+      "same": true
+    },
+    {
+      "key": "qa19-native/Q19CatalogData.cs",
+      "git_blob": "f181e24bf782e0220181b9605d4a50386905a7bd",
+      "same": true
+    },
+    {
+      "key": "qa19-native/Q19Host.cs",
+      "git_blob": "5c349d2b102a26c6acba2529cc017cdff083d12e",
+      "same": true
+    },
+    {
+      "key": "qa19-native/Q19Ledger.cs",
+      "git_blob": "e4efe985fbb099f6e1a6bc7fc46505e2b7ad813a",
+      "same": true
+    },
+    {
+      "key": "qa19-native/Q19Rules.cs",
+      "git_blob": "3030c7da8b602b3c31bbef2c86aec30275993dfe",
+      "same": true
+    },
+    {
+      "key": "qa19-native/ReviewContracts.cs",
+      "git_blob": "f7d60736c2acbe4bed5a22709a37751f49971cad",
+      "same": true
+    },
+    {
+      "key": "qa18-pure/Program.cs",
+      "git_blob": "8eebc9acf0b030c45b8fe528c6aad839da23c932",
+      "same": true
+    },
+    {
+      "key": "qa19-pure/Program.cs",
+      "git_blob": "2826bd0c2fb3ec5fe1778f64a4fb9c06c88e4ffa",
+      "same": true
+    }
+  ],
+  "status": "native blocked: no independently proven Windows profile; no Unity executable invocation"
+}
