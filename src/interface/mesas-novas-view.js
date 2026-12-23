@@ -2,7 +2,7 @@
 /* RIP · telas das mesas Ajustes e Melhorias. O trabalho roda no processo principal: trocar de aba não interrompe nem perde nada. */
 ;(()=>{
  if(!window.RIPMesas)return
- const E=(t,txt,cls)=>{const x=document.createElement(t);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x},limpa=e=>String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,'')
+ const E=(t,txt,cls)=>{const x=document.createElement(t);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x},limpa=e=>String(e&&e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,'')
  const B=(txt,fn,cls)=>{const x=E('button',txt,cls);x.type='button';x.onclick=async()=>{x.disabled=true;try{await fn(x)}catch(e){avisa(limpa(e))}finally{x.disabled=x.dataset.trava==='1'}};return x}
  const L=(...f)=>{const d=E('div',null,'mn-linha');d.append(...f.filter(Boolean));return d},chama=(k,d)=>RIPMesas.call(k,d)
  const ETAPAS={ajustes:['Observar','Testar','Achar o erro','Decidir o conserto','Consertar','Conferir de novo','Aprender'],melhorar:['Entender o pedido','Planejar','Desenhar a tela e a arte','Escolher as cores','Escrever o código','Testar numa cópia escondida','Gravar no programa','Testar de novo no lugar','Aprender']}
@@ -16,7 +16,7 @@
  function etapas(v){const a=v===vista&&host?.querySelector('.mn-etapas');if(a)a.replaceWith(tiraEtapas(v))}
  function tiraEtapas(v){const t=S[v].trab,o=E('ol',null,'mn-etapas');ETAPAS[v].forEach((n,i)=>{const li=E('li',null,t.fim?(t.fim==='ok'||i<t.i?'feito':i===t.i?'falhou':''):i<t.i?'feito':i===t.i?'agora':'');li.append(E('i',li.className==='feito'?'✓':li.className==='falhou'?'!':String(i+1)),E('span',n));if(i===t.i&&!t.fim)li.append(E('small',t.fila?'na fila, posição '+t.fila:t.det));o.append(li)});return o}
  async function trabalha(v,fn){const s=S[v];if(s.trab&&!s.trab.fim)throw Error('Esta mesa já está trabalhando.');const t=s.trab={id:v+'-'+Date.now()+'-'+(++seq),i:0,det:'Aguardando',log:'',fim:null};s.res=null;s.erro='';pinta()
-  try{const r=await fn(t.id);if(r===null){s.trab=null;return null}t.fim=['reprovado','nao-consegui','sem-codigo'].includes(r?.situacao)?'nao':'ok';s.historico=null;return r}catch(e){t.fim='nao';s.erro=limpa(e);t.log+='\n✖ '+s.erro+'\n';throw e}finally{if(vista===v)pinta()}}
+  try{const r=await fn(t.id);if(r===null){s.trab=null;return null}t.fim=['reprovado','nao-consegui','sem-codigo'].includes(r?.situacao)?'nao':'ok';s.historico=null;return r}catch(e){t.fim='nao';s.erro=limpa(e);if(!t.log.includes(s.erro.split('\n')[0]))t.log+='\n✖ '+s.erro+'\n';throw e}finally{if(vista===v)pinta()}}
  const grafo=(raiz,nome,mesa,acao,resultado,arquivo)=>{try{ctx.learn({kind:'evidence',projectId:'mesa'+ctx.LG.hash(raiz),projectLabel:String(nome).slice(0,80),courseId:'task'+ctx.LG.hash(acao),courseLabel:String(acao).slice(0,90),source:mesa,outcome:resultado,file:arquivo,evidence:[acao,resultado,arquivo||''].join('|')})}catch{}}
  /* ---------- escolher o programa ---------- */
  function escolha(v){

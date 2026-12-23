@@ -1,4 +1,4 @@
-// Gerado pelo RIP (core/mod-unity.js) em 2026-12-22 a partir do mapa de classes do jogo.
+// Gerado pelo RIP (core/mod-unity.js) em 2026-12-23 a partir do mapa de classes do jogo.
 // Não edite à mão: edite mod.json e gere de novo pelo RIP. Pedido: Caveirona, Porta do Ás, monstros 3D e Café (RIP)
 using System; using System.Collections.Generic; using System.IO; using System.Linq;
 using BepInEx; using BepInEx.Logging; using HarmonyLib; using UnityEngine;
@@ -6,27 +6,38 @@ using BepInEx; using BepInEx.Logging; using HarmonyLib; using UnityEngine;
 namespace RipMod {
 using GridObjects = Pooling.GridObjects;
 using Info = GridObject.Info;
-[BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona, Porta do Ás, monstros 3D e Café (RIP)", "1.3.0")]
+[BepInPlugin("rip.mod.dungeon-tycoon-caveira-as", "Caveirona, Porta do Ás, monstros 3D e Café (RIP)", "1.4.0")]
 public class Plugin : BaseUnityPlugin {
  /* muda junto com o pedido: a DLL nova obriga a arena a testar de novo */
- internal const string Pedido="b864f7bc42bdd178";
+ internal const string Pedido="91242a10eb4e4d1e";
  internal static ManualLogSource Log; internal static string Pasta;
- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); if(Arena.Ativa) Arena.Ligar(); Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
+ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); Seguro.Rodar("cômodos",()=>Salas.LerConfig()); Seguro.Rodar("modos",()=>Modos.Ligar()); if(Arena.Ativa){ SalasArena.Ligar(); ModosArena.Ligar(); Arena.Ligar(); } Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
 }
 /* RIP-ARENA-v1 · erro dentro do mod nunca pode interromper o jogo: registra e segue */
 public static class Seguro { static readonly HashSet<string> ditos=new HashSet<string>(); public static void Rodar(string onde,Action f){ try{ f(); }catch(Exception e){ if(ditos.Add(onde+e.GetType().Name)) Debug.LogError("RIP: erro em "+onde+": "+e); } } }
-public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior; public float GiroY, Fator=1f; public int Largura, Fundo; }
+public class ItemNovo { public int Id, Preco; public string Nome, Descricao, Icone, Mundo, MundoAberta, Visual, Categoria, BaseTipo, BaseCampo, BaseValor, Comportamento, Tag; public string[] Excluir; public float TempoLimite, Recarga, MultDano; public string Modelo=""; public bool SemParedes, BaseMaior, Oculto; public float GiroY, Fator=1f; public int Largura, Fundo; }
 
 public static class Itens {
  public static readonly ItemNovo[] Lista = new ItemNovo[]{
-   new ItemNovo{Id=910001,Nome="Caveirona",Descricao="Crânio gigante de olhos flamejantes. Abre a boca e encara quem chega; quem demora a passar leva a mordida. Criada pelo RIP.",Preco=2,Icone="caveirona.png",Mundo="caveira_fechada.png",Visual="caveira-boca",Modelo="",SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Trap",BaseTipo="Trap",BaseCampo="trapType",BaseValor="Spike",Excluir=new string[]{},MundoAberta="caveira_aberta.png",Comportamento="morder-se-demorar",TempoLimite=2.5f,Recarga=3f,MultDano=3f,Tag="Hero"},
-   new ItemNovo{Id=910002,Nome="Porta do Ás",Descricao="Porta em forma de carta: o Ás de espadas. Quando abre, a carta gira. Criada pelo RIP.",Preco=2,Icone="as_porta.png",Mundo="as_porta.png",Visual="carta-porta",Modelo="",SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Door",BaseTipo="Door",BaseCampo="",BaseValor="",Excluir=new string[]{"isEntranceDoor"},MundoAberta="",Comportamento=""},
-   new ItemNovo{Id=910003,Nome="Café isométrico",Descricao="Cenário 3D completo de um café (paredes, balcão, mesas, prateleiras e luzes). Grátis. Trazido pelo RIP a partir do arquivo do Blender.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="modelo3d",Modelo="cafe",SemParedes=false,BaseMaior=true,GiroY=0f,Largura=6,Fundo=6,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
-   new ItemNovo{Id=910004,Nome="Café isométrico (sem paredes)",Descricao="O mesmo café sem as duas paredes do fundo, para encostar nas paredes da sua masmorra e se conectar ao cenário. Grátis.",Preco=0,Icone="cafe_aberto.png",Mundo="cafe_aberto.png",Visual="modelo3d",Modelo="cafe_aberto",SemParedes=false,BaseMaior=true,GiroY=0f,Largura=6,Fundo=6,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""}
+   new ItemNovo{Id=910001,Nome="Caveirona",Descricao="Crânio gigante de olhos flamejantes. Abre a boca e encara quem chega; quem demora a passar leva a mordida. Criada pelo RIP.",Preco=2,Icone="caveirona.png",Mundo="caveira_fechada.png",Visual="caveira-boca",Modelo="",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Trap",BaseTipo="Trap",BaseCampo="trapType",BaseValor="Spike",Excluir=new string[]{},MundoAberta="caveira_aberta.png",Comportamento="morder-se-demorar",TempoLimite=2.5f,Recarga=3f,MultDano=3f,Tag="Hero"},
+   new ItemNovo{Id=910002,Nome="Porta do Ás",Descricao="A porta normal do jogo com a carta do Ás cobrindo os dois lados. Decorativa e grátis.",Preco=0,Icone="as_porta.png",Mundo="as_porta.png",Visual="carta-porta",Modelo="",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Door",BaseTipo="Door",BaseCampo="",BaseValor="",Excluir=new string[]{"isEntranceDoor"},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910003,Nome="Café isométrico",Descricao="Cenário 3D completo de um café (paredes, balcão, mesas, prateleiras e luzes). Grátis. Trazido pelo RIP a partir do arquivo do Blender.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="modelo3d",Modelo="cafe",Oculto=true,SemParedes=false,BaseMaior=true,GiroY=0f,Largura=6,Fundo=6,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910004,Nome="Café isométrico (sem paredes)",Descricao="O mesmo café sem as duas paredes do fundo, para encostar nas paredes da sua masmorra e se conectar ao cenário. Grátis.",Preco=0,Icone="cafe_aberto.png",Mundo="cafe_aberto.png",Visual="modelo3d",Modelo="cafe_aberto",Oculto=true,SemParedes=false,BaseMaior=true,GiroY=0f,Largura=6,Fundo=6,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910005,Nome="Corredor das Portas",Descricao="Corredor das Portas, para acoplar um no outro. 14 portas já no lugar: quem entra por uma sai por outra, menos onde você puser uma porta do jogo.",Preco=50,Icone="doors_corridor.png",Mundo="doors_corridor.png",Visual="sala",Modelo="doors_corridor",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910006,Nome="Corredor de Casa",Descricao="Corredor de Casa, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",Preco=50,Icone="house_corridor_interior.png",Mundo="house_corridor_interior.png",Visual="sala",Modelo="house_corridor_interior",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910007,Nome="Corredor da Nave",Descricao="Corredor da Nave, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",Preco=50,Icone="sci_fi_spaceship_corridor.png",Mundo="sci_fi_spaceship_corridor.png",Visual="sala",Modelo="sci_fi_spaceship_corridor",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910008,Nome="Corredor de Hotel",Descricao="Corredor de Hotel, para acoplar um no outro. 6 portas já no lugar, que você pode trocar mas não apagar. Modelo de Helyx Silveira, licença CC-BY-4.0.",Preco=50,Icone="corridor_hotel.png",Mundo="corridor_hotel.png",Visual="sala",Modelo="corridor_hotel",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910009,Nome="Corredor Futurista 2019",Descricao="Corredor Futurista 2019, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",Preco=50,Icone="sci_fi_corridor_revisited_2019.png",Mundo="sci_fi_corridor_revisited_2019.png",Visual="sala",Modelo="sci_fi_corridor_revisited_2019",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910010,Nome="Corredor Futurista",Descricao="Corredor Futurista, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",Preco=50,Icone="sci_fi_corridor.png",Mundo="sci_fi_corridor.png",Visual="sala",Modelo="sci_fi_corridor",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+   new ItemNovo{Id=910011,Nome="Café isométrico",Descricao="Sala de descanso com 4 lugares. Recupera 2× mais que o acampamento e tem 5× mais comida. Encoste a porta numa parede: ela abre a passagem. Aperte R para girar.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="sala",Modelo="cafe",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""}
  };
+ /* item aposentado (Oculto): existe para o jogo salvo antigo abrir, mas saiu da loja */
+ public static ItemNovo[] NaLoja { get { return Lista.Where(i=>!i.Oculto).ToArray(); } }
  public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
  public static readonly List<GridObject> Criados = new List<GridObject>();
- static GameObject guarda;
+ static GameObject guarda; public static Transform Guarda { get { return guarda.transform; } }
+ /* objeto de apoio (porta que já vem no cômodo, descanso): o save encontra, mas não aparece na loja */
+ public static void Publicar(GridObject g,int id){ if(GridObjects.byID.ContainsKey(id)){ Plugin.Log.LogError("RIP: conflito no ID "+id); return; } GridObjects.all.Add(g); if(GridObjects.baseContent!=null&&!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(GridObjects.availableContent!=null&&!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID.Add(id,g); }
  public static Texture2D Textura(string arq){
   var p=Path.Combine(Plugin.Pasta,arq);
   if(!File.Exists(p)){ Plugin.Log.LogWarning("RIP: imagem ausente "+p); return null; }
@@ -34,7 +45,8 @@ public static class Itens {
   t.filterMode=FilterMode.Point; t.wrapMode=TextureWrapMode.Clamp; return t;
  }
  static GridObject Base(ItemNovo it){
-  GridObject maior=null; int maiorArea=-1;
+  if(it.Visual=="carta-porta"&&it.BaseTipo=="Door"){ var pn=Salas.PortaNormal(); if(pn!=null) return pn; }
+  GridObject maior=null; int maiorArea=-1; bool barato=it.Visual=="sala"; int melhor=int.MaxValue;
   foreach(var g in GridObjects.all){
    if(g==null||g.info==null||PorId.ContainsKey(g.info.id)) continue;
    if(g.GetType().Name!=it.BaseTipo) continue;
@@ -42,6 +54,7 @@ public static class Itens {
    var tr=Traverse.Create(g);
    if(it.BaseCampo.Length>0){ var v=tr.Field(it.BaseCampo).GetValue(); if(v==null||v.ToString()!=it.BaseValor) continue; }
    if(it.Excluir.Any(c=>tr.Field(c).GetValue() is bool b && b)) continue;
+   if(barato){ int nota=(g.info.unlocked?0:1000000)+g.info.price; if(nota<melhor){ melhor=nota; maior=g; } continue; }
    if(it.BaseMaior){ var sz=tr.Field("size").GetValue<Vector2Int>(); int area=sz.x*sz.y; if(maior==null||area>maiorArea){ maior=g; maiorArea=area; } continue; }
    return g;
   }
@@ -75,7 +88,7 @@ public static class Itens {
    /* cenário maior que o objeto-base: muda quantos quadrados ocupa e a colisão junto */
    if(it.Largura>0){ var ft=Traverse.Create(g).Field("size"); if(ft.FieldExists()){ var s0=ft.GetValue<Vector2Int>(); it.Fator=Mathf.Max(it.Largura,it.Fundo)/(float)Mathf.Max(1,Mathf.Max(s0.x,s0.y)); ft.SetValue(new Vector2Int(it.Largura,it.Fundo)); foreach(var bc in go.GetComponentsInChildren<BoxCollider>(true)){ bc.size=Vector3.Scale(bc.size,new Vector3(it.Fator,1f,it.Fator)); bc.center=Vector3.Scale(bc.center,new Vector3(it.Fator,1f,it.Fator)); } } }
    try{ Visuais.Aplicar(go,it); }catch(Exception e){ Plugin.Log.LogWarning("RIP: visual de "+it.Nome+" falhou: "+e.Message); }
-   GridObjects.all.Add(g); if(GridObjects.baseContent!=null&&!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(GridObjects.availableContent!=null&&!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID.Add(it.Id,g); Criados.Add(g); PorId.Add(it.Id,it);
+   GridObjects.all.Add(g); if(GridObjects.baseContent!=null&&!GridObjects.baseContent.Contains(g)) GridObjects.baseContent.Add(g); if(GridObjects.availableContent!=null&&!GridObjects.availableContent.Contains(g)) GridObjects.availableContent.Add(g); GridObjects.byID.Add(it.Id,g); PorId.Add(it.Id,it); if(it.Oculto){ g.placeable=false; return; } Criados.Add(g);
    Plugin.Log.LogInfo("RIP: criado "+it.Nome+" (id "+it.Id+", preço "+it.Preco+") a partir de "+b.name);
  }
  public static void Liberar(PlayerResearch p){
@@ -99,6 +112,7 @@ public static class Visuais {
  public static void Aplicar(GameObject go, ItemNovo it){
   if(it.Visual=="nenhum") return;
   if(it.Visual=="modelo3d"){ Modelos.AplicarItem(go,it); return; }
+  if(it.Visual=="sala"){ Salas.Aplicar(go,it); return; }
   var tx=Itens.Textura(it.Mundo); if(tx==null) return;
   var rend=go.GetComponentsInChildren<MeshRenderer>(true).FirstOrDefault(r=>r.sharedMaterial!=null);
   var b=Limites(go);
@@ -130,15 +144,10 @@ public static class Visuais {
     var basico=go.GetComponent<Trap>(); m.dano=(basico!=null?basico.damage:10)*it.MultDano;
    }
   } else if(it.Visual=="carta-porta"){
-   float alt=Mathf.Max(b.size.y,1f);
-   placa.transform.localScale=new Vector3(alt*0.42f,alt*0.6f,1f);
-   placa.transform.localPosition=new Vector3(b.center.x,b.center.y,b.min.z-0.02f);
-   var tras=Placa(go,rend,tx,"RIP_PlacaTras"); tras.transform.localScale=placa.transform.localScale;
-   tras.transform.localPosition=new Vector3(b.center.x,b.center.y,b.max.z+0.02f); tras.transform.localRotation=Quaternion.Euler(0,180,0);
-   var gira=go.AddComponent<CartaGira>(); gira.cartas=new[]{placa.transform,tras.transform}; gira.tipoPorta=it.BaseTipo;
+   var porta=go.GetComponent(it.BaseTipo); CartaCobre.Vestir(go,porta,rend,tx);
   }
  }
- static GameObject Placa(GameObject pai, Renderer modelo, Texture2D tx, string nome){
+ public static GameObject Placa(GameObject pai, Renderer modelo, Texture2D tx, string nome){
   var q=GameObject.CreatePrimitive(PrimitiveType.Quad); q.name=nome; q.layer=pai.layer;
   var col=q.GetComponent<Collider>(); if(col!=null) UnityEngine.Object.DestroyImmediate(col);
   q.transform.SetParent(pai.transform,false);
@@ -208,16 +217,22 @@ public class Mandibula : MonoBehaviour {
  void Fechar(){ aberto=false; Trocar(fechada); }
  void Trocar(Texture2D t){ if(mat==null||t==null) return; foreach(var p in new[]{"_BaseMap","_MainTex","_EmissionMap"}) if(mat.HasProperty(p)) mat.SetTexture(p,t); }
 }
-/* Porta do Ás: quando a porta abre, a carta gira como carta virando na mesa. */
-public class CartaGira : MonoBehaviour {
- public Transform[] cartas; public string tipoPorta, campoAberta="open"; float ang; Component porta;
- void Start(){ porta=GetComponent(tipoPorta); }
- void Update(){
-  if(cartas==null||porta==null) return;
-  var v=Traverse.Create(porta).Field(campoAberta).GetValue(); bool aberta=v is bool b && b;
-  ang=Mathf.MoveTowards(ang,aberta?180f:0f,Time.deltaTime*360f);
-  for(int i=0;i<cartas.Length;i++) if(cartas[i]!=null) cartas[i].localRotation=Quaternion.Euler(0,(i==0?0f:180f)+ang,0);
+/* a carta veste a folha da porta normal do jogo: cobre os dois lados inteiros e abre junto com ela */
+public class CartaCobre : MonoBehaviour {
+ public Transform[] cartas; public Bounds folha; public bool larguraX=true;
+ public static void Vestir(GameObject go,Component porta,Renderer tinta,Texture2D tx){
+  var c=go.AddComponent<CartaCobre>(); var velha=go.transform.Find("RIP_Placa"); if(velha!=null) UnityEngine.Object.DestroyImmediate(velha.gameObject);
+  var partes=new List<KeyValuePair<Transform,Bounds>>(); var hs=porta!=null?Traverse.Create(porta).Field("hinges").GetValue() as System.Collections.IEnumerable:null;
+  if(hs!=null) foreach(var h in hs){ var t=Traverse.Create(h).Field("modelToMove").GetValue<Transform>(); if(t==null) continue; bool tem=false; var b=new Bounds(); var inv=go.transform.worldToLocalMatrix; foreach(var mf in t.GetComponentsInChildren<MeshFilter>(true)){ if(mf.sharedMesh==null||mf.GetComponent<MeshRenderer>()==null) continue; var m=inv*mf.transform.localToWorldMatrix; var lb=mf.sharedMesh.bounds; foreach(var x in new[]{-1,1}) foreach(var y in new[]{-1,1}) foreach(var z in new[]{-1,1}){ var p=m.MultiplyPoint3x4(lb.center+Vector3.Scale(lb.extents,new Vector3(x,y,z))); if(!tem){ b=new Bounds(p,Vector3.zero); tem=true; } else b.Encapsulate(p); } } if(tem) partes.Add(new KeyValuePair<Transform,Bounds>(t,b)); }
+  if(partes.Count==0) return; var tudo=partes[0].Value; foreach(var p in partes) tudo.Encapsulate(p.Value); c.folha=tudo; c.larguraX=tudo.size.x>=tudo.size.z; var l=new List<Transform>(); float L0=c.larguraX?tudo.min.x:tudo.min.z, LT=c.larguraX?tudo.size.x:tudo.size.z;
+  foreach(var p in partes) foreach(var lado in new[]{-1,1}){ var b=p.Value; var q=Visuais.Placa(go,tinta,tx,"RIP_Carta"); float larg=c.larguraX?b.size.x:b.size.z, prof=(c.larguraX?b.extents.z:b.extents.x)+0.015f; q.transform.localScale=new Vector3(larg,b.size.y,1); q.transform.localPosition=b.center+(c.larguraX?new Vector3(0,0,lado*prof):new Vector3(lado*prof,0,0)); q.transform.localRotation=Quaternion.LookRotation(c.larguraX?new Vector3(0,0,-lado):new Vector3(-lado,0,0));
+   /* porta de duas folhas: cada uma leva a sua metade da carta */
+   float u0=((c.larguraX?b.min.x:b.min.z)-L0)/LT,u1=((c.larguraX?b.max.x:b.max.z)-L0)/LT; bool vira=Vector3.Dot(q.transform.localRotation*Vector3.right,c.larguraX?Vector3.right:Vector3.forward)<0; if(vira){ float a=1-u1; u1=1-u0; u0=a; } var me=UnityEngine.Object.Instantiate(q.GetComponent<MeshFilter>().sharedMesh); var uv=me.uv; for(int i=0;i<uv.Length;i++) uv[i]=new Vector2(Mathf.Lerp(u0,u1,uv[i].x),uv[i].y); me.uv=uv; q.GetComponent<MeshFilter>().sharedMesh=me;
+   q.transform.SetParent(p.Key,true); l.Add(q.transform); }
+  c.cartas=l.ToArray();
  }
+ /* quanto da folha está coberto por carta, de frente ou de trás (0 a 1) */
+ public float Cobertura(bool frente){ float area=0; var inv=transform.worldToLocalMatrix; foreach(var q in cartas){ var c=inv.MultiplyPoint3x4(q.position); if(((larguraX?c.z-folha.center.z:c.x-folha.center.x)>0)!=frente) continue; var x=inv.MultiplyVector(q.TransformVector(Vector3.right)).magnitude; var y=inv.MultiplyVector(q.TransformVector(Vector3.up)).magnitude; area+=x*y; } return area/Mathf.Max(1e-4f,(larguraX?folha.size.x:folha.size.z)*folha.size.y); }
 }
 public class Chama : MonoBehaviour { public Light luz; float b0; void Start(){ b0=luz!=null?luz.intensity:1f; } void Update(){ if(luz!=null) luz.intensity=b0*(0.7f+0.3f*Mathf.PerlinNoise(Time.time*7f,transform.position.x*3f)); } }
 }

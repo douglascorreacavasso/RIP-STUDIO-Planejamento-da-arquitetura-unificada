@@ -8,70 +8,119 @@
    "type": "projeto",
    "label": "Mod · Caveirona, Porta do Ás, monstros 3D e Café (RIP)",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "aula:mod-dungeon-tycoon-caveira-as",
    "type": "aula",
    "label": "Como o RIP editou: Caveirona, Porta do Ás, monstros 3D e Café (RIP)",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "tema:mod-dungeon-tycoon-caveira-as/banco",
    "type": "tema",
    "label": "banco: GridObjects",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "tema:mod-dungeon-tycoon-caveira-as/ficha",
    "type": "tema",
    "label": "ficha: Info",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "tema:mod-dungeon-tycoon-caveira-as/desbloqueio",
    "type": "tema",
    "label": "desbloqueio: PlayerResearch",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "tema:mod-dungeon-tycoon-caveira-as/menu",
    "type": "tema",
    "label": "menu: BuildMenu",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910001",
    "type": "evidencia",
    "label": "Caveirona · preço 2",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910002",
    "type": "evidencia",
-   "label": "Porta do Ás · preço 2",
+   "label": "Porta do Ás · preço 0",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910003",
    "type": "evidencia",
    "label": "Café isométrico · preço 0",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910004",
    "type": "evidencia",
    "label": "Café isométrico (sem paredes) · preço 0",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910005",
+   "type": "evidencia",
+   "label": "Corredor das Portas · preço 50",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910006",
+   "type": "evidencia",
+   "label": "Corredor de Casa · preço 50",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910007",
+   "type": "evidencia",
+   "label": "Corredor da Nave · preço 50",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910008",
+   "type": "evidencia",
+   "label": "Corredor de Hotel · preço 50",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910009",
+   "type": "evidencia",
+   "label": "Corredor Futurista 2019 · preço 50",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910010",
+   "type": "evidencia",
+   "label": "Corredor Futurista · preço 50",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "id": "evidencia:mod-dungeon-tycoon-caveira-as/item-910011",
+   "type": "evidencia",
+   "label": "Café isométrico · preço 0",
+   "count": 1,
+   "last": 1798002704862
   }
  ],
  "edges": [
@@ -80,70 +129,119 @@
    "to": "aula:mod-dungeon-tycoon-caveira-as",
    "type": "ensina",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "aula:mod-dungeon-tycoon-caveira-as",
    "to": "tema:mod-dungeon-tycoon-caveira-as/banco",
    "type": "usa",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "aula:mod-dungeon-tycoon-caveira-as",
    "to": "tema:mod-dungeon-tycoon-caveira-as/ficha",
    "type": "usa",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "aula:mod-dungeon-tycoon-caveira-as",
    "to": "tema:mod-dungeon-tycoon-caveira-as/desbloqueio",
    "type": "usa",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "aula:mod-dungeon-tycoon-caveira-as",
    "to": "tema:mod-dungeon-tycoon-caveira-as/menu",
    "type": "usa",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "projeto:mod-dungeon-tycoon-caveira-as",
    "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910001",
    "type": "cria",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "projeto:mod-dungeon-tycoon-caveira-as",
    "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910002",
    "type": "cria",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "projeto:mod-dungeon-tycoon-caveira-as",
    "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910003",
    "type": "cria",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
   },
   {
    "from": "projeto:mod-dungeon-tycoon-caveira-as",
    "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910004",
    "type": "cria",
    "count": 1,
-   "last": 1797933746544
+   "last": 1798002704862
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910005",
+   "type": "cria",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910006",
+   "type": "cria",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910007",
+   "type": "cria",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910008",
+   "type": "cria",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910009",
+   "type": "cria",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910010",
+   "type": "cria",
+   "count": 1,
+   "last": 1798002704862
+  },
+  {
+   "from": "projeto:mod-dungeon-tycoon-caveira-as",
+   "to": "evidencia:mod-dungeon-tycoon-caveira-as/item-910011",
+   "type": "cria",
+   "count": 1,
+   "last": 1798002704862
   }
  ],
  "events": [
   {
-   "id": "ev-mod-mxyjbxio",
+   "id": "ev-mod-mxzody3i",
    "kind": "evidence",
-   "at": 1797933746544,
+   "at": 1798002704862,
    "nodes": [
     "projeto:mod-dungeon-tycoon-caveira-as",
     "aula:mod-dungeon-tycoon-caveira-as"

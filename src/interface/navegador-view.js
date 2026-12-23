@@ -7,7 +7,7 @@ if(typeof show!=="function")return;
 const $=id=>document.getElementById(id);
 const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const say=t=>{const s=$("status");if(s)s.textContent=t;};
-const act=(text,fn,cls)=>{const b=mk("button",text,cls);b.onclick=async()=>{try{await fn();}catch(e){say("Navegador/plugin: "+String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,""));}};return b;};
+const act=(text,fn,cls)=>{const b=mk("button",text,cls);b.onclick=async()=>{try{await fn();}catch(e){say("Navegador/plugin: "+String(e&&e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,""));}};return b;};
 let scan=null,modo=null,doss=null,comp=null,arenaR=null,origem=null;
 
 function render(host){

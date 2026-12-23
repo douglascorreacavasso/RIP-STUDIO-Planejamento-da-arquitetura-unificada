@@ -16,5 +16,17 @@ copy /y "caveira_aberta.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-cavei
 copy /y "as_porta.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
 copy /y "cafe.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
 copy /y "cafe_aberto.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "doors_corridor.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "house_corridor_interior.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "sci_fi_spaceship_corridor.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "corridor_hotel.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "sci_fi_corridor_revisited_2019.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "sci_fi_corridor.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "kraken.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "tubarao.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "espelho.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "modo-estresse.png" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+copy /y "rip-*.json" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\" >> compilar.log
+xcopy /y /i /q "modelos" "%JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as\modelos" >> compilar.log
 echo [RIP] OK: mod instalado em %JOGO%\BepInEx\plugins\RipMod.dungeon-tycoon-caveira-as >> compilar.log
 exit /b 0

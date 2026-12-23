@@ -7,7 +7,9 @@ using BepInEx; using HarmonyLib; using UnityEngine; using Newtonsoft.Json.Linq;
 
 namespace RipMod {
 using Monsters = Pooling.Monsters;
-public class MonstroNovo { public int Id; public string Nome, Descricao, Modelo, Icone; public bool Gigante, Chefe; public float GiroY=180f, Escala=1f; public int Vida, Ataque; }
+public class MonstroNovo { public int Id; public string Nome, Descricao, Modelo, Icone; public bool Gigante, Chefe; public float GiroY=180f, Escala=1f; public int Vida, Ataque, Divide; }
+/* geração do monstro que se divide: 0 é o inteiro, cada morte solta dois menores */
+public class DivisaoRip : MonoBehaviour { public int ger; public Spawner de; }
 
 /* ---------- leitor do formato rip-modelo/1 ---------- */
 public class RModelo {
@@ -127,6 +129,20 @@ public class AnimadorRip : MonoBehaviour {
  }
 }
 
+/* ---------- corpo grande não atravessa parede: perto dela, o desenho recua para dentro da sala ---------- */
+public class LongeDaParede : MonoBehaviour {
+ Transform corpo; Vector3 meia, centro, posta; public Vector3 Soma; float prox; Vector3 alvo; static int camada;
+ public void Medir(Transform c,Bounds b){ corpo=c; var s=c.lossyScale; meia=Vector3.Scale(b.extents,s); centro=Vector3.Scale(b.center,s); posta=new Vector3(float.MaxValue,0,0); if(camada==0) camada=LayerMask.GetMask("Obstacle"); }
+ float Alcance(Vector3 d){ var l=Quaternion.Inverse(corpo.rotation)*d; return Mathf.Abs(l.x)*meia.x+Mathf.Abs(l.z)*meia.z+l.x*centro.x+l.z*centro.z; }
+ /* quanto o corpo passa da parede que está na direção d */
+ public float Fora(Vector3 pos,Vector3 d,Vector3 soma){ float a=Alcance(d)+Vector3.Dot(soma,d); RaycastHit h; return a>0&&Physics.Raycast(pos+Vector3.up,d,out h,Mathf.Max(a,0.05f),camada,QueryTriggerInteraction.Collide)?a-h.distance:0; }
+ static float Junta(float a,float b){ return a>0&&b>0?(b-a)/2f:b-a; }
+ void LateUpdate(){
+  if(corpo==null) return; if(Time.time>=prox){ prox=Time.time+0.08f; var p=corpo.position; alvo=new Vector3(Junta(Fora(p,Vector3.right,Vector3.zero),Fora(p,Vector3.left,Vector3.zero)),0,Junta(Fora(p,Vector3.forward,Vector3.zero),Fora(p,Vector3.back,Vector3.zero))); }
+  var l=transform.localPosition; if((l-posta).sqrMagnitude<1e-8f) l-=corpo.InverseTransformVector(Soma); Soma=Vector3.Lerp(Soma,alvo,1f-Mathf.Exp(-14f*Time.deltaTime)); posta=l+corpo.InverseTransformVector(Soma); transform.localPosition=posta;
+ }
+}
+
 /* ---------- monstros novos ---------- */
 public static class Modelos {
  public static List<MonstroNovo> Monstros=new List<MonstroNovo>(); public static readonly Dictionary<int,MonstroNovo> PorId=new Dictionary<int,MonstroNovo>();
@@ -134,7 +150,7 @@ public static class Modelos {
  static bool lido;
  public static void LerConfig(){
   if(lido) return; lido=true; var f=Path.Combine(Plugin.Pasta,"rip-monstros.json"); if(!File.Exists(f)) return;
-  foreach(var m in JArray.Parse(File.ReadAllText(f))){ var x=new MonstroNovo{Id=(int)m["id"],Nome=(string)m["nome"],Descricao=(string)m["descricao"]??"",Modelo=(string)m["modelo"],Icone=(string)m["icone"],Gigante=(bool?)m["gigante"]??false,Chefe=(bool?)m["chefe"]??false,GiroY=(float?)m["giroY"]??180f,Escala=(float?)m["escala"]??1f,Vida=(int?)m["vida"]??0,Ataque=(int?)m["ataque"]??0};
+  foreach(var m in JArray.Parse(File.ReadAllText(f))){ var x=new MonstroNovo{Id=(int)m["id"],Nome=(string)m["nome"],Descricao=(string)m["descricao"]??"",Modelo=(string)m["modelo"],Icone=(string)m["icone"],Gigante=(bool?)m["gigante"]??false,Chefe=(bool?)m["chefe"]??false,GiroY=(float?)m["giroY"]??180f,Escala=(float?)m["escala"]??1f,Vida=(int?)m["vida"]??0,Ataque=(int?)m["ataque"]??0,Divide=(int?)m["divide"]??0};
    Monstros.Add(x); PorId[x.Id]=x; }
   Plugin.Log.LogInfo("RIP: "+Monstros.Count+" monstros novos no pedido");
  }
@@ -174,13 +190,30 @@ public static class Modelos {
    foreach(var r in corpo.GetComponentsInChildren<Renderer>(true)) if(!RModelo.Pular(r)&&!r.name.StartsWith("RIP_")) r.enabled=false;
    var go=mdl.Montar(corpo,mat); go.transform.localRotation=Quaternion.Euler(0,m.GiroY,0);
    var nat=RModelo.Caixa(go,corpo,true); float alt0=Mathf.Max(orig.size.y,0.3f); AlturaNormal[e.GetInstanceID()]=alt0; float altN=Mathf.Max(nat.size.y,1e-3f);
-   float k=alt0/altN*(m.Gigante?2f:1f)*m.Escala; go.transform.localScale=Vector3.one*k;
+   float k=alt0/altN*(m.Gigante?2f:1f)*m.Escala*Fracao(m,e); go.transform.localScale=Vector3.one*k;
    nat=RModelo.Caixa(go,corpo,true); go.transform.localPosition+=new Vector3(orig.center.x-nat.center.x,orig.min.y-nat.min.y,orig.center.z-nat.center.z);
+   go.AddComponent<LongeDaParede>().Medir(corpo,RModelo.Caixa(go,corpo,true));
    try{ Traverse.Create(e).Field("_cachedRenderers").SetValue(go.GetComponentsInChildren<MeshRenderer>(true)); }catch{}
-   var cd=Traverse.Create(e).Field("clickDetector").GetValue<BoxCollider>(); if(m.Gigante&&cd!=null){ cd.size*=2f; cd.center*=2f; }
+   var cd=Traverse.Create(e).Field("clickDetector").GetValue<BoxCollider>(); if(cd!=null){ float q=(m.Gigante?2f:1f)*m.Escala*Fracao(m,e); cd.size*=q; cd.center*=q; }
    Plugin.Log.LogInfo("RIP: "+m.Nome+" com modelo 3D ("+mdl.J["malhas"].Count()+" malhas, escala "+k.ToString("0.00")+")");
   }
+  if(m.Divide>1){ int g=Geracao(e); if(g>0){ int l=e.loot.value*(g+1); Traverse.Create(e).Property("loot").SetValue(new LimitedStatInt(l,0,l)); e.health.maxValue=Mathf.Max(1f,e.health.maxValue*Fracao(m,e)); e.health.value=e.health.maxValue; e.baseMaxHealth=Mathf.RoundToInt(e.health.maxValue); } }
   if(m.Gigante&&e.health!=null){ e.health.maxValue*=2f; e.health.value=e.health.maxValue; e.baseMaxHealth=Mathf.RoundToInt(e.health.maxValue); }
+ }
+ /* ---------- divisão: 3 vidas = tamanho 3/3, 2/3 e 1/3; cada geração vale mais XP e mais ouro ---------- */
+ public static int Geracao(Enemy e){ var d=e.GetComponent<DivisaoRip>(); return d!=null?d.ger:0; }
+ public static float Fracao(MonstroNovo m,Enemy e){ return m.Divide>1?Mathf.Max(1,m.Divide-Geracao(e))/(float)m.Divide:1f; }
+ public static readonly List<GameObject> Filhos=new List<GameObject>();
+ public static void TirarFamilia(Spawner s){ foreach(var x in Filhos) if(x!=null&&x.GetComponent<DivisaoRip>().de==s) UnityEngine.Object.Destroy(x); }
+ public static void Dividir(Enemy e){
+  MonstroNovo m; var dados=e.myMonsterData; if(dados==null||!PorId.TryGetValue(dados.id,out m)||m.Divide<2) return; Filhos.RemoveAll(x=>x==null); int g=Geracao(e); var sp=Traverse.Create(e).Field("mySpawner").GetValue<Spawner>();
+  if(g<m.Divide-1&&Filhos.Count<150){
+   var room=e.currentlyInRoom; for(int i=0;i<2;i++){
+    var p=e.transform.position+e.transform.right*(i==0?-0.8f:0.8f); try{ var n=AstarPath.active.GetNearest(p); var q=(Vector3)n.position; q.y=e.transform.position.y; if(Vector3.Distance(q,e.transform.position)<3f) p=q; else p=e.transform.position; }catch{}
+    var go=UnityEngine.Object.Instantiate(dados.monsterPrefab.gameObject,p,e.transform.rotation); var d=go.AddComponent<DivisaoRip>(); d.ger=g+1; d.de=sp; var f=go.GetComponent<Enemy>(); if(sp!=null) f.LoadSpawnerData(sp); f.myMonsterData=dados; f.LoadMonsterData(); if(room!=null) f.currentlyInRoom=room; Filhos.Add(go); }
+   Plugin.Log.LogInfo("RIP: "+m.Nome+" se dividiu em dois (geração "+(g+2)+" de "+m.Divide+")"); }
+  /* a plataforma só gera outro quando a família inteira acabar */
+  if(sp!=null&&(sp.myMonster==null||sp.myMonster==e.gameObject)){ var irmao=Filhos.LastOrDefault(x=>x!=null&&x!=e.gameObject&&x.GetComponent<DivisaoRip>().de==sp&&x.GetComponent<Enemy>().isAlive); if(irmao!=null) sp.myMonster=irmao; }
  }
  /* gigantes: além da XP normal (dividida pelo dano), cada guerreiro que bateu ganha a XP inteira como bônus */
  /* o jogo solta a XP ANTES de anotar quem deu o golpe final: sem isto, quem derrota o gigante ficava sem bônus */
@@ -208,7 +241,7 @@ public static class Modelos {
   var m=mdl.Montar(go.transform,rend!=null?rend.sharedMaterial:null,it.SemParedes?(Func<string,bool>)(n=>n.StartsWith("wall",StringComparison.OrdinalIgnoreCase)):null);
   m.transform.localRotation=Quaternion.Euler(0,it.GiroY,0);
   var nat=RModelo.Caixa(m,go.transform,true); float lado0=Mathf.Max(orig.size.x,orig.size.z,0.5f), ladoN=Mathf.Max(nat.size.x,nat.size.z,1e-3f);
-  m.transform.localScale=Vector3.one*(lado0/ladoN*it.Fator);
+  float kk=lado0/ladoN*it.Fator, muro=Salas.AlturaMuro(); /* regra do jogo: nada passa do topo do muro */ if(muro>0&&nat.size.y*kk>muro) kk=muro/Mathf.Max(1e-3f,nat.size.y); m.transform.localScale=Vector3.one*kk;
   nat=RModelo.Caixa(m,go.transform,true); m.transform.localPosition+=new Vector3(orig.center.x-nat.center.x,orig.min.y-nat.min.y,orig.center.z-nat.center.z);
   var anim=m.GetComponent<AnimadorRip>(); if(anim!=null) anim.enabled=false;
  }
@@ -221,6 +254,9 @@ public static class Modelos {
 [HarmonyPatch(typeof(MonsterScriptableObject),"get_description")] static class P_MonstroDesc{ static void Postfix(MonsterScriptableObject __instance, ref string __result){ MonstroNovo m; if(__instance!=null&&Modelos.PorId.TryGetValue(__instance.id,out m)&&m.Descricao.Length>0) __result=m.Descricao; } }
 [HarmonyPatch(typeof(Enemy),"LoadMonsterData")] static class P_MonstroCorpo{ static void Postfix(Enemy __instance){ try{ Modelos.AplicarNoInimigo(__instance); }catch(Exception e){ Debug.LogError("RIP: erro em modelo do monstro: "+e); } } }
 [HarmonyPatch(typeof(Enemy),"TakeDamage")] static class P_UltimoGolpe{ static void Prefix(Enemy __instance, Entity instigator){ if(__instance!=null&&instigator!=null&&Modelos.Nosso(__instance.myMonsterData)) Modelos.UltimoGolpe[__instance]=instigator; } static void Postfix(Enemy __instance){ if(__instance!=null) Modelos.UltimoGolpe.Remove(__instance); } }
+/* modo construir: o jogo tira o monstro da plataforma; os irmãos dele saem juntos */
+[HarmonyPatch(typeof(Spawner),"OnGameModeChanged")] static class P_DivideConstruir{ static void Postfix(Spawner __instance){ if(Game.Instance.gameMode==Game.GameMode.BUILD) Seguro.Rodar("família no modo construir",()=>Modelos.TirarFamilia(__instance)); } }
+[HarmonyPatch(typeof(Enemy),"Death")] static class P_Divide{ static void Postfix(Enemy __instance){ Seguro.Rodar("divisão do monstro",()=>Modelos.Dividir(__instance)); } }
 [HarmonyPatch(typeof(Enemy),"DropXP")] static class P_MonstroXP{ static void Postfix(Enemy __instance){ try{ Modelos.BonusXP(__instance); }catch(Exception e){ Debug.LogError("RIP: erro em bônus de XP: "+e); } } }
 /* saves antigos: quando a lista de monstros do jogador fica pronta, entrega o que faltar */
 public class VigiaMonstros : MonoBehaviour { float prox; void Update(){ if(Time.unscaledTime<prox) return; prox=Time.unscaledTime+2f; try{ var p=Player.Instance; if(p==null) return; if(p.monsters!=null&&p.monsters.all!=null&&p.monsters.all.Count>0) Modelos.Entregar(p.monsters); if(GameManager.state.ToString()=="IN_GAME"&&p.research!=null) Itens.Liberar(p.research); }catch(Exception e){ Seguro.Rodar("vigia",()=>{ throw e; }); } } }

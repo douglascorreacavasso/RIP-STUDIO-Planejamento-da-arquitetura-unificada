@@ -15,6 +15,13 @@
   <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
   <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
   <Reference Include="Newtonsoft.Json"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="AstarPathfindingProject"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\AstarPathfindingProject.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.UI"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.UIModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.AnimationModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
   <Reference Include="BepInEx"><HintPath>$(BepCore)\BepInEx.dll</HintPath><Private>false</Private></Reference>
   <Reference Include="0Harmony"><HintPath>$(BepCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
  </ItemGroup>

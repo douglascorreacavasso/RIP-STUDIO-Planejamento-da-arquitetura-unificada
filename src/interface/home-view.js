@@ -42,7 +42,7 @@ chrome=function(v){
  for(const b of document.querySelectorAll("#tabs button"))b.classList.toggle("on",b.dataset.view===v);
  for(const b of document.querySelectorAll("#nav .railitem"))b.classList.toggle("on",b.dataset.view===v);
  const ab=ABAS.find(x=>x[1]===v);
- document.title="RIP — Réplica de Imagem de Programas — "+(ab?ab[0]:(typeof v==="string"?v:"Início"));
+ document.title="RIP — Réplica de Imagem de Programas — "+(ab?ab[0]:document.querySelector('#nav [data-view="'+v+'"],#tabs [data-view="'+v+'"]')?.title||document.querySelector('#tabs [data-view="'+v+'"]')?.textContent.trim()||(typeof v==="string"?v:"Início"));
  const vn=$("viewname");if(vn)vn.textContent=ab?ab[0]:(v||"Início");
 };
 

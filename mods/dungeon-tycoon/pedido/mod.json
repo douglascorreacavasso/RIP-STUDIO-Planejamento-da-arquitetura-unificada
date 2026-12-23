@@ -1,7 +1,7 @@
 {
  "slug": "dungeon-tycoon-caveira-as",
  "titulo": "Caveirona, Porta do Ás, monstros 3D e Café (RIP)",
- "versao": "1.3.0",
+ "versao": "1.4.0",
  "itens": [
   {
    "id": 910001,
@@ -32,8 +32,8 @@
   {
    "id": 910002,
    "nome": "Porta do Ás",
-   "descricao": "Porta em forma de carta: o Ás de espadas. Quando abre, a carta gira. Criada pelo RIP.",
-   "preco": 2,
+   "descricao": "A porta normal do jogo com a carta do Ás cobrindo os dois lados. Decorativa e grátis.",
+   "preco": 0,
    "icone": "as_porta.png",
    "visual": "carta-porta",
    "categoria": "Door",
@@ -59,7 +59,8 @@
    "tamanho": [
     6,
     6
-   ]
+   ],
+   "oculto": true
   },
   {
    "id": 910004,
@@ -76,33 +77,170 @@
    "tamanho": [
     6,
     6
-   ]
+   ],
+   "oculto": true
+  },
+  {
+   "id": 910005,
+   "nome": "Corredor das Portas",
+   "descricao": "Corredor das Portas, para acoplar um no outro. 14 portas já no lugar: quem entra por uma sai por outra, menos onde você puser uma porta do jogo.",
+   "preco": 50,
+   "icone": "doors_corridor.png",
+   "modelo": "doors_corridor",
+   "visual": "sala",
+   "categoria": "Room",
+   "base": {
+    "tipo": "Room"
+   },
+   "sala": {
+    "teleporte": true
+   }
+  },
+  {
+   "id": 910006,
+   "nome": "Corredor de Casa",
+   "descricao": "Corredor de Casa, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",
+   "preco": 50,
+   "icone": "house_corridor_interior.png",
+   "modelo": "house_corridor_interior",
+   "visual": "sala",
+   "categoria": "Room",
+   "base": {
+    "tipo": "Room"
+   },
+   "sala": {}
+  },
+  {
+   "id": 910007,
+   "nome": "Corredor da Nave",
+   "descricao": "Corredor da Nave, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",
+   "preco": 50,
+   "icone": "sci_fi_spaceship_corridor.png",
+   "modelo": "sci_fi_spaceship_corridor",
+   "visual": "sala",
+   "categoria": "Room",
+   "base": {
+    "tipo": "Room"
+   },
+   "sala": {}
+  },
+  {
+   "id": 910008,
+   "nome": "Corredor de Hotel",
+   "descricao": "Corredor de Hotel, para acoplar um no outro. 6 portas já no lugar, que você pode trocar mas não apagar. Modelo de Helyx Silveira, licença CC-BY-4.0.",
+   "preco": 50,
+   "icone": "corridor_hotel.png",
+   "modelo": "corridor_hotel",
+   "visual": "sala",
+   "categoria": "Room",
+   "base": {
+    "tipo": "Room"
+   },
+   "sala": {}
+  },
+  {
+   "id": 910009,
+   "nome": "Corredor Futurista 2019",
+   "descricao": "Corredor Futurista 2019, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",
+   "preco": 50,
+   "icone": "sci_fi_corridor_revisited_2019.png",
+   "modelo": "sci_fi_corridor_revisited_2019",
+   "visual": "sala",
+   "categoria": "Room",
+   "base": {
+    "tipo": "Room"
+   },
+   "sala": {}
+  },
+  {
+   "id": 910010,
+   "nome": "Corredor Futurista",
+   "descricao": "Corredor Futurista, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",
+   "preco": 50,
+   "icone": "sci_fi_corridor.png",
+   "modelo": "sci_fi_corridor",
+   "visual": "sala",
+   "categoria": "Room",
+   "base": {
+    "tipo": "Room"
+   },
+   "sala": {}
+  },
+  {
+   "id": 910011,
+   "nome": "Café isométrico",
+   "descricao": "Sala de descanso com 4 lugares. Recupera 2× mais que o acampamento e tem 5× mais comida. Encoste a porta numa parede: ela abre a passagem. Aperte R para girar.",
+   "preco": 0,
+   "icone": "cafe.png",
+   "visual": "sala",
+   "modelo": "cafe",
+   "categoria": "Room",
+   "base": {
+    "tipo": "Room"
+   },
+   "sala": {
+    "descanso": true,
+    "cura": 2,
+    "comida": 5,
+    "encaixe": true,
+    "vela": true,
+    "janela": true
+   }
   }
  ],
  "monstros": [
   {
    "id": 920001,
    "nome": "Kraken",
-   "descricao": "Polvo gigante de tentáculos ondulantes. 2× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início.",
+   "descricao": "Polvo gigante de tentáculos ondulantes. 6× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início. Ao morrer se divide em dois menores, 3 vidas, e cada uma vale mais XP e ouro.",
    "modelo": "kraken",
    "icone": "kraken.png",
-   "gigante": true
+   "gigante": true,
+   "escala": 3,
+   "divide": 3
   },
   {
    "id": 920002,
    "nome": "Tubarão",
-   "descricao": "Tubarão gigante. 2× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início.",
+   "descricao": "Tubarão gigante. 6× maior e com 2× mais vida que um monstro normal (mesmo ataque). Ao ser derrotado, dá XP de bônus a TODOS os guerreiros que o atacaram. Grátis desde o início. Ao morrer se divide em dois menores, 3 vidas, e cada uma vale mais XP e ouro.",
    "modelo": "tubarao",
    "icone": "tubarao.png",
-   "gigante": true
+   "gigante": true,
+   "escala": 3,
+   "divide": 3
   },
   {
    "id": 920003,
    "nome": "Arquiteto do Espelho",
-   "descricao": "Chefe de cristal com lâminas de espelho, animado (parado, andando e atacando). Vai no gerador de chefe. Grátis desde o início.",
+   "descricao": "Chefe de cristal com lâminas de espelho, animado (parado, andando e atacando). Vai no gerador de chefe. Grátis desde o início. Ao morrer se divide em dois menores, 3 vidas, e cada uma vale mais XP e ouro.",
    "modelo": "espelho",
    "icone": "espelho.png",
-   "chefe": true
+   "chefe": true,
+   "divide": 3
+  }
+ ],
+ "modos": [
+  {
+   "id": "estresse",
+   "nome": "Estresse",
+   "herois": 500,
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "estoque": 20,
+   "nascimento": 3,
+   "porVez": 2,
+   "forca": 3,
+   "velocidade": 3,
+   "armadilha": 2,
+   "opcoes": [
+    200,
+    500
+   ],
+   "icone": "modo-estresse.png",
+   "descricao": "corneta"
   }
  ]
 }

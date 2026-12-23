@@ -1,0 +1,24 @@
+[
+ {
+  "niveis": [
+   1,
+   2,
+   3
+  ],
+  "id": "estresse",
+  "nome": "Estresse",
+  "herois": 500,
+  "estoque": 20,
+  "nascimento": 3,
+  "porVez": 2,
+  "forca": 3,
+  "velocidade": 3,
+  "armadilha": 2,
+  "opcoes": [
+   200,
+   500
+  ],
+  "icone": "modo-estresse.png",
+  "descricao": "corneta"
+ }
+]

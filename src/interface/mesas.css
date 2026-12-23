@@ -234,7 +234,7 @@ body .layout #workspace:has(.desk7){padding-top:0}
 .banc11r h3{margin:12px 0 4px}.banc11p{margin:2px 0;font-size:13px}
 .banc11t{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:4px 0 8px}.banc11t th,.banc11t td{border:1px solid var(--line,#2a3446);padding:3px 10px;text-align:right}.banc11t th{opacity:.8;font-weight:600}
 /* Continuar ao mesmo tempo */
-.juntos7{background:#102430;border:1px solid #244454;border-radius:12px;padding:10px 16px}.juntos7 span{color:#a4c5d8;font-size:13px}
+.archive .juntos7 button{flex:none;width:auto;color:#092f37}.juntos7{background:#102430;border:1px solid #244454;border-radius:12px;padding:10px 16px}.juntos7 span{color:#a4c5d8;font-size:13px}
 .marca7{display:flex;align-items:center;gap:6px;font-size:12px;color:#a4c5d8;white-space:nowrap;cursor:pointer}
 /* mesas Ajustes e Melhorias */
 .mn{display:grid;gap:14px;max-width:1180px}.mn-topo h1{margin:0!important}.mn-topo p{margin:4px 0 0;color:#a4c5d8;max-width:760px}
@@ -260,3 +260,6 @@ body .layout #workspace:has(.desk7){padding-top:0}
 .mn-paletas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.mn-paletas button{text-align:left;padding:12px;border-radius:12px;display:grid;gap:4px;align-content:start}.mn-paletas div{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid #2a4356;margin-bottom:4px}.mn-paletas i{flex:1}.mn-paletas small{color:#8eacbe;font-weight:400}
 .mn-hl{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid #224151;padding:10px 0}.mn-hl time{color:#8eacbe;font-size:12px}.mn-hl strong,.mn-hl span{display:block}.mn-hl div span{font-size:13px;color:#a4c5d8;overflow-wrap:anywhere}
 @media(max-width:1500px){#tabs{gap:5px;padding-left:14px}#tabs button{padding:6px 11px!important;min-width:0!important}#tabs .search8{width:clamp(110px,11vw,170px);min-width:0}}
+.exemplo11{margin:0 0 10px;padding:8px 14px;border:1px solid #6b5a24;border-left:3px solid #f2c14e;border-radius:8px;background:#231f10;color:#f6dd9a;font-size:13px}
+
+.gh-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 14px}.gh-campos label{display:grid;gap:4px;font-size:12px}.gh-campos input{width:100%;box-sizing:border-box}

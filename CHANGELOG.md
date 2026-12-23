@@ -1,3 +1,6 @@
+## Não lançado — 23/12/2026
+- Mesas Ajustes e Melhorias, até 3 trabalhos pesados ao mesmo tempo e revisão das telas. Detalhes em documentos/RODADA-MESAS-AJUSTES-MELHORIAS.md.
+
 ## 0.2.0-alpha.3 — 20/12/2026 · integração da versão completa
 - Junta o main (Academia com 56 cursos, currículo detalhado, grafo de aprendizado persistente) com a rodada de clonador, GitHub, ficha de observação, melhorias e telas do protótipo do documento. O branch anterior referenciava src/core/curriculum.js e src/core/learning-graph.js sem tê-los: a interface abria vazia.
 - Corrige a quebra na carga do app.js (#nav sem botão) e a Tela 01 que apagava o RIP Companion (todo show() seguinte quebrava em #observe).

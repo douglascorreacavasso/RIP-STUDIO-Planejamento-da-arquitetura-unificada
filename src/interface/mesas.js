@@ -14,7 +14,7 @@ for(let name of ['File','Editar','View','Windows','Help'])menu.append(b(name,()=
 Oficina.menu(v=>show(v))
 const icons={melhorias:'M4 20L16 8M12 4h8v8M4 5v6M1 8h6M16 15v6M13 18h6',clone:'M9 9h12v12H9zM5 15H3V3h12v2',github:'M6 3v13m0 0a3 3 0 1 0 .01 0M18 8a3 3 0 1 0-.01 0M18 8v2q0 4-6 4t-6 3',ferramentas:'M5 3l5 5-2 2-5-5q-2 8 6 8l8 8 4-4-8-8q0-7-8-6z'}
 function decorate(){
- const rail=$('nav');if(!rail)return;if(['perguntas','ajuda'].includes(current)){rail.querySelectorAll('.railextra').forEach(x=>x.remove());return}
+ const rail=$('nav');if(!rail)return
  const groups=[
  ['ACERVO',[['history','Histórico','M4 5V11H10 M4 11A8 8 0 1 1 5 17M12 7V12L15 14'],['queue','Fila de trabalho','M3 6H5M9 6H21M3 12H5M9 12H21M3 18H5M9 18H21']]],
  ['ANÁLISE',[['n8n','Hub n8n','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],['perguntas','Perguntas','M3 4H21V17H10L4 21V17H3ZM7 9H17M7 13H13'],['learning-graph','Grafo','M5 5L19 9L12 20ZM3 3H7V7H3ZM17 7H21V11H17ZM10 18H14V22H10Z'],['flow','Fluxograma','M3 3H9V9H3ZM15 15H21V21H15ZM9 6H18V15'],['qa','Testes','M9 3H15M10 3V10L4 20H20L14 10V3M8 14H16'],['benchmark','Bancada de estresse','M3 20H21M6 20V12M11 20V6M16 20V9M21 4L17 8L13 5L6 11']]],
@@ -320,7 +320,7 @@ function live8(a,editor,model,host){
   let data
   try{data=JSON.parse(model.getLineContent(1).slice('// RIP • layout '.length))}catch{}
   if(!Array.isArray(data)||!data.every(n=>n&&/^item\d+$/.test(n.id)&&[n.x,n.y,n.w,n.h].every(Number.isFinite))){stage.textContent='Revise o layout da primeira linha.';return}
-  for(const [i,n] of data.slice(0,500)){
+  for(const n of data.slice(0,500)){
    const item=el('div',String(n.text),'piece8')
    if(n.kind==='Button')item.classList.add('action8')
    item.title=n.id+' • Arraste para reposicionar. Clique para ir ao evento.'
@@ -449,7 +449,7 @@ function register(a,kind='project_open'){if(!a)return;learn({kind,projectId:'mes
 let casoFoco=''
 const icPasta='M3 6H10L12 8H21V19H3Z',icCopiar='M9 9h11v11H9zM5 15H4V4h11v1',icPlay='M7 4L19 12L7 20Z',icDoc='M6 3H14L19 8V21H6ZM14 3V8H19'
 function link7(txt,d,fn,titulo){const x=b(txt,fn);x.className='link7';x.prepend(glyph(d));if(titulo)x.title=titulo;return x}
-function limpo(e){return String(e&&e.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,'')}
+function limpo(e){return String(e&&e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,'')}
 /* cada projeto tem o próprio registro: dá para trocar de aba e voltar sem perder nada, e rodar até 3 juntos */
 const corridas={},marcados7=new Set()
 const logDe=id=>document.querySelector('#caso-'+id+' .caso7log')
@@ -523,8 +523,12 @@ async function historyPanel(host){
 window.addEventListener('keydown',ev=>{if(editor&&ev.ctrlKey&&ev.key.toLowerCase()==='s'){ev.preventDefault();ev.stopImmediatePropagation();W.querySelector('.edgrid button[data-save]')?.click()}},true)
 const ok=()=>!dirty||confirm('Descartar as alterações não salvas?')
 window.addEventListener('beforeunload',e=>{if((dirty||photoDraft)&&!confirm('Fechar sem salvar?')){e.preventDefault();e.returnValue=false}})
+/* telas ainda desenhadas com dados inventados: dizer isso na própria tela */
+const EXEMPLO={novaobs:'Exemplo: a janela, a ficha e o programa Pinta abaixo são fictícios. Funcionam de verdade os quatro botões do quadro Mimetismo.',perguntas:'Exemplo: perguntas fictícias sobre o programa Pinta, só para mostrar como será. As respostas ainda não são guardadas.',ajuda:'Exemplo de tela explicada, com dados fictícios do programa Pinta.'}
+const rodape0=$('status').innerHTML
 show=function(v){
  if(!ok())return
+ $('status').innerHTML=rodape0;rodapeDoGrafo()
  dispose();dispose=()=>{};dirty=false;doc=null;editor=null;current=v
  if(v==='acervo'){prev('home');W.replaceChildren();document.title='RIP Studio • Biblioteca';$('viewname').textContent='Biblioteca';window.RIP_VIEW=v;collection8().catch(e=>status(e.message))}
  else if(v==='ajustes'||v==='melhorar'){prev('home');W.replaceChildren();window.RIP_VIEW=v;RIPMesasView(v,W,{learn,LG,glyph,show})}
@@ -533,6 +537,8 @@ show=function(v){
  W.append(el('h1',desks[v]));if(v==='foto')photo();else if(v==='logo')logo();else workspace(v)
  }else prev(v)
  tabs(v);decorate();W.scrollTop=0;document.body.dataset.page=v
+ if(!desks[v]){const t=document.querySelector('#nav [data-view="'+v+'"]')?.title;if(t){document.title='RIP Studio • '+t;$('viewname').textContent=t}}
+ if(EXEMPLO[v])W.prepend(el('p',EXEMPLO[v],'exemplo11'))
  if(v==='melhorias')document.title='RIP Studio • Programa existente • Melhorias'
  if(v==='lessons'){$('viewname').textContent='Modo aula';classRoom(lessonSession).catch(e=>status(e.message));lessonSession=null}
  if(v==='melhorias'){$('viewname').textContent='Programa existente • Melhorias';W.prepend(b('Voltar ao programa existente',()=>show('replicar')))}
@@ -800,8 +806,9 @@ async function classRoom(session){
  projects.onchange=()=>open(projects.value).catch(fail);pages.onchange=()=>screen(pages.value).catch(fail)
  function fail(e){report.textContent=e.message}
  async function open(project,token){
-  const rev=++revision;report.textContent='Indexando telas e símbolos…'
-  const result=await call('study7',{project,session:token});if(rev!==revision||!result)return
+  const rev=++revision,antes=report.textContent;report.textContent='Indexando telas e símbolos…'
+  const result=await call('study7',{project,session:token});if(rev!==revision)return
+  if(!result){report.textContent=antes;return}
   map=result;projects.value=project
   report.textContent=map.root+'  •  '+map.files.length+' fontes  /  '+map.screens.length+' documentos HTML  /  '+map.symbols.length+' símbolos indexados  /  '+map.skipped+' ignorados'+(map.limited?' • leitura parcial':'')
   pages.replaceChildren();tree.replaceChildren();middle.replaceChildren();detail.replaceChildren()
@@ -913,7 +920,8 @@ async function classRoom(session){
   d.addEventListener('click',e=>{e.preventDefault();const n=e.target.closest('[data-rip7]');if(targets.includes(n))focus(targets.indexOf(n))},true)
   focus(0)
  }
- await open(session?'':all.find(n=>n.toLowerCase()==='origami')||all[0],session)
+ if(!session&&!all.length){report.textContent='Nenhum programa encontrado na pasta GitHub. Use Outra pasta para escolher um.';return}
+  await open(session?'':all.find(n=>n.toLowerCase()==='origami')||all[0],session)
 }
 
 function workspace(v){
