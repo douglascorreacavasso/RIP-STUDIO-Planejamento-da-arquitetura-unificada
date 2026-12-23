@@ -1,0 +1,8 @@
+# Dossiê multimídia R1 candidato
+Entrada localizada em src/interface/project-brief.html. Permite objetivo textual livre e anexos explicitamente selecionados. Calcula SHA-256 local; não copia arquivos, não executa código, não acessa rede, não altera userData. Exporta manifesto rip.project-brief.v1 e recibo rip.project-receipt.v1 com status queued, que pode ser importado manualmente no registro candidato separado. Não é confirmação de execução de projeto. Conteúdo fica na origem; hashes permitem verificar os mesmos bytes posteriormente.
+## Experimento real com motores RIP
+Em duas imagens sintéticas de 160×100 de robô fictício, RIPVision.regions e RIPTracking.track em cena integral detectaram uma única região de 66,25% da largura e 100% da altura. Recorte manual do visor de 60×30 isolou duas regiões oculares e uma boca, três tracks ao longo de dois quadros. Isso não valida a análise de vídeo enviado pelo usuário. O fluxo futuro precisa de anotações espaciais hierárquicas e evidência de abstinência antes de produzir resultados.
+## Limites
+A candidata apenas cadastra tarefa e referências. Ainda não está integrada ao registro dinâmico, ao fluxo de programação automatizada, nem instalada. Não produz pacote final do EMOTION, não infere emoções de pessoas, não importa arquivos sem seleção.
+
+Campos de proposta compatíveis conceitualmente com o contrato histórico HIP: objetivo, linguagem, arquivo alvo, critérios e interface, sem alegar compatibilidade executável com a API Python.

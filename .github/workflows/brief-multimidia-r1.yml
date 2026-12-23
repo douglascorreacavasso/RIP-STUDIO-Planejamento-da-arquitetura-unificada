@@ -1,0 +1,26 @@
+name: RIP dossiê multimídia candidato
+on:
+  push:
+    branches: ['candidate/brief-multimidia-r1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test testes/project-brief.test.js
+      - run: pip install playwright==1.51.0 && playwright install --with-deps chromium
+      - run: python testes/project-brief-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rip-brief-r1-evidence
+          path: evidence/rip-brief-r1/
