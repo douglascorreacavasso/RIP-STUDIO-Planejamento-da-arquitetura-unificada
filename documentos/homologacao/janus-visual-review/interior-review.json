@@ -1,0 +1,23 @@
+{
+  "schema": "rip-visual-review/1",
+  "baseline": {
+    "width": 96,
+    "height": 96,
+    "meanAbsoluteError": 1.5833333333333333,
+    "changedPixels": 0,
+    "changedFraction": 0,
+    "box": null
+  },
+  "status": "review_required",
+  "reason": "evidência JANUS de alteração abaixo do limiar RGB",
+  "janus": {
+    "engine": "JANUS 0.1.2",
+    "changedPixels": 768,
+    "edgeChanged": 224,
+    "contourCount": 2,
+    "boxDifferences": 0,
+    "visualReview": true
+  },
+  "homologated": false,
+  "scope": "quadros fornecidos; revisão humana, sem captura ou aplicação automática"
+}

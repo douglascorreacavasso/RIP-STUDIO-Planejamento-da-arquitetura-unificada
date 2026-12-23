@@ -18,3 +18,5 @@ contextBridge.exposeInMainWorld("Oficina",{call:(k,d)=>ipcRenderer.invoke("rip:m
 contextBridge.exposeInMainWorld("RIPGrafo",Object.freeze({fontes:()=>ipcRenderer.invoke("rip:grafo-fontes"),nerael:g=>ipcRenderer.invoke("rip:grafo-nerael",g)}));
 contextBridge.exposeInMainWorld("RIPDialogo",Object.freeze({ouvir:fn=>ipcRenderer.on("rip:dialogo",(_,p)=>fn(p)),recebido:id=>ipcRenderer.send("rip:dialogo-recebido",String(id)),responder:(id,i)=>ipcRenderer.send("rip:dialogo-resposta",String(id),Number(i))}));
 contextBridge.exposeInMainWorld("RIPMesas",Object.freeze({call:(k,d)=>ipcRenderer.invoke("rip:mesas",k,d),ouvir:fn=>ipcRenderer.on("rip:mesas-ev",(_,m)=>fn(m))}));
+
+contextBridge.exposeInMainWorld("RIPLocalJanus",Object.freeze({review:raw=>ipcRenderer.invoke("rip:janus-review",raw)}));

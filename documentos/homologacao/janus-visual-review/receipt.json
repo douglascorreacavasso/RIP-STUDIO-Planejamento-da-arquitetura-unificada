@@ -1,0 +1,440 @@
+{
+  "schema": "rip.janus.synthetic-review.v1",
+  "criteria": {
+    "min_recall_gain": 0.2,
+    "max_additional_fp": 0,
+    "base_rgb_threshold": 30,
+    "min_mean_for_new_review": 1,
+    "min_changed_pixels": 4,
+    "seed_roles": [
+      [
+        17,
+        "train"
+      ],
+      [
+        43,
+        "holdout"
+      ],
+      [
+        89,
+        "holdout"
+      ]
+    ]
+  },
+  "summary": {
+    "train": {
+      "baseline": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "recall": 0.3333333333333333
+      },
+      "candidate": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "recall": 0.6666666666666666
+      },
+      "abstained": 3
+    },
+    "holdout": {
+      "baseline": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 4,
+        "tn": 8,
+        "recall": 0.3333333333333333
+      },
+      "candidate": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "tn": 8,
+        "recall": 0.6666666666666666
+      },
+      "abstained": 6
+    }
+  },
+  "cases": [
+    {
+      "seed": 17,
+      "split": "train",
+      "family": "shift",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "state": "review_required",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 560,
+        "edgeChanged": 488,
+        "contourCount": 2,
+        "boxDifferences": 1,
+        "visualReview": true
+      },
+      "reason": "alerta RGB anterior preservado"
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "family": "interior",
+      "expected": true,
+      "baseline": false,
+      "candidate": true,
+      "state": "review_required",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 768,
+        "edgeChanged": 224,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "family": "tiny",
+      "expected": true,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 1,
+        "edgeChanged": 8,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "family": "quantization",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 9216,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "family": "transparent",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "no_change_observed",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 0,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": false
+      },
+      "reason": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "family": "identical",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "no_change_observed",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 0,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": false
+      },
+      "reason": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "family": "uniform",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": null,
+      "reason": "contorno indefinido"
+    },
+    {
+      "seed": 43,
+      "split": "holdout",
+      "family": "shift",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "state": "review_required",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 560,
+        "edgeChanged": 488,
+        "contourCount": 2,
+        "boxDifferences": 1,
+        "visualReview": true
+      },
+      "reason": "alerta RGB anterior preservado"
+    },
+    {
+      "seed": 43,
+      "split": "holdout",
+      "family": "interior",
+      "expected": true,
+      "baseline": false,
+      "candidate": true,
+      "state": "review_required",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 768,
+        "edgeChanged": 224,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "seed": 43,
+      "split": "holdout",
+      "family": "tiny",
+      "expected": true,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 1,
+        "edgeChanged": 8,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "seed": 43,
+      "split": "holdout",
+      "family": "quantization",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 9216,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "seed": 43,
+      "split": "holdout",
+      "family": "transparent",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "no_change_observed",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 0,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": false
+      },
+      "reason": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "seed": 43,
+      "split": "holdout",
+      "family": "identical",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "no_change_observed",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 0,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": false
+      },
+      "reason": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "seed": 43,
+      "split": "holdout",
+      "family": "uniform",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": null,
+      "reason": "contorno indefinido"
+    },
+    {
+      "seed": 89,
+      "split": "holdout",
+      "family": "shift",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "state": "review_required",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 560,
+        "edgeChanged": 488,
+        "contourCount": 2,
+        "boxDifferences": 1,
+        "visualReview": true
+      },
+      "reason": "alerta RGB anterior preservado"
+    },
+    {
+      "seed": 89,
+      "split": "holdout",
+      "family": "interior",
+      "expected": true,
+      "baseline": false,
+      "candidate": true,
+      "state": "review_required",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 768,
+        "edgeChanged": 224,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "seed": 89,
+      "split": "holdout",
+      "family": "tiny",
+      "expected": true,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 1,
+        "edgeChanged": 8,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "seed": 89,
+      "split": "holdout",
+      "family": "quantization",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 9216,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": true
+      },
+      "reason": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "seed": 89,
+      "split": "holdout",
+      "family": "transparent",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "no_change_observed",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 0,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": false
+      },
+      "reason": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "seed": 89,
+      "split": "holdout",
+      "family": "identical",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "no_change_observed",
+      "janus": {
+        "engine": "JANUS 0.1.2",
+        "changedPixels": 0,
+        "edgeChanged": 0,
+        "contourCount": 2,
+        "boxDifferences": 0,
+        "visualReview": false
+      },
+      "reason": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "seed": 89,
+      "split": "holdout",
+      "family": "uniform",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "state": "abstain",
+      "janus": null,
+      "reason": "contorno indefinido"
+    }
+  ],
+  "regression": {
+    "vision.test.js": {
+      "total": 200,
+      "failed": []
+    },
+    "tracking.test.js": {
+      "total": 56,
+      "failed": []
+    }
+  },
+  "default_unchanged": true,
+  "actual_transport": true,
+  "gate": true,
+  "limits": [
+    "synthetic frames only",
+    "human review, not acceptance",
+    "zero false alerts does not imply no risk",
+    "minimal changes abstained",
+    "uniform/unsupported geometry abstained",
+    "Electron UI wiring not executed in this battery"
+  ]
+}

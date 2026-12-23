@@ -31,7 +31,30 @@ function createVision(A){
    for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=(y*width+x)*4;const inside=x>=6+i*8&&x<18+i*8&&y>=14&&y<26;rgba.set(inside?[30,160,210,255]:[230,230,230,255],p);}
    return {time,width,height,rgba};});
  }
- return {frame,schedule,diff,timeline,regions,sample};
+ // Human review only: preserve legacy diff, and use JANUS evidence only on request.
+ async function reviewVisual(a,b,{threshold=30,janusRunner}={}){
+  const d=diff(a,b,threshold),{heat,...baseline}=d;
+  const done=(status,reason,janus=null)=>({schema:"rip-visual-review/1",baseline,status,reason,janus,homologated:false,scope:"quadros fornecidos; revisão humana, sem captura ou aplicação automática"});
+  const legacy=d.changedPixels>0;
+  if(typeof janusRunner!=="function")return done(legacy?"review_required":"abstain","motor não configurado");
+  if(Math.min(d.width,d.height)<16||Math.max(d.width,d.height)>128)return done(legacy?"review_required":"abstain","JANUS aceita RGB 16–128 px; sem redimensionar");
+  function rgb(f){return Array.from({length:f.height},(_,y)=>Array.from({length:f.width},(_,x)=>{
+    const j=(y*f.width+x)*4,alpha=f.rgba[j+3]/255;
+    return [0,1,2].map(k=>Math.round(f.rgba[j+k]*alpha));
+  }));}
+  let r;
+  try{r=await janusRunner({visual_pair:{original:rgb(a),copia:rgb(b)}});}catch{return done(legacy?"review_required":"abstain","falha do motor");}
+  const ev=r?.visual_evidence,valid=r?.visual_state==="cpu_children_native_candidate"&&r.screen_capture===false&&ev&&
+    [ev.changed_pixels,ev.edge_changed,ev.contour_count].every(n=>Number.isInteger(n)&&n>=0&&n<=d.width*d.height)&&
+    typeof r.visual_review==="boolean"&&Number.isInteger(r.total)&&r.total>=0;
+  if(!valid)return done(legacy?"review_required":"abstain",r?.estado==="abster_contorno"?"contorno indefinido":"motor indisponível ou sem evidência");
+  const janus={engine:"JANUS 0.1.2",changedPixels:ev.changed_pixels,edgeChanged:ev.edge_changed,contourCount:ev.contour_count,boxDifferences:r.total,visualReview:r.visual_review};
+  if(legacy)return done("review_required","alerta RGB anterior preservado",janus);
+  if(r.visual_review&&d.meanAbsoluteError>1&&ev.changed_pixels>=4)return done("review_required","evidência JANUS de alteração abaixo do limiar RGB",janus);
+  if(r.visual_review)return done("abstain","alteração mínima ou ruído; requer inspeção humana",janus);
+  return done("no_change_observed","nenhuma alteração nos sinais medidos; não significa aprovação",janus);
+ }
+ return {frame,schedule,diff,timeline,regions,sample,reviewVisual};
 }
 const RIPVision=createVision(typeof module!=="undefined"&&module.exports?require("./advanced.js"):globalThis.RIPAdvanced);
 if(typeof module!=="undefined"&&module.exports)module.exports=RIPVision;else globalThis.RIPVision=RIPVision;

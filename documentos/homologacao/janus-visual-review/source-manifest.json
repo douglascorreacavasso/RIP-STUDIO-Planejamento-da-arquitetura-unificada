@@ -1,0 +1,17 @@
+{
+  "rip_pin": "b0097a5a0ce85755317204936a83f9392a174695",
+  "motriz_report": "1229a5ec4a95b69a8ffb94b7316ec6fd14697c8e",
+  "motor": "JANUS 0.1.2",
+  "scope": "byte-identical own CPU candidate modules; no private data",
+  "files": {
+    "motor.py": "10749d4e674d0dd280299d562bf5d74844e4e43f97e992ceb0bdb4efde07e7bc",
+    "janus_011.py": "508fc3a6e064582a3c2f8cec0b83ccb609783b31f39640c8765abbeb89636305",
+    "janus_base.py": "3482a34611370be54365febef19c727c706569a046a5366ca956b46bc1c6271e",
+    "heat_cpu.py": "da5c9371e5f3441914b0889d44f52feb55860d76567bd05d5cf199f691817014",
+    "contour_cpu.py": "b9afb925be6a88b1539d6beb9eb81a204ecbb91e5fd39f7212ee36ed1692661e",
+    "cis_math.py": "b3bcae96c43e74c6090f5e87719735594d9ee8e596fd739d81dd4f786497948d",
+    "numpy_fallback.py": "a81b6f14d9d990d7777db470992c015f2006f2efce8d42ab0d529f93a1a041cd",
+    "p_caixa.py": "26fae8f12a49134245f3beba9130ee667b2611573200b3ebcb817e3cea1e9861",
+    "p_txt.py": "874275a79ab425247b8d5f9a3ca54d11a3ba0b7ca9419ccb33508880a6f41327"
+  }
+}
