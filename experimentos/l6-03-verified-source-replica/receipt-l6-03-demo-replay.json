@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "legacy_real_replica": true,
+    "exact_inventory": true,
+    "sha_all_exact": true,
+    "protected_excluded": true,
+    "manifest_present": true,
+    "pure_contract_before_after_rollback": true,
+    "controlled_change": true,
+    "stale_rejected": true,
+    "rollback_exact": true,
+    "no_hidden_backup": true,
+    "existing_dest_rejected": true,
+    "nested_dest_rejected": true,
+    "copy_failure_cleanup": true,
+    "original_unchanged": true
+  },
+  "gate": true,
+  "manifest": {
+    "schema": "rip-verified-source-clone/1",
+    "files": [
+      {
+        "name": "README.md",
+        "size": 40,
+        "sha256": "0cdc6b4e9d638df701a52c63b7d4328b376f7ea43758b122046f0393c2b72768"
+      },
+      {
+        "name": "data/examples.json",
+        "size": 33,
+        "sha256": "421a2d42d1f516a0250acedc28ad8269bd96665ffba010c3752edece4822a845"
+      },
+      {
+        "name": "package.json",
+        "size": 70,
+        "sha256": "bbe83631c7a030f62ca1a856fe29704fc608975898263c39336276bdf1f126f1"
+      },
+      {
+        "name": "src/calc.cjs",
+        "size": 203,
+        "sha256": "a27bb075030a26da5967a1e1ab296d2238dc84e4ebb9e767238cdd1ba028d7eb"
+      }
+    ],
+    "bytes": 346,
+    "scope": "selected_sources_no_dependencies_or_binaries"
+  },
+  "controlled_change": {
+    "schema": "rip-verified-whitespace/1",
+    "name": "src/calc.cjs",
+    "before": "a27bb075030a26da5967a1e1ab296d2238dc84e4ebb9e767238cdd1ba028d7eb",
+    "after": "45880c7fbe06208ee74cbc0a4ee9f91c78c3d4ff75f05d658897a960e4e592fe",
+    "semanticPlan": "oficina/analyze-and-plan",
+    "originalUnchanged": true,
+    "hiddenBackup": false
+  },
+  "rollback": {
+    "restored": true,
+    "originalUnchanged": true,
+    "hiddenBackup": false
+  },
+  "legacy_count": 4,
+  "contract": [
+    14,
+    0,
+    -1.5,
+    true,
+    true
+  ],
+  "scope": "actual RIP Oficina replicate baseline and opt-in verified API, autoral tiny Node source demo only; no dependencies copied, install, arbitrary generated code, third-party software or gameplay",
+  "temporaries_removed": true
+}
