@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "native_actual_measurements": true,
+    "independent_raster_identity": true,
+    "base_raster_differs": true,
+    "native_mae_gain": true,
+    "native_delta_e_gain": true
+  },
+  "gate": true,
+  "baseline": {
+    "mae": 1.3167,
+    "delta_e_media": 0.45628047294813295,
+    "changed_pixels": 850
+  },
+  "candidate": {
+    "mae": 0.0,
+    "delta_e_media": 0.0,
+    "changed_pixels": 0
+  },
+  "source_hashes": {
+    "cis_math.py": "b3bcae96c43e74c6090f5e87719735594d9ee8e596fd739d81dd4f786497948d",
+    "motor.py": "6188d44591d03ae401d77060180356c0b25f522c83d65737be2fb6fc3a35b8b3",
+    "numpy_fallback.py": "a81b6f14d9d990d7777db470992c015f2006f2efce8d42ab0d529f93a1a041cd"
+  },
+  "scope": "actual native MOTRIZ medidor imagem 0.1.1 on new deterministic layout raster, not browser screenshot or GUI fidelity"
+}
