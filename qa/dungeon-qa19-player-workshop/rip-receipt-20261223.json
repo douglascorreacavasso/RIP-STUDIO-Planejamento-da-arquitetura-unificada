@@ -1,0 +1,8 @@
+{
+  "schema": "rip.project-receipt.v1",
+  "id": "dungeon-qa18-qa19-revalidacao-20261223",
+  "objective": "Revalidar QA18 corneta/portas e QA19 PLAYER Oficina/Dungeon e preservar QA15.",
+  "status": "external-verified",
+  "provenance": "Candidatos RIP GitHub QA18 e QA19; provas externas em fixture offline, não execução do jogo pelo RIP.",
+  "evidence": "3000/3000 QA18, 1858/1858 QA19, 23/23 metadados IL, 6/6 casos geométricos, 11/11 fontes Git. Unity bloqueado: 83 refs perfil global; nenhum jogo iniciado, QA15 preservado."
+}
