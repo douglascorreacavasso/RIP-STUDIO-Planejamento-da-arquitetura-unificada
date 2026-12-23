@@ -178,6 +178,12 @@ module.exports=win=>{
   return new Promise((yes,no)=>{proc.once('error',no);proc.once('spawn',()=>{proc.unref();yes(true)})})
  }
 
+ if(key==='registerBrief7'){
+ const dir=await dialog.showOpenDialog(win,{title:'Escolher diretório de projeto para enfileirar',properties:['openDirectory']});if(dir.canceled||!dir.filePaths[0])return null;return require('./project-intake.cjs').append(app,d.receipt,dir.filePaths[0]);
+ }
+ if(key==='analyzeBrief7'){
+ const registry=require('./project-intake.cjs'),entry=registry.read(app).find(x=>x.id===d.id);if(!entry||entry.status!=='queued')throw Error('Registre o projeto na fila primeiro');const result=require('./brief-analysis.cjs').run(d.input);return registry.recordAnalysis(app,d.id,result);
+ }
  if(key==='importReceipt7'){
  const chosen=await dialog.showOpenDialog(win,{title:'Escolher recibo de projeto',properties:['openFile'],filters:[{name:'Recibo JSON',extensions:['json']}]})
  if(chosen.canceled||!chosen.filePaths[0])return null

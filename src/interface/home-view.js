@@ -101,7 +101,7 @@ home=function(){
  const ht=mk("div",undefined,"home-headtext");
  ht.append(mk("h1","Programas observados"),mk("p","O RIP aprende um programa vendo você usar: grava a janela, propõe o que cada botão faz, você confirma, ele gera a réplica e testa."));
  const hb=mk("div",undefined,"home-headbtn");
- hb.append(btn("Nova observação",()=>show("novaobs"),"primary"),btn("Importar vídeo ou prints",()=>show("image")));
+ hb.append(btn("Nova observação",()=>show("novaobs"),"primary"),btn("Importar vídeo ou prints",()=>show("image")),btn("Preparar dossiê multimídia",()=>show("brief")));
  head.append(ht,hb);W.append(head);
  const steps=mk("div",undefined,"stepsrow");
  const st=[
