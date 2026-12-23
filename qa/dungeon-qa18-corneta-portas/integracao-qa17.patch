@@ -1,0 +1,118 @@
+--- a/Modos.cs
++++ b/Modos.cs
+@@ -38,2 +38,3 @@
+   bool jogo=GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null; if(jogo&&tela==null) Seguro.Rodar("botão do modo",Desenhar); if(tela!=null&&tela.gameObject.activeSelf!=jogo) tela.gameObject.SetActive(jogo);
++  if(jogo&&Game.Instance.dateTimeManager.dayStarted&&Time.unscaledTime>=proxRegistro){proxRegistro=Time.unscaledTime+.5f;Q18Native.Registered(Game.Instance);}
+   if(Ativo==null) return; if(!jogo||Game.Instance!=partida){ Largar(); return; }
+@@ -46,14 +47,11 @@
+   partida=Game.Instance; if(Game.Instance.gameMode==Game.GameMode.BUILD) Game.Instance.gameMode=Game.GameMode.PLAY; var hg=Game.Instance.heroGenerator; if(!Game.Instance.dateTimeManager.dayStarted) Game.Instance.dateTimeManager.StartNewDay();
+-  if(hg.heroSpawnCoroutine!=null){ hg.StopCoroutine(hg.heroSpawnCoroutine); hg.heroSpawnCoroutine=null; } CancelarFimDoDia();
+-  Ativo=m; Pedidos=quantos; Faltam=quantos; hg.heroesToSpawn=Faltam; prox=0; CopiasNascidas=0; Aplicar(); Plugin.Log.LogInfo("RIP: modo "+m.Nome+" começou com "+quantos+" heróis");
++  int ordinary;if(!Q18Native.TryAdd(hg,quantos,m.Niveis,out ordinary)){Salas.Aviso("Fila nativa indisponível; corneta não iniciada");return;}
++  Ativo=m; Pedidos=quantos; Faltam=quantos; filaNormal=ordinary; diaFila=Game.Instance.dateTimeManager.daysElapsed; prox=0; CopiasNascidas=0; Aplicar(); Plugin.Log.LogInfo("RIP: modo "+m.Nome+" acrescentou "+quantos+" heróis à fila nativa");
+  }
+- static void CancelarFimDoDia(){ var f=Traverse.Create(Game.Instance.heroGenerator).Field("endOfDayCoroutine"); var c=f.GetValue<Coroutine>(); if(c!=null){ Game.Instance.heroGenerator.StopCoroutine(c); f.SetValue(null); } }
+- /* todas as classes que o jogo já conhece entram no sorteio, em partes iguais */
+- static List<Hero> Classes(){ var t=Traverse.Create(Game.Instance.heroGenerator); var l=new List<Hero>(); foreach(var n in new[]{"warriorPrefab","rangerPrefab","fireWizardPrefab","iceWizardPrefab","priestPrefab","roguePrefab","necromancerPrefab"}){ var h=t.Field(n).GetValue<Hero>(); if(h!=null&&!l.Contains(h)) l.Add(h); } return l; }
+- void Nascer(int n){
+-  var hg=Game.Instance.heroGenerator; var fp=Traverse.Create(hg).Field("currentSpawnPool"); var antes=fp.GetValue<List<Hero>>(); fp.SetValue(Classes()); try{ while(n-->0&&Faltam>0){ int nivel=Ativo.Niveis[(Pedidos-Faltam)%Ativo.Niveis.Length]; var h=hg.SpawnHeroWithLevel(nivel); Faltam--; hg.heroesToSpawn=Faltam; Dungeon.Instance.stats.heroesToday++; Dungeon.Instance.stats.totalHeroVisits.value++; if(h!=null){ if(Pedidos>=100) Leve(h); var d=UnityEngine.Random.insideUnitCircle*3f; h.transform.position+=new Vector3(d.x,0,d.y); } } } finally{ fp.SetValue(antes); }
+- }
++ int filaNormal,diaFila; float proxRegistro;
++ public bool OwnsQueue(HeroSpawnManager hg){return Ativo!=null&&Game.Instance==partida&&partida!=null&&partida.heroGenerator==hg&&partida.dateTimeManager.dayStarted&&partida.dateTimeManager.daysElapsed==diaFila&&hg.heroesToSpawn>0;}
+  void Seguir(){
+-  if(Faltam>0) Nascer(20); if(Time.unscaledTime>=prox){ prox=Time.unscaledTime+1f; Aplicar(); }
+-  int vivos=Game.Instance.heroes.Count; if(placar!=null) placar.text=Ativo.Nome+": "+vivos+" heróis"; if(Faltam<=0&&vivos==0) Parar();
++  var hg=Game.Instance.heroGenerator;Faltam=Q18Rules.RemainingExtra(hg.heroesToSpawn,filaNormal);if(Time.unscaledTime>=prox){prox=Time.unscaledTime+1f; Aplicar();}
++  int registrados=Q18Native.Registered(Game.Instance);if(placar!=null)placar.text=Ativo.Nome+": fila "+hg.heroesToSpawn+" / presentes "+registrados;
++  if(hg.heroesToSpawn<=0&&registrados==0)Parar();
+  }
+@@ -87,3 +85,3 @@
+   foreach(var c in copias) if(c!=null){ fortes.Remove(c.GetComponent<Enemy>()); Destroy(c); } foreach(var e in fortes) if(e!=null&&e.isAlive){ e.damageMultiplier/=m.Forca; try{ Velocidade(e,1f/m.Velocidade); }catch{} Vida(e,1f/m.Forca); }
+-  Largar(); if(Game.Instance!=null&&Game.Instance.heroes.Count==0&&Game.Instance.dateTimeManager.dayStarted) Game.Instance.dateTimeManager.EndDay(); Plugin.Log.LogInfo("RIP: modo "+m.Nome+" acabou, tudo voltou ao normal");
++  Largar(); Plugin.Log.LogInfo("RIP: modo "+m.Nome+" acabou, tudo voltou ao normal");
+  }
+@@ -93,3 +91,3 @@
+ [HarmonyPatch(typeof(Spawner),"Spawn")] static class P_ModoNasce{ static void Postfix(Spawner __instance){ if(Modos.Ativo!=null) Seguro.Rodar("cópia do monstro",()=>Modos.I.Copiar(__instance)); } }
+-[HarmonyPatch(typeof(DateTimeManager),"EndDay")] static class P_ModoDia{ static void Postfix(){ if(Modos.Ativo!=null&&Modos.I.Faltam<=0) Modos.I.Parar(); } }
++[HarmonyPatch(typeof(DateTimeManager),"EndDay")] static class P_ModoDia{ static void Postfix(){ if(Modos.Ativo!=null) Modos.I.Parar(); } }
+ 
+--- a/Modelos.cs
++++ b/Modelos.cs
+@@ -153,2 +153,3 @@
+   foreach(var m in JArray.Parse(File.ReadAllText(f))){ var x=new MonstroNovo{Id=(int)m["id"],Nome=(string)m["nome"],Descricao=(string)m["descricao"]??"",Modelo=(string)m["modelo"],Icone=(string)m["icone"],Gigante=(bool?)m["gigante"]??false,Chefe=(bool?)m["chefe"]??false,GiroY=(float?)m["giroY"]??180f,Escala=(float?)m["escala"]??1f,Vida=(int?)m["vida"]??0,Ataque=(int?)m["ataque"]??0,Divide=(int?)m["divide"]??0};
++   if(x.Id==920002){x.Escala=Q18Rules.SharkScale(x.Escala);x.Descricao=x.Descricao.Replace("6× maior","2× maior").Replace("6x maior","2x maior");}
+    Monstros.Add(x); PorId[x.Id]=x; }
+@@ -174,3 +175,3 @@
+   if(pm==null||pm.all==null||!Pronto()) return; Registrar();
+-  foreach(var kv in Moldes){ if(pm.all.Any(x=>x!=null&&x.id==kv.Key)) continue; pm.AddMonster(kv.Value); pm.maxMonsterAllowed+=1; Plugin.Log.LogInfo("RIP: "+PorId[kv.Key].Nome+" entregue ao jogador (grátis)"); }
++  foreach(var kv in Moldes){ if(pm.all.Any(x=>x!=null&&x.id==kv.Key)) continue; pm.AddMonster(kv.Value); Plugin.Log.LogInfo("RIP: "+PorId[kv.Key].Nome+" entregue ao jogador (grátis)"); }
+  }
+--- a/Salas.cs
++++ b/Salas.cs
+@@ -54,3 +54,3 @@
+  public void Medir(float alturaJogo,float muro){
+-  K=alturaJogo/Mathf.Max(1e-4f,AlturaPorta); Muro=muro; W=Mathf.Max(3,Mathf.RoundToInt(Tam.x*K+0.1f)); D=Mathf.Max(3,Mathf.RoundToInt(Tam.y*K+0.1f)); Eixo(new[]{0,2},Tam.x,W,out xa,out xb); Eixo(new[]{1,3},Tam.y,D,out za,out zb);
++  K=alturaJogo/Mathf.Max(1e-4f,AlturaPorta); Muro=muro; W=Mathf.Max(3,Mathf.RoundToInt(Tam.x*K+0.1f)); D=Mathf.Max(3,Mathf.RoundToInt(Tam.y*K+0.1f)); if(Id==910105||Id==910106){W=Mathf.Max(W,7);D=Mathf.Max(D,5);} Eixo(new[]{0,2},Tam.x,W,out xa,out xb); Eixo(new[]{1,3},Tam.y,D,out za,out zb);
+  }
+@@ -74,3 +74,3 @@
+  public static readonly Dictionary<int,SalaDados> PorId=new Dictionary<int,SalaDados>(); public static readonly Dictionary<int,string> Ocultos=new Dictionary<int,string>(); static bool lido; public static Door Normal; public static Bounds FolhaNormal;
+- public static void LerConfig(){ if(lido) return; lido=true; var f=Path.Combine(Plugin.Pasta,"rip-salas.json"); if(!File.Exists(f)) return; foreach(var j in JArray.Parse(File.ReadAllText(f))){ var s=SalaDados.Ler((JObject)j); PorId[s.Id]=s; } }
++ public static void LerConfig(){ if(lido) return; lido=true; var f=Path.Combine(Plugin.Pasta,"rip-salas.json"); if(!File.Exists(f)) return; foreach(var j in JArray.Parse(File.ReadAllText(f))){ var s=SalaDados.Ler((JObject)j); PorId[s.Id]=s; if(s.Id==910005||s.Id==910006){var copy=(JObject)j.DeepClone();copy["id"]=s.Id+100;copy["nome"]=s.Composto?"Cozinha/Café retangular interno":"Cozinha/Café retangular";var larger=SalaDados.Ler(copy);PorId[larger.Id]=larger;} } }
+  public static int Ang(Quaternion q){ return ((Mathf.RoundToInt(q.eulerAngles.y/90f)*90)%360+360)%360; }
+@@ -122,3 +122,3 @@
+  public static void CriarPorta(SalaDados s,Door b){
+-  var go=Clonar(b,s.IdPorta,"Porta de "+s.Nome); var d=go.GetComponent<Door>();
++  var go=Clonar(b,s.IdPorta,"Porta de "+s.Nome); var d=go.GetComponent<Door>(); d.placeable=true;
+   if(s.Folha.Length>0&&d.hinges.Count==1){ var mdl=RModelo.Ler(s.Folha); if(mdl!=null){ var alvo=d.hinges[0].modelToMove; var f=Folha(d); var t=Tinta(go); foreach(var r in alvo.GetComponentsInChildren<Renderer>(true)) if(!RModelo.Pular(r)) r.enabled=false;
+@@ -155,3 +155,3 @@
+ public class SalaRip : MonoBehaviour {
+- public int id; public Transform decor; Room room; float prox; bool montada; Vector2Int ultP=new Vector2Int(-999,0); int ultA=-1; readonly List<Transform> pontos=new List<Transform>();
++ public int id; public Transform decor; Room room; float prox; bool montada; Vector2Int ultP=new Vector2Int(-999,0); int ultA=-1; readonly List<Transform> pontos=new List<Transform>(); float portasAte; readonly HashSet<PortaSala> portasProntas=new HashSet<PortaSala>(); public void ArmarPortasNova(){portasAte=Time.unscaledTime+3f;}
+  class Visita { public float entrou, quando=-99, visto; public int vezes; } readonly Dictionary<Hero,Visita> visitas=new Dictionary<Hero,Visita>(); public int Transportes; float proxPortal;
+@@ -174,3 +174,3 @@
+   if(!montada){ montada=true; Montar(); }
+-  if(D.Fixas) foreach(var p in D.Portas){ var w=Parede(p); if(w==null||w.HasDoor()||w.IsCorner()) continue; if(D.Encaixe&&Salas.Chao.GetCellFromGridPosition(Cel(p)).GetRoomsCellIsIn().Count<1) continue; Erguer(D.IdPorta,Cel(p),Fora(p)); }
++  if(D.Fixas&&portasAte>Time.unscaledTime) foreach(var p in D.Portas){if(portasProntas.Contains(p))continue;var w=Parede(p);if(w==null||w.IsCorner())continue;if(w.HasDoor()){portasProntas.Add(p);continue;}var c=Cel(p);int a=Salas.Ang(Fora(p));if(!Preview.Position.IsValidDoorPosition(Salas.Chao,c,1,a))continue;portasProntas.Add(p);Erguer(D.IdPorta,c,Fora(p));}
+   if(D.Descanso){ var g=Sala.allObjects.FirstOrDefault(o=>o!=null&&o.info.id==D.IdDescanso); if(g==null&&GridObjects.byID.ContainsKey(D.IdDescanso)){ var c=Livre(); if(c.HasValue) g=Erguer(D.IdDescanso,c.Value,Quaternion.Euler(0,Ang,0)); } if(g!=null&&(ultP!=Base||ultA!=Ang||g.GetComponent<DescansoRip>().dono!=this)){ ultP=Base; ultA=Ang; g.GetComponent<DescansoRip>().Arrumar(this); } }
+@@ -232,3 +232,3 @@
+ [HarmonyPatch(typeof(GridObject.Info),"get_name")] static class P_OcultoNome{ static void Postfix(GridObject.Info __instance,ref string __result){ string n; if(__instance!=null&&Salas.Ocultos.TryGetValue(__instance.id,out n)) __result=n; } }
+-[HarmonyPatch(typeof(GridObject.Info),"get_description")] static class P_OcultoDesc{ static void Postfix(GridObject.Info __instance,ref string __result){ if(__instance!=null&&Salas.Ocultos.ContainsKey(__instance.id)) __result="Já vem com o cômodo. Você pode trocar por outra porta ou mudar a direção, mas não apagar."; } }
++[HarmonyPatch(typeof(GridObject.Info),"get_description")] static class P_OcultoDesc{ static void Postfix(GridObject.Info __instance,ref string __result){ if(__instance!=null&&Salas.Ocultos.ContainsKey(__instance.id)) __result="Já vem com o cômodo. Pode mover, girar e remover esta porta pelas ações nativas."; } }
+ [HarmonyPatch(typeof(Room),"Place")] static class P_SalaPosta{ static void Postfix(Room __instance){ var s=__instance.GetComponent<SalaRip>(); if(s!=null) s.Ja(); } }
+@@ -239,7 +239,7 @@
+ /* porta que já vem no cômodo: pode receber outra porta do jogo por cima, mas não pode ser apagada nem levada embora */
+-[HarmonyPatch(typeof(PreviewObject),"CheckDoorValid")] static class P_TrocaPorta{ static void Postfix(PreviewObject __instance,Grid grid,List<Vector2Int> occupiedCells,ref string tooltip,ref bool __result){ if(__result||__instance.objectPrefab is BossDoor||__instance.objectPrefab is ScaryDoor) return; bool troca=false; foreach(var c in occupiedCells){ var cel=grid.GetCellFromGridPosition(c); var w=cel!=null?cel.cellObject as Wall:null; if(w==null||w.IsCorner()) return; if(w.HasDoor()){ if(!Salas.Fixa(w.myDoor)) return; troca=true; } } if(troca&&Preview.Position.IsValidDoorPosition(grid,__instance.position,__instance.objectPrefab.size.x,(int)__instance.rotation.eulerAngles.y)){ __result=true; tooltip=string.Empty; } } }
+-[HarmonyPatch(typeof(FloorGrid),"BuildObject")] static class P_TrocaPorta2{ static void Prefix(GridObject obj,Vector2Int position,Quaternion rotation){ if(!(obj is Door)||Salas.Fixa(obj)) return; Seguro.Rodar("trocar porta",()=>{ foreach(var c in Preview.Position.GetOccupiedCells(position,obj.size,rotation).Item1){ var cel=Salas.Chao.GetCellFromGridPosition(c); var w=cel!=null?cel.cellObject as Wall:null; if(w!=null&&w.HasDoor()&&Salas.Fixa(w.myDoor)) w.myDoor.Delete(); } }); } }
+-[HarmonyPatch(typeof(GridObjectActions),"OnClickDelete")] static class P_NaoApaga{ public static bool Prefix(GridObjectActions __instance){ var g=Traverse.Create(__instance).Field("selectedGameObject").GetValue<GridObject>(); if(!Salas.Fixa(g)) return true; Salas.Aviso("Esta porta faz parte do cômodo e não pode ser apagada"); return false; } }
+-[HarmonyPatch(typeof(GridObjectActions),"OnClickMove")] static class P_NaoMove{ static bool Prefix(GridObjectActions __instance){ var g=Traverse.Create(__instance).Field("selectedGameObject").GetValue<GridObject>(); if(!Salas.Fixa(g)) return true; Salas.Aviso("Esta porta faz parte do cômodo. Coloque outra porta por cima para trocar"); return false; } }
+-
++// A helper door is a native movable/deletable Door. Seed once only after a new build,
++// not on save load. Existing doors are never removed as a side effect of a new preview.
++[HarmonyPatch(typeof(FloorGrid),"BuildObject")] static class P_Q18SeedPortas {
++ static void Postfix(GridObject __result){if(__result==null||!Salas.Pronto)return;var sala=__result.GetComponent<SalaRip>();if(sala!=null)sala.ArmarPortasNova();var comp=__result.GetComponent<CompostoRip>();if(comp!=null)comp.ArmarPortaNova();}
++}
+ [HarmonyPatch(typeof(Hero),"DestroyOnExitDungeon")] static class P_HeroSaidaQA { static void Prefix(Hero __instance){ if(SalasArena.HeroQA.Contains(__instance.GetInstanceID())) Debug.Log("RIP-QA herói saída "+__instance.GetInstanceID()+" pos="+__instance.transform.position+" reserva="+__instance.sitting); } }
+@@ -248,3 +248,3 @@
+ public class CompostoRip : MonoBehaviour {
+- public int id; public Transform decor; bool pronto; Campfire fogo; GridObject g; readonly List<Vector3> locais=new List<Vector3>(); readonly List<float> alturas=new List<float>(); readonly Dictionary<Entity,Vector3> modelos=new Dictionary<Entity,Vector3>(); public float Curado; public bool RotasProntas; float prox,arrumaDepois; Vector2Int ultima=new Vector2Int(-999,-999); int ultimoAng=-1;
++ public int id; public Transform decor; bool pronto; float portaAte; bool portaTentada; public void ArmarPortaNova(){portaAte=Time.unscaledTime+3f;} Campfire fogo; GridObject g; readonly List<Vector3> locais=new List<Vector3>(); readonly List<float> alturas=new List<float>(); readonly Dictionary<Entity,Vector3> modelos=new Dictionary<Entity,Vector3>(); public float Curado; public bool RotasProntas; float prox,arrumaDepois; Vector2Int ultima=new Vector2Int(-999,-999); int ultimoAng=-1;
+  public SalaDados D { get { SalaDados d; Salas.PorId.TryGetValue(id,out d); return d; } }
+@@ -304,3 +304,3 @@
+   if(Time.unscaledTime>=arrumaDepois&&(ultima!=Base||ultimoAng!=Ang||locais.Count!=F.sittingSpots.Count||!RotasProntas)){ultima=Base;ultimoAng=Ang;Arrumar();arrumaDepois=Time.unscaledTime+.5f;}
+-  var p=D.Portas.FirstOrDefault(x=>x.Propria);if(p!=null){var cell=PortaCel(D,p,Base,Ang);var w=Parede();int a=(SalaDados.AnguloFora(p.Lado)+Ang)%360;if(w!=null&&!w.HasDoor()&&!w.IsCorner()&&Preview.Position.IsValidDoorPosition(Salas.Chao,cell,1,a)&&GridObjects.byID.ContainsKey(D.IdPorta)){var door=Salas.Chao.BuildObject(GridObjects.byID[D.IdPorta],cell,Quaternion.Euler(0,a,0),false);if(door!=null&&!Dungeon.Instance.objects.all.Contains(door))Dungeon.Instance.objects.AddObject(door,true);}}
++  var p=D.Portas.FirstOrDefault(x=>x.Propria);if(p!=null&&!portaTentada&&portaAte>Time.unscaledTime){var cell=PortaCel(D,p,Base,Ang);var w=Parede();int a=(SalaDados.AnguloFora(p.Lado)+Ang)%360;if(w!=null&&w.HasDoor())portaTentada=true;if(w!=null&&!w.HasDoor()&&!w.IsCorner()&&Preview.Position.IsValidDoorPosition(Salas.Chao,cell,1,a)&&GridObjects.byID.ContainsKey(D.IdPorta)){portaTentada=true;var door=Salas.Chao.BuildObject(GridObjects.byID[D.IdPorta],cell,Quaternion.Euler(0,a,0),false);if(door!=null&&!Dungeon.Instance.objects.all.Contains(door))Dungeon.Instance.objects.AddObject(door,true);}}
+   F.usedStock=0;
+@@ -326,5 +326,3 @@
+ [HarmonyPatch(typeof(Campfire),"get_IsAvailable")] static class P_CompDisponivel { static void Postfix(Campfire __instance,ref bool __result){var c=__instance.GetComponent<CompostoRip>();if(c!=null&&!c.RotasProntas)__result=false;} }
+-[HarmonyPatch(typeof(GridObject),"Delete")] static class P_CompostoApaga {
+- static void Prefix(GridObject __instance){var c=__instance.GetComponent<CompostoRip>();if(c!=null)Seguro.Rodar("remover porta composta",c.RemoverPorta);}
+-}
++// Helper doors are independent native objects; deleting a compound does not delete user doors.
+ public static class CompostoArena {
+--- a/Plugin.cs
++++ b/Plugin.cs
+@@ -27,2 +27,4 @@
+    new ItemNovo{Id=910006,Nome="Cafe interno composto",Descricao="Composto interno: precisa de piso livre e parede verdadeira na entrada.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="composto",Modelo="cafe",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
++   new ItemNovo{Id=910105,Nome="Cozinha/Café retangular",Descricao="Novo salão retangular 9x7, 4 assentos, acesso nativo; não altera a sala antiga.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="sala",Modelo="cafe",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
++   new ItemNovo{Id=910106,Nome="Cozinha/Café retangular interno",Descricao="Composto retangular 9x7, 4 assentos, acesso nativo, variante nova sem migrar salas antigas.",Preco=0,Icone="cafe.png",Mundo="cafe.png",Visual="composto",Modelo="cafe",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Decoration",BaseTipo="GridObject",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+    new ItemNovo{Id=910012,Nome="Corredor das Portas",Descricao="Corredor das Portas, para acoplar um no outro. 14 portas já no lugar: quem entra por uma sai por outra, menos onde você puser uma porta do jogo.",Preco=50,Icone="doors_corridor.png",Mundo="doors_corridor.png",Visual="sala",Modelo="doors_corridor",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
