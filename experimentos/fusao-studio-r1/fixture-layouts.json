@@ -1,0 +1,406 @@
+{
+  "baseline": [
+    {
+      "id": "title",
+      "role": "texto",
+      "text": "Acervo",
+      "box": [
+        0.05,
+        0.05,
+        0.9,
+        0.12
+      ],
+      "color": "#dce9f9",
+      "parent": null
+    },
+    {
+      "id": "search",
+      "role": "campo:search",
+      "text": "Buscar",
+      "box": [
+        0.05,
+        0.23,
+        0.55,
+        0.1
+      ],
+      "color": "#ffffff",
+      "parent": null
+    },
+    {
+      "id": "save",
+      "role": "acao",
+      "text": "Salvar",
+      "box": [
+        0.65,
+        0.23,
+        0.3,
+        0.1
+      ],
+      "color": "#7ed3ac",
+      "parent": null
+    },
+    {
+      "id": "docs",
+      "role": "container",
+      "text": "Documentos",
+      "box": [
+        0.05,
+        0.39,
+        0.58,
+        0.32
+      ],
+      "color": "#e3ecfa",
+      "parent": null
+    },
+    {
+      "id": "history",
+      "role": "acao",
+      "text": "Histórico",
+      "box": [
+        0.66,
+        0.39,
+        0.29,
+        0.13
+      ],
+      "color": "#c6dbf4",
+      "parent": null
+    },
+    {
+      "id": "title",
+      "role": "texto",
+      "text": "Acervo",
+      "box": [
+        0.05,
+        0.05,
+        0.9,
+        0.12
+      ],
+      "color": "#dce9f9",
+      "parent": null
+    },
+    {
+      "id": "search",
+      "role": "campo:search",
+      "text": "Buscar",
+      "box": [
+        0.05,
+        0.23,
+        0.5,
+        0.1
+      ],
+      "color": "#f7fbff",
+      "parent": null
+    },
+    {
+      "id": "save",
+      "role": "acao",
+      "text": "Salvar",
+      "box": [
+        0.6,
+        0.23,
+        0.35,
+        0.1
+      ],
+      "color": "#ace8be",
+      "parent": null
+    },
+    {
+      "id": "export",
+      "role": "acao",
+      "text": "Exportar",
+      "box": [
+        0.66,
+        0.56,
+        0.29,
+        0.13
+      ],
+      "color": "#b9d1fb",
+      "parent": null
+    },
+    {
+      "id": "help",
+      "role": "acao",
+      "text": "Ajuda",
+      "box": [
+        0.66,
+        0.73,
+        0.29,
+        0.13
+      ],
+      "color": "#f4dfaa",
+      "parent": null
+    }
+  ],
+  "merged": [
+    {
+      "id": "semantic:acao|ajuda",
+      "role": "acao",
+      "text": "Ajuda",
+      "box": [
+        0.66,
+        0.73,
+        0.29,
+        0.13
+      ],
+      "color": "#f4dfaa",
+      "refs": [
+        "B:help"
+      ],
+      "selected": "B:help"
+    },
+    {
+      "id": "semantic:acao|exportar",
+      "role": "acao",
+      "text": "Exportar",
+      "box": [
+        0.66,
+        0.56,
+        0.29,
+        0.13
+      ],
+      "color": "#b9d1fb",
+      "refs": [
+        "B:export"
+      ],
+      "selected": "B:export"
+    },
+    {
+      "id": "semantic:acao|historico",
+      "role": "acao",
+      "text": "Histórico",
+      "box": [
+        0.66,
+        0.39,
+        0.29,
+        0.13
+      ],
+      "color": "#c6dbf4",
+      "refs": [
+        "A:history"
+      ],
+      "selected": "A:history"
+    },
+    {
+      "id": "semantic:acao|salvar",
+      "role": "acao",
+      "text": "Salvar",
+      "box": [
+        0.65,
+        0.23,
+        0.3,
+        0.1
+      ],
+      "color": "#7ed3ac",
+      "refs": [
+        "A:save",
+        "B:save"
+      ],
+      "selected": "A:save"
+    },
+    {
+      "id": "semantic:campo:search|buscar",
+      "role": "campo:search",
+      "text": "Buscar",
+      "box": [
+        0.05,
+        0.23,
+        0.55,
+        0.1
+      ],
+      "color": "#ffffff",
+      "refs": [
+        "A:search",
+        "B:search"
+      ],
+      "selected": "A:search"
+    },
+    {
+      "id": "semantic:container|documentos",
+      "role": "container",
+      "text": "Documentos",
+      "box": [
+        0.05,
+        0.39,
+        0.58,
+        0.32
+      ],
+      "color": "#e3ecfa",
+      "refs": [
+        "A:docs"
+      ],
+      "selected": "A:docs"
+    },
+    {
+      "id": "semantic:texto|acervo",
+      "role": "texto",
+      "text": "Acervo",
+      "box": [
+        0.05,
+        0.05,
+        0.9,
+        0.12
+      ],
+      "color": "#dce9f9",
+      "refs": [
+        "A:title",
+        "B:title"
+      ],
+      "selected": "A:title"
+    }
+  ],
+  "sources": [
+    {
+      "schema": "fusion.source/1",
+      "id": "A",
+      "name": "Referência A · acervo editorial",
+      "nodes": [
+        {
+          "id": "title",
+          "role": "texto",
+          "text": "Acervo",
+          "box": [
+            0.05,
+            0.05,
+            0.9,
+            0.12
+          ],
+          "color": "#dce9f9",
+          "parent": null
+        },
+        {
+          "id": "search",
+          "role": "campo:search",
+          "text": "Buscar",
+          "box": [
+            0.05,
+            0.23,
+            0.55,
+            0.1
+          ],
+          "color": "#ffffff",
+          "parent": null
+        },
+        {
+          "id": "save",
+          "role": "acao",
+          "text": "Salvar",
+          "box": [
+            0.65,
+            0.23,
+            0.3,
+            0.1
+          ],
+          "color": "#7ed3ac",
+          "parent": null
+        },
+        {
+          "id": "docs",
+          "role": "container",
+          "text": "Documentos",
+          "box": [
+            0.05,
+            0.39,
+            0.58,
+            0.32
+          ],
+          "color": "#e3ecfa",
+          "parent": null
+        },
+        {
+          "id": "history",
+          "role": "acao",
+          "text": "Histórico",
+          "box": [
+            0.66,
+            0.39,
+            0.29,
+            0.13
+          ],
+          "color": "#c6dbf4",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "schema": "fusion.source/1",
+      "id": "B",
+      "name": "Referência B · ferramentas",
+      "nodes": [
+        {
+          "id": "title",
+          "role": "texto",
+          "text": "Acervo",
+          "box": [
+            0.05,
+            0.05,
+            0.9,
+            0.12
+          ],
+          "color": "#dce9f9",
+          "parent": null
+        },
+        {
+          "id": "search",
+          "role": "campo:search",
+          "text": "Buscar",
+          "box": [
+            0.05,
+            0.23,
+            0.5,
+            0.1
+          ],
+          "color": "#f7fbff",
+          "parent": null
+        },
+        {
+          "id": "save",
+          "role": "acao",
+          "text": "Salvar",
+          "box": [
+            0.6,
+            0.23,
+            0.35,
+            0.1
+          ],
+          "color": "#ace8be",
+          "parent": null
+        },
+        {
+          "id": "export",
+          "role": "acao",
+          "text": "Exportar",
+          "box": [
+            0.66,
+            0.56,
+            0.29,
+            0.13
+          ],
+          "color": "#b9d1fb",
+          "parent": null
+        },
+        {
+          "id": "help",
+          "role": "acao",
+          "text": "Ajuda",
+          "box": [
+            0.66,
+            0.73,
+            0.29,
+            0.13
+          ],
+          "color": "#f4dfaa",
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "expected": [
+    "Acervo",
+    "Ajuda",
+    "Buscar",
+    "Documentos",
+    "Exportar",
+    "Histórico",
+    "Salvar"
+  ]
+}
