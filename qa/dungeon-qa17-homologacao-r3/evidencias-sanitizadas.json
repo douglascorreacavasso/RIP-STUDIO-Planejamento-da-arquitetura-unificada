@@ -1,0 +1,416 @@
+{
+  "tests": [
+    {
+      "notes": [
+        "sala inicial: (10, 10)",
+        "QA17 observação vivos=1 spawnIDs=920010,920007,920005,920004",
+        "QA17 observação vivos=1 spawnIDs=920010,920007,920005,920004",
+        "QA17 observação vivos=1 spawnIDs=920010,920007,920005,920004",
+        "QA17 observação vivos=1 spawnIDs=920010,920007,920005,920004",
+        "QA17 observação vivos=1 spawnIDs=920010,920007,920005,920004",
+        "Sem transição BUILD durante atores ativos. Provas não observadas são reprovação/inconclusivo, não evidência positiva. Não salvar a sessão ativa."
+      ],
+      "fim": true,
+      "errors": [],
+      "scope": "arena-comportamento-seed83",
+      "total": 62,
+      "blocked": [],
+      "failed": [
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Ender primeiro golpe natural",
+          "ok": false,
+          "detalhe": "0 heróis com marcador real; sem golpe forçado"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Ender farthest nativo",
+          "ok": false,
+          "detalhe": "0 teleportes, candidatos válidos 0, custo escolhido 0 máximo 0"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Hay fuga natural",
+          "ok": false,
+          "detalhe": "0 maior estágio visto; sem morte forçada"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Dragon fogo e exclusão de cone real",
+          "ok": false,
+          "detalhe": "0 dentro, 0 danos positivos, 0 candidatos excluídos"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Train captura natural",
+          "ok": false,
+          "detalhe": "0 máximo carga"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Train entrega natural",
+          "ok": false,
+          "detalhe": "não observada"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Train liberou carga",
+          "ok": false,
+          "detalhe": "restantes 0"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Train flags/colliders restaurados",
+          "ok": false,
+          "detalhe": "0/0 restaurações verificadas"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Hay tres fugas legais",
+          "ok": false,
+          "detalhe": "0 maior estagio / 0 chegadas nativas confirmadas"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Hay quatro mortes contabilizadas",
+          "ok": false,
+          "detalhe": "0 claims; mask 0"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Hay recompensas nativas observadas",
+          "ok": false,
+          "detalhe": "0 envios de ouro; 0 eventos XP positivo"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Train protegido no transporte",
+          "ok": false,
+          "detalhe": "nao observado"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Train multicapacidade real",
+          "ok": false,
+          "detalhe": "0 carga maxima simultanea"
+        },
+        {
+          "etapa": "QA17 comportamento nativo",
+          "nome": "Ender satisfacao nativa maxima",
+          "ok": false,
+          "detalhe": "0 hits naturais com satisfacao nativa maxima"
+        }
+      ],
+      "exit": 0,
+      "passed": 48
+    },
+    {
+      "notes": [
+        "sala inicial: (10, 10)",
+        "Fixture dirigida nativa: criacao autorizada por SpawnHeroWithLevel, deslocamento por GoToPosition e dano nativo explicitamente chamado. NAO e combate natural. Sem mudar HP, transform ou gameplay.",
+        "dia_started=True dayProgress=0 herois iniciais=1 pool nativo=1",
+        "Nenhuma confirmação de naturalidade desta fixture dirigida; provas negativas ou não observadas bloqueiam homologação."
+      ],
+      "total": 58,
+      "errors": [],
+      "fim": true,
+      "blocked": [],
+      "exit": 0,
+      "scope": "arena-dirigida-seed83",
+      "failed": [
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido herois disponiveis",
+          "ok": false,
+          "detalhe": "0 vivos, aptos a mover, inicial natural=1"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Ender chegada legal",
+          "ok": false,
+          "detalhe": "sem caminho/confirmação de proximidade"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Ender dano nativo chamado",
+          "ok": false,
+          "detalhe": "sem aproximação legal ou dano positivo; nenhum golpe artificial"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train dois destinos legais",
+          "ok": false,
+          "detalhe": "faltam heróis nativos aptos ou sala do trem"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train captura multipla",
+          "ok": false,
+          "detalhe": "0 máximo"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train entrega/liberacao",
+          "ok": false,
+          "detalhe": "False; limpos 0/0"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train shield observado",
+          "ok": false,
+          "detalhe": "False"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay morte nativa stage 0",
+          "ok": false,
+          "detalhe": "não observado no orçamento legal"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay quatro mortes/ledger",
+          "ok": false,
+          "detalhe": "0 mortes, claims 0 mask 0"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay tres chegadas",
+          "ok": false,
+          "detalhe": "0 callbacks nativos confirmados"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay recompensa",
+          "ok": false,
+          "detalhe": "gold dispatch 0; XP eventos 0 (não prova depósitos em baús)"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Dragon footprint legal",
+          "ok": false,
+          "detalhe": "10x/footprint recusado; não ampliar grade/altura, sem fogo"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Dragon cone/LOS",
+          "ok": false,
+          "detalhe": "0 danos; 0 exclusões"
+        }
+      ],
+      "passed": 45
+    },
+    {
+      "notes": [
+        "sala inicial: (10, 10)",
+        "grade nativa 50 x 50",
+        "QA17 construídos legalmente 4/6; restantes limitados por terreno/encaixe; nenhuma posição forçada"
+      ],
+      "total": 57,
+      "errors": [],
+      "fim": true,
+      "blocked": [],
+      "exit": 0,
+      "scope": "arena-catalogo-reteste-seed71",
+      "failed": [],
+      "passed": 57
+    },
+    {
+      "passed": 45,
+      "fim": true,
+      "notes": [
+        "sala inicial: (10, 10)",
+        "Fixture dirigida nativa: criacao autorizada por SpawnHeroWithLevel, deslocamento por GoToPosition e dano nativo explicitamente chamado. NAO e combate natural. Sem mudar HP, transform ou gameplay.",
+        "dia_started=True dayProgress=0 herois iniciais=1 pool nativo=1",
+        "dirigido entrada: dayProgress=0 mode=Default registered=4 spawned=3; id [anon] registered=True active=True alive=True exiting=True carried=False nav=True canMove=True room=none | id [anon] registered=True active=True alive=True exiting=True carried=False nav=True canMove=True room=none | id [anon] registered=True active=True alive=True exiting=True carried=False nav=True canMove=True room=none | id [anon] registered=True active=True alive=True exiting=False carried=False nav=True canMove=True room=none",
+        "dirigido entrada: dayProgress=0 mode=Default registered=0 spawned=3; ",
+        "dirigido entrada: dayProgress=0 mode=Default registered=1 spawned=3; id [anon] registered=True active=True alive=True exiting=True carried=False nav=True canMove=True room=none",
+        "dirigido entrada: dayProgress=0 mode=Default registered=0 spawned=3; ",
+        "dirigido entrada: dayProgress=0 mode=Default registered=0 spawned=3; ",
+        "dirigido entrada: dayProgress=0 mode=Default registered=0 spawned=3; ",
+        "Nenhuma confirmação de naturalidade desta fixture dirigida; provas negativas ou não observadas bloqueiam homologação."
+      ],
+      "errors": [],
+      "exit": 0,
+      "failed": [
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido herois disponiveis",
+          "ok": false,
+          "detalhe": "0 vivos, aptos a mover, inicial natural=1 após espera nativa limitada"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido entrada nativa concluida",
+          "ok": false,
+          "detalhe": "0 heróis móveis em sala"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Ender chegada legal",
+          "ok": false,
+          "detalhe": "sem caminho/confirmação de proximidade"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Ender dano nativo chamado",
+          "ok": false,
+          "detalhe": "sem aproximação legal ou dano positivo; nenhum golpe artificial"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train dois destinos legais",
+          "ok": false,
+          "detalhe": "faltam heróis nativos aptos ou sala do trem"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train captura multipla",
+          "ok": false,
+          "detalhe": "0 máximo"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train entrega/liberacao",
+          "ok": false,
+          "detalhe": "False; limpos 0/0"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Train shield observado",
+          "ok": false,
+          "detalhe": "False"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay morte nativa stage 0",
+          "ok": false,
+          "detalhe": "não observado no orçamento legal"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay quatro mortes/ledger",
+          "ok": false,
+          "detalhe": "0 mortes, claims 0 mask 0"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay tres chegadas",
+          "ok": false,
+          "detalhe": "0 callbacks nativos confirmados"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Hay recompensa",
+          "ok": false,
+          "detalhe": "gold dispatch 0; XP eventos 0 (não prova depósitos em baús)"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Dragon footprint legal",
+          "ok": false,
+          "detalhe": "10x/footprint recusado; não ampliar grade/altura, sem fogo"
+        },
+        {
+          "etapa": "QA17 dirigido API nativa",
+          "nome": "dirigido Dragon cone/LOS",
+          "ok": false,
+          "detalhe": "0 danos; 0 exclusões"
+        }
+      ],
+      "blocked": [],
+      "scope": "arena-dirigida-espera-seed83",
+      "total": 59
+    },
+    {
+      "scope": "arena-dirigida-rota-seed83",
+      "passed": 38,
+      "total": 39,
+      "errors": [],
+      "blocked": [],
+      "fim": true,
+      "exit": 0,
+      "failed": [
+        {
+          "nome": "QA17 preflight caminho real desde entrada",
+          "ok": false,
+          "detalhe": "0/2 salas nativamente alcançáveis"
+        }
+      ],
+      "notes": [
+        "t=0s rooms=2 valid=0 reachable=0 scale=1 dayStarted=False",
+        "t=5s rooms=2 valid=0 reachable=0 scale=1 dayStarted=False",
+        "t=10s rooms=2 valid=0 reachable=0 scale=1 dayStarted=False",
+        "t=15s rooms=2 valid=0 reachable=0 scale=1 dayStarted=False",
+        "t=20s rooms=2 valid=0 reachable=0 scale=1 dayStarted=False",
+        "t=25s rooms=2 valid=0 reachable=0 scale=1 dayStarted=False",
+        "t=30s rooms=2 valid=0 reachable=0 scale=1 dayStarted=False",
+        "Dia não iniciado; nenhum herói criado."
+      ]
+    }
+  ],
+  "native_observations": [
+    {
+      "etapa": "QA17 comportamento nativo",
+      "nome": "nascimento natural 920007",
+      "ok": true,
+      "detalhe": "HP real 8000 dano getter 0 movimento 0,00"
+    },
+    {
+      "etapa": "QA17 comportamento nativo",
+      "nome": "nascimento natural 920010",
+      "ok": true,
+      "detalhe": "HP real 20 dano getter 0 movimento 6,71"
+    },
+    {
+      "etapa": "QA17 comportamento nativo",
+      "nome": "herois naturais",
+      "ok": true,
+      "detalhe": "1 máximo de heróis vivos, nenhuma criação/posição forçada"
+    },
+    {
+      "etapa": "QA17 comportamento nativo",
+      "nome": "Ender patrulha",
+      "ok": true,
+      "detalhe": "5,225599 deslocamento medido"
+    },
+    {
+      "etapa": "QA17 comportamento nativo",
+      "nome": "Hay patrulha",
+      "ok": true,
+      "detalhe": "4,110232 deslocamento"
+    }
+  ],
+  "rollbacks": [
+    {
+      "sha": "2894119bb5c5368c601503728646aa2e4cbbf4769de0b9156a8079e97cc3970b",
+      "files": 95,
+      "personalSaveCreated": false,
+      "restored": true
+    },
+    {
+      "personalSaveCreated": false,
+      "files": 95,
+      "sha": "2894119bb5c5368c601503728646aa2e4cbbf4769de0b9156a8079e97cc3970b",
+      "restored": true
+    },
+    {
+      "files": 95,
+      "personalSaveCreated": false,
+      "restored": true,
+      "sha": "2894119bb5c5368c601503728646aa2e4cbbf4769de0b9156a8079e97cc3970b"
+    },
+    {
+      "restored": true,
+      "files": 95,
+      "sha": "2894119bb5c5368c601503728646aa2e4cbbf4769de0b9156a8079e97cc3970b",
+      "personalSaveCreated": false
+    }
+  ],
+  "source_sealed_hash": "c6f36a1dbf6b79f806cadb742f7aef9d16f99a9f74553d8f26307289c3be9f6a",
+  "harness_sha": [
+    "cd0e1084dddeb5fb55f155840a4c1e353d8534c0dd03e256f551d8cec20649ca",
+    "f7888bba2a331405a4774d3d5a30e77f42d4cb864e841fe9021376869570db6f",
+    "3ac1bb7c3769dba35dfbbb90e99a06f18d3ccad4e985115387468d1a6ae79385",
+    "e9c9b2e034e2e9d13190a1c0d67e1431c52fd72fec1e094557ac25539acd5b76"
+  ]
+}

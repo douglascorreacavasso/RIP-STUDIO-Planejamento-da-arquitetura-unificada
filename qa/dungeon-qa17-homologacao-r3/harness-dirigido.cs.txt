@@ -1,0 +1,96 @@
+ // Directed fixture: native SpawnHeroWithLevel, path callbacks and actual TakeDamage.
+ // No transform/HP override, no artificial positioning or teleport. Not natural combat evidence.
+ Enemy Vivo17(int id){return UnityEngine.Object.FindObjectsOfType<Enemy>().FirstOrDefault(x=>x!=null&&x.isAlive&&Q17Profile.Id(x)==id);}
+ bool HeróiDirigível17(Hero h){return h!=null&&h.isAlive&&!h.isExiting&&!h.isBeingCarried&&h.pathfindingAgent!=null&&h.pathfindingAgent.canMove;}
+ bool Perto17(Hero h,Enemy e,float dist){return HeróiDirigível17(h)&&e!=null&&e.isAlive&&h.currentlyInRoom!=null&&h.currentlyInRoom==e.currentlyInRoom&&Vector3.Distance(h.transform.position,e.transform.position)<=dist&&Q17Nav.ClearRay(e,h,e.transform.position+Vector3.up*.5f,h.transform.position+Vector3.up*.5f);}
+ IEnumerator Aproximar17(Hero h,Enemy e,float dist,Action<bool> done){
+  if(Perto17(h,e,dist)){done(true);yield break;}
+  if(!HeróiDirigível17(h)||e==null||!e.isAlive||e.currentlyInRoom==null){done(false);yield break;}
+  var room=e.currentlyInRoom;
+  var candidates=Q17Nav.RoomCells(h,room,null).Where(v=>Vector3.Distance(v,e.transform.position)<=dist&&Q17Nav.Reach(h,h.transform.position,v)).OrderBy(v=>Vector3.Distance(h.transform.position,v)).Take(4).ToList();
+  foreach(var dest in candidates){if(!HeróiDirigível17(h)||e==null||!e.isAlive)break; bool checkDone=false,reach=false;
+   h.pathfindingAgent.ExistsValidPathToPosition(dest,ok=>{reach=ok;checkDone=true;});float until=Time.realtimeSinceStartup+3f;
+   while(!checkDone&&Time.realtimeSinceStartup<until)yield return Pausa(.1f);
+   if(!reach||!HeróiDirigível17(h)||!Q17Nav.Walkable(h,dest,room,null))continue;
+   bool arrived=false,called=false;h.GoToPosition(dest,ok=>{arrived=ok;called=true;});
+   until=Time.realtimeSinceStartup+9f;while(!called&&Time.realtimeSinceStartup<until&&HeróiDirigível17(h))yield return Pausa(.15f);
+   if(arrived&&Perto17(h,e,dist)){done(true);yield break;}
+   // Do not cancel native AI/fighting or retry stale callback; report failure.
+   if(!called)break;
+  }
+  done(Perto17(h,e,dist));
+ }
+ IEnumerator Dirigido17(Dictionary<int,Spawner> spawners){
+  Nota("Fixture dirigida nativa: criacao autorizada por SpawnHeroWithLevel, deslocamento por GoToPosition e dano nativo explicitamente chamado. NAO e combate natural. Sem mudar HP, transform ou gameplay.");
+  float born=Time.realtimeSinceStartup+30f;while(Time.realtimeSinceStartup<born&&spawners.Keys.Any(id=>Vivo17(id)==null)){if(erros.Count>0)yield break;yield return Pausa(.25f);}
+  foreach(int id in spawners.Keys)Prova(Vivo17(id)!=null,"dirigido nascimento "+id,"nascimento nativo observado");
+  var hg=Traverse.Create(Game.Instance.heroGenerator);var pool=hg.Field("currentSpawnPool").GetValue<List<Hero>>();
+  int initialCount=Game.Instance.heroes.Count(x=>x!=null&&x.isAlive);
+  Nota("dia_started="+Game.Instance.dateTimeManager.dayStarted+" dayProgress="+Game.Instance.dateTimeManager.dayProgress+" herois iniciais="+initialCount+" pool nativo="+(pool==null?-1:pool.Count));
+  var spawned=new List<Hero>();
+  if(pool!=null&&pool.Count>0){for(int i=0;i<3;i++){var h=Game.Instance.heroGenerator.SpawnHeroWithLevel(3);if(h!=null)spawned.Add(h);Prova(h!=null,"dirigido spawn API "+i,h!=null?"heroi nativo solicitado, sem trocar pool":"API devolveu null");yield return Pausa(.5f);}}
+  else Prova(false,"dirigido spawn API","pool nativo ausente; nao injetado prefab");
+  float entradaDeadline=Time.realtimeSinceStartup+30f,diagnostico=0;
+  while(Time.realtimeSinceStartup<entradaDeadline){
+   if(erros.Count>0)yield break;
+   var registered=Game.Instance.heroes.Where(x=>x!=null).ToList();
+   if(Time.realtimeSinceStartup>=diagnostico){
+    diagnostico=Time.realtimeSinceStartup+5f;
+    var obs=registered.Concat(spawned.Where(x=>x!=null)).Distinct().Select(x=>"id "+x.GetInstanceID()+" registered="+registered.Contains(x)+" active="+x.gameObject.activeInHierarchy+" alive="+x.isAlive+" exiting="+x.isExiting+" carried="+x.isBeingCarried+" nav="+(x.pathfindingAgent!=null)+" canMove="+(x.pathfindingAgent!=null&&x.pathfindingAgent.canMove)+" room="+(x.currentlyInRoom!=null?x.currentlyInRoom.info.name:"none"));
+    Nota("dirigido entrada: dayProgress="+Game.Instance.dateTimeManager.dayProgress+" mode="+Game.Instance.dateTimeManager.timeMode+" registered="+registered.Count+" spawned="+spawned.Count+"; "+string.Join(" | ",obs));
+   }
+   if(registered.Count(HeróiDirigível17)>=2&&registered.Count(x=>HeróiDirigível17(x)&&x.currentlyInRoom!=null)>=2)break;
+   yield return Pausa(.25f);
+  }
+  var hs=Game.Instance.heroes.Where(HeróiDirigível17).ToList();Prova(hs.Count>=2,"dirigido herois disponiveis",hs.Count+" vivos, aptos a mover, inicial natural="+initialCount+" após espera nativa limitada");
+  Prova(hs.Any(x=>x.currentlyInRoom!=null),"dirigido entrada nativa concluida",hs.Count(x=>x.currentlyInRoom!=null)+" heróis móveis em sala");
+  var ender=Vivo17(920004);var attacker=hs.FirstOrDefault();bool near=false;
+  if(ender!=null&&attacker!=null){yield return Aproximar17(attacker,ender,2.2f,ok=>near=ok);}
+  Prova(near,"dirigido Ender chegada legal",near?"GoToPosition/RoomCells/Reach confirmado":"sem caminho/confirmação de proximidade");
+  if(near&&Perto17(attacker,ender,2.2f)&&attacker.Damage>0){
+   var before=attacker.transform.position;float hp=ender.health.value;float actual=ender.TakeDamage(attacker.Damage,attacker,false);yield return Pausa(.5f);
+   Prova(actual>0&&ender.health.value<hp,"dirigido Ender dano nativo chamado",actual+" dano retornado; HP antes "+hp+" agora "+ender.health.value);
+   Prova(QA17Probe.EnderMaxSatisfaction>0&&attacker.GetComponent<EnderPassion>()!=null,"dirigido Ender paixao/satisfacao","marcador + satisfação nativa; "+QA17Probe.EnderMaxSatisfaction);
+   Prova(QA17Probe.EnderTeleports>0&&QA17Probe.EnderDestinationVerified&&Vector3.Distance(before,attacker.transform.position)>.5f,"dirigido Ender teleporte conectado","teleportes "+QA17Probe.EnderTeleports+" custo "+QA17Probe.EnderChosen+" max "+QA17Probe.EnderMax);
+  }else{Prova(false,"dirigido Ender dano nativo chamado","sem aproximação legal ou dano positivo; nenhum golpe artificial");}
+  // Transport must arise from real collision proximity and existing Capture path, not from harness.
+  var train=Vivo17(Q17Rules.Train);hs=Game.Instance.heroes.Where(HeróiDirigível17).Take(2).ToList();int max=0;bool delivered=false;
+  if(train!=null&&hs.Count==2&&train.currentlyInRoom!=null){
+   var room=train.currentlyInRoom;var selected=new List<Vector3>();var queued=new List<Hero>();
+   foreach(var h in hs){var choice=Q17Nav.RoomCells(h,room,null).Where(v=>Vector3.Distance(v,train.transform.position)<1.3f&&selected.All(x=>Vector3.Distance(x,v)>.85f)&&Q17Nav.Reach(h,h.transform.position,v)).OrderBy(v=>Vector3.Distance(h.transform.position,v)).ToList();
+    if(choice.Count==0)continue;var dest=choice[0];bool valid=false,checkedPath=false;h.pathfindingAgent.ExistsValidPathToPosition(dest,ok=>{valid=ok;checkedPath=true;});float due=Time.realtimeSinceStartup+3f;while(!checkedPath&&Time.realtimeSinceStartup<due)yield return Pausa(.1f);
+    if(valid&&HeróiDirigível17(h)&&Q17Nav.Walkable(h,dest,room,null)){selected.Add(dest);queued.Add(h);}
+   }
+   if(queued.Count==2){for(int i=0;i<2;i++)queued[i].GoToPosition(selected[i],ok=>{Plugin.Log.LogInfo("RIP QA17 dirigido aproximação trem callback="+ok);});}
+   float until=Time.realtimeSinceStartup+25f;while(Time.realtimeSinceStartup<until){if(erros.Count>0)yield break;max=Math.Max(max,Q17Monster.TrainCargo.Count);var st=train!=null?train.GetComponent<Q17Monster>():null;if(st!=null)delivered|=st.TransportFinished;if(delivered&&Q17Monster.TrainCargo.Count==0)break;yield return Pausa(.2f);}
+   Prova(queued.Count==2,"dirigido Train dois destinos legais",queued.Count+" slots de caminho validados, não posições impostas");
+  }else Prova(false,"dirigido Train dois destinos legais","faltam heróis nativos aptos ou sala do trem");
+  Prova(max>=2,"dirigido Train captura multipla",max+" máximo");
+  Prova(delivered&&Q17Monster.TrainCargo.Count==0&&QA17Probe.TrainReleaseCount>0&&QA17Probe.TrainReleaseCount==QA17Probe.TrainCleanCount,"dirigido Train entrega/liberacao",delivered+"; limpos "+QA17Probe.TrainCleanCount+"/"+QA17Probe.TrainReleaseCount);
+  Prova(QA17Probe.TrainShieldObserved,"dirigido Train shield observado",QA17Probe.TrainShieldObserved.ToString());
+  // Hay: only call real per-hit amount while actor is legal and in range. No forced HP or death.
+  int stagesDone=0;float budget=Time.realtimeSinceStartup+85f;
+  for(int stage=0;stage<4&&Time.realtimeSinceStartup<budget;stage++){
+   var hay=Vivo17(Q17Rules.Hay);var st=hay!=null?hay.GetComponent<Q17Monster>():null;
+   if(st==null||st.Stage!=stage){Prova(false,"dirigido Hay stage "+stage,"criatura esperada não observada");break;}
+   bool dead=false;for(int n=0;n<18&&Time.realtimeSinceStartup<budget;n++){
+    if(hay==null||!hay.isAlive){dead=true;break;}
+    var h=Game.Instance.heroes.Where(HeróiDirigível17).OrderBy(x=>Vector3.Distance(x.transform.position,hay.transform.position)).FirstOrDefault();
+    if(h==null||h.Damage<=0)break;bool ready=false;yield return Aproximar17(h,hay,2.2f,ok=>ready=ok);
+    if(!ready||!Perto17(h,hay,2.2f))break;
+    float actual=hay.TakeDamage(h.Damage,h,false);if(actual<=0)break;yield return Pausa(.5f);
+    if(hay==null||!hay.isAlive){dead=true;break;}
+   }
+   Prova(dead,"dirigido Hay morte nativa stage "+stage,dead?"dano real repetido, sem forçar HP/morte":"não observado no orçamento legal");
+   if(!dead)break;stagesDone++;
+   if(stage<3){float due=Time.realtimeSinceStartup+15f;while(Time.realtimeSinceStartup<due&&QA17Probe.HayArrivals<stage+1){if(erros.Count>0)yield break;yield return Pausa(.25f);}}
+  }
+  Prova(stagesDone==4&&QA17Probe.HayClaims==4&&QA17Probe.HayStageBits==15,"dirigido Hay quatro mortes/ledger",stagesDone+" mortes, claims "+QA17Probe.HayClaims+" mask "+QA17Probe.HayStageBits);
+  Prova(QA17Probe.HayArrivals>=3,"dirigido Hay tres chegadas",QA17Probe.HayArrivals+" callbacks nativos confirmados");
+  Prova(QA17Probe.HayGoldCalls>=4&&QA17Probe.HayXPEvents>=4,"dirigido Hay recompensa","gold dispatch "+QA17Probe.HayGoldCalls+"; XP eventos "+QA17Probe.HayXPEvents+" (não prova depósitos em baús)");
+  var dragon=Vivo17(Q17Rules.Dragon);var dr=dragon!=null?dragon.GetComponent<Q17Monster>():null;
+  Prova(dr!=null&&dr.FireFit,"dirigido Dragon footprint legal",dr!=null&&dr.FireFit?"modelo cabe legalmente":"10x/footprint recusado; não ampliar grade/altura, sem fogo");
+  if(dr!=null&&dr.FireFit){var h=Game.Instance.heroes.Where(HeróiDirigível17).FirstOrDefault();bool ready=false;if(h!=null)yield return Aproximar17(h,dragon,4f,ok=>ready=ok);if(ready)yield return Pausa(8f);}
+  Prova(QA17Probe.DragonHits>0&&QA17Probe.DragonExcluded>0,"dirigido Dragon cone/LOS",QA17Probe.DragonHits+" danos; "+QA17Probe.DragonExcluded+" exclusões");
+  Nota("Nenhuma confirmação de naturalidade desta fixture dirigida; provas negativas ou não observadas bloqueiam homologação.");
+ }

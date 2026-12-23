@@ -1,0 +1,13 @@
+// Trecho autoral do harness, integrado ao IEnumerator Comportamento17;
+// depende dos tipos nativos do jogo e das utilidades da Arena, não standalone.
+// Nenhuma alteração do grafo de navegação, atributos de herói ou relógio.
+var rooms=spawners.Values.Select(x=>x.containingRoom).Where(x=>x!=null).Distinct().ToArray();
+bool reachable=false;
+for(int tick=0;tick<=6;tick++){
+ var sample=rooms.Select(r=>new { room=r, point=r.GetRandomPositionInRoom(), ok=r.IsReachable }).ToArray();
+ Nota("QA17 native entry gate t="+(tick*5)+"s rooms="+sample.Length+" valid="+sample.Count(x=>x.point.HasValue&&x.ok)+" reachable="+sample.Count(x=>x.ok)+" scale="+Time.timeScale+" dayStarted="+Game.Instance.dateTimeManager.dayStarted);
+ reachable=sample.Length>0&&sample.All(x=>x.point.HasValue&&x.ok);if(reachable)break;
+ if(tick<6)yield return Pausa(5f);
+}
+Prova(reachable,"QA17 preflight caminho real desde entrada","salas com ponto nativo e flag IsReachable; nenhuma posicao, grafo ou relogio alterado");
+if(!reachable){Nota("Gate nativo bloqueado antes do dia: sem inventar acesso ou criar herois");yield break;}
