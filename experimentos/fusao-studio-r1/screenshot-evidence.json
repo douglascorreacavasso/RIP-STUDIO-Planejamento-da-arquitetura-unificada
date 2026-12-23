@@ -1,0 +1,10 @@
+{
+  "sha256": "c59b76ef2e6b24ee0539beb8390558707e8a51923ac89496db38e976766e31d7",
+  "bytes": 89096,
+  "width": 1440,
+  "height": 950,
+  "edge_profile_removed": true,
+  "mode": "Edge headless offline own file fixture, no interactive GUI",
+  "observed": "2 references, 10 read, 7 merged, 2 conflicts shown, export disabled until resolution",
+  "note": "Captured before final nonvisual budget guard; final demonstration rendering unchanged."
+}
