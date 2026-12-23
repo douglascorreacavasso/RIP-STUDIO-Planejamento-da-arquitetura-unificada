@@ -23,6 +23,9 @@ with tempfile.TemporaryDirectory() as d:
    page.locator('#queue').click()
    manifest=json.loads(page.locator('#result').inner_text())
    assert manifest['status']=='queued' and len(manifest['attachments'])==3 and manifest['targetFile']=='emotion35.html'
+   page.locator('#nav button[data-view=home]').click()
+   page.get_by_role('button',name='Preparar dossiê multimídia').click()
+   assert json.loads(page.locator('#result').inner_text())==manifest
    for f in manifest['attachments']:
     import hashlib
     assert f['sha256']==hashlib.sha256((d/f['name']).read_bytes()).hexdigest()
