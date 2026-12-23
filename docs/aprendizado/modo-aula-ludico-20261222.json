@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "project": "RIP Studio",
+  "baseCommit": "86cbb133da7321803ea3219cf6614b8de62d0de8",
+  "recordDate": "2026-12-22",
+  "scope": "technical learning; candidate only",
+  "lessons": [
+    {
+      "id": "sandbox-dsl",
+      "finding": "Allowlisted interpreter with generator steps and bounded ranges/recursion prevents external execution in virtual teaching tasks.",
+      "validation": "53/53 Node checks; wrong expressions and loops tested"
+    },
+    {
+      "id": "ui-pause",
+      "finding": "Schedule next execution tick before updating controls, so pause reflects active timer and can cancel progression.",
+      "validation": "Reproduced and fixed via DOM fixture; confirmed on Edge with stable state while paused"
+    },
+    {
+      "id": "progress-separation",
+      "finding": "Store learning game progress under a separate versioned key so catalog revisions cannot erase progress.",
+      "validation": "56 courses/1400 units preserved; browser reload tested"
+    },
+    {
+      "id": "content-refresh",
+      "finding": "Read allowlisted repository metadata only, require opt-in/review/rollback; never execute remote programs.",
+      "validation": "25/25 transport/core with mocked network; offline renderer behavior validated"
+    }
+  ],
+  "evidence": {
+    "nodeGame": 53,
+    "nodeCourseRefresh": 25,
+    "domFixture": 24,
+    "edgeAssertions": 26,
+    "edgePageErrors": 0,
+    "edgeBlockedRequestsFromSecurityInjector": 2,
+    "edgeLocal404GeneratedAssets": 4,
+    "realScreenshots": 7,
+    "screenshotSHA256": {
+      "farmSolved": "6dd9afd72eaf022bf86824e78546e960bf864186f1bf92dc729eaa0cbb19e258",
+      "mazeSolved": "a20a56fa754990f5ac3be6c95db4cf7be09df384c11b954622b726550b3400af",
+      "factorySolved": "3fa437a15f7f202d43900db63209cf5750078f564435f62a8a4b66eafd566dfe",
+      "refreshOffline": "24d320e0000f92bedf7e968f21bb231f584ada01f8c43ea24e8f79ffc9e3c36e"
+    }
+  },
+  "limitations": [
+    "not production Electron installation",
+    "no live GitHub network refresh during QA",
+    "no real drone or hardware",
+    "no exact commercial visuals"
+  ]
+}
