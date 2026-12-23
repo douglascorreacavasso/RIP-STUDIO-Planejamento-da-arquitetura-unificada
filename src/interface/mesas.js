@@ -466,7 +466,8 @@ function barra7(){const x=document.querySelector('.juntos7');if(!x)return;const 
 async function casosPanel(host){
  let cs=[];try{cs=await call('casos7')}catch(e){host.append(el('p','Não foi possível conferir os clones: '+limpo(e)));return}
  const junto=bar(b('',async()=>{const ids=[...marcados7].filter(i=>!corridas[i]?.rodando).slice(0,3);try{const senha=await call('confirmarCasos7',{ids});if(senha)for(const i of ids)correr7(i,senha)}catch(e){status(limpo(e))}}),el('span',''));junto.classList.add('juntos7');junto.firstChild.className='accent';host.append(junto)
- if(!marcados7.size)for(const c of cs)if(!c.completo)marcados7.add(c.id)
+ host.append(b('Importar recibo de projeto',async()=>{try{const r=await call('importReceipt7');if(r){status(r.added?'Projeto registrado':'Projeto já registrado');show('history')}}catch(e){status(limpo(e))}}))
+ if(!marcados7.size)for(const c of cs)if(!c.completo&&!c.registrado)marcados7.add(c.id)
  for(const c of cs)host.append(cardCaso(c))
  barra7()
  if(casoFoco){const f=casoFoco;setTimeout(()=>document.getElementById('caso-'+f)?.scrollIntoView({block:'start'}),50)}
@@ -482,7 +483,7 @@ function cardCaso(c){
   const marca=el('input'),rot=el('label',undefined,'marca7');marca.type='checkbox';marca.checked=marcados7.has(c.id);marca.onchange=()=>{marca.checked?marcados7.add(c.id):marcados7.delete(c.id);barra7()};rot.title='Incluir em Continuar ao mesmo tempo';rot.append(marca,'Rodar junto')
   const go=b(c.completo?'Conferir de novo':'Continuar até terminar',()=>correr7(c.id))
   go.className='accent go7';go.prepend(glyph(icPlay));if(corridas[c.id]?.rodando){go.disabled=true;go.lastChild.textContent='Rodando…'}
-  head.append(tit,chip,rot,go)
+  head.append(tit,chip);if(!c.registrado)head.append(rot,go)
   card.append(head,el('p',c.resumo,'caso7resumo'))
   const lista=el('div',undefined,'caso7passos')
   c.passos.forEach((s,i)=>{
@@ -511,7 +512,7 @@ function cardCaso(c){
   card.append(pl)
   const doc=el('pre',undefined,'caso7doc');doc.hidden=true
   const rodape=el('div',undefined,'acts7');rodape.append(link7('Documento do RIP',icDoc,async()=>{doc.hidden=!doc.hidden;if(!doc.textContent)doc.textContent=await call('doc',{i:c.doc})}))
-  card.append(rodape,doc)
+  if(!c.registrado)card.append(rodape,doc)
   return card
 }
 async function historyPanel(host){

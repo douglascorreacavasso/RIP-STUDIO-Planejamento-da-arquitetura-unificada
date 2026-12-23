@@ -178,6 +178,15 @@ module.exports=win=>{
   return new Promise((yes,no)=>{proc.once('error',no);proc.once('spawn',()=>{proc.unref();yes(true)})})
  }
 
+ if(key==='importReceipt7'){
+ const chosen=await dialog.showOpenDialog(win,{title:'Escolher recibo de projeto',properties:['openFile'],filters:[{name:'Recibo JSON',extensions:['json']}]})
+ if(chosen.canceled||!chosen.filePaths[0])return null
+ const receiptFile=chosen.filePaths[0];if(fs.statSync(receiptFile).size>16000)throw Error('Recibo muito grande')
+ const input=JSON.parse(fs.readFileSync(receiptFile,'utf8').replace(/^\uFEFF/,''))
+ const target=await dialog.showOpenDialog(win,{title:'Escolher diretório do projeto',properties:['openDirectory']})
+ if(target.canceled||!target.filePaths[0])return null
+ return require('./project-intake.cjs').append(app,input,target.filePaths[0])
+ }
  if(key==='casos7'){const r=await casos.listar(app);return r.casos}
  if(key==='abrirCaso7'){
   // só abre pastas que o próprio RIP listou nos casos (nunca um caminho vindo da tela)

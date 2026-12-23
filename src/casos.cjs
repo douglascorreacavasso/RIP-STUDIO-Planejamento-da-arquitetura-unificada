@@ -155,7 +155,7 @@ async function listar(app){
  pastas.set('logjogo',p.join(L.clone,'BepInEx','LogOutput.log'))
  dt.final=dt.pastas[0]
  for(const c of [httrack,vh,dt]){c.feitos=c.passos.filter(s=>s.estado==='ok').length;c.completo=c.feitos===c.passos.length}
- return {casos:[httrack,vh,dt],pastas,L}
+ return {casos:[httrack,vh,dt,...require('./project-intake.cjs').cards(app,pasta)],pastas,L}
 }
 
 function revelar(shell,caminho){
