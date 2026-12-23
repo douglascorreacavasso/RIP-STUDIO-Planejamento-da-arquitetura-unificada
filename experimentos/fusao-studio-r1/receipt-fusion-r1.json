@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "retry_budget_abstain": true,
+    "retry_feedback_improves": true,
+    "retry_semantic_abstain": true,
+    "two_refs_actual_cis": true,
+    "semantic_union": true,
+    "conflicts_explicit": true,
+    "export_blocks_unresolved": true,
+    "resolved_ready": true,
+    "source_unchanged": true,
+    "deterministic": true,
+    "attempt_preserves_contrapr": true,
+    "invalid_overlap_refused": true,
+    "repeated_role_ambiguous": true,
+    "same_text_diff_role": true,
+    "three_refs_supported": true,
+    "invalid_geometry_reject": true,
+    "rip_contract": true,
+    "escaped_html": true
+  },
+  "gate": true,
+  "baseline_nodes": 10,
+  "baseline_duplicate_semantic": 3,
+  "candidate_nodes": 7,
+  "candidate_duplicate_semantic": 0,
+  "conflicts": [
+    {
+      "label": "Salvar",
+      "kind": "variant"
+    },
+    {
+      "label": "Buscar",
+      "kind": "variant"
+    }
+  ],
+  "attempts": [
+    {
+      "number": 1,
+      "ready": false,
+      "feedback": [
+        {
+          "code": "unresolved",
+          "id": "semantic:acao|salvar",
+          "message": "Resolver: Salvar (variant)"
+        },
+        {
+          "code": "unresolved",
+          "id": "semantic:campo:search|buscar",
+          "message": "Resolver: Buscar (variant)"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "ready": true,
+      "feedback": []
+    }
+  ],
+  "scope": "CIS exact hierarchy preprocessed two own annotated reference layouts; FUSÃO semantics and conflict engine, RIP real static contract/export, no OCR/function inference/real site or generated code execution"
+}
