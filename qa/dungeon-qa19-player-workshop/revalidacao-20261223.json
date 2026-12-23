@@ -96,5 +96,15 @@
       "same": true
     }
   ],
-  "status": "native blocked: no independently proven Windows profile; no Unity executable invocation"
+  "status": "native blocked: no independently proven Windows profile; no Unity executable invocation",
+  "rip_history": {
+    "registered": true,
+    "status": "external-verified",
+    "record": "intake-dungeon-qa18-qa19-revalidacao-20261223",
+    "game_executed": false,
+    "native_execution_pending": true,
+    "deduplicated": true,
+    "legacy_cases_preserved": 3,
+    "profile": "isolated Electron fixture only; installed userData untouched"
+  }
 }
