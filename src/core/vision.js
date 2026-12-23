@@ -32,7 +32,7 @@ function createVision(A){
    return {time,width,height,rgba};});
  }
  // Human review only: preserve legacy diff, and use JANUS evidence only on request.
- async function reviewVisual(a,b,{threshold=30,janusRunner}={}){
+ async function reviewVisualBase(a,b,{threshold=30,janusRunner}={}){
   const d=diff(a,b,threshold),{heat,...baseline}=d;
   const done=(status,reason,janus=null)=>({schema:"rip-visual-review/1",baseline,status,reason,janus,homologated:false,scope:"quadros fornecidos; revisão humana, sem captura ou aplicação automática"});
   const legacy=d.changedPixels>0;
@@ -54,7 +54,49 @@ function createVision(A){
   if(r.visual_review)return done("abstain","alteração mínima ou ruído; requer inspeção humana",janus);
   return done("no_change_observed","nenhuma alteração nos sinais medidos; não significa aprovação",janus);
  }
- return {frame,schedule,diff,timeline,regions,sample,reviewVisual};
+
+ // Additional static regional evidence; only for explicitly authored synthetic matrices.
+ function interiorEvidence(a,b){
+  const w=a.width,h=a.height,n=w*h,orig=new Float64Array(n),copy=new Float64Array(n),delta=new Float64Array(n),seen=new Uint8Array(n);
+  for(let i=0;i<n;i++){const p=i*4;orig[i]=(a.rgba[p]+a.rgba[p+1]+a.rgba[p+2])*a.rgba[p+3]/765;copy[i]=(b.rgba[p]+b.rgba[p+1]+b.rgba[p+2])*b.rgba[p+3]/765;delta[i]=copy[i]-orig[i];}
+  const stats=values=>{const m=values.reduce((x,y)=>x+y,0)/values.length;return {mean:m,std:Math.sqrt(values.reduce((x,y)=>x+(y-m)**2,0)/values.length)};};
+  const regions=[];let rejected=0;
+  const cls=x=>Math.abs(x)>=4&&Math.abs(x)<=22?Math.sign(x):0;
+  for(let i=0;i<n;i++){
+   const sign=cls(delta[i]);if(seen[i]||!sign)continue;
+   const q=[i];seen[i]=1;let x0=w,y0=h,x1=-1,y1=-1;
+   for(let j=0;j<q.length;j++){const v=q[j],x=v%w,y=Math.floor(v/w);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+    for(const [xx,yy] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){if(xx<0||xx>=w||yy<0||yy>=h)continue;const k=yy*w+xx;if(!seen[k]&&cls(delta[k])===sign){seen[k]=1;q.push(k);}}
+   }
+   const ww=x1-x0+1,hh=y1-y0+1;
+   if(q.length<36||ww<6||hh<6||q.length/(ww*hh)<.8||q.length/n>.2||x0<2||y0<2||x1+2>=w||y1+2>=h){rejected++;continue;}
+   const ri=[],ci=[],ro=[],dr=[];
+   for(let y=y0-2;y<=y1+2;y++)for(let x=x0-2;x<=x1+2;x++){const k=y*w+x;if(x>=x0&&x<=x1&&y>=y0&&y<=y1){ri.push(orig[k]);ci.push(copy[k]);}else{ro.push(orig[k]);dr.push(Math.abs(delta[k]));}}
+   const ar=stats(ri),ac=stats(ci),ao=stats(ro),ad=stats(dr);
+   if(ar.std>2.5||ac.std>2.5||ao.std>2.5||Math.abs(ao.mean-ar.mean)>3||ad.mean>1.2){rejected++;continue;}
+   regions.push({box:{x:x0,y:y0,w:ww,h:hh},support:q.length,meanDelta:ac.mean-ar.mean,ringMeanAbs:ad.mean});
+  }
+  return {state:regions.length?"coherent_interior":"abstain_no_interior_support",regions,rejected,scope:"static_synthetic_flat_cards_not_semantics"};
+ }
+ async function reviewVisual(a,b,options={}){
+  if(!options.interiorReview)return reviewVisualBase(a,b,options);
+  if(options.synthetic!==true)throw Error("Interior experimental: somente quadros sintéticos autorais declarados");
+  const prior=await reviewVisualBase(a,b,options);
+  let interior;
+  if(prior.status==="review_required")interior={state:"prior_review_preserved",regions:[]};
+  else if(!prior.janus||Math.min(a.width,a.height)<16||Math.max(a.width,a.height)>128)interior={state:"abstain_no_valid_janus",regions:[]};
+  else interior=interiorEvidence(a,b);
+  if(interior.state==="coherent_interior")return {...prior,status:"review_required",reason:"Evidência coerente em região interna sintética; revisão humana",interior,priorStatus:prior.status};
+  return {...prior,interior,priorStatus:prior.status};
+ }
+ function interiorSample(){
+  const width=96,height=96,rgba=new Uint8ClampedArray(width*height*4);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=(y*width+x)*4;rgba.set(x>=16&&x<80&&y>=16&&y<80?[70,90,110,255]:[220,230,240,255],p);}
+  const a={width,height,time:0,rgba},b={...a,time:1,rgba:rgba.slice()};
+  for(let y=32;y<42;y++)for(let x=36;x<44;x++){const p=(y*width+x)*4;for(let k=0;k<3;k++)b.rgba[p+k]+=6;}
+  return [a,b];
+ }
+ return {frame,schedule,diff,timeline,regions,sample,reviewVisual,interiorSample};
 }
 const RIPVision=createVision(typeof module!=="undefined"&&module.exports?require("./advanced.js"):globalThis.RIPAdvanced);
 if(typeof module!=="undefined"&&module.exports)module.exports=RIPVision;else globalThis.RIPVision=RIPVision;
