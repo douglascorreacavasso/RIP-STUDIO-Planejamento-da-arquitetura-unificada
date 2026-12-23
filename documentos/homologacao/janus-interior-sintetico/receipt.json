@@ -1,0 +1,799 @@
+{
+  "summary": {
+    "old": {
+      "tp": 2,
+      "fp": 4,
+      "fn": 6,
+      "tn": 8,
+      "recall": 0.25,
+      "abstentions": 10
+    },
+    "new": {
+      "tp": 6,
+      "fp": 4,
+      "fn": 2,
+      "tn": 8,
+      "recall": 0.75,
+      "abstentions": 6
+    }
+  },
+  "checks": {
+    "gain": true,
+    "no_extra_fp": true,
+    "no_loss_tp": true,
+    "originGuard": true,
+    "regression": true,
+    "demo": true,
+    "small": true
+  },
+  "cases": [
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "interior6",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 34,
+              "y": 33,
+              "w": 8,
+              "h": 10
+            },
+            "support": 80,
+            "meanDelta": 6,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "interior10",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 34,
+              "y": 33,
+              "w": 10,
+              "h": 8
+            },
+            "support": 80,
+            "meanDelta": -9.999999999999972,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "strong",
+      "truth": true,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "alerta RGB anterior preservado"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "tiny",
+      "truth": true,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 1,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "noise",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "block_quant",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "stripe_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 2,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "texture_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 16,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "alpha",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "i": 0,
+      "seed": 119,
+      "split": "calib",
+      "family": "identical",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "interior6",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 32,
+              "y": 33,
+              "w": 8,
+              "h": 10
+            },
+            "support": 80,
+            "meanDelta": 6,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "interior10",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 32,
+              "y": 33,
+              "w": 10,
+              "h": 8
+            },
+            "support": 80,
+            "meanDelta": -9.999999999999972,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "strong",
+      "truth": true,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "alerta RGB anterior preservado"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "tiny",
+      "truth": true,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 1,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "noise",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "block_quant",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "stripe_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 2,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "texture_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 16,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "alpha",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "i": 1,
+      "seed": 217,
+      "split": "calib",
+      "family": "identical",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "interior6",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 31,
+              "y": 37,
+              "w": 8,
+              "h": 10
+            },
+            "support": 80,
+            "meanDelta": 6,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "interior10",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 31,
+              "y": 37,
+              "w": 10,
+              "h": 8
+            },
+            "support": 80,
+            "meanDelta": -9.999999999999972,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "strong",
+      "truth": true,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "alerta RGB anterior preservado"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "tiny",
+      "truth": true,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 1,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "noise",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "block_quant",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "stripe_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 2,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "texture_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 16,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "alpha",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "i": 2,
+      "seed": 431,
+      "split": "holdout",
+      "family": "identical",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "interior6",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 32,
+              "y": 38,
+              "w": 8,
+              "h": 10
+            },
+            "support": 80,
+            "meanDelta": 6,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "interior10",
+      "truth": true,
+      "old": "abstain",
+      "new": "review_required",
+      "interior": {
+        "state": "coherent_interior",
+        "regions": [
+          {
+            "box": {
+              "x": 32,
+              "y": 38,
+              "w": 10,
+              "h": 8
+            },
+            "support": 80,
+            "meanDelta": -9.999999999999972,
+            "ringMeanAbs": 0
+          }
+        ],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "strong",
+      "truth": true,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "alerta RGB anterior preservado"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "tiny",
+      "truth": true,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 1,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "noise",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "block_quant",
+      "truth": false,
+      "old": "review_required",
+      "new": "review_required",
+      "interior": {
+        "state": "prior_review_preserved",
+        "regions": []
+      },
+      "prior": "evidência JANUS de alteração abaixo do limiar RGB"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "stripe_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 2,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "texture_shift",
+      "truth": false,
+      "old": "abstain",
+      "new": "abstain",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 16,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "alteração mínima ou ruído; requer inspeção humana"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "alpha",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    },
+    {
+      "i": 3,
+      "seed": 607,
+      "split": "holdout",
+      "family": "identical",
+      "truth": false,
+      "old": "no_change_observed",
+      "new": "no_change_observed",
+      "interior": {
+        "state": "abstain_no_interior_support",
+        "regions": [],
+        "rejected": 0,
+        "scope": "static_synthetic_flat_cards_not_semantics"
+      },
+      "prior": "nenhuma alteração nos sinais medidos; não significa aprovação"
+    }
+  ],
+  "old_api_parity": 40,
+  "regression": {
+    "vision.test.js": {
+      "total": 200,
+      "failed": []
+    },
+    "tracking.test.js": {
+      "total": 56,
+      "failed": []
+    }
+  },
+  "indistinguishable_cause_counterexample": "review_required",
+  "demo": {
+    "schema": "rip-visual-review/1",
+    "baseline": {
+      "width": 96,
+      "height": 96,
+      "meanAbsoluteError": 0.052083333333333336,
+      "changedPixels": 0,
+      "changedFraction": 0,
+      "box": null
+    },
+    "status": "review_required",
+    "reason": "Evidência coerente em região interna sintética; revisão humana",
+    "janus": {
+      "engine": "JANUS 0.1.2",
+      "changedPixels": 80,
+      "edgeChanged": 72,
+      "contourCount": 2,
+      "boxDifferences": 0,
+      "visualReview": true
+    },
+    "homologated": false,
+    "scope": "quadros fornecidos; revisão humana, sem captura ou aplicação automática",
+    "interior": {
+      "state": "coherent_interior",
+      "regions": [
+        {
+          "box": {
+            "x": 36,
+            "y": 32,
+            "w": 8,
+            "h": 10
+          },
+          "support": 80,
+          "meanDelta": 6,
+          "ringMeanAbs": 0
+        }
+      ],
+      "rejected": 0,
+      "scope": "static_synthetic_flat_cards_not_semantics"
+    },
+    "priorStatus": "abstain"
+  },
+  "scope": "synthetic static paired frames only; no semantic inference",
+  "transport": "actual JANUS child"
+}
