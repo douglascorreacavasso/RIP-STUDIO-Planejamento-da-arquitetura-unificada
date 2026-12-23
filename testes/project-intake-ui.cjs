@@ -11,7 +11,7 @@ const timeout=setTimeout(()=>{console.error('FAIL watchdog');app.exit(1)},45000)
 app.whenReady().then(async()=>{try{
  session.defaultSession.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(d,cb)=>cb({cancel:true}));
  const win=new BrowserWindow({show:false,width:1440,height:900,webPreferences:{preload:p.join(root,'src','preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false}});
- require('./src/mesa-ipc.cjs')(win)
+ require(p.join(root,'src','mesa-ipc.cjs'))(win)
  await win.loadFile(harnessFile);
  const run=s=>win.webContents.executeJavaScript(s),call=(key,data)=>run('Oficina.call('+JSON.stringify(key)+','+JSON.stringify(data||{})+')');
  const initial=await call('casos7');assert.equal(initial.length,3);console.log('3 legacy cases retained')
