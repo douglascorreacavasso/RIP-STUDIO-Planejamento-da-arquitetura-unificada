@@ -1,0 +1,44 @@
+--- a/Modelos.cs
++++ b/Modelos.cs
+@@ -19,3 +19,3 @@
+  public static RModelo Ler(string nome){
+-  RModelo m; if(cache.TryGetValue(nome,out m)) return m;
++  RModelo m; if(cache.TryGetValue(nome,out m)) return m; if(Q19Catalog.IsName(nome)){m=Q19Catalog.Model(nome);if(m!=null)cache[nome]=m;return m;}
+   var arq=Path.Combine(Pasta,nome+".rmodelo.json");
+@@ -155,2 +155,3 @@
+    Monstros.Add(x); PorId[x.Id]=x; }
++  if(Q19Catalog.Ready()&&!PorId.ContainsKey(Q19Rules.Eco)){var extra=Q19Catalog.Monster();Monstros.Add(extra);PorId.Add(extra.Id,extra);}
+   Plugin.Log.LogInfo("RIP: "+Monstros.Count+" monstros novos no pedido");
+@@ -166,3 +167,3 @@
+    if(m.Vida>0) novo.defense=Mathf.Max(1,Mathf.RoundToInt(m.Gigante?m.Vida/2f:m.Vida)); if(m.Ataque>0) novo.attack=m.Ataque; if(m.Id==EnderGirl.Id){novo.defense=EnderRule.Vida(baseM.defense);novo.attack=0;Plugin.Log.LogInfo("RIP Ender Girl base nativa "+baseM.id+" "+baseM.name+" vida "+baseM.defense+" -> "+novo.defense);}
+-   Q17Profile.Configure(m.Id,baseM,novo); var tx=Itens.Textura(m.Icone); if(tx!=null) novo.monsterImage=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
++   Q17Profile.Configure(m.Id,baseM,novo); if(m.Id==Q19Rules.Eco){novo.assignedTo=null;novo.assignedSpawnerGuid=Guid.Empty;if(novo.level!=9)novo.ChangeLevel(9);novo.defense=Mathf.Max(1,Mathf.RoundToInt(novo.defense*1.2f));novo.attack=4;} var tx=m.Id==Q19Rules.Eco?Q19Catalog.Icon(m.Id):Itens.Textura(m.Icone); if(tx!=null) novo.monsterImage=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
+    novo.hideFlags=HideFlags.DontUnloadUnusedAsset;
+--- a/Plugin.cs
++++ b/Plugin.cs
+@@ -13,3 +13,3 @@
+  internal static ManualLogSource Log; internal static string Pasta;
+- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); Seguro.Rodar("cômodos",()=>Salas.LerConfig()); Seguro.Rodar("modos",()=>Modos.Ligar()); if(Arena.Ativa){ SalasArena.Ligar(); ModosArena.Ligar(); Arena.Ligar(); } Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
++ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); vig.AddComponent<Q19Host>(); Seguro.Rodar("cômodos",()=>Salas.LerConfig()); Seguro.Rodar("modos",()=>Modos.Ligar()); if(Arena.Ativa){ SalasArena.Ligar(); ModosArena.Ligar(); Arena.Ligar(); } Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
+ }
+@@ -43,3 +43,3 @@
+  /* item aposentado (Oculto): existe para o jogo salvo antigo abrir, mas saiu da loja */
+- public static ItemNovo[] NaLoja { get { return Lista.Where(i=>!i.Oculto).ToArray(); } }
++ public static ItemNovo[] NaLoja { get { return Lista.Where(i=>!i.Oculto).Concat(PorId.TryGetValue(Q19Rules.Fonte,out var fonte)?new[]{fonte}:Array.Empty<ItemNovo>()).ToArray(); } }
+  public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
+@@ -83,2 +83,3 @@
+   foreach(var it in Lista) Seguro.Rodar("criar "+it.Nome,()=>Criar(it));
++  if(Q19Catalog.Ready()&&!GridObjects.byID.ContainsKey(Q19Rules.Fonte)&&!GridObjects.all.Any(x=>x!=null&&x.info!=null&&x.info.id==Q19Rules.Fonte)){var extra=Q19Catalog.Machine();Seguro.Rodar("criar "+extra.Nome,()=>Criar(extra));}
+  }
+@@ -95,3 +96,3 @@
+    g.info.id=it.Id; g.info.price=it.Preco; g.info.unlocked=true; g.info.unlockedByDLC=null;
+-   var tx=Textura(it.Icone); if(tx!=null) g.info.icon=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
++   var tx=it.Id==Q19Rules.Fonte?Q19Catalog.Icon(it.Id):Textura(it.Icone); if(tx!=null) g.info.icon=Sprite.Create(tx,new Rect(0,0,tx.width,tx.height),new Vector2(0.5f,0.5f),tx.width);
+    /* cenário maior que o objeto-base: muda quantos quadrados ocupa e a colisão junto */
+--- a/Q18Rules.cs
++++ b/Q18Rules.cs
+@@ -6,3 +6,3 @@
+ public static class Q18Rules {
+- public static bool CustomId(int id){switch(id){case 920001:case 920002:case 920003:case 920004:case 920005:case 920006:case 920007:case 920008:case 920009:case 920010:case 920011:return true;default:return false;}}
++ public static bool CustomId(int id){switch(id){case 920001:case 920002:case 920003:case 920004:case 920005:case 920006:case 920007:case 920008:case 920009:case 920010:case 920011:case 920103:return true;default:return false;}}
+  public static float SharkScale(float current){return 1f;} // native giant multiplier is already 2x; no other actor affected.
