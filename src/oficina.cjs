@@ -84,7 +84,8 @@ function undo(root,{dir,log}){
   return {name,before:after,text}
  }))
 }
-function replicate(input,dest,extension=false){
+function replicate(input,dest,extension=false,options={}){
+ if(options?.verified===true)return require('./oficina-verified.cjs').replicateVerified(input,dest,extension)
  const dir=fs.statSync(input).isDirectory(),base=dir?input:p.dirname(input)
  if(fs.lstatSync(input).isSymbolicLink()||fs.existsSync(dest)||dir&&!p.relative(input,dest).startsWith('..'))throw Error('Escolha um novo destino fora do original')
  const names=dir?list(input,extension):[p.basename(input)]
