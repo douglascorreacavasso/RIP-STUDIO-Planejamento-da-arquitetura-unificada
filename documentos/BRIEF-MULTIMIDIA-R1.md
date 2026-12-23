@@ -6,3 +6,6 @@ Em duas imagens sintéticas de 160×100 de robô fictício, RIPVision.regions e 
 A candidata apenas cadastra tarefa e referências. Ainda não está integrada ao registro dinâmico, ao fluxo de programação automatizada, nem instalada. Não produz pacote final do EMOTION, não infere emoções de pessoas, não importa arquivos sem seleção.
 
 Campos de proposta compatíveis conceitualmente com o contrato histórico HIP: objetivo, linguagem, arquivo alvo, critérios e interface, sem alegar compatibilidade executável com a API Python.
+
+## Integração futura no estúdio Electron
+Como main.cjs bloqueia will-navigate, a bancada expõe RIPProjectBriefUI.mount(container), para o roteador interno existente chamar após carregar src/core/project-brief.js e src/interface/project-brief.js. Nenhuma exceção à política de navegação é necessária. O contrato Python histórico encontrado em cópia de recuperação contém pedido(clone_id,dados), programa, estados e ações, critérios, teste e interface. Este manifesto JSON preserva metadados e fila sem acionar o service legado e não implementa geração de estados/ações.
