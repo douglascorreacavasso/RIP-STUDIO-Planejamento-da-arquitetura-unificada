@@ -178,6 +178,7 @@ module.exports=win=>{
   return new Promise((yes,no)=>{proc.once('error',no);proc.once('spawn',()=>{proc.unref();yes(true)})})
  }
 
+ if(key==='addEvidence7')return require('./project-intake.cjs').addEvidence(app,d.receipt)
  if(key==='registerBrief7'){
  const dir=await dialog.showOpenDialog(win,{title:'Escolher diretório de projeto para enfileirar',properties:['openDirectory']});if(dir.canceled||!dir.filePaths[0])return null;return require('./project-intake.cjs').append(app,d.receipt,dir.filePaths[0]);
  }
