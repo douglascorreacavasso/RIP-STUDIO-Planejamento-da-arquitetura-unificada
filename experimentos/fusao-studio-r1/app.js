@@ -11,7 +11,7 @@ function render(){
  renderSources();if(!analysis)return;
  proposal=E.resolve(analysis,choices,edits);
  $('readCount').textContent=proposal.readCount;$('uniqueCount').textContent=proposal.uniqueCount;$('issueCount').textContent=proposal.issues.length;$('status').textContent=proposal.ready?'Proposta revisável':'Revisão pendente';
- $('canvas').replaceChildren(...proposal.nodes.map(n=>box(n)));$('selected').textContent=selected||'Nenhum elemento';$('export').disabled=!proposal.ready;
+ $('canvas').replaceChildren(...proposal.nodes.map(n=>box(n)));$('selected').textContent=selected||'Nenhum elemento';$('export').disabled=!proposal.ready;$('review').disabled=false;$('retry').disabled=false;
  const area=$('conflicts');area.replaceChildren();
  for(const c of analysis.conflicts){const panel=node('div','conflict');panel.append(node('b','',c.label),node('p','',c.kind+' · '+c.refs.join(', ')));const sel=node('select');sel.setAttribute('aria-label','Resolver '+c.label);sel.append(new Option('Escolher explicitamente',''));for(const q of c.options)sel.append(new Option(q.name,q.id));sel.value=choices[c.id]||'';sel.onchange=()=>{choices[c.id]=sel.value;render()};panel.append(sel);area.append(panel)}
  if(!analysis.conflicts.length)area.append(node('p','','Nenhum conflito de referência.'));
@@ -25,7 +25,16 @@ function render(){
  const is=$('issues');is.replaceChildren(...proposal.issues.map(q=>node('div','issue',q.message)));if(proposal.ready)is.append(node('div','issue pass','Portão geométrico e conflitos resolvidos. Revisão humana necessária.'));
  const at=$('attempts');at.replaceChildren(...history.map(x=>node('div','attempt','Tentativa '+x.number+' · '+(x.ready?'sem conflitos numéricos':x.feedback.length+' pendências')+(x.feedback.length?' · '+x.feedback.map(q=>q.message).join(' | '):''))));if(!history.length)at.textContent='Sem tentativas ainda.';
 }
-function init(s){sources=s.map(E.validateSource);analysis=null;choices={};edits={};selected=null;history=[];proposal=null;renderSources();$('status').textContent='Referências carregadas';$('canvas').replaceChildren(node('div','empty','Clique Analisar referências.'));$('export').disabled=true}
+function resetPresentation(){
+ for(const id of ['readCount','uniqueCount','issueCount'])$(id).textContent='—';
+ $('selected').textContent='Nenhum elemento';
+ $('conflicts').textContent='Ainda não analisado.';
+ $('editFields').replaceChildren(node('p','','Selecione uma caixa na tela.'));
+ $('issues').textContent='Aguardando revisão.';
+ $('attempts').textContent='Sem tentativas ainda.';
+ for(const id of ['review','retry','export'])$(id).disabled=true;
+}
+function init(s){sources=s.map(E.validateSource);analysis=null;choices={};edits={};selected=null;history=[];proposal=null;renderSources();resetPresentation();$('status').textContent='Referências carregadas';$('canvas').replaceChildren(node('div','empty','Clique Analisar referências.'));}
 $('loadDemo').onclick=()=>init(globalThis.FUSION_FIXTURES);
 $('import').onchange=async e=>{try{const files=[...e.target.files];if(files.length<2||files.length>6||files.some(f=>f.size>1024*1024))throw Error('Use 2–6 JSONs até 1 MiB cada.');init(await Promise.all(files.map(async f=>JSON.parse(await f.text()))))}catch(err){$('status').textContent=err.message}};
 $('analyze').onclick=()=>{try{analysis=E.analyse(sources);choices={};edits={};selected=null;render()}catch(err){$('status').textContent=err.message}};
