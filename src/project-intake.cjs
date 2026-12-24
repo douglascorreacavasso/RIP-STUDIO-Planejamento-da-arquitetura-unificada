@@ -19,8 +19,10 @@ function append(app,input,root){
 function recordAnalysis(app,id,result){
  const rows=read(app),idx=rows.findIndex(r=>r.id===id);if(idx<0||rows[idx].status!=='queued'||result?.schema!=='rip.brief-analysis.v1')throw Error('Projeto não está na fila ou análise inválida');const next={...rows[idx],status:'rip-analysis',analysis:result};rows[idx]=next;const f=file(app),tmp=f+'.'+crypto.randomUUID()+'.tmp';fs.writeFileSync(tmp,JSON.stringify(rows,null,2),{flag:'wx'});try{fs.renameSync(tmp,f)}catch(e){fs.unlinkSync(tmp);throw e}return next
 }
+function addEvidence(app,input){return require('./project-evidence.cjs').add(app,read(app),input)}
 function cards(app,pasta){
- return read(app).map(r=>{const ext=r.status==='external-verified',an=r.status==='rip-analysis',f=pasta('intake-'+r.id,'Diretório escolhido pelo operador',r.root),passos=[{titulo:'Recibo registrado',estado:'ok',detalhe:r.provenance},...(an?[{titulo:'Análise visual RIP executada',estado:'ok',detalhe:r.analysis.engine+' · '+r.analysis.decision+' · tracks ROI: '+r.analysis.roiTracks}]:[]),{titulo:'Execução pelo RIP',estado:'pendente',detalhe:ext?'Verificação externa: '+r.evidence+'; não executado pelo RIP.':'Aguardando execução autorizada pelo RIP; '+r.evidence}]
- return {id:'intake-'+r.id,tag:an?'Análise RIP':ext?'Externo verificado':'Fila',nome:r.id,destino:r.status,resumo:r.objective,passos,feitos:an?2:1,completo:false,registrado:true,pastas:[f],final:f}})
+ const rows=read(app), evidence=require('./project-evidence.cjs').read(app,rows)
+ return rows.map(r=>{const ext=r.status==='external-verified',an=r.status==='rip-analysis',f=pasta('intake-'+r.id,'Diretório escolhido pelo operador',r.root),passos=[{titulo:'Recibo registrado',estado:'ok',detalhe:r.provenance},...(an?[{titulo:'Análise visual RIP executada',estado:'ok',detalhe:r.analysis.engine+' · '+r.analysis.decision+' · tracks ROI: '+r.analysis.roiTracks}]:[]),{titulo:'Execução pelo RIP',estado:'pendente',detalhe:ext?'Verificação externa: '+r.evidence+'; não executado pelo RIP.':'Aguardando execução autorizada pelo RIP; '+r.evidence}]
+ return {id:'intake-'+r.id,tag:an?'Análise RIP':ext?'Externo verificado':'Fila',nome:r.id,destino:r.status,resumo:r.objective,passos,feitos:an?2:1,completo:false,registrado:true,externalEvidence:evidence.filter(e=>e.projectId===r.id),pastas:[f],final:f}})
 }
-module.exports={VERSION,normalize,read,append,cards,recordAnalysis}
+module.exports={VERSION,normalize,read,append,cards,recordAnalysis,addEvidence}
