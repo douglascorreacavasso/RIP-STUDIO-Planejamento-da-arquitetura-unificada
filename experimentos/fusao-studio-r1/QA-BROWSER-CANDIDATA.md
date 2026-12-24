@@ -1,0 +1,9 @@
+# FUSÃO Studio — prova nova de integração R1→RIP e browser R3
+- Baseline 16/17. Mudança de referência deixava valores, conflito, editor, histórico e selo de revisão da análise anterior visíveis; export já bloqueado, mas interface enganosa.
+- Candidata 17/17: reset desses elementos e desativação de ações até nova análise. Alterado apenas app.js R1; motores preservados.
+- Fluxo browser real (HTML original, Edge headless offline): importar refs anotadas sintéticas, analisar, resolver conflito, bloquear coordenada inválida, restaurar, revisar, exportar contrato JSON. Readback 3 células/4 proveniências, grafo e código vazios, revalidação idêntica por RIPCore.project. HTML real abre 3 caixas e texto literal, sem scripts. Sem execução de funções.
+- R3 browser (lacuna histórica): canvases reais 173×122, seed inédita 324871201 para outline-low; B quatro hipóteses, bordas desenhadas. Invisible 324871202 abstém, seed negativa rejeitada. Prova de UI, NÃO novo holdout/fidelidade geral.
+- Histórico R1 18/18 Node+5/5 MOTRIZ, R3 7/7 contraste simples e stress complexo reprovado não foram reexecutados. Não promover algoritmo R3 automaticamente. Não homologar OCR/screenshots reais, backend ou estetica.
+- Pin Git ac0a6d7d9d63610e5988e75934a599d5cf7cbf7a; app.js baseline e0a6ce820e24f17be86178129ac3444854a6e7ff1013354e7c44f0e8f3245981; candidata 39318ebb9fb245da32d39a107239ba851d14c9eecda7347fbc0765826b3d9a5c. Recibo e83da343701a381390f74ffbe2c185745c84ef70b0f8e0054c8edfba3f10d694.
+
+Use somente uma cópia descartável deste branch; `python qa-fusao-browser-candidate.py` na raiz com Python/Playwright/psutil e Edge já disponíveis. O harness cria fixtures sintéticas, um perfil headless descartável e diretório `proof-browser` que deve ser inexistente. Não é instalador, não execute em checkout estável. Este branch preserva histórico R1/R3 e o stress negativo. Nenhuma captura, dados de entrada ou arquivo de experiência foi publicado. Não promove o detector R3.
