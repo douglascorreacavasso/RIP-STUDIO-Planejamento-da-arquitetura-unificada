@@ -501,6 +501,7 @@ function cardCaso(c){
    row.append(num,txt,acts);lista.append(row)
   })
   card.append(lista,saida)
+  if(c.externalEvidence?.length){const history=el('details');history.append(el('summary','Evidencias externas ('+c.externalEvidence.length+') - nao contam como execucao RIP'));for(const e of c.externalEvidence){const row=el('div',undefined,'passo7 '+(e.verdict==='rejected'?'falha':'pendente'));const txt=el('div');txt.append(el('strong',e.eventId+' - '+(e.verdict==='rejected'?'REPROVADO':'APROVACAO LIMITADA')),el('span',e.scope+' | '+e.provenance+' | commit '+e.commit),el('code','SHA256 '+e.proofSha256));row.append(txt);history.append(row)}card.append(history)}
   card.append(el('h3','Pastas','caso7sub'))
   const pl=el('div',undefined,'caso7pastas')
   for(const f of c.pastas){
