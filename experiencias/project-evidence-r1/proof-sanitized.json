@@ -1,0 +1,37 @@
+{
+  "schema": "rip-evidence-qa.v1",
+  "checks": {
+    "legacy_cards_no_evidence": true,
+    "missing_parent_refused": true,
+    "bad_schema": true,
+    "raw_refused": true,
+    "path_refused": true,
+    "secret_field_refused": true,
+    "arbitrary_event_id_refused": true,
+    "wrong_status": true,
+    "bad_proof": true,
+    "full_approval_refused": true,
+    "first_rejected": true,
+    "duplicate_noop": true,
+    "same_id_conflict": true,
+    "second_limited": true,
+    "original_byte_identical": true,
+    "card_parent_progress_unchanged": true,
+    "restart_readback": true,
+    "concurrent_lock_preserved": true,
+    "corrupt_sidecar_fail_closed": true,
+    "orphan_fail_closed": true,
+    "original_end_byte_identical": true
+  },
+  "passed": 21,
+  "originalSha256": "7c21695e859477881789df5c2facd47f2d34eb231fa6380599910ab6cf1902bc",
+  "sidecarSha256": "e0a5f7ae4f83d77e3f8fd4089a25dfa0bf4e85f37553aa02942019303ede6702",
+  "nativeCards": true,
+  "rendererVisualTest": false,
+  "productionTouched": false,
+  "limits": [
+    "operator attestation not cryptographic verification of public proof",
+    "stale lock fails closed needs explicit operator diagnosis",
+    "no live GUI proof"
+  ]
+}
