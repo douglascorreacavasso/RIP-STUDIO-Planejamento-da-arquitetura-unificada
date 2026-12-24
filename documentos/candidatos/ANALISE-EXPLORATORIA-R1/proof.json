@@ -1,0 +1,29 @@
+{
+  "program": "RIP",
+  "checks": {
+    "real_native_705_findings": true,
+    "no_findings_lost_after_500": true,
+    "no_source_write": true,
+    "invalid_page_rejected": true,
+    "original_apply_not_invoked": true
+  },
+  "passed": 5,
+  "total": 5,
+  "source_pins": {
+    "mesa-ipc.cjs": {
+      "before": "660660f93d3d609af1cfa05c6c3ff585943b847de92f961344793ae7cad6d80d",
+      "after": "52fdc998e9b24a65c58e14e295cf762ad1149236e4bcbcf05f2e6838c8097b58"
+    },
+    "mesas.js": {
+      "before": "032fc9369c9c85341b5e80c54e6fe66e1776ded0ca1e9407b8849473c260e8e1",
+      "after": "f59c351b9d177cc4e0b45f9058cae49560a7e16a810a24fe223a1b6d523e0fd0"
+    },
+    "exploration-page.cjs": {
+      "before": null,
+      "after": "d9281a3eb61be2c5ec2eacdba58df10b65e1b6f89e8c9f95f11ac9ef9a21d46d"
+    }
+  },
+  "original_files_unchanged": true,
+  "candidate_only": true,
+  "no_promotion": true
+}
