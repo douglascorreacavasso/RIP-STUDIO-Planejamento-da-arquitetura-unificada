@@ -1,0 +1,128 @@
+{
+  "nome": "RIP UX R2 dom_access",
+  "versao": "0.2.0",
+  "categoria": "auditoria UX",
+  "descricao": "Motor dinâmico dom_access baseado em instrumentação e abstenção",
+  "entradas": [
+    {
+      "nome": "evidence",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "dom": {
+            "keyboardComplete": true,
+            "controls": [
+              {
+                "id": "n",
+                "interactive": true,
+                "visible": true,
+                "labelRequired": true,
+                "labelAssociated": false,
+                "name": "",
+                "focusExpected": true,
+                "focusReached": false,
+                "inViewport": true,
+                "centerHit": false,
+                "rect": {
+                  "w": 12,
+                  "h": 12
+                },
+                "targetRuleRequired": true,
+                "spacingException": false,
+                "colorSource": "computed-solid",
+                "foreground": [
+                  119,
+                  119,
+                  119,
+                  1
+                ],
+                "background": [
+                  136,
+                  136,
+                  136,
+                  1
+                ],
+                "fontPx": 14,
+                "fontWeight": 400
+              }
+            ]
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "LABEL_NAO_ASSOCIADO",
+          "NOME_ACESSIVEL_VAZIO",
+          "FOCO_TECLADO_AUSENTE",
+          "CENTRO_BLOQUEADO",
+          "ALVO_MENOR_24_SEM_ESPACO",
+          "CONTRASTE_WCAG_NUMERICO"
+        ],
+        "count": 6
+      }
+    },
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "dom": {
+            "controls": [
+              {
+                "id": "g",
+                "interactive": true,
+                "visible": true,
+                "labelAssociated": true,
+                "name": "ok",
+                "colorSource": "computed-solid",
+                "foreground": [
+                  255,
+                  255,
+                  255,
+                  1
+                ],
+                "background": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "fontPx": 16,
+                "fontWeight": 400
+              }
+            ]
+          }
+        }
+      },
+      "esperado": {
+        "codes": [],
+        "count": 0
+      }
+    }
+  ]
+}

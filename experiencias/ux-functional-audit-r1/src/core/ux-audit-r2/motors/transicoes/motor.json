@@ -1,0 +1,124 @@
+{
+  "nome": "RIP UX R2 transicoes",
+  "versao": "0.2.0",
+  "categoria": "auditoria UX",
+  "descricao": "Motor dinâmico transicoes baseado em instrumentação e abstenção",
+  "entradas": [
+    {
+      "nome": "evidence",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "trace": [
+            {
+              "action": "select-visible",
+              "executed": true,
+              "before": {
+                "visible": [
+                  "a"
+                ]
+              },
+              "after": {
+                "selected": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            {
+              "action": "preview-return",
+              "executed": true,
+              "before": {
+                "filter": "a",
+                "selected": [
+                  "a"
+                ],
+                "scroll": 100
+              },
+              "after": {
+                "filter": "",
+                "selected": [],
+                "scroll": 0
+              }
+            },
+            {
+              "action": "job-progress",
+              "executed": true,
+              "samples": [
+                {
+                  "id": "j",
+                  "progress": 80
+                },
+                {
+                  "id": "j",
+                  "progress": 20
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [
+          "SELECAO_OCULTA_OU_INCOMPLETA",
+          "RETORNO_PERDE_ESTADO",
+          "PROGRESSO_INCONSISTENTE"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "trace": [
+            {
+              "action": "select-visible",
+              "executed": true,
+              "before": {
+                "visible": [
+                  "a"
+                ]
+              },
+              "after": {
+                "selected": [
+                  "a"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [],
+        "count": 0
+      }
+    }
+  ]
+}

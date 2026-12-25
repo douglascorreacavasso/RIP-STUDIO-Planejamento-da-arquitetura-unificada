@@ -1,0 +1,418 @@
+{
+  "scope": "Snapshot sanitizado da fixture local 0.7.1; análise dirigida após observar nomes, não cega; 6 vistas, repetições não contam como defeitos novos.",
+  "version": "0.7.1",
+  "trace": [
+    {
+      "action": "click Imagens",
+      "result": null,
+      "card_count": 3,
+      "visible": null
+    },
+    {
+      "action": "Todos visíveis",
+      "result": "3 / 3 selecionados",
+      "card_count": null,
+      "visible": null
+    },
+    {
+      "action": "Maior ou igual 640x480",
+      "result": null,
+      "card_count": 2,
+      "visible": null
+    },
+    {
+      "action": "Igual 640x480",
+      "result": null,
+      "card_count": 1,
+      "visible": null
+    },
+    {
+      "action": "Fechar prévia",
+      "result": null,
+      "card_count": null,
+      "visible": false
+    }
+  ],
+  "views": [
+    {
+      "view": "images-510x570",
+      "viewport": {
+        "width": 510,
+        "height": 570
+      },
+      "observed": [
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "contentinfo",
+            "role": "button",
+            "name": "◐"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_DUPLICADO_ESCOPO",
+          "detail": "Nome acessível repetido na mesma área global; ambiguidade de identificação, não prova duplicidade funcional.",
+          "evidence": {
+            "scope": "banner",
+            "role": "button",
+            "name": "Buscar",
+            "count": 2,
+            "items": [
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "↻"
+              },
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "⌕"
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": 4,
+      "limits": [
+        "Trace agregado não contém IDs de seleção ou estado anterior/posterior completo; nenhuma conclusão de seleção oculta.",
+        "Sem hit-test, foco, fluxo de scroll, composição de fundo ou log de downloads; abstenção.",
+        "Sem bytes/autorizações de arquivo; formato/dimensão/conversão não provados."
+      ]
+    },
+    {
+      "view": "images-filtered",
+      "viewport": {
+        "width": 510,
+        "height": 570
+      },
+      "observed": [
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "contentinfo",
+            "role": "button",
+            "name": "◐"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_DUPLICADO_ESCOPO",
+          "detail": "Nome acessível repetido na mesma área global; ambiguidade de identificação, não prova duplicidade funcional.",
+          "evidence": {
+            "scope": "banner",
+            "role": "button",
+            "name": "Buscar",
+            "count": 2,
+            "items": [
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "↻"
+              },
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "⌕"
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": 4,
+      "limits": [
+        "Trace agregado não contém IDs de seleção ou estado anterior/posterior completo; nenhuma conclusão de seleção oculta.",
+        "Sem hit-test, foco, fluxo de scroll, composição de fundo ou log de downloads; abstenção.",
+        "Sem bytes/autorizações de arquivo; formato/dimensão/conversão não provados."
+      ]
+    },
+    {
+      "view": "image-preview",
+      "viewport": {
+        "width": 510,
+        "height": 570
+      },
+      "observed": [
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "main",
+            "role": "button",
+            "name": "✕"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "main",
+            "role": "button",
+            "name": "◀"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "main",
+            "role": "button",
+            "name": "▶"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "contentinfo",
+            "role": "button",
+            "name": "◐"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_DUPLICADO_ESCOPO",
+          "detail": "Nome acessível repetido na mesma área global; ambiguidade de identificação, não prova duplicidade funcional.",
+          "evidence": {
+            "scope": "banner",
+            "role": "button",
+            "name": "Buscar",
+            "count": 2,
+            "items": [
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "↻"
+              },
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "⌕"
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": 4,
+      "limits": [
+        "Trace agregado não contém IDs de seleção ou estado anterior/posterior completo; nenhuma conclusão de seleção oculta.",
+        "Sem hit-test, foco, fluxo de scroll, composição de fundo ou log de downloads; abstenção.",
+        "Sem bytes/autorizações de arquivo; formato/dimensão/conversão não provados."
+      ]
+    },
+    {
+      "view": "images-1040x780",
+      "viewport": {
+        "width": 1040,
+        "height": 780
+      },
+      "observed": [
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "contentinfo",
+            "role": "button",
+            "name": "◐"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_DUPLICADO_ESCOPO",
+          "detail": "Nome acessível repetido na mesma área global; ambiguidade de identificação, não prova duplicidade funcional.",
+          "evidence": {
+            "scope": "banner",
+            "role": "button",
+            "name": "Buscar",
+            "count": 2,
+            "items": [
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "↻"
+              },
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "⌕"
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": 4,
+      "limits": [
+        "Trace agregado não contém IDs de seleção ou estado anterior/posterior completo; nenhuma conclusão de seleção oculta.",
+        "Sem hit-test, foco, fluxo de scroll, composição de fundo ou log de downloads; abstenção.",
+        "Sem bytes/autorizações de arquivo; formato/dimensão/conversão não provados."
+      ]
+    },
+    {
+      "view": "documents",
+      "viewport": {
+        "width": 1040,
+        "height": 780
+      },
+      "observed": [
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "contentinfo",
+            "role": "button",
+            "name": "◐"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_DUPLICADO_ESCOPO",
+          "detail": "Nome acessível repetido na mesma área global; ambiguidade de identificação, não prova duplicidade funcional.",
+          "evidence": {
+            "scope": "banner",
+            "role": "button",
+            "name": "Buscar",
+            "count": 2,
+            "items": [
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "↻"
+              },
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "⌕"
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": 4,
+      "limits": [
+        "Trace agregado não contém IDs de seleção ou estado anterior/posterior completo; nenhuma conclusão de seleção oculta.",
+        "Sem hit-test, foco, fluxo de scroll, composição de fundo ou log de downloads; abstenção.",
+        "Sem bytes/autorizações de arquivo; formato/dimensão/conversão não provados."
+      ]
+    },
+    {
+      "view": "document-text-preview",
+      "viewport": {
+        "width": 1040,
+        "height": 780
+      },
+      "observed": [
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "main",
+            "role": "button",
+            "name": "✕"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "main",
+            "role": "button",
+            "name": "◀"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "main",
+            "role": "button",
+            "name": "▶"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_SIMBOLO",
+          "detail": "Controle com nome acessível apenas simbólico; revisar semântica verbal.",
+          "evidence": {
+            "scope": "contentinfo",
+            "role": "button",
+            "name": "◐"
+          }
+        },
+        {
+          "motor": "aria_names",
+          "status": "observado",
+          "code": "ARIA_NOME_DUPLICADO_ESCOPO",
+          "detail": "Nome acessível repetido na mesma área global; ambiguidade de identificação, não prova duplicidade funcional.",
+          "evidence": {
+            "scope": "banner",
+            "role": "button",
+            "name": "Buscar",
+            "count": 2,
+            "items": [
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "↻"
+              },
+              {
+                "scope": "banner",
+                "role": "button",
+                "name": "Buscar",
+                "glyph": "⌕"
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": 4,
+      "limits": [
+        "Trace agregado não contém IDs de seleção ou estado anterior/posterior completo; nenhuma conclusão de seleção oculta.",
+        "Sem hit-test, foco, fluxo de scroll, composição de fundo ou log de downloads; abstenção.",
+        "Sem bytes/autorizações de arquivo; formato/dimensão/conversão não provados."
+      ]
+    }
+  ],
+  "uniqueIssues": 5,
+  "occurrences": 18
+}

@@ -1,0 +1,90 @@
+{
+  "nome": "RIP UX R2 capacidade",
+  "versao": "0.2.0",
+  "categoria": "auditoria UX",
+  "descricao": "Motor dinâmico capacidade baseado em instrumentação e abstenção",
+  "entradas": [
+    {
+      "nome": "evidence",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "actions": [
+            {
+              "id": "x",
+              "requiredInState": true,
+              "precondition": true,
+              "executed": true,
+              "clickObserved": true,
+              "expectedEffect": 1,
+              "actualEffect": 0,
+              "errorExpected": true,
+              "errorShown": false
+            },
+            {
+              "id": "y",
+              "requiredInState": true,
+              "precondition": true,
+              "executed": false,
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ACAO_SEM_EFEITO_ESPERADO",
+          "ERRO_SEM_RETORNO",
+          "ACAO_INATIVA_EM_ESTADO_VALIDO"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "actions": [
+            {
+              "id": "z",
+              "requiredInState": false,
+              "precondition": false,
+              "executed": false,
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [],
+        "count": 0
+      }
+    }
+  ]
+}

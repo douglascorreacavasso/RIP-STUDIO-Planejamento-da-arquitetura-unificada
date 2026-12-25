@@ -1,0 +1,262 @@
+{
+  "scope": "MOTRIZ nativo em backup R2 do banco candidato R1, sem ativação",
+  "registrations": [
+    {
+      "slug": "rip-ux-r2-capacidade",
+      "versao": "0.2.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-r2-dom-access",
+      "versao": "0.2.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-r2-layout-live",
+      "versao": "0.2.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-r2-proveniencia",
+      "versao": "0.2.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-r2-transicoes",
+      "versao": "0.2.0",
+      "estado": "candidata"
+    }
+  ],
+  "jobs": {
+    "rip-ux-r2-capacidade": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "name": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "name": "Exemplos do contrato",
+          "passed": true,
+          "volume": "2 casos"
+        },
+        {
+          "name": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "2 × 2"
+        },
+        {
+          "name": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "name": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "name": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-r2-dom-access": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "name": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "name": "Exemplos do contrato",
+          "passed": true,
+          "volume": "2 casos"
+        },
+        {
+          "name": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "2 × 2"
+        },
+        {
+          "name": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "name": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "name": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-r2-layout-live": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "name": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "name": "Exemplos do contrato",
+          "passed": true,
+          "volume": "2 casos"
+        },
+        {
+          "name": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "2 × 2"
+        },
+        {
+          "name": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "name": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "name": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-r2-proveniencia": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "name": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "name": "Exemplos do contrato",
+          "passed": true,
+          "volume": "2 casos"
+        },
+        {
+          "name": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "2 × 2"
+        },
+        {
+          "name": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "name": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "name": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-r2-transicoes": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "name": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "name": "Exemplos do contrato",
+          "passed": true,
+          "volume": "2 casos"
+        },
+        {
+          "name": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "2 × 2"
+        },
+        {
+          "name": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "name": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "name": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    }
+  },
+  "aria": {
+    "registration": [
+      {
+        "slug": "rip-ux-r2-aria-names",
+        "versao": "0.2.1",
+        "estado": "candidata"
+      }
+    ],
+    "job": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "name": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "name": "Exemplos do contrato",
+          "passed": true,
+          "volume": "2 casos"
+        },
+        {
+          "name": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "2 × 2"
+        },
+        {
+          "name": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "name": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "name": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    }
+  },
+  "serviceSha": "cc684a4093e8dd24c6246e9c9e984bcffa328eaa654093bc8c305e9b322b616e",
+  "plannerWarnings": [
+    "etapa 'dom e aria instrumentados' não reconhecida: vira etapa livre (passa os dados adiante) para você completar na Bancada",
+    "etapa 'validar transições e arquivos' não reconhecida: vira etapa livre (passa os dados adiante) para você completar na Bancada"
+  ]
+}

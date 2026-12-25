@@ -1,0 +1,89 @@
+{
+  "nome": "RIP UX R2 layout_live",
+  "versao": "0.2.0",
+  "categoria": "auditoria UX",
+  "descricao": "Motor dinâmico layout_live baseado em instrumentação e abstenção",
+  "entradas": [
+    {
+      "nome": "evidence",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "layouts": [
+            {
+              "width": 320,
+              "height": 400,
+              "noHorizontalExpected": true,
+              "scrollWidth": 600,
+              "clientWidth": 320,
+              "stickyExpected": true,
+              "toolbarInViewportAfterScroll": false,
+              "lastControlMeasured": true,
+              "lastControlReachable": false,
+              "toolbarOcclusion": true
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [
+          "OVERFLOW_HORIZONTAL",
+          "TOOLBAR_STICKY_PERDIDA",
+          "ULTIMO_CONTROLE_INALCANCAVEL",
+          "TOOLBAR_OCLUI_CONTROLE"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "layouts": [
+            {
+              "width": 800,
+              "height": 600,
+              "noHorizontalExpected": true,
+              "scrollWidth": 800,
+              "clientWidth": 800,
+              "stickyExpected": true,
+              "toolbarInViewportAfterScroll": true,
+              "lastControlMeasured": true,
+              "lastControlReachable": true
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [],
+        "count": 0
+      }
+    }
+  ]
+}

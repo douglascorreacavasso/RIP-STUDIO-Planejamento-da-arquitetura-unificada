@@ -1,0 +1,66 @@
+{
+  "nome": "RIP UX R2 ARIA Nomes",
+  "versao": "0.2.1",
+  "categoria": "auditoria UX",
+  "descricao": "Detecta nomes acessíveis simbólicos e ambíguos em áreas globais; não inferir duplicidade funcional.",
+  "entradas": [
+    {
+      "nome": "evidence",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "dom": {
+            "ariaSnapshot": "- banner:\n  - button \"Abrir\": >\n  - button \"Abrir\": +\n- contentinfo:\n  - button \"◐\""
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ARIA_NOME_SIMBOLO",
+          "ARIA_NOME_DUPLICADO_ESCOPO"
+        ],
+        "count": 2
+      }
+    },
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "dom": {
+            "ariaSnapshot": "- main:\n  - article:\n    - button \"Editar\"\n  - article:\n    - button \"Editar\"\n- banner:\n  - button \"Atualizar\"\n  - button \"Filtrar\""
+          }
+        }
+      },
+      "esperado": {
+        "codes": [],
+        "count": 0
+      }
+    }
+  ]
+}

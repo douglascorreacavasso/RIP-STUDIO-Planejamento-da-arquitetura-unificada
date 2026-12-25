@@ -1,0 +1,21 @@
+{
+  "scope": "2 fixtures ARIA distintas, browser local",
+  "results": {
+    "good": {
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    "bad": {
+      "expected": [
+        "ARIA_NOME_SIMBOLO",
+        "ARIA_NOME_DUPLICADO_ESCOPO"
+      ],
+      "actual": [
+        "ARIA_NOME_SIMBOLO",
+        "ARIA_NOME_DUPLICADO_ESCOPO"
+      ],
+      "pass": true
+    }
+  }
+}

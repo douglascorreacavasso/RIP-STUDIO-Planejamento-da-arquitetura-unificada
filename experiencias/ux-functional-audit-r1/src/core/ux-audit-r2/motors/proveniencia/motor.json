@@ -1,0 +1,95 @@
+{
+  "nome": "RIP UX R2 proveniencia",
+  "versao": "0.2.0",
+  "categoria": "auditoria UX",
+  "descricao": "Motor dinâmico proveniencia baseado em instrumentação e abstenção",
+  "entradas": [
+    {
+      "nome": "evidence",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "files": [
+            {
+              "id": "a",
+              "authorized": true,
+              "sourceRequired": true,
+              "decoded": {
+                "width": 200,
+                "height": 300,
+                "mime": "image/png"
+              },
+              "displayed": {
+                "claim": "original",
+                "width": 20,
+                "height": 30,
+                "mime": "image/jpeg"
+              },
+              "conversion": {
+                "attempted": true,
+                "result": "failed",
+                "preserveOriginal": true,
+                "beforeSha": "a",
+                "afterSha": "b"
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [
+          "DIMENSAO_ORIGINAL_INCORRETA",
+          "FORMATO_DIVERGENTE",
+          "PROVENIENCIA_AUSENTE",
+          "ORIGINAL_ALTERADO_NA_FALHA"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "synthetic",
+          "files": [
+            {
+              "id": "b",
+              "authorized": false
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "codes": [
+          "AUTORIZACAO_NAO_COMPROVADA"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

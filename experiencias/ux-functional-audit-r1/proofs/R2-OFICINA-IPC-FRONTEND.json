@@ -1,0 +1,20 @@
+{
+  "scope": "Delta frontend/IPC candidato; sem instalação Electron oficial",
+  "log": [
+    {
+      "name": "src/mesa-ipc.cjs",
+      "before": "32e4f370b187eee36c98a0e6ab8b841bf6bcb6d891a01519c68bd0594671eb0a",
+      "after": "6abd9648c4100c545828fc9f4e3873866cac56ddf76dd68e78a7083350196c81"
+    },
+    {
+      "name": "src/interface/app.html",
+      "before": "853965dd441a8377bfe95ea2951da850ca6a5ea3119fe1167ee46a645d103ce9",
+      "after": "af907c07f35874365046ca31d6f0d519cbd64eb02065d840d56f631872fe8317"
+    },
+    {
+      "name": "src/interface/mesas.js",
+      "before": "4732ce431fb586f01d5024c242cece1c4b22420ff6ae6badd6f26eec3cd5f791",
+      "after": "78515b149f3d3c5aa78ba9242a6e0408b50719f05072a4435f8d67fc9ba91a95"
+    }
+  ]
+}

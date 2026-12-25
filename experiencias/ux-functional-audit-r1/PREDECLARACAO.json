@@ -1,0 +1,27 @@
+{
+  "scope": "fixtures locais distintas da extensão, sem downloads externos, previsão antes de executar browser QA",
+  "expectedBad": [
+    "LABEL_NAO_ASSOCIADO",
+    "NOME_ACESSIVEL_VAZIO",
+    "FOCO_TECLADO_AUSENTE",
+    "CENTRO_BLOQUEADO",
+    "ALVO_MENOR_24_SEM_ESPACO",
+    "CONTRASTE_WCAG_NUMERICO",
+    "OVERFLOW_HORIZONTAL",
+    "TOOLBAR_STICKY_PERDIDA",
+    "SELECAO_OCULTA_OU_INCOMPLETA",
+    "RETORNO_PERDE_ESTADO",
+    "DOWNLOAD_DUPLICADO",
+    "JOBS_PERDIDOS_AO_REABRIR",
+    "PROGRESSO_INCONSISTENTE",
+    "DIMENSAO_ORIGINAL_INCORRETA",
+    "FORMATO_DIVERGENTE",
+    "PROVENIENCIA_AUSENTE",
+    "ORIGINAL_ALTERADO_NA_FALHA",
+    "ACAO_SEM_EFEITO_ESPERADO",
+    "ACAO_INATIVA_EM_ESTADO_VALIDO",
+    "ERRO_SEM_RETORNO"
+  ],
+  "expectedGood": [],
+  "note": "Defeito injetado; positivo = detectado por instrumentação real da fixture. Não declarar 100% UX nem comparar com screenshot alvo. Qualquer falha/abstenção preservada."
+}

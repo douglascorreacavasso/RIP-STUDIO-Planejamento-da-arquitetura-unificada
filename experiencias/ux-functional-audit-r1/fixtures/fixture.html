@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:16px Arial}h1{font-size:20px;margin:0;padding:10px}
+.toolbar{position:sticky;top:0;z-index:5;background:#f2f4f7;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input{min-height:32px;padding:5px;background:#f5f5f5;color:#1c1c1c;border:1px solid #666;font-size:14px}
+#labelrow{padding:10px}#area{position:relative;padding:10px;display:flex;gap:14px;align-items:center}#overlay{display:none}
+#small,#neighbor{width:32px;height:32px;min-height:0;padding:0}#lowContrast{background:#111;color:#fff}
+#block{min-width:72px}#list{min-height:900px;padding:8px}article{height:250px;border-bottom:1px solid #ccc;padding:12px}
+#previewPanel{position:fixed;inset:100px 20px auto;background:white;border:2px solid #111;padding:20px;z-index:12}
+#previewPanel[hidden]{display:none}#last{margin:10px}
+body.bad{min-width:680px}.bad .toolbar{position:static}.bad #lowContrast{background:#888;color:#777}
+.bad #small,.bad #neighbor{width:12px;height:12px;padding:0}.bad #area{gap:2px}.bad #overlay{display:block;position:absolute;left:10px;top:10px;width:72px;height:32px;z-index:4;background:rgba(255,0,0,.2)}
+</style></head><body>
+<h1>Biblioteca de pranchas — cenário local</h1>
+<div class="toolbar" id="toolbar"><button id="select" data-audit>Selecionar pranchas visíveis</button><button id="download" data-audit>Registrar exportação</button><button id="refresh" data-audit>Atualizar lista</button></div>
+<div id="labelrow"><label id="queryLabel" for="query">Filtrar pranchas</label><input id="query" data-audit data-label-required="true" data-focus="true">
+<button id="lowContrast" data-audit>Resumo</button><button id="confirm" data-audit>Confirmar edição</button>
+<button id="fail" data-audit>Teste de conversão</button></div>
+<div id="area"><button id="block" data-audit>Ver ficha</button><div id="overlay" aria-hidden="true"></div><button id="small" data-audit data-target="true" aria-label="Detalhes">i</button><button id="neighbor" data-audit aria-label="Próximo">n</button><button id="keyboard" data-audit data-focus="true">Atalho de contexto</button></div>
+<div id="stateText" aria-live="polite"></div><div id="list"></div><button id="last" data-audit>Última operação</button>
+<div id="previewPanel" hidden><button id="returnBtn">Voltar às pranchas</button><p>Prévia sintética</p></div>
+<button id="advance">Avançar simulação</button><button id="closePanel">Fechar painel</button><button id="reopenPanel">Abrir painel</button><p id="error" role="alert"></p>
+<script>
+let bad=false,selected=[],jobs=[],filter='',revision=0,counter=0,preview=false,saved=null,samples=[];
+const rows=[{id:'a',label:'azul'},{id:'b',label:'verde'},{id:'c',label:'azul'}];
+const $=id=>document.getElementById(id),visible=()=>rows.filter(x=>x.label.includes(filter)).map(x=>x.id);
+const render=()=>{$('list').innerHTML=rows.filter(x=>x.label.includes(filter)).map(x=>'<article id="item-'+x.id+'"><h2>'+x.label+' '+x.id+'</h2><button data-preview="'+x.id+'">Prévia</button></article>').join('');$('stateText').textContent='Selecionados '+selected.length+'; operações '+jobs.length;};
+document.addEventListener('click',ev=>{window.clicks.push({id:ev.target.id||ev.target.dataset.preview||null,isTrusted:ev.isTrusted});const id=ev.target.dataset.preview;if(id){saved={filter,selected:[...selected],scroll:window.scrollY};preview=true;$('previewPanel').hidden=false;}});
+$('query').oninput=()=>{filter=$('query').value;render()};
+$('select').onclick=()=>{selected=bad?rows.map(x=>x.id):visible();render()};
+$('download').onclick=()=>{for(const id of selected)if(bad||!jobs.some(j=>j.itemId===id))jobs.push({id:'job-'+(++counter),itemId:id,progress:0});render()};
+$('refresh').onclick=()=>{if(!bad)revision++};
+$('returnBtn').onclick=()=>{$('previewPanel').hidden=true;preview=false;if(bad){filter='';selected=[];$('query').value='';render();window.scrollTo(0,0)}else if(saved){filter=saved.filter;selected=saved.selected;render();window.scrollTo(0,saved.scroll)}};
+$('advance').onclick=()=>{const points=bad?[10,80,20]:[10,80,100];samples=[];if(jobs.length)for(const v of points){jobs[0].progress=v;samples.push({id:jobs[0].id,progress:v})}render()};
+$('closePanel').onclick=()=>{if(bad)jobs=[];$('list').hidden=true;};
+$('reopenPanel').onclick=()=>{$('list').hidden=false;render()};
+$('fail').onclick=()=>{if(!bad)$('error').textContent='Conversão não concluída; original mantido.'};
+window.setup=mode=>{bad=mode==='bad';window.clicks=[];document.body.classList.toggle('bad',bad);if(bad){$('queryLabel').htmlFor='missing';$('keyboard').tabIndex=-1;$('confirm').disabled=true;}render()};
+window.snapshot=()=>({visible:visible(),selected:[...selected],jobs:JSON.parse(JSON.stringify(jobs)),filter,scroll:window.scrollY,revision,preview,samples:[...samples],error:$('error').textContent,clicks:[...window.clicks]});
+</script></body></html>

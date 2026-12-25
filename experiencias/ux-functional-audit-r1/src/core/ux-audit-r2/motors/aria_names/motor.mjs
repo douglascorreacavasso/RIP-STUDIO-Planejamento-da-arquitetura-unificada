@@ -1,0 +1,8 @@
+
+const obs=(code,detail,evidence)=>({status:'observado',code,detail,evidence});
+export function executar(entrada){const e=entrada?.evidence;if(!e||typeof e!=='object'||!['browser-instrumented','synthetic'].includes(e.kind))return {erro:'evidência inválida'};
+const text=e.dom?.ariaSnapshot;if(typeof text!=='string'||!text.trim())return {findings:[{status:'nao_verificavel',code:'ARIA_SNAPSHOT_AUSENTE',detail:'Sem árvore de acessibilidade.'}],codes:['ARIA_SNAPSHOT_AUSENTE'],count:1};
+let scope='unknown',groups=new Map(),out=[];for(const line of text.split(/\r?\n/)){let m=line.match(/^\s*-\s+(banner|main|contentinfo|navigation|dialog)(?:\s+"[^"]*")?\s*:?\s*$/);if(m){scope=m[1];continue}m=line.match(/^\s*-\s+(button|checkbox|combobox|link)\s+"([^"]+)"(?:\s*\[[^\]]*\])?(?::\s*(.*))?\s*$/);if(!m)continue;const [_,role,name,glyph]=m,key=scope+'|'+role+'|'+name.trim().toLowerCase();if(!groups.has(key))groups.set(key,[]);groups.get(key).push({scope,role,name,glyph:glyph??null});if((role==='button'||role==='link')&&!/[\p{L}\p{N}]/u.test(name.trim()))out.push(obs('ARIA_NOME_SIMBOLO','Controle com nome acessível apenas simbólico; revisar semântica verbal.',{scope,role,name}));}
+for(const list of groups.values()){if(list.length>=2&&['banner','navigation','contentinfo'].includes(list[0].scope)&&list[0].role==='button')out.push(obs('ARIA_NOME_DUPLICADO_ESCOPO','Nome acessível repetido na mesma área global; ambiguidade de identificação, não prova duplicidade funcional.',{scope:list[0].scope,role:list[0].role,name:list[0].name,count:list.length,items:list}));}
+return {findings:out,codes:out.map(x=>x.code),count:out.length};}
+
