@@ -1,0 +1,10 @@
+ if(key==='browserInstallPlan'||key==='browserInstallApply'){
+  const cmd=String(d.command||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(!/^(instale|instalar)( ja)?( (baixar videos|video hunter))? no (navegador|opera)[!.]?$/.test(cmd))throw Error('Comando não reconhecido. Use Instale já no navegador.');
+  const install=require('./browser-extension-install.cjs'),source=casos.locais(app).ext,dest=p.join(app.getPath('appData'),'..','Local','BAIXAR-VIDEOS','extensoes','permanente','opera'),plan=install.plan(source,dest);
+  if(key==='browserInstallPlan')return {version:plan.version,previousVersion:plan.previous,source:plan.src,destination:plan.dst,files:plan.files.length,changes:plan.changes.length,hash:plan.hash,activation:plan.activation};
+  if(d.hash!==plan.hash)throw Error('Plano mudou. Solicite novamente.');
+  const confirm=await perguntar(win,{type:'question',buttons:['Cancelar','Preparar atualização'],defaultId:1,cancelId:0,message:'Preparar BAIXAR VÍDEOS '+plan.version+' na pasta permanente do Opera?',detail:plan.dst+'\nA ativação usa o gerenciador oficial. Não altera perfil ou permissões.'});if(confirm.response!==1)return {state:'cancelled'};
+  const backupRoot=p.join(app.getPath('userData'),'extension-backups');fs.mkdirSync(backupRoot,{recursive:true});return install.apply(source,dest,backupRoot,plan.hash);
+ }
+ if(key==='uxReleaseAudit'){
