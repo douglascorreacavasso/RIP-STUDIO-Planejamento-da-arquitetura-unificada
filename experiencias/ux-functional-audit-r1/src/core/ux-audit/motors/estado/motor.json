@@ -1,0 +1,141 @@
+{
+  "nome": "RIP UX estado",
+  "versao": "0.1.0",
+  "categoria": "auditoria UX",
+  "descricao": "Módulo candidato: estado com evidências, hipóteses e abstenção.",
+  "entradas": [
+    {
+      "nome": "snapshot",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem"
+          },
+          "observations": [],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ESTADO_NAO_VERIFICAVEL"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem",
+            "requiredActions": [
+              "selectall",
+              "filter"
+            ]
+          },
+          "observations": [],
+          "runtime": {
+            "instrumented": true,
+            "selection": {
+              "total": 10,
+              "selected": 5,
+              "checked": true
+            },
+            "resolutionFilter": {
+              "operator": ">=",
+              "threshold": 1000,
+              "results": [
+                800,
+                1200
+              ]
+            }
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "SELECAO_INCONSISTENTE",
+          "FILTRO_INCORRETO"
+        ],
+        "count": 2
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem",
+            "requiredActions": [
+              "selectall",
+              "filter"
+            ]
+          },
+          "observations": [],
+          "runtime": {
+            "instrumented": true,
+            "selection": {
+              "total": 10,
+              "selected": 10,
+              "checked": true
+            },
+            "resolutionFilter": {
+              "operator": "<=",
+              "threshold": 1000,
+              "results": [
+                800,
+                1000
+              ]
+            }
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "SELECAO_COERENTE",
+          "FILTRO_COERENTE"
+        ],
+        "count": 2
+      }
+    }
+  ]
+}

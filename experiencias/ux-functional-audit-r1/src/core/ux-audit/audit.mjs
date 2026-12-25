@@ -1,0 +1,14 @@
+import fs from 'node:fs'; import {createHash} from 'node:crypto'; import windowGuard from './guard-janela-ux-win-01.cjs';
+import {executar as contexto} from './motors/contexto/motor.mjs';
+import {executar as semantica} from './motors/semantica/motor.mjs';
+import {executar as hierarquia} from './motors/hierarquia/motor.mjs';
+import {executar as estado} from './motors/estado/motor.mjs';
+import {executar as layout} from './motors/layout/motor.mjs';
+import {executar as affordance} from './motors/affordance/motor.mjs';
+import {executar as funcional} from './motors/funcional/motor.mjs';
+export const motors={semantica,hierarquia,estado,layout,affordance,funcional,contexto};
+export function fromNative(scan,objective,viewport,ocr=[]){if(!scan||!Array.isArray(scan.boxes)||!viewport||!Number.isFinite(viewport.width)||!Number.isFinite(viewport.height))throw Error('recibo inválido');const observations=scan.boxes.filter(b=>Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&b[2]>0&&b[3]>0).map((b,i)=>({id:'ocrota-'+i,kind:'visual_region',source:'native-vision',box:{x:b[0],y:b[1],w:b[2],h:b[3]},role:'unknown'}));for(const [i,o] of ocr.entries())if(typeof o?.text==='string'&&o.source==='native-ocr'&&Number.isFinite(o.confidence))observations.push({...o,id:o.id??'ocr-'+i,kind:'ocr',matchedRegions:observations.filter(v=>v.kind==='visual_region'&&o.box&&v.box.x<o.box.x+o.box.w&&v.box.x+v.box.w>o.box.x&&v.box.y<o.box.y+o.box.h&&v.box.y+v.box.h>o.box.y).map(v=>v.id)});return {kind:'screenshot',viewport,objective,observations,vision:{ota:scan.ota??null,ocrota:scan.ocrota??null},runtime:{instrumented:false}};}
+export function auditar(snapshot){const rules=fs.readFileSync(new URL('./REGRAS-Ux-Objetivo.json',import.meta.url));const policySha=createHash('sha256').update(rules).digest('hex');if(policySha!=='e17a1acd3d2f438c0b94f55b2aca3297c992b26f0c7ebb30f14f6ab14c2df48b')throw Error('Política UX obrigatória adulterada');let windowPolicy={status:'nao_verificavel',reason:'Sem prova nativa de janela; popup extensão não é homologação de desktop'};if(snapshot.nativeWindowProof){try{windowPolicy=windowGuard.gate(snapshot.nativeWindowProof,snapshot.feedback)}catch(e){windowPolicy={status:'reprovado',reason:e.message}}}const results=Object.fromEntries(Object.entries(motors).map(([name,fn])=>[name,fn({snapshot})]));const findings=Object.entries(results).flatMap(([motor,r])=>(r.findings||[]).map(f=>({motor,...f})));const counts=Object.fromEntries(['observado','hipotese','nao_verificavel'].map(s=>[s,findings.filter(f=>f.status===s).length]));return {schema:'rip-ux-functional-audit/1',objective:snapshot.objective??null,evidenceScope:snapshot.kind,policySha,windowPolicy,results,findings,counts,decision:'revisao_necessaria',limits:'Fatos instrumentados; hipóteses/abstenções não são defeitos confirmados. Sem promoção automática.'};}
+
+
+

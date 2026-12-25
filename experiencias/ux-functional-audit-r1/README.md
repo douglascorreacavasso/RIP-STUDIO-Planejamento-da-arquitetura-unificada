@@ -1,0 +1,14 @@
+# RIP — Auditoria funcional UX candidata R1.2
+
+Sete motores executáveis: semântica de controles e OCR, hierarquia/objetivo, consistência de estados, layout/responsividade, affordance e acessibilidade, requisitos funcionais e interpretação de contexto pela aba. A entrada separa captura estática, evidência instrumentada e fixture. A composição em `src/core/ux-audit/audit.mjs` mantém fatos observados, hipóteses e não verificável. `fromNative` recebe as caixas do OTA/OCROTA (e OCR autorizado) e vincula regiões pela interseção geométrica. Não interpreta automaticamente o significado de ícones nem simula ação do usuário. Regras UX compartilhadas e guard da janela são verificados por digest. A função não declara aprovação global.
+
+## Integração candidata
+A Oficina real aplicou a nova rota `Oficina.call('uxAudit',{snapshot})` à cópia candidata de `mesa-ipc.cjs`, preservando guard de origem e limitando o tamanho da entrada a 1,5 MB. O delta documentado em `src/mesa-ipc.uxAudit.patch` deve ser inserido antes do handler `scan` da versão compatível (hash antes/depois na prova sanitizada). A sintaxe passou; não foi instalado na interface oficial Electron, teste de UI completa ainda pendente. Preserve as regras fixas e as fontes anteriores. Não altere a main automaticamente.
+
+## MOTRIZ
+A Fábrica nativa executou `planejar`, `registrar` e `provar` em backup isolado: sete motores registrados como candidatos, seis provas por motor aprovadas e duas revisões da semântica também aprovadas. O planner reconheceu tokenização/contagem, mas não reconheceu auditoria semântica UX; os módulos específicos foram desenvolvidos como candidatos e executados sob a guarda Node do MOTRIZ. Os contratos `motor.json` e `motor.mjs` são próprios e podem ser importados/adaptados no MOTRIZ, mas não foram ativados no banco instalado.
+
+## Verificação
+Dez contraprovas sintéticas separadas dos exemplos de contrato passaram. Reavaliação da mesma captura foi guiada por feedback autoral explícito, não cega nem treinamento: o baseline do RIP identificou 21 caixas e 156 regiões candidatas, mas zero erros UX classificados; o OCR local produziu 44 linhas e 34 cruzadas com caixas. Na primeira tentativa, título foi confundido com ação; a prova dessa falha foi preservada. A correção genérica e contraprova adicional removeram o falso indício. Resultado final: duas hipóteses contextuais, 18 abstenções e zero falhas funcionalmente confirmadas. Ausência global de controles, redundância de ícones e comportamento ao baixar exigem DOM/execução, não imagem. Não publicar a captura ou OCR integral. Nenhuma alteração na extensão ocorreu nesta frente.
+
+Execute `node holdout-test.mjs .` numa cópia candidata para repetir somente os testes sintéticos. Os recibos públicos são sanitizados; os executáveis instalados e arquivos locais originais permanecem preservados.

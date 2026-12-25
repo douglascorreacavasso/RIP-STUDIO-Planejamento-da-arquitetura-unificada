@@ -1,0 +1,28 @@
+{
+  "schema": "ux-window-invariant/1",
+  "id": "UX-WIN-01",
+  "required": true,
+  "origin": "Douglas 24/12/2026 23:16 BRT",
+  "scope": "Todos os executáveis gráficos do portfólio, nas novas entregas; mínimo operacional próprio.",
+  "rules": {
+    "nativeBorder": "None",
+    "headerCount": 1,
+    "controlsCount": 3,
+    "controlsAtRight": true,
+    "whiteTitlebar": false,
+    "duplicateIcon": false,
+    "visibleVersion": false,
+    "roundedTop": true,
+    "squareBottom": true,
+    "realControls": [
+      "minimize",
+      "maximize",
+      "restore",
+      "close"
+    ],
+    "minSizeRequired": true,
+    "verifiedNative": true
+  },
+  "feedback": "Feedback estético não pode remover a regra; revisão de regra somente por solicitação explícita de Douglas e nova versão.",
+  "source": "RIP-JANELA-RECEIPT.json"
+}

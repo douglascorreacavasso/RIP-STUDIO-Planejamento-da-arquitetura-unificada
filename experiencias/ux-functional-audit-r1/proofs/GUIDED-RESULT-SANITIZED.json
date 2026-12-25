@@ -1,0 +1,52 @@
+{
+  "scope": "Reavaliação orientada pelo feedback explícito; não teste cego nem treinamento. Sem screenshot, OCR integral, URL ou dados privados.",
+  "baseline": {
+    "nativeBoxes": 21,
+    "visualCandidates": 156,
+    "classifiedUXErrors": 0
+  },
+  "firstGuided": {
+    "counts": {
+      "observado": 0,
+      "hipotese": 3,
+      "nao_verificavel": 17
+    },
+    "falseClue": "título com palavra de ação confundido com controle; preservado e corrigido como regra genérica"
+  },
+  "finalGuided": {
+    "counts": {
+      "observado": 0,
+      "hipotese": 2,
+      "nao_verificavel": 18
+    },
+    "ocrLines": 44,
+    "ocrMappedRegions": 34,
+    "hypotheses": [
+      {
+        "context": "ferramenta de vídeo na mesa de imagens",
+        "confidence": 0.9378
+      },
+      {
+        "context": "ação de marcar elemento incompatível com o objetivo declarado",
+        "confidence": 0.914
+      }
+    ],
+    "limitations": [
+      "Botão download em lote só no fim e falta de checkbox: OCR da área visível insuficiente para ausência global.",
+      "Abrir outra aba ao baixar: relato humano, exige interação.",
+      "Ícone espiral recarregar: OCR não identifica significado do pictograma; precisa DOM/controle.",
+      "Paleta: ícone original não foi fornecido nesta prova.",
+      "Bottom toolbar: sem função/posição confirmada dos controles; não declarar erro autônomo."
+    ]
+  },
+  "ipc": {
+    "scope": "Delta da mesa IPC em cópia isolada; API candidata, sem UI oficial instalada",
+    "log": [
+      {
+        "name": "src/mesa-ipc.cjs",
+        "before": "4beeea35ab944555dbf4e285c3a74ca9ffe6cb04912ff7f5430687aa3b359887",
+        "after": "32e4f370b187eee36c98a0e6ab8b841bf6bcb6d891a01519c68bd0594671eb0a"
+      }
+    ]
+  }
+}

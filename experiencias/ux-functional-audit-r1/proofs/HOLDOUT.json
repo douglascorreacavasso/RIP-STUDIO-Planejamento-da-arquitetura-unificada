@@ -1,0 +1,105 @@
+{
+  "scope": "10 fixtures sintéticas independentes dos exemplos dos contratos; não treino",
+  "tests": [
+    {
+      "motor": "semantica",
+      "expected": [
+        "ACAO_NAO_VERIFICAVEL"
+      ],
+      "actual": [
+        "ACAO_NAO_VERIFICAVEL"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "semantica",
+      "expected": [
+        "ACAO_NAO_VERIFICAVEL"
+      ],
+      "actual": [
+        "ACAO_NAO_VERIFICAVEL"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "semantica",
+      "expected": [
+        "ACAO_NAO_VERIFICAVEL"
+      ],
+      "actual": [
+        "ACAO_NAO_VERIFICAVEL"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "estado",
+      "expected": [
+        "FILTRO_INCORRETO"
+      ],
+      "actual": [
+        "FILTRO_INCORRETO"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "hierarquia",
+      "expected": [
+        "PREVIEW_AREA_OK"
+      ],
+      "actual": [
+        "PREVIEW_AREA_OK"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "layout",
+      "expected": [
+        "SCROLL_NAO_VERIFICAVEL"
+      ],
+      "actual": [
+        "SCROLL_NAO_VERIFICAVEL"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "affordance",
+      "expected": [
+        "SEM_FALHA_NAS_MEDIDAS"
+      ],
+      "actual": [
+        "SEM_FALHA_NAS_MEDIDAS"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "funcional",
+      "expected": [
+        "FUNCAO_NAO_VERIFICAVEL"
+      ],
+      "actual": [
+        "FUNCAO_NAO_VERIFICAVEL"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "contexto",
+      "expected": [
+        "CONTEXTO_NAO_MEDIDO"
+      ],
+      "actual": [
+        "CONTEXTO_NAO_MEDIDO"
+      ],
+      "pass": true
+    },
+    {
+      "motor": "contexto",
+      "expected": [
+        "REDUNDANCIA_NAO_VERIFICAVEL"
+      ],
+      "actual": [
+        "REDUNDANCIA_NAO_VERIFICAVEL"
+      ],
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "nome": "RIP UX Contexto",
+  "versao": "0.1.0",
+  "categoria": "auditoria UX",
+  "descricao": "Conflitos por objetivo/aba e localização de rótulos, sem inferir ações ocultas.",
+  "entradas": [
+    {
+      "nome": "snapshot",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 500,
+            "height": 500
+          },
+          "objective": {
+            "task": "imagem",
+            "context": {
+              "topBandY": 200,
+              "incompatibleLabels": [
+                {
+                  "task": "imagem",
+                  "label": "painel de som",
+                  "patterns": [
+                    "misturador"
+                  ]
+                }
+              ],
+              "requiredTopLabels": [
+                {
+                  "task": "imagem",
+                  "label": "seleção",
+                  "patterns": [
+                    "selecionar todos"
+                  ]
+                }
+              ],
+              "duplicateActions": []
+            }
+          },
+          "observations": [
+            {
+              "id": "a",
+              "kind": "ocr",
+              "source": "native-ocr",
+              "confidence": 0.95,
+              "text": "Misturador",
+              "box": {
+                "x": 0,
+                "y": 40,
+                "w": 120,
+                "h": 20
+              }
+            }
+          ],
+          "runtime": {
+            "instrumented": false
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "CONTEXTO_INCOMPATIVEL",
+          "ACAO_NAO_LOCALIZADA_NO_TOPO"
+        ],
+        "count": 2
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 500,
+            "height": 500
+          },
+          "objective": {
+            "task": "audio",
+            "context": {
+              "topBandY": 200,
+              "incompatibleLabels": [
+                {
+                  "task": "imagem",
+                  "label": "painel de som",
+                  "patterns": [
+                    "misturador"
+                  ]
+                }
+              ],
+              "requiredTopLabels": [
+                {
+                  "task": "imagem",
+                  "label": "seleção",
+                  "patterns": [
+                    "selecionar todos"
+                  ]
+                }
+              ],
+              "duplicateActions": []
+            }
+          },
+          "observations": [
+            {
+              "id": "a",
+              "kind": "ocr",
+              "source": "native-ocr",
+              "confidence": 0.95,
+              "text": "Misturador",
+              "box": {
+                "x": 0,
+                "y": 40,
+                "w": 120,
+                "h": 20
+              }
+            }
+          ],
+          "runtime": {
+            "instrumented": false
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "CONTEXTO_NAO_MEDIDO"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 500,
+            "height": 500
+          },
+          "objective": {
+            "task": "imagem",
+            "context": {
+              "topBandY": 200,
+              "incompatibleLabels": [
+                {
+                  "task": "imagem",
+                  "label": "painel de som",
+                  "patterns": [
+                    "misturador"
+                  ]
+                }
+              ],
+              "requiredTopLabels": [
+                {
+                  "task": "imagem",
+                  "label": "seleção",
+                  "patterns": [
+                    "selecionar todos"
+                  ]
+                }
+              ],
+              "duplicateActions": []
+            }
+          },
+          "observations": [
+            {
+              "id": "a",
+              "kind": "ocr",
+              "source": "native-ocr",
+              "confidence": 0.95,
+              "text": "Selecionar todos",
+              "box": {
+                "x": 0,
+                "y": 40,
+                "w": 120,
+                "h": 20
+              }
+            }
+          ],
+          "runtime": {
+            "instrumented": false
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ROTULO_VISIVEL_NO_TOPO"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

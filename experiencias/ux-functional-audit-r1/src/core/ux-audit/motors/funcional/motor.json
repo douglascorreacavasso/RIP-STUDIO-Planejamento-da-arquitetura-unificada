@@ -1,0 +1,126 @@
+{
+  "nome": "RIP UX funcional",
+  "versao": "0.1.0",
+  "categoria": "auditoria UX",
+  "descricao": "Módulo candidato: funcional com evidências, hipóteses e abstenção.",
+  "entradas": [
+    {
+      "nome": "snapshot",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "downloads",
+            "functionalChecks": [
+              "persistentDownload"
+            ]
+          },
+          "observations": [],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "FUNCAO_NAO_VERIFICAVEL"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "downloads",
+            "functionalChecks": [
+              "persistentDownload"
+            ]
+          },
+          "observations": [],
+          "runtime": {
+            "instrumented": true,
+            "functional": {
+              "persistentDownload": {
+                "pass": false,
+                "trace": "fixture-loss-after-close"
+              }
+            }
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "FUNCAO_REPROVADA"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "downloads",
+            "functionalChecks": [
+              "persistentDownload"
+            ]
+          },
+          "observations": [],
+          "runtime": {
+            "instrumented": true,
+            "functional": {
+              "persistentDownload": {
+                "pass": true,
+                "trace": "fixture-complete-after-close"
+              }
+            }
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "FUNCAO_CONFIRMADA"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

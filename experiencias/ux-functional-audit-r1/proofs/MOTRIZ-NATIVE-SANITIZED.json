@@ -1,0 +1,408 @@
+{
+  "scope": "Provas nativas da Fábrica MOTRIZ em backup isolado; nenhum motor ativado, nenhuma instalação ou banco publicado.",
+  "registered": [
+    {
+      "slug": "rip-ux-affordance",
+      "versao": "0.1.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-estado",
+      "versao": "0.1.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-funcional",
+      "versao": "0.1.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-hierarquia",
+      "versao": "0.1.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-layout",
+      "versao": "0.1.0",
+      "estado": "candidata"
+    },
+    {
+      "slug": "rip-ux-semantica",
+      "versao": "0.1.0",
+      "estado": "candidata"
+    }
+  ],
+  "jobs": {
+    "rip-ux-affordance": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "3 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-estado": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "3 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-funcional": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "3 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-hierarquia": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "4 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "4 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-layout": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "3 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    },
+    "rip-ux-semantica": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "4 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "4 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    }
+  },
+  "contextRegistration": [
+    {
+      "slug": "rip-ux-contexto",
+      "versao": "0.1.0",
+      "estado": "candidata"
+    }
+  ],
+  "contextProof": {
+    "state": "pronto",
+    "approved": true,
+    "tests": [
+      {
+        "test": "Contrato válido",
+        "passed": true,
+        "volume": "1 entradas · 3 saídas"
+      },
+      {
+        "test": "Exemplos do contrato",
+        "passed": true,
+        "volume": "3 casos"
+      },
+      {
+        "test": "Saída reprodutível (mesma entrada)",
+        "passed": true,
+        "volume": "3 × 2"
+      },
+      {
+        "test": "Dados inválidos e vazios",
+        "passed": true,
+        "volume": "3 casos"
+      },
+      {
+        "test": "Desempenho (tempo e memória)",
+        "passed": true,
+        "volume": "limite 500 ms · 128 MB"
+      },
+      {
+        "test": "Estresse (300 chamadas seguidas)",
+        "passed": true,
+        "volume": "300"
+      }
+    ]
+  },
+  "semanticR11": {
+    "registration": [
+      {
+        "slug": "rip-ux-semantica",
+        "versao": "0.1.1",
+        "estado": "candidata"
+      }
+    ],
+    "proof": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "4 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "4 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    }
+  },
+  "semanticR12": {
+    "registration": [
+      {
+        "slug": "rip-ux-semantica",
+        "versao": "0.1.2",
+        "estado": "candidata"
+      }
+    ],
+    "proof": {
+      "state": "pronto",
+      "approved": true,
+      "tests": [
+        {
+          "test": "Contrato válido",
+          "passed": true,
+          "volume": "1 entradas · 3 saídas"
+        },
+        {
+          "test": "Exemplos do contrato",
+          "passed": true,
+          "volume": "4 casos"
+        },
+        {
+          "test": "Saída reprodutível (mesma entrada)",
+          "passed": true,
+          "volume": "4 × 2"
+        },
+        {
+          "test": "Dados inválidos e vazios",
+          "passed": true,
+          "volume": "3 casos"
+        },
+        {
+          "test": "Desempenho (tempo e memória)",
+          "passed": true,
+          "volume": "limite 500 ms · 128 MB"
+        },
+        {
+          "test": "Estresse (300 chamadas seguidas)",
+          "passed": true,
+          "volume": "300"
+        }
+      ]
+    }
+  },
+  "planner": {
+    "mappedStages": [
+      {
+        "recognized": true,
+        "block": "entrada"
+      },
+      {
+        "recognized": true,
+        "block": "tokenizar"
+      },
+      {
+        "recognized": true,
+        "block": "contar"
+      },
+      {
+        "recognized": false,
+        "block": null
+      }
+    ],
+    "unrecognized": "Etapa de auditoria UX semântica não reconhecida; não atribuir essa capacidade à receita genérica."
+  },
+  "motrizServiceSha": "cc684a4093e8dd24c6246e9c9e984bcffa328eaa654093bc8c305e9b322b616e"
+}

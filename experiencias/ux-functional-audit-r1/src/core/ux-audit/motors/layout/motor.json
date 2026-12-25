@@ -1,0 +1,134 @@
+{
+  "nome": "RIP UX layout",
+  "versao": "0.1.0",
+  "categoria": "auditoria UX",
+  "descricao": "Módulo candidato: layout com evidências, hipóteses e abstenção.",
+  "entradas": [
+    {
+      "nome": "snapshot",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem"
+          },
+          "observations": [
+            {
+              "kind": "visual_region",
+              "source": "native-vision",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 800,
+                "h": 600
+              }
+            }
+          ],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "SCROLL_NAO_VERIFICAVEL"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem"
+          },
+          "observations": [],
+          "runtime": {
+            "layouts": [
+              {
+                "id": "p",
+                "overflow": true,
+                "lastControlReachable": false,
+                "hitTest": false,
+                "controlOccluded": true,
+                "alignmentDelta": 24,
+                "tolerance": 4
+              }
+            ]
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "CONTROLE_INALCANCAVEL",
+          "CONTROLE_OCULTO",
+          "ALINHAMENTO_FORA_TOLERANCIA"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem"
+          },
+          "observations": [],
+          "runtime": {
+            "layouts": [
+              {
+                "id": "p",
+                "overflow": true,
+                "lastControlReachable": true
+              }
+            ]
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "SCROLL_FUNCIONAL"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

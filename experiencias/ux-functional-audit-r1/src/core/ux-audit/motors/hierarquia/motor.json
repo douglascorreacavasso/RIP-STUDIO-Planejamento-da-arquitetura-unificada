@@ -1,0 +1,209 @@
+{
+  "nome": "RIP UX hierarquia",
+  "versao": "0.1.0",
+  "categoria": "auditoria UX",
+  "descricao": "Módulo candidato: hierarquia com evidências, hipóteses e abstenção.",
+  "entradas": [
+    {
+      "nome": "snapshot",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem",
+            "requiresLargePreview": true,
+            "minPreviewFraction": 0.5
+          },
+          "observations": [
+            {
+              "id": "w",
+              "kind": "panel",
+              "source": "fixture",
+              "role": "workspace",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 800,
+                "h": 600
+              },
+              "visible": true
+            },
+            {
+              "id": "p",
+              "kind": "panel",
+              "source": "fixture",
+              "role": "preview",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 200,
+                "h": 200
+              },
+              "visible": true
+            }
+          ],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "PREVIEW_SUBDIMENSIONADO"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem",
+            "requiresLargePreview": true
+          },
+          "observations": [],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "PREVIEW_NAO_VERIFICAVEL"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "comparacao",
+            "requiresComparison": true
+          },
+          "observations": [
+            {
+              "id": "a",
+              "kind": "panel",
+              "source": "fixture",
+              "role": "original",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 350,
+                "h": 400
+              },
+              "visible": true
+            },
+            {
+              "id": "b",
+              "kind": "panel",
+              "source": "fixture",
+              "role": "candidate",
+              "box": {
+                "x": 400,
+                "y": 0,
+                "w": 350,
+                "h": 400
+              },
+              "visible": true
+            }
+          ],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "COMPARACAO_LADO_A_LADO"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "comparacao",
+            "requiresComparison": true
+          },
+          "observations": [
+            {
+              "id": "a",
+              "kind": "panel",
+              "source": "fixture",
+              "role": "original",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 350,
+                "h": 400
+              },
+              "visible": true
+            },
+            {
+              "id": "b",
+              "kind": "panel",
+              "source": "fixture",
+              "role": "candidate",
+              "box": {
+                "x": 400,
+                "y": 0,
+                "w": 350,
+                "h": 400
+              },
+              "visible": false
+            }
+          ],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "COMPARACAO_NAO_SIMULTANEA"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

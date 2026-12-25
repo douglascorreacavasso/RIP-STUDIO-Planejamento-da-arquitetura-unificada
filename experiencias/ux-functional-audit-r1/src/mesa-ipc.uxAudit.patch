@@ -1,0 +1,8 @@
+--- a/src/mesa-ipc.cjs
++++ b/src/mesa-ipc.cjs
+@@
++ if(key==='uxAudit'){
++  if(!d.snapshot||typeof d.snapshot!=='object'||JSON.stringify(d.snapshot).length>1500000)throw Error('Snapshot UX inválido');
++  const {auditar}=await import('./core/ux-audit/audit.mjs');return auditar(d.snapshot);
++ }
+  if(key==='scan'){

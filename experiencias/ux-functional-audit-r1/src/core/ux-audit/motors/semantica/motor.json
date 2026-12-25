@@ -1,0 +1,154 @@
+{
+  "nome": "RIP UX semantica",
+  "versao": "0.1.2",
+  "categoria": "auditoria UX",
+  "descricao": "Módulo candidato: semantica com evidências, hipóteses e abstenção.",
+  "entradas": [
+    {
+      "nome": "snapshot",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "requiredActions": [
+              "preview"
+            ]
+          },
+          "observations": [
+            {
+              "kind": "ocr",
+              "id": "o",
+              "source": "native-ocr",
+              "text": "Visualizar",
+              "confidence": 0.9
+            }
+          ],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ROTULO_POSSIVEL"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "requiredActions": [
+              "download"
+            ]
+          },
+          "observations": [],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ACAO_NAO_VERIFICAVEL"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "requiredActions": [
+              "download"
+            ]
+          },
+          "observations": [
+            {
+              "id": "d",
+              "kind": "control",
+              "source": "fixture",
+              "action": "download",
+              "interactive": true,
+              "accessibleName": "download",
+              "keyboardReachable": true,
+              "hitTest": true
+            }
+          ],
+          "runtime": {
+            "completeControls": true
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ACAO_IDENTIFICADA"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "requiredActions": [
+              "download"
+            ]
+          },
+          "observations": [],
+          "runtime": {
+            "completeControls": true
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "ACAO_REQUERIDA_AUSENTE"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

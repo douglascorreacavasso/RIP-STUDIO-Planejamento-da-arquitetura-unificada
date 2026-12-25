@@ -1,0 +1,49 @@
+{
+  "schema": "ux-orientada-objetivo/1",
+  "origem": "Feedback direto de Douglas, 24/12/2026",
+  "aplicavel": [
+    "RIP",
+    "CROMAVÉU",
+    "CIS",
+    "PLAYER",
+    "CCS",
+    "demais programas de criação"
+  ],
+  "regras": [
+    {
+      "id": "UX01",
+      "regra": "Cada mesa declara o seu objetivo principal e ordena elementos pelo fluxo real de trabalho.",
+      "gate": "Área de trabalho principal claramente dominante; ferramentas frequentes próximas e uma ação direta."
+    },
+    {
+      "id": "UX02",
+      "regra": "Comparação exige duas referências simultâneas, lado a lado, em área ampla.",
+      "gate": "Original e candidata visíveis com zoom e marcação por mouse, preservando originais; não apenas miniaturas."
+    },
+    {
+      "id": "UX03",
+      "regra": "Propriedades são popup acionado explicitamente quando necessário.",
+      "gate": "Recolhido por padrão; abre/fecha por botão e Esc sem perda de estado; não desloca nem corta canvas permanentemente."
+    },
+    {
+      "id": "UX04",
+      "regra": "Nenhuma ferramenta pode ficar invisível por recorte sem rolagem.",
+      "gate": "Quando há overflow, rolagem vertical visível e alcança o último controle; testar mouse e teclado."
+    },
+    {
+      "id": "UX05",
+      "regra": "Janela respeita mínimo operacional por aplicativo, maximização livre.",
+      "gate": "CROMAVÉU mínimo 1024×720; testar nessa resolução e em 1280×850."
+    },
+    {
+      "id": "UX06",
+      "regra": "Controles reais e atingíveis por mouse/teclado, adequados a operadores humanos e humanoides.",
+      "gate": "Botões e olhos com ações, rótulos, foco e hit test; sem decorações que simulem ações."
+    },
+    {
+      "id": "UX07",
+      "regra": "Aprendizado usa falhas, correções e evidências reais; não confunde imagem mockup com ferramenta funcional.",
+      "gate": "Registrar versão, antes/depois, teste reprovado/aprovado e revisão do usuário; preservar histórico."
+    }
+  ]
+}

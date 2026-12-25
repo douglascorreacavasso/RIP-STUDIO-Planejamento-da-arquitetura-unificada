@@ -1,0 +1,130 @@
+{
+  "nome": "RIP UX affordance",
+  "versao": "0.1.0",
+  "categoria": "auditoria UX",
+  "descricao": "Módulo candidato: affordance com evidências, hipóteses e abstenção.",
+  "entradas": [
+    {
+      "nome": "snapshot",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "screenshot",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem"
+          },
+          "observations": [],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "AFFORDANCE_NAO_VERIFICAVEL"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem"
+          },
+          "observations": [
+            {
+              "id": "d",
+              "kind": "control",
+              "source": "fixture",
+              "action": "download",
+              "interactive": true,
+              "accessibleName": "",
+              "keyboardReachable": false,
+              "hitTest": false,
+              "colorSource": "computed-solid",
+              "largeText": false,
+              "foreground": "#777777",
+              "background": "#888888"
+            }
+          ],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "NOME_ACESSIVEL_AUSENTE",
+          "TECLADO_INALCANCAVEL",
+          "HIT_TEST_FALHOU",
+          "CONTRASTE_ABAIXO_LIMIAR"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "entrada": {
+        "snapshot": {
+          "kind": "synthetic",
+          "viewport": {
+            "width": 800,
+            "height": 600
+          },
+          "objective": {
+            "task": "imagem"
+          },
+          "observations": [
+            {
+              "id": "d",
+              "kind": "control",
+              "source": "fixture",
+              "action": "download",
+              "interactive": true,
+              "accessibleName": "download",
+              "keyboardReachable": true,
+              "hitTest": true
+            }
+          ],
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "codes": [
+          "SEM_FALHA_NAS_MEDIDAS"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}
