@@ -1,0 +1,400 @@
+{
+  "scope": "isolated real Chromium renderer, native flow button plus real localhost Python factory bridge; not Electron/Windows installer",
+  "checks": {
+    "native_button_before_after": true,
+    "expected_6": true,
+    "browser_actual_four_factory_receipt": true,
+    "browser_native_parity": true,
+    "browser_restart_receipt_reuse": true,
+    "no_page_errors": true
+  },
+  "first": {
+    "native": {
+      "outputs": [
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ],
+      "trace": [
+        {
+          "id": "a",
+          "kind": "constant",
+          "value": 2
+        },
+        {
+          "id": "b",
+          "kind": "constant",
+          "value": 3
+        },
+        {
+          "id": "m",
+          "kind": "multiply",
+          "value": 6
+        },
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ]
+    },
+    "audit": {
+      "approved": true,
+      "key": "20b8c5cd534c3748045729ef0b364a31e5300d2025f5c7e2786be2d606830b3e",
+      "proof": "de1d84b3b08b786e83245e67156267a15db9cca2ad1afa03092396b02b17a863",
+      "native": {
+        "outputs": [
+          {
+            "id": "o",
+            "kind": "output",
+            "value": 6
+          }
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "kind": "constant",
+            "value": 2
+          },
+          {
+            "id": "b",
+            "kind": "constant",
+            "value": 3
+          },
+          {
+            "id": "m",
+            "kind": "multiply",
+            "value": 6
+          },
+          {
+            "id": "o",
+            "kind": "output",
+            "value": 6
+          }
+        ]
+      },
+      "reused": false,
+      "newExecution": true,
+      "revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+      "fin": {
+        "approved": true,
+        "revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+        "recipe": {
+          "tipo": "conformidade",
+          "versao": "31.0",
+          "evidencia_sha256": "34cdbd241ca87ab7fd3cdffb383f484e6bffa58d742c33e3878c04cf0d2d7dd2",
+          "estado_publicacao": "candidato",
+          "politica": "somente_simulacao",
+          "distancia": 0,
+          "variante": [
+            "identificar",
+            "qualificar",
+            "node:a",
+            "node:b",
+            "node:m",
+            "node:o",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "edicoes": [
+            {
+              "op": "igual",
+              "de": "identificar",
+              "para": "identificar"
+            },
+            {
+              "op": "igual",
+              "de": "qualificar",
+              "para": "qualificar"
+            },
+            {
+              "op": "igual",
+              "de": "node:a",
+              "para": "node:a"
+            },
+            {
+              "op": "igual",
+              "de": "node:b",
+              "para": "node:b"
+            },
+            {
+              "op": "igual",
+              "de": "node:m",
+              "para": "node:m"
+            },
+            {
+              "op": "igual",
+              "de": "node:o",
+              "para": "node:o"
+            },
+            {
+              "op": "igual",
+              "de": "cruzar",
+              "para": "cruzar"
+            },
+            {
+              "op": "igual",
+              "de": "revisar",
+              "para": "revisar"
+            },
+            {
+              "op": "igual",
+              "de": "exportar",
+              "para": "exportar"
+            }
+          ],
+          "empates": 1,
+          "conforme": true,
+          "aviso": "Dist�ncia de edi��o de sequ�ncias finitas; n�o implica autoriza��o de reparo, concorr�ncia ou causalidade."
+        },
+        "rule": "permitido",
+        "meta": "31f6bf5ba875aa5b98f97d1f497f595bf249a56e1904a67e70b36d4ab2c5c876",
+        "order": [
+          "recipe_conformity",
+          "rule_gate",
+          "metacognition_assertion_or_reflect"
+        ]
+      },
+      "pulse": {
+        "nodes": 4,
+        "edges": 3,
+        "novelty": true,
+        "oracleMatch": true,
+        "demandMatch": true,
+        "nativeTrace": 4
+      }
+    },
+    "after": {
+      "outputs": [
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ],
+      "trace": [
+        {
+          "id": "a",
+          "kind": "constant",
+          "value": 2
+        },
+        {
+          "id": "b",
+          "kind": "constant",
+          "value": 3
+        },
+        {
+          "id": "m",
+          "kind": "multiply",
+          "value": 6
+        },
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ]
+    },
+    "pageerrors": [],
+    "renderer": "Chromium actual 0.2.0-alpha.1 app.js with optional candidate button"
+  },
+  "restart": {
+    "native": {
+      "outputs": [
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ],
+      "trace": [
+        {
+          "id": "a",
+          "kind": "constant",
+          "value": 2
+        },
+        {
+          "id": "b",
+          "kind": "constant",
+          "value": 3
+        },
+        {
+          "id": "m",
+          "kind": "multiply",
+          "value": 6
+        },
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ]
+    },
+    "audit": {
+      "approved": true,
+      "key": "20b8c5cd534c3748045729ef0b364a31e5300d2025f5c7e2786be2d606830b3e",
+      "proof": "de1d84b3b08b786e83245e67156267a15db9cca2ad1afa03092396b02b17a863",
+      "native": {
+        "outputs": [
+          {
+            "id": "o",
+            "kind": "output",
+            "value": 6
+          }
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "kind": "constant",
+            "value": 2
+          },
+          {
+            "id": "b",
+            "kind": "constant",
+            "value": 3
+          },
+          {
+            "id": "m",
+            "kind": "multiply",
+            "value": 6
+          },
+          {
+            "id": "o",
+            "kind": "output",
+            "value": 6
+          }
+        ]
+      },
+      "reused": true,
+      "newExecution": false,
+      "revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+      "fin": {
+        "approved": true,
+        "revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+        "recipe": {
+          "tipo": "conformidade",
+          "versao": "31.0",
+          "evidencia_sha256": "34cdbd241ca87ab7fd3cdffb383f484e6bffa58d742c33e3878c04cf0d2d7dd2",
+          "estado_publicacao": "candidato",
+          "politica": "somente_simulacao",
+          "distancia": 0,
+          "variante": [
+            "identificar",
+            "qualificar",
+            "node:a",
+            "node:b",
+            "node:m",
+            "node:o",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "edicoes": [
+            {
+              "op": "igual",
+              "de": "identificar",
+              "para": "identificar"
+            },
+            {
+              "op": "igual",
+              "de": "qualificar",
+              "para": "qualificar"
+            },
+            {
+              "op": "igual",
+              "de": "node:a",
+              "para": "node:a"
+            },
+            {
+              "op": "igual",
+              "de": "node:b",
+              "para": "node:b"
+            },
+            {
+              "op": "igual",
+              "de": "node:m",
+              "para": "node:m"
+            },
+            {
+              "op": "igual",
+              "de": "node:o",
+              "para": "node:o"
+            },
+            {
+              "op": "igual",
+              "de": "cruzar",
+              "para": "cruzar"
+            },
+            {
+              "op": "igual",
+              "de": "revisar",
+              "para": "revisar"
+            },
+            {
+              "op": "igual",
+              "de": "exportar",
+              "para": "exportar"
+            }
+          ],
+          "empates": 1,
+          "conforme": true,
+          "aviso": "Dist�ncia de edi��o de sequ�ncias finitas; n�o implica autoriza��o de reparo, concorr�ncia ou causalidade."
+        },
+        "rule": "permitido",
+        "meta": "31f6bf5ba875aa5b98f97d1f497f595bf249a56e1904a67e70b36d4ab2c5c876",
+        "order": [
+          "recipe_conformity",
+          "rule_gate",
+          "metacognition_assertion_or_reflect"
+        ]
+      },
+      "pulse": {
+        "nodes": 4,
+        "edges": 3,
+        "novelty": true,
+        "oracleMatch": true,
+        "demandMatch": true,
+        "nativeTrace": 4
+      }
+    },
+    "after": {
+      "outputs": [
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ],
+      "trace": [
+        {
+          "id": "a",
+          "kind": "constant",
+          "value": 2
+        },
+        {
+          "id": "b",
+          "kind": "constant",
+          "value": 3
+        },
+        {
+          "id": "m",
+          "kind": "multiply",
+          "value": 6
+        },
+        {
+          "id": "o",
+          "kind": "output",
+          "value": 6
+        }
+      ]
+    },
+    "pageerrors": [],
+    "renderer": "Chromium actual 0.2.0-alpha.1 app.js with optional candidate button"
+  },
+  "memory_sha_before_restart": "7c13f4d84911257a718adffd3aae3cf9426cb118ff06b7d8ffaf45e2176f7997",
+  "memory_sha_after_restart": "7c13f4d84911257a718adffd3aae3cf9426cb118ff06b7d8ffaf45e2176f7997",
+  "passed": true
+}

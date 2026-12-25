@@ -1,0 +1,136 @@
+{
+  "source": "86cbb133da7321803ea3219cf6614b8de62d0de8",
+  "checks": {
+    "native_24_exact": {
+      "pass": true
+    },
+    "four_factories_real_trace": {
+      "pass": true
+    },
+    "holdout_graph_separate": {
+      "pass": true
+    },
+    "native_pulses_persist": {
+      "pass": true
+    },
+    "retrieval_weighted": {
+      "pass": true
+    },
+    "exact_reuse_no_new_execution": {
+      "pass": true
+    },
+    "reopen_receipt": {
+      "pass": true
+    },
+    "separate_process_reopen": {
+      "pass": true
+    },
+    "scope_refusal_no_graph": {
+      "pass": true
+    },
+    "cycle_refusal_no_graph": {
+      "pass": true
+    },
+    "type_refusal_no_graph": {
+      "pass": true
+    },
+    "zero_refusal_no_graph": {
+      "pass": true
+    },
+    "pin_tamper_no_graph": {
+      "pass": true
+    },
+    "memory_corrupt_rejected": {
+      "pass": true
+    },
+    "restored_cache_exact": {
+      "pass": true
+    },
+    "new_typed_composition": {
+      "pass": true
+    },
+    "unknown_composition_goal_rejected": {
+      "pass": true
+    },
+    "exact_evidence_reuse_speed": {
+      "pass": true
+    },
+    "neural_disjoint_graphs_inputs": {
+      "pass": true
+    },
+    "neural_checkpoint_frozen": {
+      "pass": true
+    },
+    "neural_quality_no_regression": {
+      "pass": true
+    }
+  },
+  "bench": {
+    "coldAdmission": {
+      "n": 12,
+      "p50": 354.3188725,
+      "p95": 430.797738
+    },
+    "repeatVerifiedEvidence": {
+      "n": 12,
+      "p50": 6.976072,
+      "p95": 12.962184
+    },
+    "directNative": {
+      "n": 12,
+      "p50": 0.005919000000000001,
+      "p95": 0.068694
+    },
+    "warmGainPercent": 98.03113168915381
+  },
+  "counts": {
+    "records": 25,
+    "nodes": 16,
+    "edges": 16,
+    "legacy": {
+      "enabled": true,
+      "nodes": 19,
+      "edges": 18,
+      "events": 16,
+      "types": {
+        "projeto": 1,
+        "curso": 1,
+        "tema": 1,
+        "evidencia": 16
+      },
+      "lastEvent": "evidence"
+    }
+  },
+  "composition": {
+    "proofs": [
+      "34c294139b0a48fc27da4aa922c51a44bda70f9f520baab06f97f45ae2698e33",
+      "b21291249d5a2b3020dbb23f16a96f6a84e41f68390fb53f40bb2e02eed9d01f"
+    ],
+    "output": [
+      {
+        "id": "p_o",
+        "kind": "output",
+        "value": 5
+      },
+      {
+        "id": "q_o",
+        "kind": "output",
+        "value": 14
+      }
+    ]
+  },
+  "neural": {
+    "train": 40,
+    "validation": 20,
+    "independent": 20,
+    "checkpoint": "55bd3c1a505a21435af35f6f692d9b08a1e6a72cd072d6a9931b19aa9ef5dada",
+    "checkpoint_after": "55bd3c1a505a21435af35f6f692d9b08a1e6a72cd072d6a9931b19aa9ef5dada",
+    "accuracy": 1,
+    "strong": 1,
+    "majority": 0.5,
+    "active": false,
+    "modelQuality": true
+  },
+  "candidateCoreApproved": true,
+  "promoted": false
+}
