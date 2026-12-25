@@ -1,0 +1,10 @@
+{
+  "nativePlan": true,
+  "uiButton": true,
+  "uiEqualsDirect": true,
+  "version": "0.7.7",
+  "files": 40,
+  "changes": 0,
+  "activationVerified": false,
+  "firstAttempt": "contexto app ausente; corrigido e reexecutado"
+}
