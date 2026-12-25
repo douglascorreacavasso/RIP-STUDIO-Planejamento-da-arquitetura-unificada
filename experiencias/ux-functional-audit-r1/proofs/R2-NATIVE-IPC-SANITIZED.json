@@ -1,0 +1,20 @@
+{
+  "scope": "Teste nativo do executável portátil do RIP em perfil separado no E:, instalação oficial intacta. Recibo sintético carregado pelo painel real Por Foto; chamada Electron IPC real.",
+  "window": {
+    "title": "RIP Studio • Por foto",
+    "visible": true,
+    "singleCandidateVisible": true,
+    "foregroundAtCheck": false,
+    "isolatedProfile": true
+  },
+  "panelMounted": true,
+  "bridge": true,
+  "uiEqualsDirect": true,
+  "uiCount": 21,
+  "directCount": 21,
+  "uniqueFaultCodes": 20,
+  "abstentions": 0,
+  "uiText": "Observados 21 · não verificáveis 0 · revisão humana necessária.",
+  "native": true,
+  "limit": "21 ocorrências/20 tipos predeclarados nas fixtures, repetição por viewport. Captura visual do webContents retornou vazia e não foi usada como prova; visibilidade confirmada pelo Windows, não primeiro plano. Não é validação da instalação oficial nem auditoria completa de todas as telas."
+}
