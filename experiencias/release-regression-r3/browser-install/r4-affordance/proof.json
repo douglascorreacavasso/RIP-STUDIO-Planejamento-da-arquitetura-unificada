@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "realButton": true,
+    "hiddenInput": true,
+    "descriptiveInput": true,
+    "noTextFocus": true,
+    "statusVisible": true,
+    "noUpdatePrompt": true,
+    "receipt": true,
+    "screenReader": true,
+    "invalidCommand": true,
+    "enter": true,
+    "finalStatus": true
+  },
+  "passed": 11,
+  "total": 11,
+  "status": "Versão 0.7.7 já preparada (40 arquivos conferidos). Recarregue a extensão no gerenciador oficial do Opera para ativá-la.",
+  "version": "0.7.7",
+  "activationVerified": false
+}
