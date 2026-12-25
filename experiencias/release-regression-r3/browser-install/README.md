@@ -1,0 +1,5 @@
+# Comando Instale já no navegador — RIP / Video Hunter
+
+Na linha do projeto Video Hunter, o botão de instalação abre um painel com comando de linguagem limitada. A ação nativa reconhece o projeto registrado, localiza a pasta GitHub e a pasta permanente própria do Opera, compara versão e permissões, calcula plano/hash e solicita confirmação de atualização. Backups no perfil portátil do RIP em E:; arquivos extras ou downgrade fazem o RIP recusar a operação. Não modifica o perfil, as permissões ou a configuração interna do navegador. A ativação precisa ocorrer pelo gerenciador oficial; não há comprovação de instalação ativa sem essa etapa.
+
+10 verificações isoladas passaram (backup, atualização, idempotência e guardas). O próprio painel nativo executou o IPC de plano e obteve a mesma resposta da chamada direta: 0.7.7, 40 arquivos, zero diferenças. A primeira tentativa nativa falhou ao usar locais sem o argumento app, preservada; a correção foi comprovada. Nenhum download ou navegação no Opera foi executado. A capacidade foi ampliada para preparação guiada; o controle visual do navegador continua indisponível.
