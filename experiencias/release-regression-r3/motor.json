@@ -1,0 +1,145 @@
+{
+  "nome": "RIP - Gate de regressão de entrega e capacidade real",
+  "versao": "0.3.1",
+  "categoria": "auditoria UX e regressão",
+  "descricao": "Detecta perda de capacidade após revisão, inconsistência de lote, divergência de versão e evidência de homologação insuficiente.",
+  "entradas": [
+    {
+      "nome": "evidence",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "findings",
+      "tipo": "lista"
+    },
+    {
+      "nome": "codes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "count",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "browser-instrumented",
+          "release": {
+            "operation": {
+              "detected": 28,
+              "shown": 28,
+              "scopeSame": true,
+              "renderable": 28,
+              "thumbnailNodes": 28,
+              "eligible": 28,
+              "selected": 28,
+              "selectAllObserved": true,
+              "batchInvoked": true,
+              "statusVisible": true,
+              "accepted": 28,
+              "completed": 28,
+              "failed": 0,
+              "running": 0,
+              "waiting": 0,
+              "uiErrors": []
+            },
+            "validation": {
+              "expectedVersion": "1.1",
+              "activeVersion": "1.1",
+              "requiredCases": [
+                "cdn",
+                "origin",
+                "signed",
+                "failure"
+              ],
+              "provenCases": [
+                "cdn",
+                "origin",
+                "signed",
+                "failure"
+              ],
+              "realRequired": true,
+              "realUI": true,
+              "realActionVerified": true
+            }
+          }
+        }
+      },
+      "esperado": {
+        "codes": [],
+        "count": 0
+      }
+    },
+    {
+      "entrada": {
+        "evidence": {
+          "kind": "browser-instrumented",
+          "release": {
+            "operation": {
+              "detected": 28,
+              "shown": 0,
+              "scopeSame": true,
+              "renderable": 28,
+              "thumbnailNodes": 0,
+              "eligible": 0,
+              "selected": 0,
+              "selectAllObserved": true,
+              "priorUseReported": true,
+              "batchInvoked": true,
+              "statusVisible": false,
+              "accepted": 28,
+              "completed": 1,
+              "failed": 0,
+              "running": 0,
+              "waiting": 0,
+              "uiErrors": [
+                "show is not defined"
+              ]
+            },
+            "validation": {
+              "expectedVersion": "1.1",
+              "activeVersion": "1.0",
+              "requiredCases": [
+                "cdn",
+                "origin",
+                "signed",
+                "failure"
+              ],
+              "provenCases": [
+                "origin"
+              ],
+              "realRequired": true,
+              "realUI": false,
+              "realActionVerified": false
+            }
+          }
+        }
+      },
+      "esperado": {
+        "codes": [
+          "REGRESSAO_DETECCAO_VISUAL",
+          "MINIATURAS_AUSENTES",
+          "NEGACAO_TOTAL_APOS_DETECCAO",
+          "LOTE_SEM_RETORNO",
+          "LOTE_CONTAGEM_DIVERGENTE",
+          "ERRO_RUNTIME_UI",
+          "VERSAO_ATIVA_DIVERGENTE",
+          "VARIACOES_NAO_COBERTAS",
+          "HOMOLOGACAO_REAL_INCOMPLETA"
+        ],
+        "count": 9
+      }
+    }
+  ]
+}
