@@ -1,0 +1,43 @@
+{
+  "schema": "rip-release-learning/1",
+  "context": "BAIXAR VIDEOS 0.7.0→0.7.7 e BIM R18",
+  "failures": [
+    {
+      "stage": "RIP inicial",
+      "failure": "Auditoria visual/geométrica não exercitou o objetivo funcional e a versão instalada."
+    },
+    {
+      "stage": "R2",
+      "failure": "Fixtures controladas same-origin e defeitos injetados não cobriram CDN, query assinada, botão de lote e aplicação na instalação real."
+    },
+    {
+      "stage": "0.7.1–0.7.2",
+      "failure": "Filtro de origem escondeu detecção; cópia candidata foi publicada sem homologar Opera ativo."
+    },
+    {
+      "stage": "0.7.3",
+      "failure": "Detecção reapareceu, mas todas as miniaturas/seleções da página real foram bloqueadas."
+    },
+    {
+      "stage": "0.7.5",
+      "failure": "Página real: 8 detectadas/8 exibidas/0 elegíveis, 0 miniaturas; CDN usa signature. Teste sintético não incluía este caso."
+    },
+    {
+      "stage": "0.7.6",
+      "failure": "Seleção voltou segundo Douglas, mas clique não apresentou progresso ou comprovação."
+    },
+    {
+      "stage": "BIM R18",
+      "failure": "API funcionou e UI falhou: show is not defined. O gate antigo aceitou teste HTTP sem envio via interface."
+    }
+  ],
+  "invariants": [
+    "Preservar paridade funcional da versão anterior, em fixture idêntica e no ambiente real.",
+    "Verificar tarefas por fluxo até efeito terminal, não apenas screenshots.",
+    "Testar origem, CDN, parâmetros públicos, assinaturas já apresentadas, controles de acesso e erros; não inferir autorização.",
+    "Medir contagem detectado→exibido→elegível→selecionado→fila→download terminal, incluindo falhas.",
+    "Validar versão realmente carregada, histórico, perda de foco, fechamento e retomada.",
+    "Se ambiente real desafiar ou bloquear, marcar NÃO HOMOLOGADO e abster-se de aprovação.",
+    "Nunca promover treinamento, pesos ou alteração de produção só por resultado sintético."
+  ]
+}
