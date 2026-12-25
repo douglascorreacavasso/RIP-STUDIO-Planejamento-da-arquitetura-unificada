@@ -1,0 +1,166 @@
+{
+  "scope": "RIP Oficina candidato: export homologarJanela valida duas provas nativas e bloqueia feedback que tenta sobrepor a regra; não instalado",
+  "policy": "3f0eef1d3c7d85c0a2fa1c27f666393ab133776a59ce711dbbf24a36486eb9f3",
+  "cases": [
+    {
+      "name": "real 2 tamanhos",
+      "ok": true,
+      "rule": "3f0eef1d3c7d85c0a2fa1c27f666393ab133776a59ce711dbbf24a36486eb9f3",
+      "proofs": [
+        {
+          "ok": true,
+          "id": "UX-WIN-01",
+          "sha": "3f0eef1d3c7d85c0a2fa1c27f666393ab133776a59ce711dbbf24a36486eb9f3"
+        },
+        {
+          "ok": true,
+          "id": "UX-WIN-01",
+          "sha": "3f0eef1d3c7d85c0a2fa1c27f666393ab133776a59ce711dbbf24a36486eb9f3"
+        }
+      ]
+    },
+    {
+      "name": "barra branca",
+      "rejected": true
+    },
+    {
+      "name": "dois topos",
+      "rejected": true
+    },
+    {
+      "name": "cantos inferiores curvos",
+      "rejected": true
+    },
+    {
+      "name": "faltou fechar",
+      "rejected": true
+    },
+    {
+      "name": "nome duplicado",
+      "rejected": true
+    },
+    {
+      "name": "icone duplicado",
+      "rejected": true
+    },
+    {
+      "name": "versão visível",
+      "rejected": true
+    },
+    {
+      "name": "feedback remover",
+      "rejected": true
+    },
+    {
+      "name": "feedback sobrepor",
+      "rejected": true
+    },
+    {
+      "name": "controles longe da direita",
+      "rejected": true
+    }
+  ],
+  "proofs": [
+    {
+      "label": "1280x850",
+      "dom": {
+        "title": "Pesquisador · pesquisa online",
+        "header": 1,
+        "controls": 3,
+        "bridge": true,
+        "visible": true,
+        "viewport": [
+          1280,
+          850
+        ],
+        "right": 15,
+        "status": "Rodada encerrada com limites de acesso",
+        "activeTab": "design"
+      },
+      "native": {
+        "border": "None",
+        "width": 1280,
+        "height": 850,
+        "min": [
+          1024,
+          720
+        ],
+        "regionTopCorners": true,
+        "regionBottomSquare": true
+      },
+      "visualInspection": {
+        "brandCount": 1,
+        "duplicateIcon": false,
+        "visibleVersion": false,
+        "whiteTitlebar": false,
+        "source": "inspeção visual da captura nativa",
+        "screenshotSha": "805bd3f575534c2227de85a4a92adf5b43ed0e1be35ba9eb5e4732a31197a82e"
+      }
+    },
+    {
+      "label": "1024x720",
+      "dom": {
+        "title": "Pesquisador · pesquisa online",
+        "header": 1,
+        "controls": 3,
+        "bridge": true,
+        "visible": true,
+        "viewport": [
+          1024,
+          720
+        ],
+        "right": 15,
+        "status": "Rodada encerrada com limites de acesso",
+        "activeTab": "design"
+      },
+      "native": {
+        "border": "None",
+        "width": 1024,
+        "height": 720,
+        "min": [
+          1024,
+          720
+        ],
+        "regionTopCorners": true,
+        "regionBottomSquare": true
+      },
+      "visualInspection": {
+        "brandCount": 1,
+        "duplicateIcon": false,
+        "visibleVersion": false,
+        "whiteTitlebar": false,
+        "source": "inspeção visual da captura nativa",
+        "screenshotSha": "2c69ce3261376b1c5ff728ac258471b42da03353edc24c639d305a426ac2ba7e"
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "log": [
+        {
+          "name": "guard-janela-ux-win-01.cjs",
+          "before": "add1ee75b9ae91a81e99394585dbbb63b9bd8977f5444bbe4a876854d84e6a4a",
+          "after": "6302d3476bbeafea2321f9c2945c533137e905aa0048ae305e90c6a19a215429"
+        }
+      ]
+    },
+    {
+      "log": [
+        {
+          "name": "guard-janela-ux-win-01.cjs",
+          "before": "add1ee75b9ae91a81e99394585dbbb63b9bd8977f5444bbe4a876854d84e6a4a",
+          "after": "6302d3476bbeafea2321f9c2945c533137e905aa0048ae305e90c6a19a215429"
+        }
+      ]
+    },
+    {
+      "log": [
+        {
+          "name": "src/oficina.cjs",
+          "before": "227e40735c8b3d6f70a36e9ad21b346fddc7f3cb8e2cfc43e94c51dabba0fae9",
+          "after": "a40fa2daaad265ed3b0c8981898ae0bd40994949424a3d7d479364e895d7d601"
+        }
+      ]
+    }
+  ]
+}
