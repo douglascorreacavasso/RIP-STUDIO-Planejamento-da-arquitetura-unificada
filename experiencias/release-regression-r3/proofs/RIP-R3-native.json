@@ -1,0 +1,35 @@
+{
+  "uiCodes": [
+    "MINIATURAS_AUSENTES",
+    "NEGACAO_TOTAL_APOS_DETECCAO",
+    "VARIACOES_NAO_COBERTAS",
+    "HOMOLOGACAO_REAL_INCOMPLETA"
+  ],
+  "directCodes": [
+    "MINIATURAS_AUSENTES",
+    "NEGACAO_TOTAL_APOS_DETECCAO",
+    "VARIACOES_NAO_COBERTAS",
+    "HOMOLOGACAO_REAL_INCOMPLETA"
+  ],
+  "uiEqual": true,
+  "sameReceiptNotDuplicated": true,
+  "releaseReady": false,
+  "secondContractCodes": [
+    "REGRESSAO_DETECCAO_VISUAL",
+    "MINIATURAS_AUSENTES",
+    "NEGACAO_TOTAL_APOS_DETECCAO",
+    "LOTE_SEM_RETORNO",
+    "LOTE_CONTAGEM_DIVERGENTE",
+    "ERRO_RUNTIME_UI",
+    "VERSAO_ATIVA_DIVERGENTE",
+    "VARIACOES_NAO_COBERTAS",
+    "HOMOLOGACAO_REAL_INCOMPLETA"
+  ],
+  "graph": {
+    "duplicate": false,
+    "nodes": 17,
+    "edges": 16,
+    "events": 2
+  },
+  "status": "Observados 2 · não verificáveis 2 · revisão humana necessária."
+}
