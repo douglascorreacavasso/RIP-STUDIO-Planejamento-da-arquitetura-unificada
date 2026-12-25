@@ -1,0 +1,16 @@
+{
+  "checks": 10,
+  "passed": true,
+  "fixture": {
+    "backup": true,
+    "idempotency": true,
+    "permissionsGuard": true,
+    "downgradeGuard": true
+  },
+  "live": {
+    "version": "0.7.7",
+    "files": 40,
+    "changes": 0,
+    "activationVerified": false
+  }
+}
