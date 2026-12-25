@@ -1,0 +1,7 @@
+# RIP R3 — regressão funcional e homologação de entrega
+
+Motor candidato criado a partir do feedback sobre BAIXAR VÍDEOS e BIM. O RIP deve comparar comportamento anterior e atual em condições equivalentes, medir detecção→exibição→elegibilidade→seleção→fila→resultado, detectar omissão de miniaturas, falhas silenciosas e erros na interface. Testes sintéticos não constituem homologação real; se a versão carregada divergir ou a página real estiver bloqueada, a entrega permanece pendente.
+
+A fábrica nativa MOTRIZ registrou 0.3.0 (reprovada nas entradas inválidas), preservou esse resultado e aprovou 0.3.1 após correção. Na mesa Por Foto do RIP portátil, o painel chama a operação nativa `uxReleaseAudit` com `evidence.release` e registra a experiência no grafo local. O mesmo recibo não é duplicado. O teste nativo focal confirmou UI=IPC, 2 achados observados na evidência do Land-book 0.7.5 e 2 pontos não verificáveis, 17 nós e 16 conexões ao adicionar duas experiências. O motor não altera projetos nem ativa treinamento neural ou promove candidatos automaticamente. Instalação oficial preservada.
+
+A matriz de falhas está em MAPA-FALHAS-E-REGRAS.json. Evidência da página real sem captura de URLs assinados/dados privados. O modelo sintético de falhas combina problemas referidos pelo usuário e defeitos controlados; não é prova de todos os defeitos em produção. A versão instalada no Opera continua dependente de confirmação real. O fluxo de instalação guiada do RIP ainda não foi homologado.
