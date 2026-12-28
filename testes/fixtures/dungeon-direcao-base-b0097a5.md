@@ -1,0 +1,1 @@
+Fixture histórica do pedido original do próprio projeto, commit b0097a5. SHA256 b27ed56743c655c921fa80c01798432ad588427ff3923a41ce906b04d0a3dd58. Mantém o cenário anterior à promoção do Café e à revisão de escala. O teste também cobre o mod.json atual separadamente; não modifica o mod real.

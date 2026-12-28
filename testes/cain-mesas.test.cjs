@@ -42,4 +42,4 @@ cases('unsupported, injection, invalid project payload',()=>{
  return {sourceNeverExecuted:true,scope:'fixed DSL and RIP core, labels rendered as text'};
 });
 const proof={version:'rip-cain-r19-test/1',tests,passed:tests.filter(t=>t.ok).length,total:tests.length,scope:'native Node adapter; GUI tested separately'};
-fs.writeFileSync(process.argv[2],JSON.stringify(proof,null,2));console.log(JSON.stringify(proof));if(proof.passed!==proof.total)process.exitCode=1;
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(proof,null,2));console.log(JSON.stringify(proof));if(proof.passed!==proof.total)process.exitCode=1;

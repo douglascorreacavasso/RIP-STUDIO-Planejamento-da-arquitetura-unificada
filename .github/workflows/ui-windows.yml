@@ -11,6 +11,16 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - run: npm run test:cain-ui
+        env:
+          RIP_CAIN_QA_DIR: ${{ runner.temp }}/rip-cain-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-cain-r19
+          path: |
+            ${{ runner.temp }}/rip-cain-qa/PROOF-ELECTRON.json
+            ${{ runner.temp }}/rip-cain-qa/*.png
       - run: npm run test:ui
       - uses: actions/upload-artifact@v4
         if: always()
