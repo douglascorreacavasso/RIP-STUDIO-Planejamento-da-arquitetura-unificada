@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts
+      - run: npm install --omit=dev --ignore-scripts --no-audit --no-fund
       - run: node testes/cain-architecture.test.cjs
       - run: node testes/architecture.test.js
       - run: node testes/cain-mesas.test.cjs
@@ -27,6 +27,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - run: npm run build:editor
       - run: npx electron testes/cain-architecture-ui.cjs --disable-gpu --disable-software-rasterizer
