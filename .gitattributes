@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+src/vendor/cain24/** -text
+src/receiver-neural.cjs -text

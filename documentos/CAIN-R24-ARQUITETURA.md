@@ -1,0 +1,9 @@
+# RIP Studio alpha10.cain.r24.1 — candidato
+
+Preserva mesas CAIN R19 já instaladas e respectivos fluxos. No mapa de módulos ES explícitos, o analisador de Acorn/RIP gera o diagnóstico normal. Quando existe um único componente cíclico estático elegível, o grafo estrutural anonimizado (IDs numéricos) passa ao CAIN Studio R24, que propõe até 4 alternativas compostas de escolha de aresta e tipo de contrato abstrato. Não envia fonte ou nomes de arquivo ao CAIN, não executa código de terceiros, não abre projetos ou arquivos e não escreve fonte. Somente o resultado de análise original é enriquecido.
+
+A prova independente verifica aciclicidade e preservação das demais relações estruturais, representando a aresta reorganizada por dependências de ambos os módulos para um novo contrato abstrato. O significado, a API, as chamadas reais e a equivalência funcional **não** são provados; nenhuma aplicação automática. Não trata reexports, imports dinâmicos, dependências externas, erros ou componentes múltiplos; mantém o relatório original e abstém.
+
+Perfil dedicado no userData do RIP: JSON com recibos e grafo R17, MLP original em cold start, oito descritores de estrutura antes de validar; não contém caminhos ou fonte. Rótulos: somente validação estrutural de DAG e representação da relação contratual. O modelo não treina nem propõe decisões. Reabertura verifica snapshot e recibos, rejeita estado de outro receptor. Teste: 4 positivos (ciclo simples), 4 negativos (grafo denso), dedup e pesos iniciais exatos. 90/90 regressões de arquitetura e 4/4 mesas R19 locais, teste candidato real Node. Interface e empacotamento pendem de homologação CI; nenhuma instalação alterada.
+
+A nova versão é candidata e não substitui o patch 0.2.0-alpha.10.cain.r19.1 instalado.

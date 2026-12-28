@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict"),A=require("../src/cain-architecture.cjs"),M=require("../src/core/architecture.js"),acorn=require("acorn"),fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+const f=(name,deps)=>({path:name+".js",source:deps.map(d=>"import './"+d+".js';").join("\n")}),map=x=>M.graph(x,acorn);
+const normal=[f("a",["b"]),f("b",[])],cycle=[f("a",["b"]),f("b",["a"])];
+let r=A.augment(map(normal),{plan:()=>{throw Error("should not run")}});assert.equal(r.cain.status,"normal_no_cycle");
+const initial=JSON.stringify(cycle);r=A.augment(map(cycle));assert.equal(r.cain.status,"structural_candidate");assert(r.cain.options.length>0);assert(r.cain.options.every(x=>x.verified&&x.semantic_validation===false));assert.equal(JSON.stringify(cycle),initial);assert.equal(r.cycles.length,1);
+const bad=[f("a",["b","c"]),f("b",["a","c"]),f("c",["a","b"])];r=A.augment(map(bad));assert.equal(r.cain.status,"abstention");assert(r.cain.options.every(x=>!x.verified));
+assert.equal(A.augment(map([f("a",["missing"])])).cain.status,"normal_no_cycle");
+const d=fs.mkdtempSync(path.join(os.tmpdir(),"rip-r24-"));const file=path.join(d,"cain-r24-architecture-profile.json");
+try{const a=A.augment(map(cycle),{file}),b=A.augment(map(bad),{file}),c=A.augment(map(bad),{file});assert(a.cain.profile.positive>0);assert(b.cain.profile.negative>0);assert.deepEqual(b.cain.profile,c.cain.profile);assert.equal(a.cain.profile.initial_sha,b.cain.profile.initial_sha);assert(!fs.readFileSync(file,"utf8").includes(".js"));assert.equal(b.cain.profile.status,"cold_start_no_training");assert(b.cain.profile.restored);console.log(JSON.stringify({normal:true,cycle_options:a.cain.options.length,negative_options:b.cain.options.length,profile:b.cain.profile,source_unchanged:true}));}finally{fs.rmSync(d,{recursive:true,force:true})}
