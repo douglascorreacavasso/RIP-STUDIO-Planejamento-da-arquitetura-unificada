@@ -33,7 +33,12 @@ function runTests(){
  test("estresse rejeita não-função",()=>reject(()=>M.stress(null)));
  test("estresse rejeita repetição inválida",()=>reject(()=>M.stress(()=>1,{repetitions:0})));
  test("estresse captura erro da função",()=>{const r=M.stress(()=>{throw Error("boom");},{repetitions:10});return r.ok===false&&r.erro.includes("boom");});
- test("estresse detecta degradação",()=>{const heavy=i=>{let s=0;for(let j=0;j<30000;j++)s+=j;if(i>=500)for(let j=0;j<300000;j++)s+=j;return s;};const r=M.stress(heavy,{repetitions:1000});return r.ok===false&&r.degradacao>2;});
+ // Exercise the actual stress classifier with a deterministic clock; the previous CPU loop
+ // sometimes ran below Date.now's minimum 5ms sample in Windows CI. Real budget smoke remains above.
+ const stressClock=(a,b,runs)=>{const original=Date.now;let now=0;try{Date.now=()=>now;return M.stress(i=>{now+=i<Math.ceil(runs/2)?a:b;},{repetitions:runs});}finally{Date.now=original;}};
+ test("estresse detecta degradação",()=>{const r=stressClock(1,4,1000);return r.ok===false&&r.degradacao===4&&r.totalMs===2500&&r.runs===1000;});
+ test("estresse mantém limite exato 2x",()=>{const r=stressClock(1,2,1000);return r.ok===true&&r.degradacao===2;});
+ test("estresse se abstém em amostra inferior a 5 ms",()=>{const r=stressClock(1,4,4);return r.ok===true&&r.degradacao===null&&r.totalMs===10;});
  /* auto-teste */
  test("selfTest aprova lista válida",()=>{const r=M.selfTest([{name:"a",fn:()=>true},{name:"b",fn:()=>1+1===2}]);return r.ok&&r.passou===2&&r.total===2;});
  test("selfTest registra falha",()=>{const r=M.selfTest([{name:"ok",fn:()=>true},{name:"falha",fn:()=>false}]);return !r.ok&&r.falhou===1&&r.falhas[0].name==="falha";});
