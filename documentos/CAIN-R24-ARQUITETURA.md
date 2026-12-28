@@ -1,0 +1,16 @@
+# RIP Studio alpha10.cain.r24.1 — candidato
+
+Preserva mesas CAIN R19 já instaladas e respectivos fluxos. No mapa de módulos ES explícitos, o analisador de Acorn/RIP gera o diagnóstico normal. Quando existe um único componente cíclico estático elegível, o grafo estrutural anonimizado (IDs numéricos) passa ao CAIN Studio R24, que propõe até 4 alternativas compostas de escolha de aresta e tipo de contrato abstrato. Não envia fonte ou nomes de arquivo ao CAIN, não executa código de terceiros, não abre projetos ou arquivos e não escreve fonte. Somente o resultado de análise original é enriquecido.
+
+A prova independente verifica aciclicidade e preservação das demais relações estruturais, representando a aresta reorganizada por dependências de ambos os módulos para um novo contrato abstrato. O significado, a API, as chamadas reais e a equivalência funcional **não** são provados; nenhuma aplicação automática. Não trata reexports, imports dinâmicos, dependências externas, erros ou componentes múltiplos; mantém o relatório original e abstém.
+
+Perfil dedicado no userData do RIP: JSON com recibos e grafo R17, MLP original em cold start, oito descritores de estrutura antes de validar; não contém caminhos ou fonte. Rótulos: somente validação estrutural de DAG e representação da relação contratual. O modelo não treina nem propõe decisões. Reabertura verifica snapshot e recibos, rejeita estado de outro receptor. Teste: 4 positivos (ciclo simples), 4 negativos (grafo denso), dedup e pesos iniciais exatos. 90/90 regressões de arquitetura e 4/4 mesas R19 locais, teste candidato real Node. Interface e empacotamento pendem de homologação CI; nenhuma instalação alterada.
+
+A nova versão é candidata e não substitui o patch 0.2.0-alpha.10.cain.r19.1 instalado.
+## Patch incremental do piloto — 28/12/2026
+
+Neste PC a instalação Alpha10 Piloto foi atualizada de 0.2.0-alpha.10.cain.r19.1 para 0.2.0-alpha.10.cain.r24.1. O IPC anterior correspondeu textualmente à base, e os motores AST/arquitetura eram byte-idênticos; preservadas divergências legítimas do piloto (preload, app.html, app.js, identidade do pacote e demais mesas). Só três arquivos existentes substituídos, com dois backups verificados, e 36 novos. Etiqueta de versão do painel preservou o restante do seu código.
+
+QA da cópia exata: 90/90 regressões de arquitetura e rollback de 39/39 arquivos em fixture. QA Electron do piloto clonado: renderer real, botão de mapa normal, ciclo via IPC e deduplicação, perfil isolado. Após implantação: 39/39 hashes de payload, 8/8 arquivos protegidos, mesmo EXE, cinco checks Electron carregando fontes efetivamente instaladas e usando perfil QA separado. Nenhum projeto, perfil real ou processo existente aberto/modificado. A versão Windows de registro/instalador da base não é substituída por este patch incremental. O resultado não equivale à homologação de instalador limpo nem a equivalência semântica de refatoração.
+
+A primeira tentativa de substituição Windows foi recusada antes de alterar qualquer alvo; a correção usou backup explícito e todos os hashes/guardas revalidados. Evidência final sem dados de usuário: [recibo](PROOF-R24-PILOTO-INSTALLED.json).

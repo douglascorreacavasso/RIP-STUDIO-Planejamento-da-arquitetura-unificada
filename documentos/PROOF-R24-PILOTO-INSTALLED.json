@@ -1,0 +1,14 @@
+{
+  "protected_sha_verified": 8,
+  "schema": "rip-r24-pilot-final/1",
+  "profile_restored": true,
+  "exe_unchanged": true,
+  "profile_cold_start": "cold_start_no_training",
+  "running_RIP": 0,
+  "rollback_fixture": 39,
+  "native_QA_checks": 5,
+  "git_head": "d7e8ce35e6634da243a52f611d1b54e0ad6f13c4",
+  "payload_sha_verified": 39,
+  "scope": "installed technical patch; actual installed renderer/preload/IPC tested with isolated profile; no full clean installer or real profile startup",
+  "installed_version": "0.2.0-alpha.10.cain.r24.1"
+}
