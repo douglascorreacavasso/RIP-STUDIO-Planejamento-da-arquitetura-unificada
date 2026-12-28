@@ -926,7 +926,7 @@ async function classRoom(session){
 
 
 function cainPanel(desk,session){
- const host=el('section',undefined,'mimic9'),head=el('h3','CAIN R19 — Laboratorio local'),desc=el('p',desk==='software'?'Crie uma regra booleana com tres entradas pelos exemplos (0, 1 ou ?). A ordem das linhas e 000, 100, 010, 110, 001, 101, 011, 111.':'Explore formas geometricas originais com contraste e leitura reduzida medidos. Nada modifica seu icone atual.'),result=el('div'),form=bar(),notes=el('p');let serial=0;
+ const host=el('section',undefined,'mimic9'),head=el('h3','CAIN R19 — Laboratorio local · patch 0.2.0-alpha.10.cain.r19.1'),desc=el('p',desk==='software'?'Crie uma regra booleana com tres entradas pelos exemplos (0, 1 ou ?). A ordem das linhas e 000, 100, 010, 110, 001, 101, 011, 111.':'Explore formas geometricas originais com contraste e leitura reduzida medidos. Nada modifica seu icone atual.'),result=el('div'),form=bar(),notes=el('p');let serial=0;
  host.dataset.cainDesk=desk;host.append(head,desc,form,notes,result);
  const labels=['Entrada A','Entrada B','Entrada C'].map(x=>{const f=el('input');f.value=x;f.maxLength=45;f.setAttribute('aria-label',x);return f});
  const table=el('input');table.value='00000001';table.maxLength=8;table.setAttribute('aria-label','Oito resultados 0 1 ou ?');

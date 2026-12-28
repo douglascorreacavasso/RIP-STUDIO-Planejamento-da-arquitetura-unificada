@@ -19,6 +19,7 @@ app.whenReady().then(async()=>{
  await page('programar');await until(host+"?.dataset.cainDesk==='software'");await until("document.getElementById('workspace').innerText.includes('Tela.cs')");
  await until("document.querySelectorAll('.live8 .piece8').length===2");
  const liveItems=await run("Array.from(document.querySelectorAll('.live8 .piece8')).map(n=>n.textContent)");assert.deepEqual(liveItems,['Meu programa','Iniciar']);assert.notEqual(await run("document.getElementById('status').innerText"),'.for is not iterable');checks.push({name:'live layout renders both source objects, inherited footer error gone',ok:true,liveItems});
+ assert.equal(JSON.parse(fs.readFileSync(p.join(root,'package.json'),'utf8')).version,'0.2.0-alpha.10.cain.r19.1');await status('patch 0.2.0-alpha.10.cain.r19.1');
  const controls=await run("document.getElementById('workspace').innerText");assert(controls.includes('Abrir pasta'));
  const scratch=p.join(profile,'Projetos','Meu programa','Tela.cs'),before=crypto.createHash('sha256').update(fs.readFileSync(scratch)).digest('hex');
  await click('Gerar ideias com CAIN');await status('validado-tecnicamente');await status('8/8');assert(await run(host+".querySelector('pre').textContent.includes('function regra')"));await cap('software-validado');
