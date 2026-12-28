@@ -924,6 +924,48 @@ async function classRoom(session){
   await open(session?'':all.find(n=>n.toLowerCase()==='origami')||all[0],session)
 }
 
+
+function cainPanel(desk,session){
+ const host=el('section',undefined,'mimic9'),head=el('h3','CAIN R19 — Laboratorio local · patch 0.2.0-alpha.10.cain.r19.1'),desc=el('p',desk==='software'?'Crie uma regra booleana com tres entradas pelos exemplos (0, 1 ou ?). A ordem das linhas e 000, 100, 010, 110, 001, 101, 011, 111.':'Explore formas geometricas originais com contraste e leitura reduzida medidos. Nada modifica seu icone atual.'),result=el('div'),form=bar(),notes=el('p');let serial=0;
+ host.dataset.cainDesk=desk;host.append(head,desc,form,notes,result);
+ const labels=['Entrada A','Entrada B','Entrada C'].map(x=>{const f=el('input');f.value=x;f.maxLength=45;f.setAttribute('aria-label',x);return f});
+ const table=el('input');table.value='00000001';table.maxLength=8;table.setAttribute('aria-label','Oito resultados 0 1 ou ?');
+ const palette=el('select');palette.setAttribute('aria-label','Paleta original');for(const p of ['oceano','terra','noite']){const op=el('option',p);op.value=p;palette.append(op)}
+ const auth=el('input');auth.type='checkbox';auth.setAttribute('aria-label','Confirmar desenho original');
+ if(desk==='software')form.append(...labels,table);else{const l=el('label','Somente desenho original ');l.append(auth);form.append(palette,l)}
+ function invalidate(){serial++;result.replaceChildren();notes.textContent='Parametros alterados. Gere novo pedido.'}
+ for(const f of desk==='software'?[...labels,table]:[palette,auth])f.addEventListener('change',invalidate);
+ function render(r,requestScope,ticket){
+  if(ticket!==serial||!host.isConnected||requestScope!==session())return;
+  result.replaceChildren();notes.textContent=r.status+' — '+(r.reason||'')+' | CAIN: '+(r.method||r.cainStatus||'')+' | custo: '+r.used;
+  if(r.status!=='validado-tecnicamente')return;
+  result.append(el('p','Motor RIP: '+r.proof.rows.length+'/8 linhas; recibo '+r.receipt.slice(0,16)+'. '+r.baseline.claim));
+  async function vote(accept,candidateId){
+   if(ticket!==serial||requestScope!==session()||!host.isConnected)return;
+   const controls=result.querySelectorAll('button');controls.forEach(x=>x.disabled=true);
+   try{const f=await call('cainFeedback',{session:requestScope,desk,id:r.id,accept,candidateId});if(ticket===serial&&host.isConnected)notes.textContent=f.status+' | '+f.receipt.slice(0,16)+' | '+f.scope}
+   catch(e){if(ticket===serial&&host.isConnected){notes.textContent=e.message;controls.forEach(x=>x.disabled=false)}}
+  }
+  if(desk==='software'){
+   const source=el('pre',r.code);
+   result.append(source,bar(b('Copiar codigo',()=>navigator.clipboard.writeText(r.code)),b('Aceitar regra (feedback)',()=>vote(true)),b('Reprovar regra',()=>vote(false))));
+  }else for(const c of r.candidates){
+   const image=el('img');image.src=c.preview;image.width=64;image.height=64;image.alt=c.title;
+   const card=bar(image,el('span',c.title+' | contraste '+c.metrics.contrast+' | margem '+c.metrics.margin+' px | visibilidade 16 px: '+c.metrics.visible16+' | '+(c.selected?'validado tecnicamente':'reprovado')));
+   if(c.selected)card.append(b('Aceitar ideia (feedback)',()=>vote(true,c.id)),b('Reprovar ideia',()=>vote(false,c.id)));
+   result.append(card);
+  }
+ }
+ const generate=b('Gerar ideias com CAIN',async()=>{
+  const ticket=++serial,requestScope=session();result.replaceChildren();notes.textContent='CAIN/RIP validando pedido...';generate.disabled=true;
+  try{const input=desk==='software'?{desk,table:table.value,labels:labels.map(x=>x.value)}:{desk,palette:palette.value,authorized:auth.checked};const r=await call('cainSuggest',{session:requestScope,input});render(r,requestScope,ticket)}
+  catch(e){if(ticket===serial&&host.isConnected)notes.textContent=e.message}
+  finally{if(host.isConnected)generate.disabled=false}
+ });
+ generate.dataset.cainGenerate='true';form.append(generate);return host;
+}
+
+
 function workspace(v){
  let a=projects[v],tree=el('div',undefined,'tree'),host=el('div',undefined,'edhost'),panel=el('div',undefined,'issues'),title=el('p',a?.root||'Abra uma pasta local para editar seus arquivos.'),controls=bar(),grid=el('div',undefined,'edgrid'),tools=bar(),right=el('div')
  async function pick(key,d){
@@ -939,6 +981,7 @@ function workspace(v){
  call('scratch7',{source:formCode(items)}).then(r=>{if(r?.id&&current===v&&!projects[v]){projects[v]=r;show(v)}}).catch(e=>status(e.message))
  }
  W.append(controls,title)
+ if(v==='programar')W.append(cainPanel('software',()=>a?.id||null))
  if(!a){
  deck7(v,null,{name:()=>desks[v],items:()=>[],edit:h=>h.append(el('p','Abra uma pasta para editar seus fontes.')),suggest:h=>h.append(el('p','Selecione um programa para analisar.'))})
  const panel=el('section',undefined,'onboard5')
@@ -1123,7 +1166,7 @@ function logo(){
  }
  chooser.onchange=()=>selectProject().catch(e=>hint.textContent=e.message)
  line.classList.add('logoproject');line.append(el('label','Programa'),chooser,b('Abrir pasta',async()=>{const a=await call('open');if(a)await sync(a.root)}),b('Novo do zero',()=>{save();ctx.clearRect(0,0,256,256);refresh()}),bind)
- W.append(line,hint);sync().catch(e=>hint.textContent=e.message)
+ W.append(line,hint,cainPanel('logo',()=>selectedProject?.id||null));sync().catch(e=>hint.textContent=e.message)
 
 
  stamp.className='stamp'

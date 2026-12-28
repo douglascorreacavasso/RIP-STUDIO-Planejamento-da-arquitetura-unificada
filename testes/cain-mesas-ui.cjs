@@ -1,0 +1,47 @@
+'use strict';
+const {app,BrowserWindow,protocol}=require('electron'),fs=require('node:fs'),p=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=p.resolve(__dirname,'..'),qa=process.env.RIP_CAIN_QA_DIR;if(!qa||!p.isAbsolute(qa))throw Error('RIP_CAIN_QA_DIR absoluto obrigatorio');fs.mkdirSync(qa,{recursive:true});const profile=fs.mkdtempSync(p.join(qa,'profile-'));fs.mkdirSync(profile,{recursive:true});app.setPath('userData',profile);app.setPath('sessionData',profile);app.setPath('logs',p.join(profile,'logs'));app.disableHardwareAcceleration();require(root+'/src/aula-viva.cjs').registrarEsquema(protocol);
+const checks=[],errors=[],watchdog=setTimeout(()=>{console.error('QA timeout');app.exit(1)},65000);
+app.whenReady().then(async()=>{
+ try{
+ require(root+'/src/aula-viva.cjs').servir(protocol);require(root+'/src/sql-ipc.cjs').registerSQL();require(root+'/src/grafo-ipc.cjs').registerGrafo();require(root+'/src/ast-ipc.cjs').registerAST();require(root+'/src/vault-ipc.cjs').registerVault();require(root+'/src/worker-ipc.cjs').registerWorker();require(root+'/src/ollama-ipc.cjs').registerOllama();require(root+'/src/cloner-ipc.cjs').registerCloner();require(root+'/src/github-ipc.cjs').registerGitHub();require(root+'/src/browser-ipc.cjs').registerBrowser();
+ const w=new BrowserWindow({show:false,width:1440,height:900,webPreferences:{preload:p.join(root,'src/preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true,backgroundThrottling:false}});
+ w.webContents.on('console-message',(_e,details)=>{if(details?.level==='error'||details===3)errors.push(String(details?.message||details))});
+ require(root+'/src/mesa-ipc.cjs')(w);
+ await w.loadFile(p.join(root,'src/interface/app.html'));
+ const run=s=>w.webContents.executeJavaScript(s),until=async s=>{for(let i=0;i<80;i++){if(await run(s))return;await new Promise(r=>setTimeout(r,100))}throw Error('Timeout '+s)};
+ const page=async v=>{await run("document.querySelector('#tabs [data-view="+v+"]').click();void 0")};
+ const host='document.querySelector("[data-cain-desk]")';
+ const click=async label=>{await run("(()=>{const x=[..."+host+".querySelectorAll('button')].find(x=>x.textContent==="+JSON.stringify(label)+");if(!x)throw Error('button missing');x.click()})()");};
+ const status=async word=>until(host+'?.innerText.includes('+JSON.stringify(word)+')');
+ const cap=async name=>{await new Promise(r=>setTimeout(r,700));await w.webContents.capturePage();await new Promise(r=>setTimeout(r,300));fs.writeFileSync(p.join(qa,name+'.png'),(await w.webContents.capturePage()).toPNG());};
+ assert(await run("document.getElementById('workspace').innerText.length>0"));checks.push({name:'home native renderer',ok:true});
+ await page('programar');await until(host+"?.dataset.cainDesk==='software'");await until("document.getElementById('workspace').innerText.includes('Tela.cs')");
+ await until("document.querySelectorAll('.live8 .piece8').length===2");
+ const liveItems=await run("Array.from(document.querySelectorAll('.live8 .piece8')).map(n=>n.textContent)");assert.deepEqual(liveItems,['Meu programa','Iniciar']);assert.notEqual(await run("document.getElementById('status').innerText"),'.for is not iterable');checks.push({name:'live layout renders both source objects, inherited footer error gone',ok:true,liveItems});
+ assert.equal(JSON.parse(fs.readFileSync(p.join(root,'package.json'),'utf8')).version,'0.2.0-alpha.10.cain.r19.1');await status('patch 0.2.0-alpha.10.cain.r19.1');
+ const controls=await run("document.getElementById('workspace').innerText");assert(controls.includes('Abrir pasta'));
+ const scratch=p.join(profile,'Projetos','Meu programa','Tela.cs'),before=crypto.createHash('sha256').update(fs.readFileSync(scratch)).digest('hex');
+ await click('Gerar ideias com CAIN');await status('validado-tecnicamente');await status('8/8');assert(await run(host+".querySelector('pre').textContent.includes('function regra')"));await cap('software-validado');
+ await click('Aceitar regra (feedback)');await status('feedback-positivo');await click('Gerar ideias com CAIN');await status('validado-tecnicamente');await status('custo: 152');
+ const oldReceipt=await run(host+".innerText");
+ await run("(()=>{const t="+host+".querySelector('input[aria-label=\"Oito resultados 0 1 ou ?\"]');t.value='000???11';t.dispatchEvent(new Event('change'));})()");
+ await click('Gerar ideias com CAIN');await status('abstencao');assert(!(await run("!!"+host+".querySelector('pre')")));
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(scratch)).digest('hex'),before);
+ checks.push({name:'software button / 8 rows / feedback / work reuse / abstention / source preserved',ok:true,hotText:oldReceipt,fixtureSha:before});
+ await page('logo');await until(host+"?.dataset.cainDesk==='logo'");await until("!!document.querySelector('canvas.stamp')");await new Promise(r=>setTimeout(r,400));
+ const logoBefore=await run("document.querySelector('canvas.stamp').toDataURL()");
+ await click('Gerar ideias com CAIN');await status('Somente design original');
+ await run("(()=>{const e="+host+".querySelector('input[type=checkbox]');e.checked=true;e.dispatchEvent(new Event('change'))})()");
+ await click('Gerar ideias com CAIN');await status('validado-tecnicamente');await status('reprovado');await until(host+".querySelectorAll('img').length===4 && Array.from("+host+".querySelectorAll('img')).every(x=>x.complete&&x.naturalWidth===256)");
+ assert.equal(await run(host+".querySelectorAll('button').length"),7);
+ await cap('logo-validado');await click('Aceitar ideia (feedback)');await status('feedback-positivo');
+ assert.equal(await run("document.querySelector('canvas.stamp').toDataURL()"),logoBefore);
+ assert(await run("document.getElementById('workspace').innerText.includes('Integrar')"));
+ const logoInfo=await run(host+".innerText");
+ checks.push({name:'logo native button / abstain / four decoded PNGs / negative / feedback / current icon unchanged / integrate preserved',ok:true,logoInfo});
+ await page('foto');await until("!!document.querySelector('.pair canvas')");await page('home');await until("!"+host);checks.push({name:'existing photo and home navigation',ok:true});
+ const out={ok:true,checks,errors,profile,entry:'Electron BrowserWindow, real app.html/preload/mesa-ipc, no mocked CAIN or receiver, hidden window'};
+ fs.writeFileSync(p.join(qa,'PROOF-ELECTRON.json'),JSON.stringify(out,null,2));clearTimeout(watchdog);app.exit(0);
+ }catch(e){fs.writeFileSync(p.join(qa,'PROOF-ELECTRON.json'),JSON.stringify({ok:false,checks,errors,error:String(e.stack),profile},null,2));clearTimeout(watchdog);app.exit(1)}
+});
