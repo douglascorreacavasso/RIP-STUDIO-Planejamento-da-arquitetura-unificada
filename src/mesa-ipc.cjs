@@ -3,6 +3,7 @@ const {perguntar}=require('./dialogo-ipc.cjs')
 const {ipcMain,dialog,app,shell,Menu}=require('electron'),fs=require('fs'),p=require('path'),o=require('./oficina.cjs'),photo=require('./foto.cjs'),{spawn}=require('child_process')
 const study=require("./estudo.cjs"),casos=require("./casos.cjs")
 module.exports=win=>{
+ const cain=require('./cain-mesas.cjs').create();
  const logoSessions=new Map(),sessions=new Map(),events=p.join(app.getPath('userData'),'oficina.json')
  const lab=require('./lab9.cjs'),scores=new Map(),config9=p.join(app.getPath('userData'),'modulos9.json')
  const active=fs.existsSync(config9)?JSON.parse(fs.readFileSync(config9,'utf8')):{}
@@ -31,6 +32,15 @@ module.exports=win=>{
  if(key==='menu'){
  const menus={File:[['Abrir pasta','programar'],['Réplica','replicar'],['Histórico','history'],{role:'close'}],Editar:[{role:'undo'},{role:'redo'},{role:'cut'},{role:'copy'},{role:'paste'}],View:[['Foto','foto'],['Logotipo','logo'],['Grafo','learning-graph'],{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'}],Windows:[{role:'minimize'},{role:'togglefullscreen'}],Help:[['Ajuda','ajuda'],['Perguntas','perguntas']]}
  Menu.buildFromTemplate(menus[d.name].map(x=>Array.isArray(x)?{label:x[0],click:()=>win.webContents.send('rip:tela',x[1])}:x)).popup({window:win});return
+ }
+ if(key==='cainSuggest'||key==='cainFeedback'){
+  const desk=key==='cainSuggest'?d.input?.desk:d.desk;
+  if(!['software','logo'].includes(desk))throw Error('Mesa invalida');
+  const sid=d.session;
+  if(sid!==null&&(typeof sid!=='string'||!(desk==='software'?sessions:logoSessions).has(sid)))throw Error('Sessao de projeto invalida');
+  const scope=sid||'independent';
+  if(key==='cainSuggest')return cain.suggest(scope,d.input);
+  return cain.feedback(scope,d);
  }
  const logo=require('./project-icon.cjs')
  if(key==='destinations'){

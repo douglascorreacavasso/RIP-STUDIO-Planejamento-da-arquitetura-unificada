@@ -1,0 +1,27 @@
+{
+  "source": "CAIN R19 release 2026-12-28 (owner Douglas Correia Cavasso)",
+  "version": "CAIN R19",
+  "scope": "Code only, immutable copy, no weights or memories",
+  "files": [
+    {
+      "sha256": "8f909f7306be89284aaa9753c7c568377b8e693a509690b0af4953503f941cae",
+      "path": "R17/engine/contract.js"
+    },
+    {
+      "sha256": "45734f8c657b793bf17305d0d8512cf02e9d2e4388ce984a95ff570fb4a9950c",
+      "path": "R17/engine/goal.js"
+    },
+    {
+      "sha256": "74e482f3ead0b13440cd1c863eadf080524e3ac5518e06cf64c453b167979c2b",
+      "path": "R17/engine/translate.js"
+    },
+    {
+      "sha256": "2c97fde2928b5cb6d2c1a0918c3d886ff6f9be7609805ffc0ec80d635b9c464e",
+      "path": "R18/engine/contract.js"
+    },
+    {
+      "sha256": "59f4b0bc42d8b42200a9d29c955283917bea2951ecff56ed8a622fa154efde08",
+      "path": "R19/engine/contract.js"
+    }
+  ]
+}
