@@ -21,3 +21,6 @@ $env:RIP_CAIN_QA_DIR='E:\RIP-QA\native'
 .\node_modules\electron\dist\electron.exe testes/cain-mesas-ui.cjs --disable-gpu --disable-software-rasterizer
 ```
 As provas de QA reais ficam no candidato isolado. Nenhum instalador ou versão de produção é publicado antes do gate de build e instalação separado.
+
+### Falha herdada do runtime Alpha10/R2
+Baseline nativo comprovou '.for is not iterable' no layout ao vivo. O checkout Git já usava a iteração correta; as cópias Alpha10/R2 foram corrigidas com a mesma linha (iterar o objeto em vez de desestruturar par). O novo gate Electron exige os dois componentes Meu programa/Iniciar renderizados e ausência da mensagem, além de preservar a fonte. Cinco gates nativos passaram no runtime corrigido e as capturas foram verificadas. Nenhuma alteração em produção nesta etapa.
