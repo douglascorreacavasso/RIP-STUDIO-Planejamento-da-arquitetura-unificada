@@ -86,7 +86,7 @@ async function executar({alvo,texto,itens,paleta,pagina,rodar=true},{log=()=>{},
  if(!plano.pode)throw Error(plano.itens.map(i=>i.nome+': '+i.nao).join('\n'))
  passo(1,plano.itens.filter(i=>!i.nao).length+' coisa(s) para fazer');for(const i of plano.itens)if(!i.nao)log('  '+i.nome+': '+i.como+'\n')
  passo(2,'Tela e desenhos');for(const i of plano.itens)if(i.corpo)log('  '+i.nome+': corpo de '+i.corpo+'\n');else if(!i.nao&&i.ferramentas)log('  '+i.nome+': '+(i.ferramentas.length||1)+' quadro(s) num painel com título, fechar e tecla Esc\n')
- passo(3,'Paleta');const pal=plano.paletas.find(q=>q.id===paleta)||plano.paletas[0];log('  '+pal.nome+' · contraste do texto '+pal.contraste+' para 1\n')
+ passo(3,'Paleta');if(paleta&&(paleta.startsWith('motriz-')||plano.paletas.some(q=>q.id.startsWith('motriz-')))&&!plano.paletas.some(q=>q.id===paleta))throw Error('Perfil visual mudou; planeje de novo antes de escrever.');const pal=plano.paletas.find(q=>q.id===paleta)||plano.paletas[0];log('  '+pal.nome+' · contraste do texto '+pal.contraste+' para 1\n')
  let r;if(plano.forma==='unity')r=await noDungeon(plano,{passo,log,base,locais,continuar});else{
   const {P,raiz}=AJ.abrirAlvo(plano.raiz),t=X.tipo(P)
   passo(4,'Escrevendo');const E=await escrever(P,t,plano,pal,log)
