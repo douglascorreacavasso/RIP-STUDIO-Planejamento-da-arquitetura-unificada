@@ -1,0 +1,21 @@
+name: MOTRIZ icon guard
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  logo:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --omit=dev --ignore-scripts --no-audit --no-fund
+      - run: node testes/motriz-logo.test.cjs
+      - run: node testes/project-icon.test.js

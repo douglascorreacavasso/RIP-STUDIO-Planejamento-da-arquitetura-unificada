@@ -39,6 +39,7 @@ function toICO(b){
 function apply(root,img,version){
  const data=png(img),ico=toICO(data),before=current(root)
  if(before.version!==version)throw Error('Ícone alterado fora do RIP. Reabra o projeto.')
+ const visual=require('./visual-logo-motriz.cjs').audit(root,data)
  const names=new Set(['logo.png','icone.ico'])
  const primary=Object.keys(before.files)[0]
  if(primary)names.add(primary)
@@ -56,6 +57,6 @@ function apply(root,img,version){
  written.push(n)
  }
  }catch(e){for(const n of written){if(before.files[n])fs.writeFileSync(file(root,n),before.files[n]);else fs.unlinkSync(file(root,n))}throw e}
- return {backup,files:written,version:current(root).version}
+ return {backup,files:written,version:current(root).version,...(visual?{visual}: {})}
 }
 module.exports={load,apply,toICO}
