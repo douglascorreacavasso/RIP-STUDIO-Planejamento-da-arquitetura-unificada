@@ -1,6 +1,14 @@
 'use strict'
 /* Optional, project-local declared profile. No source execution or writing, no network. */
-const {spawnSync}=require('child_process'),p=require('path');
+const {spawnSync}=require('child_process'),p=require('path'),fs=require('fs');
+function lerPerfil(P,raiz){
+ const file=p.join(raiz,'rip-visual-identity.json');let st;
+ try{st=fs.lstatSync(file)}catch(e){if(e.code==='ENOENT')return P;throw e}
+ if(!st.isFile()||st.isSymbolicLink()||st.size>64000)throw Error('Perfil MOTRIZ deve ser arquivo local regular de ate 64 KB');
+ const bytes=fs.readFileSync(file);if(bytes.length>64000)throw Error('Perfil MOTRIZ excede 64 KB');
+ const raw=bytes.toString('utf8');if(!bytes.equals(Buffer.from(raw)))throw Error('Perfil MOTRIZ deve ser UTF-8');
+ return {...P,arquivos:new Map(P.arquivos).set('rip-visual-identity.json',raw)};
+}
 function aplicar(P,baseline){
  const raw=P.arquivos.get('rip-visual-identity.json');
  if(raw===undefined)return baseline; // default exactly preserved
@@ -15,4 +23,4 @@ function aplicar(P,baseline){
  if(!Array.isArray(out.paletas)||!out.paletas.length)throw Error('MOTRIZ visual: nenhuma paleta satisfaz locks/contraste; revise o perfil');
  return out.paletas;
 }
-module.exports={aplicar};
+module.exports={aplicar,lerPerfil};

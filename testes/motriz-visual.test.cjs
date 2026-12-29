@@ -25,3 +25,22 @@ const forged=bundle({fundo:'#111111'});forged.profile_sha256='0'.repeat(64)
 assert.throws(()=>A.paletas({arquivos:new Map([['a.css',css],['rip-visual-identity.json',JSON.stringify(forged)]])}))
 assert.deepEqual(A.paletas(project),baseline)
 console.log('12/12 scoped identity lock and contrast, deterministic; baseline violations, negative/tampered reject')
+
+const fs=require('fs'),os=require('os'),M=require('../src/mesas/melhorar.cjs')
+;(async()=>{
+ const root=fs.mkdtempSync(p.join(os.tmpdir(),'rip-motriz-native-'))
+ try{
+  fs.writeFileSync(p.join(root,'a.html'),'<html><body style="background:#111827;color:#FFFFFF"><main>Example</main></body></html>')
+  for(let i=0;i<405;i++)fs.writeFileSync(p.join(root,'fixture'+i+'.js'),'const fixture'+i+'=1;')
+  const profile=bundle({fundo:'#111827',painel:'#202938',texto:'#FFFFFF',destaque:'#77BBDD',sobre:'#101010',fraco:'#E0E8EE',borda:'#456178'})
+  const f=p.join(root,'rip-visual-identity.json');fs.writeFileSync(f,JSON.stringify(profile))
+  const plan=await M.planejar({alvo:p.join(root,'a.html'),texto:'Adicione uma calculadora'},{memArq:p.join(root,'mem.json')})
+  assert(plan.paletas.length&&plan.paletas.every(x=>x.id.startsWith('motriz-')))
+  assert(plan.paletas.every(x=>x.fundo===profile.profile.palette.fundo))
+  fs.writeFileSync(f,'x'.repeat(64001))
+  await assert.rejects(M.planejar({alvo:p.join(root,'a.html'),texto:'Adicione uma calculadora'},{memArq:p.join(root,'mem.json')}))
+  fs.unlinkSync(f)
+  await assert.rejects(M.executar({alvo:p.join(root,'a.html'),texto:'Adicione uma calculadora',paleta:plan.paletas[0].id,rodar:false},{memArq:p.join(root,'mem.json')}),/Perfil visual mudou/)
+  console.log('Native Mesa Melhorias: focused large project preserves explicit identity; oversized profile rejected; stale selection after removal rejected')
+ }finally{const resolved=fs.realpathSync(root),parent=fs.realpathSync(os.tmpdir()),rel=p.relative(parent,resolved);if(!p.isAbsolute(rel)&&/^rip-motriz-native-[^/\\]+$/.test(rel))fs.rmSync(resolved,{recursive:true,force:true});else throw Error('Unexpected temporary fixture path')}
+})().catch(e=>{console.error(e);process.exitCode=1})

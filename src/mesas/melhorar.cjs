@@ -14,7 +14,7 @@ function tkinter(P,t){if(!t.pyMain)return null;const l=[...P.arquivos].filter(([
 function arteDe(i){const m=i.tipo==='personagem'?ARTE.criatura(i.nome,i.texto):ARTE.objeto(i.nome,i.texto);return {m,cor:ARTE.sHex(m.cores[0]),plano:m.plano,original:m.original}}
 /* ---------- plano ---------- */
 async function planejar({alvo,texto,itens},{memArq,locais}={}){
- const {P,raiz,nome}=AJ.abrirAlvo(alvo),dungeon=ehDungeon(raiz,locais),t=dungeon?{forma:'unity',rotulo:'Dungeon Tycoon (cópia com o mod do RIP)',paginas:[]}:X.tipo(P),mem=new PD.Memoria(memArq),dir=typeof texto!=='string'||!texto.trim()?{itens:[],resto:''}:dungeon?DR.planoDungeon(texto,JSON.parse(fs.readFileSync(p.join(locais.pedido,'mod.json'),'utf8')),locais.pedido):await DR.planoLista(texto,P),lista=itens?conferirItens(itens,dir.itens):[...dir.itens,...(dir.resto.trim()||!dir.itens.length?PD.interpretar(dir.resto||texto,mem):[])],paletas=ARTE.paletas(P),tk=t.forma==='python'?tkinter(P,t):null
+ const {P,raiz,nome}=AJ.abrirAlvo(alvo),dungeon=ehDungeon(raiz,locais),t=dungeon?{forma:'unity',rotulo:'Dungeon Tycoon (cópia com o mod do RIP)',paginas:[]}:X.tipo(P),mem=new PD.Memoria(memArq),dir=typeof texto!=='string'||!texto.trim()?{itens:[],resto:''}:dungeon?DR.planoDungeon(texto,JSON.parse(fs.readFileSync(p.join(locais.pedido,'mod.json'),'utf8')),locais.pedido):await DR.planoLista(texto,P),lista=itens?conferirItens(itens,dir.itens):[...dir.itens,...(dir.resto.trim()||!dir.itens.length?PD.interpretar(dir.resto||texto,mem):[])],paletas=ARTE.paletas(require('./visual-motriz.cjs').lerPerfil(P,raiz)),tk=t.forma==='python'?tkinter(P,t):null
  const vistos=new Set(),passos=[]
  for(const i of lista){
   if(DR.ESP(i.tipo)){passos.push(i);continue}
