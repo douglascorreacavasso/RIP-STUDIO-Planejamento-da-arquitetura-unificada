@@ -1,0 +1,10 @@
+{
+  "identity.py": {
+    "motor": "identidade-visual",
+    "sha256": "42b6cce6fb626e6cc994ad8a4358a7f41fbbbe218024bc4430133fcda77fa378"
+  },
+  "critique.py": {
+    "motor": "critica-visual",
+    "sha256": "6f87c7937f38dbd40e50d0556249c610885f4e96be4dc63a6f9c2b39d65698ec"
+  }
+}

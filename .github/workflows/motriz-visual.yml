@@ -1,0 +1,22 @@
+name: MOTRIZ visual native palette
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  palette:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --omit=dev --ignore-scripts --no-audit --no-fund
+      - run: node testes/motriz-visual.test.cjs
+      - run: node testes/melhorias.test.cjs
+      - run: node testes/ajustes.test.cjs
