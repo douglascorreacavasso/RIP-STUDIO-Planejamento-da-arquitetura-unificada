@@ -1,0 +1,232 @@
+[
+ {
+  "feature": "Conexao e estado",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/server/api/connection.py",
+    "name": "connectionState",
+    "line": 95,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/connection.py",
+    "name": "connectionState_2_0_0",
+    "line": 116,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/connection.py",
+    "name": "connectionCommand",
+    "line": 141,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "impressoras.py e frota_api.py",
+  "decision": "P0: adaptador somente leitura com dois formatos, escolha explicita de backend; nao assumir COM nem reconectar automaticamente."
+ },
+ {
+  "feature": "Selecao, upload e metadados",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/server/api/files.py",
+    "name": "readGcodeFiles",
+    "line": 189,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/files.py",
+    "name": "readGcodeFiles_post_2_0_0",
+    "line": 233,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/files.py",
+    "name": "uploadGcodeFile",
+    "line": 740,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/files.py",
+    "name": "gcodeFileCommand",
+    "line": 1041,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "gcode_preflight.py e servidor.py",
+  "decision": "P1: arquivo enviado sem selecionar/imprimir; validar nome exclusivo e hash/bytes; selecao confirmada separada."
+ },
+ {
+  "feature": "Inicio, pausa e cancelamento",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/server/api/job.py",
+    "name": "controlJob",
+    "line": 20,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/job.py",
+    "name": "jobState",
+    "line": 79,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/job.py",
+    "name": "jobState_post_2_0_0",
+    "line": 103,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "parada_local.py e servidor.py",
+  "decision": "P1: inicio somente mediante acao humana explicita; pausa/resume com acao explicita, nunca toggle; cancelamento nao equivale a alvo termico zero."
+ },
+ {
+  "feature": "Telemetria e temperatura",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/server/api/printer.py",
+    "name": "printerState",
+    "line": 25,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/printer.py",
+    "name": "printerToolState",
+    "line": 168,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/printer.py",
+    "name": "printerBedState",
+    "line": 223,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "parada_local.py e impressoras.py",
+  "decision": "P0: temperaturas reais/alvos e frescor; offline/erro/ausencia = desconhecido; jamais inferir estado fisico do HTTP 204."
+ },
+ {
+  "feature": "Camada de impressora",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/printer/standard.py",
+    "name": "start_print",
+    "line": 909,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/printer/standard.py",
+    "name": "pause_print",
+    "line": 938,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/printer/standard.py",
+    "name": "resume_print",
+    "line": 954,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/printer/standard.py",
+    "name": "cancel_print",
+    "line": 967,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/printer/standard.py",
+    "name": "get_current_data",
+    "line": 996,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/printer/standard.py",
+    "name": "get_current_data",
+    "line": 2208,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "impressoras.py",
+  "decision": "Manter OctoPrint dono exclusivo da COM no modo OctoPrint; nao duplicar transporte serial."
+ },
+ {
+  "feature": "Estimativa",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/printer/estimation.py",
+    "name": "estimate",
+    "line": 57,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/printer/estimation.py",
+    "name": "update",
+    "line": 221,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "frota_api.py",
+  "decision": "P2: estimativas explicitamente aproximadas, desconhecido se ausente; comparar com duração real."
+ },
+ {
+  "feature": "Analise de arquivos",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/filemanager/analysis.py",
+    "name": "enqueue",
+    "line": 103,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/filemanager/analysis.py",
+    "name": "dequeue",
+    "line": 113,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/filemanager/analysis.py",
+    "name": "enqueue",
+    "line": 197,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/filemanager/analysis.py",
+    "name": "dequeue",
+    "line": 233,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/filemanager/analysis.py",
+    "name": "_do_analysis",
+    "line": 340,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/filemanager/analysis.py",
+    "name": "_do_analysis",
+    "line": 432,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "gcode_preflight.py",
+  "decision": "P2: usar metadados de analise como complemento, nao substituto do preflight local."
+ },
+ {
+  "feature": "Permissoes e versao",
+  "upstream_refs": [
+   {
+    "file": "src/octoprint/server/api/connection.py",
+    "name": "connectionState",
+    "line": 95,
+    "kind": "function"
+   },
+   {
+    "file": "src/octoprint/server/api/connection.py",
+    "name": "connectionState_2_0_0",
+    "line": 116,
+    "kind": "function"
+   }
+  ],
+  "mesa_target": "parada_local.py",
+  "decision": "P0: manter DPAPI e chave apenas no backend; origens e redirecionamentos restritos e estrategia de versao API documentada."
+ }
+]

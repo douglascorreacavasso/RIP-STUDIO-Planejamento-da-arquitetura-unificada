@@ -1,0 +1,3002 @@
+[
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "delete_unknown_plugins",
+  "line": 175,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "get_backups",
+  "line": 186,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "create_backup",
+  "line": 193,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "delete_backup",
+  "line": 207,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "perform_restore",
+  "line": 213,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "is_blueprint_protected",
+  "line": 377,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 380,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "is_wizard_required",
+  "line": 385,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "get_wizard_details",
+  "line": 388,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "route_hook",
+  "line": 393,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "bodysize_hook",
+  "line": 431,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "create_backup_helper",
+  "line": 436,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "delete_backup_helper",
+  "line": 472,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "cli_commands_hook",
+  "line": 507,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_start_backup",
+  "line": 684,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_delete_backup",
+  "line": 733,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_get_backups",
+  "line": 752,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_get_unknown_plugins",
+  "line": 772,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_clean_dir_backup",
+  "line": 819,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_get_disk_size",
+  "line": 847,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_free_space",
+  "line": 863,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_get_plugin_repository_data",
+  "line": 869,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_install_plugin",
+  "line": 887,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_create_backup",
+  "line": 943,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_restore_backup",
+  "line": 1171,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "backups_path",
+  "line": 1584,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "default_backups_path",
+  "line": 1588,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_backups_path",
+  "line": 1592,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_default_backups_path",
+  "line": 1603,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_build_backup_filename",
+  "line": 1607,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_get_backup_prefix",
+  "line": 1614,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_restore_supported",
+  "line": 1622,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_valid_backup",
+  "line": 1631,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_send_client_message",
+  "line": 1641,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_install_plugins",
+  "line": 258,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_report_unknown_plugins",
+  "line": 314,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_log_progress",
+  "line": 317,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_log_error",
+  "line": 323,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_restore_start",
+  "line": 337,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_restore_done",
+  "line": 340,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_restore_failed",
+  "line": 343,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_invalid_backup",
+  "line": 346,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "path_check",
+  "line": 407,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "backup_command",
+  "line": 523,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "restore_command",
+  "line": 556,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_backup_start",
+  "line": 685,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_backup_done",
+  "line": 693,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_backup_error",
+  "line": 702,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_backup_progress",
+  "line": 708,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "log",
+  "line": 897,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "log_call",
+  "line": 901,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "log_stdout",
+  "line": 904,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "log_stderr",
+  "line": 907,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "log_progress",
+  "line": 1186,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "log_error",
+  "line": 1190,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_log",
+  "line": 264,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_backup_start",
+  "line": 540,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_install_plugins",
+  "line": 590,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_report_unknown_plugins",
+  "line": 639,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_log_progress",
+  "line": 653,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "on_log_error",
+  "line": 656,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "remove_bck",
+  "line": 825,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "log",
+  "line": 599,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "report_progress",
+  "line": 1071,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "add_to_zip",
+  "line": 1075,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "InitialMoveError",
+  "line": 1362,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_restore_via_move",
+  "line": 1365,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "_restore_via_copy",
+  "line": 1395,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "clear_dir",
+  "line": 1396,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/backup/__init__.py",
+  "name": "zip_dir",
+  "line": 1409,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "ClassicWebcamPlugin",
+  "line": 16,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "__init__",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "get_assets",
+  "line": 29,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "get_template_configs",
+  "line": 40,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "get_webcam_configurations",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "_get_snapshot_url",
+  "line": 118,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "_get_stream_url",
+  "line": 121,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "_can_snapshot",
+  "line": 124,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "take_webcam_snapshot",
+  "line": 128,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 161,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 180,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "get_settings_version",
+  "line": 190,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "on_settings_save",
+  "line": 193,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "on_settings_migrate",
+  "line": 206,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "is_wizard_required",
+  "line": 271,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/classicwebcam/__init__.py",
+  "name": "get_wizard_version",
+  "line": 280,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "CoreWizardPlugin",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "get_template_configs",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "get_assets",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 78,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "is_wizard_required",
+  "line": 83,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "get_wizard_details",
+  "line": 98,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "get_wizard_version",
+  "line": 108,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "_get_subwizard_attrs",
+  "line": 113,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/__init__.py",
+  "name": "add_result",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "ServerCommandsSubwizard",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "AclSubwizard",
+  "line": 41,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "OnlineCheckSubwizard",
+  "line": 93,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "PluginBlocklistSubwizard",
+  "line": 111,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "PrinterProfileSubwizard",
+  "line": 129,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_servercommands_wizard_firstrunonly",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_servercommands_wizard_required",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_servercommands_wizard_details",
+  "line": 33,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_servercommands_wizard_name",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_acl_wizard_firstrunonly",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_acl_wizard_required",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_acl_wizard_details",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_acl_wizard_name",
+  "line": 51,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_acl_additional_wizard_template_data",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "acl_wizard_api",
+  "line": 58,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_onlinecheck_wizard_firstrunonly",
+  "line": 94,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_onlinecheck_wizard_required",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_onlinecheck_wizard_details",
+  "line": 100,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_onlinecheck_wizard_name",
+  "line": 103,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_onlinecheck_additional_wizard_template_data",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_pluginblocklist_wizard_firstrunonly",
+  "line": 112,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_pluginblocklist_wizard_required",
+  "line": 115,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_pluginblocklist_wizard_details",
+  "line": 118,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_pluginblocklist_wizard_name",
+  "line": 121,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_pluginblocklist_additional_wizard_template_data",
+  "line": 124,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_printerprofile_wizard_firstrunonly",
+  "line": 130,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_is_printerprofile_wizard_required",
+  "line": 133,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_printerprofile_wizard_details",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/corewizard/subwizards.py",
+  "name": "_get_printerprofile_wizard_name",
+  "line": 142,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/customcontrolmanager/__init__.py",
+  "name": "CustomControlManagerPlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/customcontrolmanager/__init__.py",
+  "name": "get_assets",
+  "line": 8,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "__plugin_load__",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "DiscoveryPlugin",
+  "line": 39,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "__init__",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "initialize",
+  "line": 68,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "discovery",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "is_blueprint_protected",
+  "line": 151,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 154,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "on_startup",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "on_shutdown",
+  "line": 194,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_format_zeroconf_service_type",
+  "line": 206,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_format_zeroconf_name",
+  "line": 213,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_format_zeroconf_txt",
+  "line": 217,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "zeroconf_register",
+  "line": 226,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "zeroconf_unregister",
+  "line": 265,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "zeroconf_browse",
+  "line": 292,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "ssdp_browse",
+  "line": 399,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_create_http_txt_record_dict",
+  "line": 511,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_create_octoprint_txt_record_dict",
+  "line": 542,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_ssdp_register",
+  "line": 580,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_ssdp_unregister",
+  "line": 595,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_ssdp_notify",
+  "line": 605,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "_ssdp_monitor",
+  "line": 683,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "get_uuid",
+  "line": 784,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "get_instance_name",
+  "line": 794,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "get_interface_addresses",
+  "line": 801,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "ZeroconfListener",
+  "line": 340,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "browse",
+  "line": 377,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "Response",
+  "line": 432,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "browse",
+  "line": 445,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "Request",
+  "line": 706,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "__init__",
+  "line": 341,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "add_service",
+  "line": 344,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "__init__",
+  "line": 433,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "__init__",
+  "line": 708,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "send_error",
+  "line": 714,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/discovery/__init__.py",
+  "name": "to_result",
+  "line": 355,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "ErrorTrackingPlugin",
+  "line": 77,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "_enable_errortracking",
+  "line": 137,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "_is_enabled",
+  "line": 248,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "__plugin_enable__",
+  "line": 252,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "get_template_configs",
+  "line": 82,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "get_template_vars",
+  "line": 93,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "get_assets",
+  "line": 103,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "on_settings_save",
+  "line": 109,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 125,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/errortracking/__init__.py",
+  "name": "_before_send",
+  "line": 179,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/eventmanager/__init__.py",
+  "name": "EventManagerPlugin",
+  "line": 10,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/eventmanager/__init__.py",
+  "name": "on_settings_load",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/eventmanager/__init__.py",
+  "name": "on_settings_save",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/eventmanager/__init__.py",
+  "name": "get_settings_reauth_requirements",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/eventmanager/__init__.py",
+  "name": "get_assets",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/eventmanager/__init__.py",
+  "name": "get_template_configs",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "GcodeviewerPlugin",
+  "line": 15,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "get_assets",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "get_template_configs",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "get_settings_version",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "on_settings_migrate",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "check_skip_until_presence",
+  "line": 87,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/gcodeviewer/__init__.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "HealthCheckPlugin",
+  "line": 17,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "__init__",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "initialize",
+  "line": 30,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "_initialize_checks",
+  "line": 40,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "disabled_checks",
+  "line": 79,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "check_all",
+  "line": 82,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "_background_check",
+  "line": 99,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "_settings_for_check",
+  "line": 128,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "get_additional_permissions",
+  "line": 133,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "register_custom_events",
+  "line": 148,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "get_additional_bundle_files",
+  "line": 153,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 180,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "on_settings_save",
+  "line": 199,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 207,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "on_api_get",
+  "line": 219,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "is_api_protected",
+  "line": 239,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "get_template_configs",
+  "line": 244,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/__init__.py",
+  "name": "output",
+  "line": 154,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/__init__.py",
+  "name": "Result",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/__init__.py",
+  "name": "CheckResult",
+  "line": 21,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/__init__.py",
+  "name": "HealthCheck",
+  "line": 35,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/__init__.py",
+  "name": "hash",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/__init__.py",
+  "name": "__init__",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/__init__.py",
+  "name": "update_settings",
+  "line": 44,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/__init__.py",
+  "name": "perform_check",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/event_handlers_shell.py",
+  "name": "EventHandlersShellCheck",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/event_handlers_shell.py",
+  "name": "perform_check",
+  "line": 7,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/filesystem_storage.py",
+  "name": "FilesystemStorageCheck",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/filesystem_storage.py",
+  "name": "perform_check",
+  "line": 7,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/global_api_key.py",
+  "name": "GlobalApiKeyCheck",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/global_api_key.py",
+  "name": "perform_check",
+  "line": 7,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/gtt_unusable.py",
+  "name": "GttUnusableCheck",
+  "line": 6,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/gtt_unusable.py",
+  "name": "perform_check",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/octoprint_freshness.py",
+  "name": "OctoPrintFreshnessCheck",
+  "line": 9,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/octoprint_freshness.py",
+  "name": "_fetch_versions",
+  "line": 55,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/octoprint_freshness.py",
+  "name": "_newer_versions",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/octoprint_freshness.py",
+  "name": "_latest_per_minor",
+  "line": 90,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/octoprint_freshness.py",
+  "name": "__init__",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/octoprint_freshness.py",
+  "name": "versions",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/octoprint_freshness.py",
+  "name": "perform_check",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/only_admins.py",
+  "name": "OnlyAdminsCheck",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/only_admins.py",
+  "name": "perform_check",
+  "line": 7,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/python_eol.py",
+  "name": "PythonEolHealthCheck",
+  "line": 13,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/python_eol.py",
+  "name": "__init__",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/python_eol.py",
+  "name": "perform_check",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/health_check/checks/python_eol.py",
+  "name": "_get_eol_data",
+  "line": 65,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "LoggingPlugin",
+  "line": 22,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_additional_permissions",
+  "line": 30,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_all",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_log_files",
+  "line": 65,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "download_log",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "delete_log",
+  "line": 81,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_logging_setup",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_logging_levels_api",
+  "line": 105,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "set_logging_levels_api",
+  "line": 111,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "is_blueprint_protected",
+  "line": 126,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 129,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_template_configs",
+  "line": 134,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_assets",
+  "line": 146,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 156,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_get_usage",
+  "line": 163,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_getLogFiles",
+  "line": 169,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_get_available_loggers",
+  "line": 197,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_get_logging_file",
+  "line": 205,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_get_logging_config",
+  "line": 209,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_get_logging_levels",
+  "line": 217,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_set_logging_levels",
+  "line": 228,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/logging/__init__.py",
+  "name": "_is_managed_logger",
+  "line": 277,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "map_repository_entry",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "PluginManagerPlugin",
+  "line": 119,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "parse_requirement",
+  "line": 2425,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_filter_relevant_notification",
+  "line": 2431,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_register_custom_events",
+  "line": 2468,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "__plugin_load__",
+  "line": 2481,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "__init__",
+  "line": 183,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "initialize",
+  "line": 218,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "increase_upload_bodysize",
+  "line": 241,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_additional_permissions",
+  "line": 247,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_additional_bundle_files",
+  "line": 280,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "on_after_startup",
+  "line": 286,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 333,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "on_settings_save",
+  "line": 348,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 355,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_assets",
+  "line": 371,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_template_configs",
+  "line": 381,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_template_vars",
+  "line": 396,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_template_types",
+  "line": 406,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "upload_file",
+  "line": 421,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "export_plugin_list",
+  "line": 495,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_plugin_response",
+  "line": 510,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "retrieve_plugins",
+  "line": 535,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "retrieve_plugin_list",
+  "line": 574,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "retrieve_specific_plugin",
+  "line": 581,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_orphan_response",
+  "line": 588,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "retrieve_plugin_orphans",
+  "line": 593,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_repository_response",
+  "line": 626,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "retrieve_plugin_repository",
+  "line": 636,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "is_blueprint_protected",
+  "line": 670,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 673,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "on_event",
+  "line": 678,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_queued_installs_timer_start",
+  "line": 724,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_queued_installs_timer_stop",
+  "line": 736,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_queued_installs_timer_task",
+  "line": 749,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "get_api_commands",
+  "line": 773,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "on_api_command",
+  "line": 786,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "is_api_protected",
+  "line": 892,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_is_archive",
+  "line": 896,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_is_pythonfile",
+  "line": 906,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_is_jsonfile",
+  "line": 920,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_is_vcs_url",
+  "line": 932,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "command_install",
+  "line": 939,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_command_install_archive",
+  "line": 1053,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_handle_python_mismatch",
+  "line": 1308,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_command_install_pythonfile",
+  "line": 1325,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_command_install_jsonfile",
+  "line": 1459,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "command_uninstall",
+  "line": 1554,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "command_cleanup",
+  "line": 1695,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "command_cleanup_all",
+  "line": 1739,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_cleanup_disabled",
+  "line": 1767,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_cleanup_settings",
+  "line": 1777,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_cleanup_data",
+  "line": 1783,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "command_toggle",
+  "line": 1800,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_find_installed_plugin",
+  "line": 1856,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_send_result_notification",
+  "line": 1888,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_call_pip",
+  "line": 1896,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_log_message",
+  "line": 1933,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_log_call",
+  "line": 1936,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_log_stdout",
+  "line": 1939,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_log_stderr",
+  "line": 1942,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_log",
+  "line": 1945,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_mark_plugin_enabled",
+  "line": 1959,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_mark_plugin_disabled",
+  "line": 1990,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_fetch_all_data",
+  "line": 2025,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_is_repository_cache_valid",
+  "line": 2039,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_fetch_repository_from_disk",
+  "line": 2048,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_fetch_repository_from_url",
+  "line": 2071,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_refresh_repository",
+  "line": 2119,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_is_notices_cache_valid",
+  "line": 2131,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_fetch_notices_from_disk",
+  "line": 2140,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_fetch_notices_from_url",
+  "line": 2161,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_refresh_notices",
+  "line": 2197,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_get_orphans",
+  "line": 2234,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_reconnect_hooks",
+  "line": 2272,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_get_plugins",
+  "line": 2292,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "generate_plugins_json",
+  "line": 2305,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_to_external_plugin",
+  "line": 2329,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_get_notifications",
+  "line": 2372,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_to_external_notification",
+  "line": 2401,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "_get_attributes",
+  "line": 2413,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "backup_plugin_export",
+  "line": 310,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "view",
+  "line": 540,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "etag",
+  "line": 543,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "condition",
+  "line": 563,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "view",
+  "line": 601,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "etag",
+  "line": 604,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "condition",
+  "line": 617,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "view",
+  "line": 644,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "etag",
+  "line": 647,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "condition",
+  "line": 661,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "run",
+  "line": 2026,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "map_notification",
+  "line": 2383,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "perform_install",
+  "line": 464,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "hash_update",
+  "line": 548,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "hash_update",
+  "line": 609,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/__init__.py",
+  "name": "hash_update",
+  "line": 652,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/pluginmanager/exceptions.py",
+  "name": "InvalidPackageFormat",
+  "line": 5,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "SerialLogHandler",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "SerialConnectorPlugin",
+  "line": 15,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "initialize",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "_configure_serial_logger",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 62,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 67,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "on_settings_save",
+  "line": 76,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "get_settings_version",
+  "line": 89,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "on_settings_migrate",
+  "line": 92,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "get_template_configs",
+  "line": 224,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/__init__.py",
+  "name": "is_template_autoescaped",
+  "line": 246,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "AlwaysDetectNeverEnum",
+  "line": 6,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "AlwaysPrintNeverEnum",
+  "line": 12,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "InfoWarnNeverEnum",
+  "line": 18,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "DisconnectCancelIgnoreEnum",
+  "line": 24,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "SerialTimeoutConfig",
+  "line": 30,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "SerialMaxTimeouts",
+  "line": 74,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "SerialCapabilities",
+  "line": 85,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/config_schema.py",
+  "name": "SerialConfig",
+  "line": 111,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "ConnectedSerialPrinter",
+  "line": 37,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "connection_options",
+  "line": 58,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "connection_preconditions_met",
+  "line": 62,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "__init__",
+  "line": 85,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "current_storage_capabilities",
+  "line": 105,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "connection_parameters",
+  "line": 114,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "job_status_interval",
+  "line": 125,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "connect",
+  "line": 128,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "disconnect",
+  "line": 155,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "emergency_stop",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "job_on_hold",
+  "line": 162,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "set_job_on_hold",
+  "line": 167,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "repair_communication",
+  "line": 172,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "communication_health",
+  "line": 179,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "commands",
+  "line": 196,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "script",
+  "line": 209,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "jog",
+  "line": 239,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "home",
+  "line": 257,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "extrude",
+  "line": 265,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "change_tool",
+  "line": 285,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "set_temperature",
+  "line": 292,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "set_temperature_offset",
+  "line": 313,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "temperature_offsets",
+  "line": 320,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "feed_rate",
+  "line": 326,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "flow_rate",
+  "line": 332,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "set_job",
+  "line": 338,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "supports_job",
+  "line": 368,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "job_progress",
+  "line": 383,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "get_file_position",
+  "line": 407,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "start_print",
+  "line": 416,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "pause_print",
+  "line": 423,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "resume_print",
+  "line": 439,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "cancel_print",
+  "line": 455,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "log_lines",
+  "line": 466,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "get_state_string",
+  "line": 473,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "get_error",
+  "line": 497,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "is_ready",
+  "line": 503,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "cancel_position",
+  "line": 512,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "pause_position",
+  "line": 519,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "printer_files_mounted",
+  "line": 528,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "refresh_printer_files",
+  "line": 533,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "get_printer_files",
+  "line": 536,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "get_printer_file",
+  "line": 558,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "upload_printer_file",
+  "line": 570,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "delete_printer_file",
+  "line": 605,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "mount_printer_files",
+  "line": 615,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "unmount_printer_files",
+  "line": 624,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "refresh_sd_files",
+  "line": 633,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "sanitize_file_name",
+  "line": 643,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "available_file_name",
+  "line": 649,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_log",
+  "line": 663,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_temperature_update",
+  "line": 666,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_position_update",
+  "line": 686,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_state_change",
+  "line": 689,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_error",
+  "line": 711,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_message",
+  "line": 716,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_progress",
+  "line": 720,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_sd_state_change",
+  "line": 725,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_sd_files",
+  "line": 728,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_file_selected",
+  "line": 731,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_print_job_started",
+  "line": 752,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_print_job_done",
+  "line": 756,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_print_job_cancelling",
+  "line": 759,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_print_job_cancelled",
+  "line": 767,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_print_job_paused",
+  "line": 772,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_print_job_resumed",
+  "line": 775,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_file_transfer_started",
+  "line": 778,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_file_transfer_done",
+  "line": 793,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_file_transfer_failed",
+  "line": 807,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_force_disconnect",
+  "line": 812,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_record_fileposition",
+  "line": 815,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/connector.py",
+  "name": "on_comm_firmware_info",
+  "line": 818,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "serialList",
+  "line": 199,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "baudrateList",
+  "line": 272,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "PositionRecord",
+  "line": 342,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "TemperatureRecord",
+  "line": 385,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "MachineCom",
+  "line": 471,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "MachineComPrintCallback",
+  "line": 5861,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "PrintingFileInformation",
+  "line": 5937,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "PrintingSdFileInformation",
+  "line": 6011,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "PrintingGcodeFileInformation",
+  "line": 6042,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "StreamingGcodeFileInformation",
+  "line": 6215,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "SpecialStreamingGcodeFileInformation",
+  "line": 6256,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "JobQueue",
+  "line": 6273,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "CommandQueue",
+  "line": 6277,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "SendQueue",
+  "line": 6316,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "apply_temperature_offsets",
+  "line": 6439,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "strip_comment",
+  "line": 6490,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "process_gcode_line",
+  "line": 6505,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "convert_pause_triggers",
+  "line": 6516,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "convert_feedback_controls",
+  "line": 6544,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "canonicalize_temperatures",
+  "line": 6593,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_validate_m20_timestamp",
+  "line": 6682,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "parse_file_list_line",
+  "line": 6690,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "parse_temperature_line",
+  "line": 6742,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "parse_firmware_line",
+  "line": 6787,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "parse_capability_line",
+  "line": 6820,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "parse_resend_line",
+  "line": 6858,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "parse_position_line",
+  "line": 6876,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "gcode_command_for_cmd",
+  "line": 6913,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "gcode_and_subcode_for_cmd",
+  "line": 6928,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_normalize_command_handler_result",
+  "line": 6954,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "QueueMarker",
+  "line": 7121,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "SendQueueMarker",
+  "line": 7133,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "BufferedReadlineWrapper",
+  "line": 7137,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "upload_cli",
+  "line": 7173,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "valid_e",
+  "line": 346,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 357,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "copy_from",
+  "line": 362,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "as_dict",
+  "line": 373,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_attrs",
+  "line": 377,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "reset",
+  "line": 380,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 388,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "copy_from",
+  "line": 394,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "set_tool",
+  "line": 400,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "set_bed",
+  "line": 404,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "set_chamber",
+  "line": 408,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "set_custom",
+  "line": 412,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "tools",
+  "line": 419,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "bed",
+  "line": 423,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "chamber",
+  "line": 427,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "custom",
+  "line": 431,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "as_script_dict",
+  "line": 434,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_to_new_tuple",
+  "line": 454,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 527,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "start",
+  "line": 880,
+  "kind": "function"
+ }
+]

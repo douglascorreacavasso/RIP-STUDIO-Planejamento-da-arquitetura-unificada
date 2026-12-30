@@ -1,0 +1,369 @@
+{
+ "schema": "rip-learning-graph/1",
+ "version": 1,
+ "enabled": true,
+ "nodes": [
+  {
+   "id": "projeto:rip-seed-octoprint",
+   "type": "projeto",
+   "label": "OctoPrint 2.0.3 — estudo independente",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "evidencia:rip-seed-octoprint",
+   "type": "evidencia",
+   "label": "28 testes sintéticos aprovados; sem hardware",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/1",
+   "type": "tema",
+   "label": "Conexao e estado",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/2",
+   "type": "tema",
+   "label": "Selecao, upload e metadados",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/3",
+   "type": "tema",
+   "label": "Inicio, pausa e cancelamento",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/4",
+   "type": "tema",
+   "label": "Telemetria e temperatura",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/5",
+   "type": "tema",
+   "label": "Camada de impressora",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/6",
+   "type": "tema",
+   "label": "Estimativa",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/7",
+   "type": "tema",
+   "label": "Analise de arquivos",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-octoprint/8",
+   "type": "tema",
+   "label": "Permissoes e versao",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "projeto:rip-seed-robodk",
+   "type": "projeto",
+   "label": "RoboDK SDK — estudo independente",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "evidencia:rip-seed-robodk",
+   "type": "evidencia",
+   "label": "23 testes sintéticos aprovados; sem hardware",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/1",
+   "type": "tema",
+   "label": "Estação e árvore de montagem",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/2",
+   "type": "tema",
+   "label": "Referências e TCP",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/3",
+   "type": "tema",
+   "label": "Modelar mecanismos",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/4",
+   "type": "tema",
+   "label": "Biblioteca de robôs e componentes",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/5",
+   "type": "tema",
+   "label": "Eixos externos, esteira, mecanismos de estação",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/6",
+   "type": "tema",
+   "label": "Cinemática inversa e alcance",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/7",
+   "type": "tema",
+   "label": "Alvos e trajetória tipada",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/8",
+   "type": "tema",
+   "label": "Mapa de colisões e verificação de caminho",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/9",
+   "type": "tema",
+   "label": "Simular eventos de estação",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/10",
+   "type": "tema",
+   "label": "Tempo de ciclo e sincronismo",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/11",
+   "type": "tema",
+   "label": "Bancada de ferramentas e fabricação",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/12",
+   "type": "tema",
+   "label": "Exportação e pós-processamento",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "id": "tema:rip-seed-robodk/13",
+   "type": "tema",
+   "label": "Documentação e auditoria integrada",
+   "count": 1,
+   "last": 1798655457042
+  }
+ ],
+ "edges": [
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "evidencia:rip-seed-octoprint",
+   "type": "testou-contrato-em-mock",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/1",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/2",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/3",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/4",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/5",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/6",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/7",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-octoprint",
+   "to": "tema:rip-seed-octoprint/8",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "evidencia:rip-seed-robodk",
+   "type": "testou-contrato-em-mock",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/1",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/2",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/3",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/4",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/5",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/6",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/7",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/8",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/9",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/10",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/11",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/12",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  },
+  {
+   "from": "projeto:rip-seed-robodk",
+   "to": "tema:rip-seed-robodk/13",
+   "type": "estudo-de-contrato",
+   "count": 1,
+   "last": 1798655457042
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-rip-seed-octoprint",
+   "kind": "evidence",
+   "at": 1798655457042,
+   "nodes": [
+    "projeto:rip-seed-octoprint",
+    "evidencia:rip-seed-octoprint"
+   ],
+   "outcome": "28 testes sintéticos, análise estática, sem hardware",
+   "source": "rip:seed-20261230"
+  },
+  {
+   "id": "ev-rip-seed-robodk",
+   "kind": "evidence",
+   "at": 1798655457042,
+   "nodes": [
+    "projeto:rip-seed-robodk",
+    "evidencia:rip-seed-robodk"
+   ],
+   "outcome": "23 testes sintéticos, análise estática, sem hardware",
+   "source": "rip:seed-20261230"
+  }
+ ]
+}

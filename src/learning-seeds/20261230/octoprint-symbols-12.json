@@ -1,0 +1,1274 @@
+[
+ {
+  "file": "tests/test_daemon.py",
+  "name": "DaemonTest",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "setUp",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_double_fork",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_double_fork_failed_first",
+  "line": 56,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_double_fork_failed_second",
+  "line": 78,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_redirect_io",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_daemonize",
+  "line": 149,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_terminated",
+  "line": 166,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_start",
+  "line": 176,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_start_running",
+  "line": 193,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_stop",
+  "line": 215,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_stop_not_running",
+  "line": 239,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_stop_not_running_no_error",
+  "line": 258,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_stop_unknown_error",
+  "line": 272,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_restart",
+  "line": 292,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_status_running",
+  "line": 304,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_status_not_running",
+  "line": 315,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_is_running_true",
+  "line": 327,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_is_running_false_no_pid",
+  "line": 344,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_is_running_false_pidfile_removed",
+  "line": 356,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_is_running_false_pidfile_error",
+  "line": 376,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_get_pid",
+  "line": 396,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_get_pid_oserror",
+  "line": 412,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_get_pid_valueerror",
+  "line": 421,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_set_pid",
+  "line": 437,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_set_pid_int",
+  "line": 450,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_remove_pidfile_exists",
+  "line": 465,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "test_remove_pidfile_doesnt_exist",
+  "line": 478,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "TestDaemon",
+  "line": 17,
+  "kind": "class"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "run",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "echo",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "error",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "test_to_identifier",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "test_escape_system_commands",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "mocked_printer",
+  "line": 76,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "test_handle_system_commands",
+  "line": 93,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "MockThread",
+  "line": 98,
+  "kind": "class"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "__init__",
+  "line": 99,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "constructor",
+  "line": 104,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_events.py",
+  "name": "start",
+  "line": 111,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_octoprint_setuptools.py",
+  "name": "OctoPrintSetuptoolsTest",
+  "line": 10,
+  "kind": "class"
+ },
+ {
+  "file": "tests/test_octoprint_setuptools.py",
+  "name": "test_has_requirement",
+  "line": 28,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "TimelapseTest",
+  "line": 21,
+  "kind": "class"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "setUp",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "cleanUp",
+  "line": 51,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "test_valid_timelapse",
+  "line": 58,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "test_delete_unrendered_timelapse",
+  "line": 67,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "test_delete_old_unrendered_timelapses",
+  "line": 100,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "test_get_finished_timelapses",
+  "line": 145,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "test_unrendered_timelapses",
+  "line": 170,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "_generate_scandir",
+  "line": 201,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "test_ffmpeg_parse",
+  "line": 230,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "extension_factory",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_helpers.py",
+  "name": "add_to_result",
+  "line": 204,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_renderjob.py",
+  "name": "TimelapseRenderJobTest",
+  "line": 12,
+  "kind": "class"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_renderjob.py",
+  "name": "test_create_ffmpeg_command_string",
+  "line": 86,
+  "kind": "function"
+ },
+ {
+  "file": "tests/timelapse/test_timelapse_renderjob.py",
+  "name": "test_create_filter_string",
+  "line": 111,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_caseinsensitive_set.py",
+  "name": "TestCaseInsensitiveSet",
+  "line": 13,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_caseinsensitive_set.py",
+  "name": "setUp",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_caseinsensitive_set.py",
+  "name": "test_contained",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_caseinsensitive_set.py",
+  "name": "test_not_contained",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_commandline.py",
+  "name": "test_clean_ansi",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "CountedEventTest",
+  "line": 12,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_set_once",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_set_more_than_max",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_clear_once",
+  "line": 44,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_clear_all",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_clear_more_than_available",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_clear_more_than_available_without_minimum",
+  "line": 88,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_blocked",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_wait_immediately",
+  "line": 119,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_wait_blocking",
+  "line": 130,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "test_wait_timeout",
+  "line": 149,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_counted_event.py",
+  "name": "set_event",
+  "line": 135,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_fast_deepcopy.py",
+  "name": "FastDeepcopyTest",
+  "line": 9,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_fast_deepcopy.py",
+  "name": "test_clean",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_fast_deepcopy.py",
+  "name": "test_function",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "GetBomTest",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "TestAtomicWrite",
+  "line": 55,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "TempDirTest",
+  "line": 380,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "IsHiddenPathTest",
+  "line": 436,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "setUp",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_get_bom_no_bom",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_get_bom_utf8_bom",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_get_bom_wrong_encoding",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "setUp",
+  "line": 60,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_write",
+  "line": 67,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_write_path_aware",
+  "line": 98,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_write_rel_path_aware",
+  "line": 130,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_write_error_on_write",
+  "line": 164,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_write_error_on_move",
+  "line": 199,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_write_parameters",
+  "line": 233,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_write_custom_permissions",
+  "line": 265,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_permissions_combined",
+  "line": 298,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_atomic_permissions_limited",
+  "line": 340,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_tempdir",
+  "line": 383,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_tempdir_parameters_mkdtemp",
+  "line": 400,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_tempdir_parameters_rmtree",
+  "line": 417,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "setUp",
+  "line": 437,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "tearDown",
+  "line": 464,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_file_helpers.py",
+  "name": "test_is_hidden_path",
+  "line": 476,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_files.py",
+  "name": "test_sanitize_filename",
+  "line": 44,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_files.py",
+  "name": "test_sanitize_filename_invalid",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_files.py",
+  "name": "test_search_through_file",
+  "line": 68,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_files.py",
+  "name": "test_search_through_file_python",
+  "line": 84,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_files.py",
+  "name": "test_m20_timestamp_to_unix_timestamp",
+  "line": 113,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_files.py",
+  "name": "test_unix_timestamp_to_m20_timestamp",
+  "line": 118,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_gcode_interpreter.py",
+  "name": "test_extruder_within_range",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_gcode_interpreter.py",
+  "name": "test_extruder_out_of_range",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_jinja.py",
+  "name": "FilteredFileSystemLoaderTest",
+  "line": 20,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_jinja.py",
+  "name": "setUp",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_jinja.py",
+  "name": "loader_factory",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_jinja.py",
+  "name": "test_list_templates",
+  "line": 39,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_jinja.py",
+  "name": "test_get_source_none_filter",
+  "line": 79,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_jinja.py",
+  "name": "_test_get_source_success",
+  "line": 88,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_jinja.py",
+  "name": "_test_get_source_notfound",
+  "line": 91,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_json.py",
+  "name": "SomeClass",
+  "line": 13,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_json.py",
+  "name": "SomeSubclass",
+  "line": 16,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_json.py",
+  "name": "test_encoding_dumps",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_json.py",
+  "name": "test_encoding_loads",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_json.py",
+  "name": "test_encoding_dumps_typeerror",
+  "line": 35,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_json.py",
+  "name": "test_serializing_roundtrips",
+  "line": 61,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_json.py",
+  "name": "test_serializing_dumps_typeerror",
+  "line": 65,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_mime.py",
+  "name": "test_parse_content_type_line",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_mime.py",
+  "name": "test_parse_mime_typ",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_mime.py",
+  "name": "test_mime_type_matches",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_misc.py",
+  "name": "MiscTestCase",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_misc.py",
+  "name": "test_get_class",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_misc.py",
+  "name": "test_get_class_wrongmodule",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_misc.py",
+  "name": "test_get_class_wrongclass",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_misc.py",
+  "name": "test_utmify",
+  "line": 61,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_misc.py",
+  "name": "test_unfreeze_frozendict",
+  "line": 86,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_misc.py",
+  "name": "test_unfreeze_frozendict_invalid",
+  "line": 92,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "patched_interfaces",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "patched_ifaddr_get_adapters",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_is_lan_address",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_is_loopback_address",
+  "line": 75,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_strip_interface_tag",
+  "line": 88,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_unmap_v4_in_v6",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_get_netmask",
+  "line": 113,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_get_netmask_broken_address",
+  "line": 117,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_get_http_client_ip",
+  "line": 223,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_usable_trusted_proxies",
+  "line": 240,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_usable_trusted_proxies_from_settings",
+  "line": 244,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_get_ipset_from_list",
+  "line": 268,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_get_forwarded_for_addresses",
+  "line": 281,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_get_trusted_forwarded_for_addresses",
+  "line": 346,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_net.py",
+  "name": "test_contains_trusted_source",
+  "line": 402,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_paths.py",
+  "name": "testfolder",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_paths.py",
+  "name": "test_touch_all_until",
+  "line": 47,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_paths.py",
+  "name": "test_touch_all_until_invalid",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "PipCallerTest",
+  "line": 16,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "PipUtilTest",
+  "line": 153,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "test_clean_install_command",
+  "line": 135,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "test_check_setup",
+  "line": 145,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "setUp",
+  "line": 154,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "_get_lines",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "test_is_already_installed",
+  "line": 171,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "test_is_egg_problem",
+  "line": 183,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "test_is_python_mismatch",
+  "line": 195,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_pip.py",
+  "name": "test_get_result_line",
+  "line": 208,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_platform.py",
+  "name": "PlatformUtilTest",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_platform.py",
+  "name": "test_get_os",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_platform.py",
+  "name": "test_is_os_compatible",
+  "line": 50,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_plugins.py",
+  "name": "test_is_pre_pep517_plugin_package",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_plugins.py",
+  "name": "test_has_legacy_octoprint_setuptools_dependency",
+  "line": 86,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "Countdown",
+  "line": 13,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "IncreasingInterval",
+  "line": 25,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "RepeatedTimerTest",
+  "line": 36,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "__init__",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "step",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "counter",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "__init__",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "interval",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "setUp",
+  "line": 37,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_condition",
+  "line": 40,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_finished_callback",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_condition_callback",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_cancelled_callback",
+  "line": 96,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_run_first",
+  "line": 123,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_not_run_first",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_adjusted_interval",
+  "line": 154,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "test_condition_change_during_task",
+  "line": 176,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_repeated_timer.py",
+  "name": "sleep",
+  "line": 179,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_resettable_timer.py",
+  "name": "ResettableTimerTest",
+  "line": 12,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_resettable_timer.py",
+  "name": "setUp",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_resettable_timer.py",
+  "name": "test_function",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_resettable_timer.py",
+  "name": "test_reset_callback",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_resettable_timer.py",
+  "name": "test_canceled_callback",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "StringHelperTest",
+  "line": 9,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_unicode_unicode",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_unicode_bytes",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_unicode_bytes_utf8",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_unicode_bytes_utf8_vs_ascii",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_unicode_bytes_utf8_vs_ascii_replace",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_bytes_bytes",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_bytes_str",
+  "line": 47,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_bytes_str_utf8",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_bytes_str_utf8_vs_ascii",
+  "line": 58,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_string_helpers.py",
+  "name": "test_to_bytes_str_utf8_vs_ascii_replace",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_text.py",
+  "name": "test_has_old_style_formatting",
+  "line": 41,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_version.py",
+  "name": "VersionUtilTest",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "tests/util/test_version.py",
+  "name": "test_get_comparable_version",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_version.py",
+  "name": "test_get_comparable_version_base",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "tests/util/test_version.py",
+  "name": "test_normalize_version",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "tools/scan-deps.py",
+  "name": "read_pyproject_toml",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "tools/scan-deps.py",
+  "name": "get_versions",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "tools/scan-deps.py",
+  "name": "is_yanked",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "tools/scan-deps.py",
+  "name": "scan_deps",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "tools/scan-deps.py",
+  "name": "main",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "tools/scan-deps.py",
+  "name": "safe_parse_version",
+  "line": 30,
+  "kind": "function"
+ },
+ {
+  "file": "tools/scan-deps.py",
+  "name": "print_update",
+  "line": 102,
+  "kind": "function"
+ }
+]

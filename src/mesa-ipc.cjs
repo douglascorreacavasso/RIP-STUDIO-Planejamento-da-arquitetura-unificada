@@ -14,9 +14,18 @@ module.exports=win=>{
  function persist8(items){const tmp=vault8+'.tmp';fs.writeFileSync(tmp,JSON.stringify(items));fs.renameSync(tmp,vault8)}
  function gather8(root,map){
   const items=index8.catalog(root,map)
-  persist8([...items,...load8().filter(x=>x.root!==root)].slice(0,4000))
+  const merged=[...items,...load8().filter(x=>x.root!==root)]
+  if(merged.length>20000)throw Error('Limite da biblioteca; registros anteriores preservados')
+  persist8(merged)
   return items
  }
+
+ function importarAprendizadoDistribuido(){
+  const seed=require('./learning-seed.cjs'),root=p.join(__dirname,'learning-seeds','20261230')
+  if(!fs.existsSync(vault8))gather8(__dirname,{files:['interface/mesas.css','interface/mesas.js','biblioteca.cjs','oficina.cjs']})
+  return seed.migrate(vault8,root)
+ }
+ try{importarAprendizadoDistribuido()}catch(e){console.warn('RIP seed preservado: '+e.message)}
 
  function history(){return fs.existsSync(events)?JSON.parse(fs.readFileSync(events,'utf8')):[]}
  function record(root,op){fs.writeFileSync(events,JSON.stringify([{root,op,at:Date.now()},...history()].slice(0,200)))}
@@ -75,7 +84,7 @@ module.exports=win=>{
  const base=p.join(app.getPath('documents'),'GitHub')
  const library=()=>fs.existsSync(base)?fs.readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.isSymbolicLink()&&!e.name.startsWith('.')).map(e=>e.name):[]
  if(key==='acervo'){
-  if(!fs.existsSync(vault8))gather8(__dirname,{files:['interface/mesas.css','interface/mesas.js','biblioteca.cjs','oficina.cjs']})
+  try{importarAprendizadoDistribuido()}catch(e){console.warn('RIP seed preservado: '+e.message)}
   return load8()
  }
  if(key==='forget8'){persist8(load8().filter(x=>x.id!==d.token));return true}

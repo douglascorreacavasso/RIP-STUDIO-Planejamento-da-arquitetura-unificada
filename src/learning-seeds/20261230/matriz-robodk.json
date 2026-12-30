@@ -1,0 +1,514 @@
+[
+ {
+  "feature": "Estação e árvore de montagem",
+  "priority": "P0",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Item",
+    "kind": "class",
+    "line": 4914
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Item",
+    "kind": "function",
+    "line": 1943
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddFrame",
+    "kind": "function",
+    "line": 2936
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setParentStatic",
+    "kind": "function",
+    "line": 5141
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setPose",
+    "kind": "function",
+    "line": 5438
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "PoseAbs",
+    "kind": "function",
+    "line": 5540
+   }
+  ],
+  "gap": "O projeto e a cena já existem; contrato de estação com árvore persistente de mecanismos, células, ferramentas, objetos, sensores, referências e alvos não foi comprovado. Nova Mesa Estação reutiliza o Hub e formatos .rf.",
+  "contract": "Estação grafo acíclico, IDs estáveis, transformação rígida local/global, reparent preserva pose; teste independente de composição e hierarquia."
+ },
+ {
+  "feature": "Referências e TCP",
+  "priority": "P0",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddTarget",
+    "kind": "function",
+    "line": 2911
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddFrame",
+    "kind": "function",
+    "line": 2936
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setPoseFrame",
+    "kind": "function",
+    "line": 6314
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setPoseTool",
+    "kind": "function",
+    "line": 6336
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddTool",
+    "kind": "function",
+    "line": 6442
+   }
+  ],
+  "gap": "Geometria e juntas existem; referências nomeadas e TCP independentes do robô não aparecem como contrato de estação.",
+  "contract": "Frame global/local, TCP com unidade explícita, alvo ligado a referência, orientação conservada. Não automatizar calibração física."
+ },
+ {
+  "feature": "Modelar mecanismos",
+  "priority": "P0",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Joints",
+    "kind": "function",
+    "line": 3930
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setJoints",
+    "kind": "function",
+    "line": 3949
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "BuildMechanism",
+    "kind": "function",
+    "line": 4143
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Joints",
+    "kind": "function",
+    "line": 6053
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setJoints",
+    "kind": "function",
+    "line": 6234
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "JointLimits",
+    "kind": "function",
+    "line": 6255
+   }
+  ],
+  "gap": "Mesa mecânica já tem atuadores, juntas, IK e exportação URDF. Estender para catálogos de mecanismos modulares, não recriar os anteriores.",
+  "contract": "Verificar FK por junta limitada e tipo rotativo/linear, montagem e transformações. Preservar partes solid CAD e encaixes já validados por outra frente."
+ },
+ {
+  "feature": "Biblioteca de robôs e componentes",
+  "priority": "P0",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Item",
+    "kind": "class",
+    "line": 4914
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Item",
+    "kind": "function",
+    "line": 1943
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddFile",
+    "kind": "function",
+    "line": 2346
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddFile",
+    "kind": "function",
+    "line": 5016
+   }
+  ],
+  "gap": "Biblioteca e importadores nativos reais para STL/OBJ/STEP/URDF/.rf; .robot/.rdk/.tool proprietários não são formatos nativos comprovados.",
+  "contract": "Metadados dos 91 itens autorizados separados por categoria; registrar origem, licença, hash, modelo visual vs CAD vs cadeia. Usar exportação autorizada de modelos neutros, não inventar desmontagem de RDK."
+ },
+ {
+  "feature": "Eixos externos, esteira, mecanismos de estação",
+  "priority": "P1",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "BuildMechanism",
+    "kind": "function",
+    "line": 4143
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setParentStatic",
+    "kind": "function",
+    "line": 5141
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AttachClosest",
+    "kind": "function",
+    "line": 5163
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "DetachAll",
+    "kind": "function",
+    "line": 5209
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "JointLimits",
+    "kind": "function",
+    "line": 6255
+   }
+  ],
+  "gap": "Há juntas lineares/rotativas e arena; coordenação de eixo externo/esteira/posicionador com célula não foi demonstrada.",
+  "contract": "Composição de transformações, faixa do atuador, relação entre equipamento e referência. Fixture movimento prismatico e rotativo limitada já testada."
+ },
+ {
+  "feature": "Cinemática inversa e alcance",
+  "priority": "P1",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "JointLimits",
+    "kind": "function",
+    "line": 6255
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "SolveFK",
+    "kind": "function",
+    "line": 6463
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "SolveIK",
+    "kind": "function",
+    "line": 6573
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "SolveIK_All",
+    "kind": "function",
+    "line": 6614
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "ShowTargets",
+    "kind": "function",
+    "line": 7769
+   }
+  ],
+  "gap": "Mesa2 já oferece IK. Evoluir para múltiplos ramos, limites, método numérico com resíduo, mapa de alcance por ferramenta e orientação, sem confundir alcance matemático com caminho livre.",
+  "contract": "Fixture 2R de dois ramos, FK retorno ao alvo, limites e alvo inalcançável; robôs 3D completos exigem teste adicional."
+ },
+ {
+  "feature": "Alvos e trajetória tipada",
+  "priority": "P1",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "MoveJ",
+    "kind": "function",
+    "line": 6841
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "MoveL",
+    "kind": "function",
+    "line": 6861
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "MoveJ_Test",
+    "kind": "function",
+    "line": 6957
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "MoveL_Test",
+    "kind": "function",
+    "line": 7019
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setSpeed",
+    "kind": "function",
+    "line": 7049
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setRounding",
+    "kind": "function",
+    "line": 7105
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "InstructionListJoints",
+    "kind": "function",
+    "line": 7968
+   }
+  ],
+  "gap": "Programação visual e exportação Arduino já existem. Acrescentar sequência guiada de alvos, trajetórias de junta/cartesianas, tempo e interpolação, sempre em simulação inicial.",
+  "contract": "IR tipado de alvo/segmento, limites, resíduo e evidência de trajetória; teste de exportação JSON simulation_only, sem código controlador."
+ },
+ {
+  "feature": "Mapa de colisões e verificação de caminho",
+  "priority": "P1",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setCollisionActivePair",
+    "kind": "function",
+    "line": 3298
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Collisions",
+    "kind": "function",
+    "line": 3370
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Collision",
+    "kind": "function",
+    "line": 3383
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Collision",
+    "kind": "function",
+    "line": 5036
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "MoveJ_Test",
+    "kind": "function",
+    "line": 6957
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "MoveL_Test",
+    "kind": "function",
+    "line": 7019
+   }
+  ],
+  "gap": "Instalado: OBB de cascas imprimíveis, compara com pose neutra e limiar 3 mm. Essa triagem não substitui verificação booleana sólida já em desenvolvimento no candidato dos dois robôs.",
+  "contract": "Matriz explícita de pares, motivo/contato previsto com tolerância, checagem de ferramentas e estação; trajetória com testemunha de interseção, recusar geometria ausente e distinguir sampleado/exato. Fixture contínua ponto/caixa apenas, não equivalente aos elos."
+ },
+ {
+  "feature": "Simular eventos de estação",
+  "priority": "P2",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setSimulationSpeed",
+    "kind": "function",
+    "line": 3438
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setParentStatic",
+    "kind": "function",
+    "line": 5141
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AttachClosest",
+    "kind": "function",
+    "line": 5163
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "DetachAll",
+    "kind": "function",
+    "line": 5209
+   }
+  ],
+  "gap": "Arena/movimentos/GIF já geram ações; falta contrato geral de eventos de manipulação e cenário por estação.",
+  "contract": "Attach/detach preserva pose e objeto segue ferramenta enquanto preso, volta a frame independente depois. Eventos apenas simulados, sem ação física."
+ },
+ {
+  "feature": "Tempo de ciclo e sincronismo",
+  "priority": "P2",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Update",
+    "kind": "function",
+    "line": 3248
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setSimulationSpeed",
+    "kind": "function",
+    "line": 3438
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setSpeed",
+    "kind": "function",
+    "line": 7049
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Update",
+    "kind": "function",
+    "line": 7901
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "InstructionListJoints",
+    "kind": "function",
+    "line": 7968
+   }
+  ],
+  "gap": "Temporização de ações existe, não comprova tempo industrial real.",
+  "contract": "Cronograma virtual, duração estimada e logs por evento, comparar ramos sequenciais/paralelos; marcar unidade e hipóteses. Não declarar tempo físico."
+ },
+ {
+  "feature": "Bancada de ferramentas e fabricação",
+  "priority": "P2",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddCurve",
+    "kind": "function",
+    "line": 2497
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddPoints",
+    "kind": "function",
+    "line": 2559
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "ProjectPoints",
+    "kind": "function",
+    "line": 2613
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddCurve",
+    "kind": "function",
+    "line": 5747
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddPoints",
+    "kind": "function",
+    "line": 5754
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "ProjectPoints",
+    "kind": "function",
+    "line": 5761
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddTool",
+    "kind": "function",
+    "line": 6442
+   }
+  ],
+  "gap": "Mesa de fabricação/peças e circuitos existe. Evoluir só para fluxos civis seguros escolhidos (transferir objetos, montagem e fatiamento de peças), sem importar processos perigosos ou acionar equipamentos.",
+  "contract": "Vincular ferramenta/TCP/referência ao projeto, validar geometria e movimento virtual; material e CAD próprios."
+ },
+ {
+  "feature": "Exportação e pós-processamento",
+  "priority": "P2",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "AddProgram",
+    "kind": "function",
+    "line": 2955
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "RunProgram",
+    "kind": "function",
+    "line": 3151
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "setRunMode",
+    "kind": "function",
+    "line": 3483
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "MakeProgram",
+    "kind": "function",
+    "line": 7369
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "RunProgram",
+    "kind": "function",
+    "line": 7436
+   }
+  ],
+  "gap": "Já exporta RF, URDF, STL e INO; não ressuscitar código proprietário de pós-processadores. SDK público é interface, não licença do simulador ou garantia de suporte real.",
+  "contract": "Primeira etapa: IR JSON sem hardware_output, adaptador por formato após teste; não enviar a controlador físico nem assumir equivalência."
+ },
+ {
+  "feature": "Documentação e auditoria integrada",
+  "priority": "P0",
+  "sdk_refs": [
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Update",
+    "kind": "function",
+    "line": 3248
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "Update",
+    "kind": "function",
+    "line": 7901
+   },
+   {
+    "path": "Python/robodk/robolink.py",
+    "name": "InstructionListJoints",
+    "kind": "function",
+    "line": 7968
+   }
+  ],
+  "gap": "Documentos/BOM/movimentos já existem. Integrar provas de estação, limites, fonte e trajetória ao relatório nativo, não só imagem ou ficha superficial.",
+  "contract": "Relatório com peças, juntas, mecanismos, referências, trajetória, evidência de movimento simulado, exportação, falhas e limitações, proveniência e teste físico separado."
+ }
+]

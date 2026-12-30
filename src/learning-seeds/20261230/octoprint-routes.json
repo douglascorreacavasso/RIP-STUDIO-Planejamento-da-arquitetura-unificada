@@ -1,0 +1,776 @@
+[
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 80,
+  "endpoint": "/plugin/<string:name>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "pluginData"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 144,
+  "endpoint": "/plugin/<string:name>",
+  "methods": [
+   "POST"
+  ],
+  "handler": "pluginCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 195,
+  "endpoint": "/setup/wizard",
+  "methods": [
+   "GET"
+  ],
+  "handler": "wizardState"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 237,
+  "endpoint": "/setup/wizard",
+  "methods": [
+   "POST"
+  ],
+  "handler": "wizardFinish"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 288,
+  "endpoint": "/version",
+  "methods": [
+   "GET"
+  ],
+  "handler": "apiVersion"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 308,
+  "endpoint": "/server",
+  "methods": [
+   "GET"
+  ],
+  "handler": "serverStatus"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 317,
+  "endpoint": "/login",
+  "methods": [
+   "POST"
+  ],
+  "handler": "login"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 477,
+  "endpoint": "/logout",
+  "methods": [
+   "POST"
+  ],
+  "handler": "logout"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 495,
+  "endpoint": "/currentuser",
+  "methods": [
+   "GET"
+  ],
+  "handler": "get_current_user"
+ },
+ {
+  "file": "src/octoprint/server/api/__init__.py",
+  "line": 507,
+  "endpoint": "/util/test",
+  "methods": [
+   "POST"
+  ],
+  "handler": "utilTest"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 23,
+  "endpoint": "/access/permissions",
+  "methods": [
+   "GET"
+  ],
+  "handler": "get_permissions"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 31,
+  "endpoint": "/access/groups",
+  "methods": [
+   "GET"
+  ],
+  "handler": "get_groups"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 38,
+  "endpoint": "/access/groups",
+  "methods": [
+   "POST"
+  ],
+  "handler": "add_group"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 77,
+  "endpoint": "/access/groups/<key>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "get_group"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 88,
+  "endpoint": "/access/groups/<key>",
+  "methods": [
+   "PUT"
+  ],
+  "handler": "update_group"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 121,
+  "endpoint": "/access/groups/<key>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "remove_group"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 138,
+  "endpoint": "/access/users",
+  "methods": [
+   "GET"
+  ],
+  "handler": "get_users"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 149,
+  "endpoint": "/access/users",
+  "methods": [
+   "POST"
+  ],
+  "handler": "add_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 179,
+  "endpoint": "/access/users/<username>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "get_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 202,
+  "endpoint": "/access/users/<username>",
+  "methods": [
+   "PUT"
+  ],
+  "handler": "update_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 232,
+  "endpoint": "/access/users/<username>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "remove_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 250,
+  "endpoint": "/access/users/<username>/password",
+  "methods": [
+   "PUT"
+  ],
+  "handler": "change_password_for_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 296,
+  "endpoint": "/access/users/<username>/settings",
+  "methods": [
+   "GET"
+  ],
+  "handler": "get_settings_for_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 315,
+  "endpoint": "/access/users/<username>/settings",
+  "methods": [
+   "PATCH"
+  ],
+  "handler": "change_settings_for_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 341,
+  "endpoint": "/access/users/<username>/apikey",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "delete_apikey_for_user"
+ },
+ {
+  "file": "src/octoprint/server/api/access.py",
+  "line": 366,
+  "endpoint": "/access/users/<username>/apikey",
+  "methods": [
+   "POST"
+  ],
+  "handler": "generate_apikey_for_user"
+ },
+ {
+  "file": "src/octoprint/server/api/connection.py",
+  "line": 92,
+  "endpoint": "/connection",
+  "methods": [
+   "GET"
+  ],
+  "handler": "connectionState"
+ },
+ {
+  "file": "src/octoprint/server/api/connection.py",
+  "line": 138,
+  "endpoint": "/connection",
+  "methods": [
+   "POST"
+  ],
+  "handler": "connectionCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 173,
+  "endpoint": "/files",
+  "methods": [
+   "GET"
+  ],
+  "handler": "readGcodeFiles"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 269,
+  "endpoint": "/files/test",
+  "methods": [
+   "POST"
+  ],
+  "handler": "runFilesTest"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 330,
+  "endpoint": "/files/<string:origin>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "readGcodeFilesForOrigin"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 386,
+  "endpoint": "/files/<string:target>/<path:filename>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "readGcodeFile"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 737,
+  "endpoint": "/files/<string:target>",
+  "methods": [
+   "POST"
+  ],
+  "handler": "uploadGcodeFile"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 1038,
+  "endpoint": "/files/<string:storage>/",
+  "methods": [
+   "POST"
+  ],
+  "handler": "gcodeFileCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 1039,
+  "endpoint": "/files/<string:storage>/<path:path>",
+  "methods": [
+   "POST"
+  ],
+  "handler": "gcodeFileCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/files.py",
+  "line": 1625,
+  "endpoint": "/files/<string:target>/<path:filename>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "deleteGcodeFile"
+ },
+ {
+  "file": "src/octoprint/server/api/job.py",
+  "line": 18,
+  "endpoint": "/job",
+  "methods": [
+   "POST"
+  ],
+  "handler": "controlJob"
+ },
+ {
+  "file": "src/octoprint/server/api/job.py",
+  "line": 76,
+  "endpoint": "/job",
+  "methods": [
+   "GET"
+  ],
+  "handler": "jobState"
+ },
+ {
+  "file": "src/octoprint/server/api/languages.py",
+  "line": 22,
+  "endpoint": "/languages",
+  "methods": [
+   "GET"
+  ],
+  "handler": "getInstalledLanguagePacks"
+ },
+ {
+  "file": "src/octoprint/server/api/languages.py",
+  "line": 114,
+  "endpoint": "/languages",
+  "methods": [
+   "POST"
+  ],
+  "handler": "uploadLanguagePack"
+ },
+ {
+  "file": "src/octoprint/server/api/languages.py",
+  "line": 153,
+  "endpoint": "/languages/<string:locale>/<string:pack>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "deleteInstalledLanguagePack"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 23,
+  "endpoint": "/printer",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerState"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 77,
+  "endpoint": "/printer/tool",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerToolCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 165,
+  "endpoint": "/printer/tool",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerToolState"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 178,
+  "endpoint": "/printer/bed",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerBedCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 220,
+  "endpoint": "/printer/bed",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerBedState"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 240,
+  "endpoint": "/printer/chamber",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerChamberCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 282,
+  "endpoint": "/printer/chamber",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerChamberState"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 302,
+  "endpoint": "/printer/printhead",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerPrintheadCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 362,
+  "endpoint": "/printer/storage",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerStorageCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 363,
+  "endpoint": "/printer/sd",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerStorageCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 390,
+  "endpoint": "/printer/storage",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerStorageState"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 391,
+  "endpoint": "/printer/sd",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerStorageState"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 404,
+  "endpoint": "/printer/command",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 462,
+  "endpoint": "/printer/command/custom",
+  "methods": [
+   "GET"
+  ],
+  "handler": "getCustomControls"
+ },
+ {
+  "file": "src/octoprint/server/api/printer.py",
+  "line": 490,
+  "endpoint": "/printer/error",
+  "methods": [
+   "GET"
+  ],
+  "handler": "getLastPrinterError"
+ },
+ {
+  "file": "src/octoprint/server/api/printer_profiles.py",
+  "line": 40,
+  "endpoint": "/printerprofiles",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerProfilesList"
+ },
+ {
+  "file": "src/octoprint/server/api/printer_profiles.py",
+  "line": 53,
+  "endpoint": "/printerprofiles",
+  "methods": [
+   "POST"
+  ],
+  "handler": "printerProfilesAdd"
+ },
+ {
+  "file": "src/octoprint/server/api/printer_profiles.py",
+  "line": 102,
+  "endpoint": "/printerprofiles/<string:identifier>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "printerProfilesGet"
+ },
+ {
+  "file": "src/octoprint/server/api/printer_profiles.py",
+  "line": 113,
+  "endpoint": "/printerprofiles/<string:identifier>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "printerProfilesDelete"
+ },
+ {
+  "file": "src/octoprint/server/api/printer_profiles.py",
+  "line": 133,
+  "endpoint": "/printerprofiles/<string:identifier>",
+  "methods": [
+   "PATCH"
+  ],
+  "handler": "printerProfilesUpdate"
+ },
+ {
+  "file": "src/octoprint/server/api/settings.py",
+  "line": 146,
+  "endpoint": "/settings",
+  "methods": [
+   "GET"
+  ],
+  "handler": "getSettings"
+ },
+ {
+  "file": "src/octoprint/server/api/settings.py",
+  "line": 428,
+  "endpoint": "/settings",
+  "methods": [
+   "POST"
+  ],
+  "handler": "setSettings"
+ },
+ {
+  "file": "src/octoprint/server/api/settings.py",
+  "line": 442,
+  "endpoint": "/settings/apikey",
+  "methods": [
+   "POST"
+  ],
+  "handler": "generateApiKey"
+ },
+ {
+  "file": "src/octoprint/server/api/settings.py",
+  "line": 451,
+  "endpoint": "/settings/apikey",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "deleteApiKey"
+ },
+ {
+  "file": "src/octoprint/server/api/settings.py",
+  "line": 460,
+  "endpoint": "/settings/templates",
+  "methods": [
+   "GET"
+  ],
+  "handler": "fetchTemplateData"
+ },
+ {
+  "file": "src/octoprint/server/api/settings.py",
+  "line": 496,
+  "endpoint": "/settings/reauthReq",
+  "methods": [
+   "GET"
+  ],
+  "handler": "fetchReauthRequirements"
+ },
+ {
+  "file": "src/octoprint/server/api/slicing.py",
+  "line": 68,
+  "endpoint": "/slicing",
+  "methods": [
+   "GET"
+  ],
+  "handler": "slicingListAll"
+ },
+ {
+  "file": "src/octoprint/server/api/slicing.py",
+  "line": 126,
+  "endpoint": "/slicing/<string:slicer>/profiles",
+  "methods": [
+   "GET"
+  ],
+  "handler": "slicingListSlicerProfiles"
+ },
+ {
+  "file": "src/octoprint/server/api/slicing.py",
+  "line": 143,
+  "endpoint": "/slicing/<string:slicer>/profiles/<string:name>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "slicingGetSlicerProfile"
+ },
+ {
+  "file": "src/octoprint/server/api/slicing.py",
+  "line": 159,
+  "endpoint": "/slicing/<string:slicer>/profiles/<string:name>",
+  "methods": [
+   "PUT"
+  ],
+  "handler": "slicingAddSlicerProfile"
+ },
+ {
+  "file": "src/octoprint/server/api/slicing.py",
+  "line": 193,
+  "endpoint": "/slicing/<string:slicer>/profiles/<string:name>",
+  "methods": [
+   "PATCH"
+  ],
+  "handler": "slicingPatchSlicerProfile"
+ },
+ {
+  "file": "src/octoprint/server/api/slicing.py",
+  "line": 234,
+  "endpoint": "/slicing/<string:slicer>/profiles/<string:name>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "slicingDelSlicerProfile"
+ },
+ {
+  "file": "src/octoprint/server/api/system.py",
+  "line": 27,
+  "endpoint": "/system/usage",
+  "methods": [
+   "GET"
+  ],
+  "handler": "readUsageForFolders"
+ },
+ {
+  "file": "src/octoprint/server/api/system.py",
+  "line": 34,
+  "endpoint": "/system/info",
+  "methods": [
+   "GET"
+  ],
+  "handler": "getSystemInfo"
+ },
+ {
+  "file": "src/octoprint/server/api/system.py",
+  "line": 68,
+  "endpoint": "/system/startup",
+  "methods": [
+   "GET"
+  ],
+  "handler": "getStartupInformation"
+ },
+ {
+  "file": "src/octoprint/server/api/system.py",
+  "line": 97,
+  "endpoint": "/system",
+  "methods": [
+   "POST"
+  ],
+  "handler": "performSystemAction"
+ },
+ {
+  "file": "src/octoprint/server/api/system.py",
+  "line": 116,
+  "endpoint": "/system/commands",
+  "methods": [
+   "GET"
+  ],
+  "handler": "retrieveSystemCommands"
+ },
+ {
+  "file": "src/octoprint/server/api/system.py",
+  "line": 127,
+  "endpoint": "/system/commands/<string:source>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "retrieveSystemCommandsForSource"
+ },
+ {
+  "file": "src/octoprint/server/api/system.py",
+  "line": 143,
+  "endpoint": "/system/commands/<string:source>/<string:command>",
+  "methods": [
+   "POST"
+  ],
+  "handler": "executeSystemCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/timelapse.py",
+  "line": 101,
+  "endpoint": "/timelapse",
+  "methods": [
+   "GET"
+  ],
+  "handler": "getTimelapseData"
+ },
+ {
+  "file": "src/octoprint/server/api/timelapse.py",
+  "line": 177,
+  "endpoint": "/timelapse/<filename>",
+  "methods": [
+   "GET"
+  ],
+  "handler": "downloadTimelapse"
+ },
+ {
+  "file": "src/octoprint/server/api/timelapse.py",
+  "line": 186,
+  "endpoint": "/timelapse/<filename>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "deleteTimelapse"
+ },
+ {
+  "file": "src/octoprint/server/api/timelapse.py",
+  "line": 224,
+  "endpoint": "/timelapse/unrendered/<name>",
+  "methods": [
+   "DELETE"
+  ],
+  "handler": "deleteUnrenderedTimelapse"
+ },
+ {
+  "file": "src/octoprint/server/api/timelapse.py",
+  "line": 232,
+  "endpoint": "/timelapse/unrendered/<name>",
+  "methods": [
+   "POST"
+  ],
+  "handler": "processUnrenderedTimelapseCommand"
+ },
+ {
+  "file": "src/octoprint/server/api/timelapse.py",
+  "line": 253,
+  "endpoint": "/timelapse",
+  "methods": [
+   "POST"
+  ],
+  "handler": "setTimelapseConfig"
+ }
+]
