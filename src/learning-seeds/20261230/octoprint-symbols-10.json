@@ -1,0 +1,3002 @@
+[
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "is_egg_problem",
+  "line": 89,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "get_result_line",
+  "line": 116,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "UnknownPip",
+  "line": 144,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "PipCaller",
+  "line": 148,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "LocalPipCaller",
+  "line": 635,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "create_pip_caller",
+  "line": 674,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "clean_install_command",
+  "line": 156,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "__init__",
+  "line": 210,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_reset",
+  "line": 237,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "__le__",
+  "line": 245,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "__lt__",
+  "line": 248,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "__ge__",
+  "line": 251,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "__gt__",
+  "line": 254,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "command",
+  "line": 258,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "version",
+  "line": 262,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "version_string",
+  "line": 266,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "install_dir",
+  "line": 270,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "use_sudo",
+  "line": 274,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "use_user",
+  "line": 278,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "virtual_env",
+  "line": 282,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "available",
+  "line": 286,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "trigger_refresh",
+  "line": 289,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "execute",
+  "line": 299,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_setup_pip",
+  "line": 325,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_get_pip_command",
+  "line": 385,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "autodetect_pip",
+  "line": 400,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "to_sarge_command",
+  "line": 434,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_get_pip_version",
+  "line": 441,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_check_pip_setup",
+  "line": 510,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_preprocess_lines",
+  "line": 612,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_preprocess",
+  "line": 616,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_get_pip_command",
+  "line": 641,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/pip.py",
+  "name": "_check_pip_setup",
+  "line": 644,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/platform/__init__.py",
+  "name": "get_os",
+  "line": 76,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/platform/__init__.py",
+  "name": "is_os_compatible",
+  "line": 96,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/platform/__init__.py",
+  "name": "set_close_exec",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/platform/__init__.py",
+  "name": "set_close_exec",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/platform/__init__.py",
+  "name": "set_close_exec",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/plugins.py",
+  "name": "_get_zipinfo",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/plugins.py",
+  "name": "_get_tarinfo",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/plugins.py",
+  "name": "is_pre_pep517_plugin_package",
+  "line": 55,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/plugins.py",
+  "name": "has_legacy_octoprint_setuptools_dependency",
+  "line": 98,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/plugins.py",
+  "name": "InstallPreparationResult",
+  "line": 107,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/util/plugins.py",
+  "name": "prepare_install",
+  "line": 113,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/plugins.py",
+  "name": "log",
+  "line": 120,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/text.py",
+  "name": "demojify",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/text.py",
+  "name": "sanitize",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/text.py",
+  "name": "remove_unicode_variations",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/text.py",
+  "name": "has_old_style_formatting",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/tz.py",
+  "name": "is_timezone_aware",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/url.py",
+  "name": "set_url_query_param",
+  "line": 4,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "get_package_version",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "safe_get_package_version",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "parse_specifier",
+  "line": 44,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_version_compatible",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "get_octoprint_version_string",
+  "line": 62,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "get_octoprint_version",
+  "line": 67,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_released_octoprint_version",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_stable_octoprint_version",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_octoprint_compatible",
+  "line": 87,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "get_python_version_string",
+  "line": 146,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "get_python_version",
+  "line": 155,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_python_compatible",
+  "line": 160,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "get_comparable_version",
+  "line": 182,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_stable",
+  "line": 231,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_release",
+  "line": 256,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "is_prerelease",
+  "line": 277,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/version.py",
+  "name": "normalize_version",
+  "line": 295,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/yaml.py",
+  "name": "load_from_file",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/yaml.py",
+  "name": "_save_to_file_base",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/yaml.py",
+  "name": "save_to_file",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/yaml.py",
+  "name": "dump",
+  "line": 86,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/util/yaml.py",
+  "name": "_block_scalar_str_presenter",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/__init__.py",
+  "name": "deprecate_init",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/__init__.py",
+  "name": "NewKlass",
+  "line": 27,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/__init__.py",
+  "name": "__init__",
+  "line": 28,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "join_words",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "Slugify",
+  "line": 68,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "UniqueSlugify",
+  "line": 198,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "__init__",
+  "line": 74,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "pretranslate_dict_to_function",
+  "line": 89,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "set_pretranslate",
+  "line": 103,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "set_translate",
+  "line": 118,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "set_safe_chars",
+  "line": 126,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "set_stop_words",
+  "line": 133,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "calc_unwanted_chars_re",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "sanitize",
+  "line": 149,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "__call__",
+  "line": 161,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "__init__",
+  "line": 203,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "__call__",
+  "line": 214,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/awesome_slugify/main.py",
+  "name": "default_unique_check",
+  "line": 226,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "PermissionDenied",
+  "line": 118,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "Identity",
+  "line": 122,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "AnonymousIdentity",
+  "line": 157,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "IdentityContext",
+  "line": 164,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "Permission",
+  "line": 211,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "Denial",
+  "line": 347,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "session_identity_loader",
+  "line": 357,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "session_identity_saver",
+  "line": 364,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "Principal",
+  "line": 370,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__init__",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "can",
+  "line": 144,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__repr__",
+  "line": 151,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__init__",
+  "line": 160,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__init__",
+  "line": 175,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "identity",
+  "line": 182,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "can",
+  "line": 187,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__call__",
+  "line": 192,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__enter__",
+  "line": 200,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__exit__",
+  "line": 207,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__init__",
+  "line": 216,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "_bool",
+  "line": 224,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__nonzero__",
+  "line": 227,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__bool__",
+  "line": 232,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__and__",
+  "line": 237,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__or__",
+  "line": 242,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__contains__",
+  "line": 247,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__repr__",
+  "line": 252,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "require",
+  "line": 257,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "test",
+  "line": 271,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "reverse",
+  "line": 286,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "union",
+  "line": 296,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "difference",
+  "line": 306,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "issubset",
+  "line": 315,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "allows",
+  "line": 325,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "can",
+  "line": 338,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__init__",
+  "line": 352,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "__init__",
+  "line": 378,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "_init_app",
+  "line": 389,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "init_app",
+  "line": 397,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "set_identity",
+  "line": 410,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "identity_loader",
+  "line": 420,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "identity_saver",
+  "line": 439,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "_set_thread_identity",
+  "line": 458,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "_on_identity_changed",
+  "line": 463,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "_on_before_request",
+  "line": 469,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "_is_static_route",
+  "line": 480,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/flask_principal.py",
+  "name": "_decorated",
+  "line": 194,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "BaseHandler",
+  "line": 25,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "PreflightHandler",
+  "line": 100,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "initialize",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "prepare",
+  "line": 37,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "_log_disconnect",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "finish",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "on_connection_close",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "enable_cache",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "disable_cache",
+  "line": 68,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "handle_session_cookie",
+  "line": 72,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "safe_finish",
+  "line": 87,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "options",
+  "line": 104,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "preflight",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "verify_origin",
+  "line": 133,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/basehandler.py",
+  "name": "check_origin",
+  "line": 157,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "SockJSConnection",
+  "line": 12,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "__init__",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "on_open",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "on_message",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "on_close",
+  "line": 40,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "send",
+  "line": 44,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "broadcast",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "close",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/conn.py",
+  "name": "is_closed",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/migrate.py",
+  "name": "WebsocketHandler",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/migrate.py",
+  "name": "open",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/migrate.py",
+  "name": "on_open",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/migrate.py",
+  "name": "write_message",
+  "line": 35,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/periodic.py",
+  "name": "Callback",
+  "line": 17,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/periodic.py",
+  "name": "__init__",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/periodic.py",
+  "name": "calculate_next_run",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/periodic.py",
+  "name": "start",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/periodic.py",
+  "name": "stop",
+  "line": 51,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/periodic.py",
+  "name": "delay",
+  "line": 55,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/periodic.py",
+  "name": "_run",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/proto.py",
+  "name": "disconnect",
+  "line": 44,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "SockJSRouter",
+  "line": 68,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "__init__",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "urls",
+  "line": 141,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "apply_routes",
+  "line": 145,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "create_session",
+  "line": 150,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "get_session",
+  "line": 172,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "get_connection_class",
+  "line": 180,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/router.py",
+  "name": "broadcast",
+  "line": 185,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "ensure_io_loop",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "ConnectionInfo",
+  "line": 33,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "BaseSession",
+  "line": 82,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "Session",
+  "line": 224,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "wrapper",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "__init__",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "get_argument",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "get_cookie",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "get_header",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "__init__",
+  "line": 84,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "set_handler",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "verify_state",
+  "line": 123,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "remove_handler",
+  "line": 130,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "close",
+  "line": 142,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "delayed_close",
+  "line": 167,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "get_close_reason",
+  "line": 172,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "is_closed",
+  "line": 187,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "send_message",
+  "line": 191,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "send_jsonified",
+  "line": 201,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "broadcast",
+  "line": 212,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "__init__",
+  "line": 228,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "on_delete",
+  "line": 257,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "set_handler",
+  "line": 271,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "verify_state",
+  "line": 311,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "remove_handler",
+  "line": 320,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "send_message",
+  "line": 331,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "send_jsonified",
+  "line": 342,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "flush",
+  "line": 375,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "close",
+  "line": 386,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "start_heartbeat",
+  "line": 402,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "stop_heartbeat",
+  "line": 411,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "delay_heartbeat",
+  "line": 417,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "_heartbeat",
+  "line": 423,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "on_messages",
+  "line": 430,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/session.py",
+  "name": "run",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "_random_key",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "SessionMixin",
+  "line": 25,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "SessionContainer",
+  "line": 72,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "__init__",
+  "line": 30,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "is_alive",
+  "line": 46,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "promote",
+  "line": 50,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "on_delete",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "__lt__",
+  "line": 61,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "__repr__",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "__init__",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "add",
+  "line": 84,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "get",
+  "line": 95,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "remove",
+  "line": 103,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/sessioncontainer.py",
+  "name": "expire",
+  "line": 119,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "IFrameHandler",
+  "line": 40,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "GreetingsHandler",
+  "line": 64,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "ChunkingTestHandler",
+  "line": 77,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "InfoHandler",
+  "line": 119,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "get",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "initialize",
+  "line": 67,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "get",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "initialize",
+  "line": 83,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "post",
+  "line": 89,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "initialize",
+  "line": 121,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "get",
+  "line": 125,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/static.py",
+  "name": "run_step",
+  "line": 102,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "MovingAverage",
+  "line": 9,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "StatsCollector",
+  "line": 56,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "__init__",
+  "line": 11,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "add",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "flush",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "__init__",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "_update",
+  "line": 76,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "dump",
+  "line": 82,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "on_sess_opened",
+  "line": 100,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "on_sess_closed",
+  "line": 108,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "on_conn_opened",
+  "line": 112,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "on_conn_closed",
+  "line": 116,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "on_pack_sent",
+  "line": 119,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/stats.py",
+  "name": "on_pack_recv",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/base.py",
+  "name": "BaseTransportMixin",
+  "line": 7,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/base.py",
+  "name": "get_conn_info",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/base.py",
+  "name": "session_closed",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/eventsource.py",
+  "name": "EventSourceTransport",
+  "line": 15,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/eventsource.py",
+  "name": "get",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/eventsource.py",
+  "name": "send_pack",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/htmlfile.py",
+  "name": "HtmlFileTransport",
+  "line": 45,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/htmlfile.py",
+  "name": "initialize",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/htmlfile.py",
+  "name": "get",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/htmlfile.py",
+  "name": "send_pack",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/jsonp.py",
+  "name": "JSONPTransport",
+  "line": 19,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/jsonp.py",
+  "name": "JSONPSendHandler",
+  "line": 73,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/jsonp.py",
+  "name": "get",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/jsonp.py",
+  "name": "send_pack",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/jsonp.py",
+  "name": "post",
+  "line": 74,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "PollingTransportBase",
+  "line": 15,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "initialize",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "_get_session",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "_attach_session",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "_detach",
+  "line": 43,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "check_xsrf_cookie",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "send_message",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "session_closed",
+  "line": 56,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "on_connection_close",
+  "line": 61,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/pollingbase.py",
+  "name": "send_complete",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "RawSession",
+  "line": 20,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "RawWebSocketTransport",
+  "line": 30,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "send_message",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "on_message",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "initialize",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "open",
+  "line": 39,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "_detach",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "on_message",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "on_close",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "send_pack",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "session_closed",
+  "line": 92,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/rawwebsocket.py",
+  "name": "allow_draft76",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/streamingbase.py",
+  "name": "StreamingTransportBase",
+  "line": 7,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/streamingbase.py",
+  "name": "initialize",
+  "line": 8,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/streamingbase.py",
+  "name": "notify_sent",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/streamingbase.py",
+  "name": "should_finish",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/streamingbase.py",
+  "name": "send_complete",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "WebSocketTransport",
+  "line": 20,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "initialize",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "open",
+  "line": 29,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "_detach",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "on_message",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "on_close",
+  "line": 78,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "send_pack",
+  "line": 89,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "session_closed",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "allow_draft76",
+  "line": 112,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/websocket.py",
+  "name": "auto_decode",
+  "line": 115,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhr.py",
+  "name": "XhrPollingTransport",
+  "line": 18,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhr.py",
+  "name": "XhrSendHandler",
+  "line": 59,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhr.py",
+  "name": "post",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhr.py",
+  "name": "send_pack",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhr.py",
+  "name": "post",
+  "line": 60,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhrstreaming.py",
+  "name": "XhrStreamingTransport",
+  "line": 15,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhrstreaming.py",
+  "name": "post",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/transports/xhrstreaming.py",
+  "name": "send_pack",
+  "line": 37,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/util.py",
+  "name": "bytes_to_str",
+  "line": 6,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/util.py",
+  "name": "str_to_bytes",
+  "line": 11,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/util.py",
+  "name": "no_auto_finish",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/util.py",
+  "name": "get_current_ioloop",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/util.py",
+  "name": "wrapper",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/websocket.py",
+  "name": "SockJSWebSocketHandler",
+  "line": 10,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/websocket.py",
+  "name": "check_origin",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/websocket.py",
+  "name": "abort_connection",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/websocket.py",
+  "name": "send_complete",
+  "line": 40,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/vendor/sockjs/tornado/websocket.py",
+  "name": "get_compression_options",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "get_webcams",
+  "line": 11,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "get_default_webcam",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "get_snapshot_webcam",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "__get_webcam_by_setting",
+  "line": 77,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "get_webcams_as_dicts",
+  "line": 96,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "WebcamNotAbleToTakeSnapshotException",
+  "line": 105,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "ProvidedWebcam",
+  "line": 114,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "success_callback",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "error_callback",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "fallbackFilter",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "fallbackFilter",
+  "line": 71,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "to_dict",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "__init__",
+  "line": 108,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/webcams.py",
+  "name": "__init__",
+  "line": 124,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "build_base_url",
+  "line": 11,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "SocketTimeout",
+  "line": 23,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "SocketClient",
+  "line": 27,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "Client",
+  "line": 221,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "__init__",
+  "line": 28,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "_prepare",
+  "line": 43,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "_on_thread_run",
+  "line": 82,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "_on_callback",
+  "line": 86,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "_ws_on_open",
+  "line": 109,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "_ws_on_close",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "connect",
+  "line": 135,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "wait",
+  "line": 140,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "is_connected",
+  "line": 154,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "disconnect",
+  "line": 158,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "reconnect",
+  "line": 163,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "__init__",
+  "line": 222,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "prepare_request",
+  "line": 226,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "request",
+  "line": 236,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "get",
+  "line": 259,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "post",
+  "line": 262,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "post_json",
+  "line": 267,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "post_command",
+  "line": 270,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "upload",
+  "line": 276,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "delete",
+  "line": 306,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "patch",
+  "line": 309,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "put",
+  "line": 314,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "create_socket",
+  "line": 319,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "test_condition",
+  "line": 144,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "send",
+  "line": 343,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "authenticate",
+  "line": 349,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "on_message",
+  "line": 361,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "on_open",
+  "line": 397,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "on_close",
+  "line": 401,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "on_error",
+  "line": 405,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "CustomSocketClient",
+  "line": 409,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "factory",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "auth",
+  "line": 410,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "throttle",
+  "line": 413,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_client/__init__.py",
+  "name": "send",
+  "line": 416,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "package_data_dirs",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "recursively_handle_files",
+  "line": 47,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "has_requirement",
+  "line": 77,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "CleanCommand",
+  "line": 92,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "_normalize_locale",
+  "line": 168,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "NewTranslation",
+  "line": 174,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "ExtractTranslation",
+  "line": 215,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "RefreshTranslation",
+  "line": 275,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "CompileTranslation",
+  "line": 352,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "BundleTranslation",
+  "line": 383,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "PackTranslation",
+  "line": 431,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "get_babel_commandclasses",
+  "line": 524,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "create_plugin_setup_parameters",
+  "line": 573,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "for_options",
+  "line": 104,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "initialize_options",
+  "line": 111,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "finalize_options",
+  "line": 118,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "run",
+  "line": 124,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "for_options",
+  "line": 185,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "__init__",
+  "line": 195,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "initialize_options",
+  "line": 201,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "finalize_options",
+  "line": 205,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "run",
+  "line": 211,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "for_options",
+  "line": 227,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "__init__",
+  "line": 254,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "initialize_options",
+  "line": 260,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "finalize_options",
+  "line": 263,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "run",
+  "line": 271,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "for_options",
+  "line": 290,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "__init__",
+  "line": 321,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "initialize_options",
+  "line": 328,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "finalize_options",
+  "line": 333,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "run",
+  "line": 347,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "for_options",
+  "line": 360,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "__init__",
+  "line": 366,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "initialize_options",
+  "line": 372,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "finalize_options",
+  "line": 375,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "run",
+  "line": 379,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "for_options",
+  "line": 392,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "initialize_options",
+  "line": 402,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "finalize_options",
+  "line": 405,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "run",
+  "line": 408,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "for_options",
+  "line": 445,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "initialize_options",
+  "line": 463,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "finalize_options",
+  "line": 468,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "run",
+  "line": 472,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "add_recursively",
+  "line": 496,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "delete_folder_if_empty",
+  "line": 141,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint_setuptools/__init__.py",
+  "name": "delete_file",
+  "line": 151,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/_plugins/permissions_plugin.py",
+  "name": "plugin_permissions",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/groups/test_groupmanager.py",
+  "name": "group_manager_with_temp_file",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/groups/test_groupmanager.py",
+  "name": "GroupManagerTestCase",
+  "line": 33,
+  "kind": "class"
+ },
+ {
+  "file": "tests/access/groups/test_groupmanager.py",
+  "name": "test_add_remove_group",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/groups/test_groupmanager.py",
+  "name": "test_cyclic_subgroup_self_reference",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/groups/test_groupmanager.py",
+  "name": "test_cyclic_subgroup_indirect",
+  "line": 62,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/test_permissions.py",
+  "name": "PermissionsTest",
+  "line": 10,
+  "kind": "class"
+ },
+ {
+  "file": "tests/access/test_permissions.py",
+  "name": "test_find",
+  "line": 11,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/test_permissions.py",
+  "name": "test_find_fail",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_usermanager.py",
+  "name": "test_createPasswordHash_nonascii",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_usermanager.py",
+  "name": "test_createPasswordHash_is_valid",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_usermanager.py",
+  "name": "test_nologin_user_check_password_always_false",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_users.py",
+  "name": "SessionUserTestCase",
+  "line": 13,
+  "kind": "class"
+ },
+ {
+  "file": "tests/access/users/test_users.py",
+  "name": "setUp",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_users.py",
+  "name": "test_two_sessions",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_users.py",
+  "name": "test_settings_change_propagates",
+  "line": 33,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_users.py",
+  "name": "test_repr",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "tests/access/users/test_users.py",
+  "name": "test_isinstance",
+  "line": 56,
+  "kind": "function"
+ },
+ {
+  "file": "tests/cli/test_config.py",
+  "name": "basedir",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "tests/cli/test_config.py",
+  "name": "overlay",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "tests/cli/test_config.py",
+  "name": "test_config_commands",
+  "line": 33,
+  "kind": "function"
+ },
+ {
+  "file": "tests/cli/test_config.py",
+  "name": "test_config_overlay_position",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "tests/cli/test_dev_helpers.py",
+  "name": "test_get_pep508_name",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "tests/cli/test_dev_helpers.py",
+  "name": "test_get_pep508_name_fail",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "tests/cli/test_dev_helpers.py",
+  "name": "test_get_spdx_license",
+  "line": 56,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "mocked_plugin_manager",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_full_extension_tree",
+  "line": 51,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_get_mimetype",
+  "line": 82,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_valid_file_type",
+  "line": 95,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_valid_file_type_with_type",
+  "line": 109,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_valid_file_type_with_extension_tree",
+  "line": 114,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_get_file_type",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_hook_failure",
+  "line": 143,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "FileManagerTest",
+  "line": 158,
+  "kind": "class"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "hook",
+  "line": 144,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "setUp",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "cleanUp",
+  "line": 210,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_add_file",
+  "line": 215,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_add_file_display",
+  "line": 261,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_add_file_user",
+  "line": 289,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_remove_file",
+  "line": 317,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_add_folder",
+  "line": 349,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_add_folder_not_ignoring_existing",
+  "line": 381,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_add_folder_display",
+  "line": 395,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_add_folder_user",
+  "line": 410,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_remove_folder",
+  "line": 423,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_remove_folder_nonrecursive",
+  "line": 456,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_save_recovery_data",
+  "line": 474,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_save_recovery_data_with_error",
+  "line": 512,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_delete_recovery_data",
+  "line": 529,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_delete_recovery_data_no_file",
+  "line": 542,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_delete_recovery_data_error",
+  "line": 551,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_get_recovery_data",
+  "line": 558,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_get_recovery_data_no_file",
+  "line": 579,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_get_recovery_data_broken_file",
+  "line": 589,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_get_metadata",
+  "line": 604,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_slice",
+  "line": 621,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_slice_error",
+  "line": 814,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_validate_additional_metadata",
+  "line": 919,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "test_validate_additional_metadata_invalid",
+  "line": 928,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "path_in_storage",
+  "line": 650,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "path_on_disk",
+  "line": 660,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "split_path",
+  "line": 673,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "add_file",
+  "line": 679,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "slice",
+  "line": 691,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "path_on_disk",
+  "line": 824,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_filemanager.py",
+  "name": "slice",
+  "line": 837,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "FileWrapper",
+  "line": 17,
+  "kind": "class"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "LocalStorageTest",
+  "line": 35,
+  "kind": "class"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "_set_really_universal",
+  "line": 1148,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "__init__",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "save",
+  "line": 23,
+  "kind": "function"
+ }
+]

@@ -9,7 +9,9 @@ function registerGrafo(){
  const nerael=()=>path.join(app.getPath("downloads"),"ARCH-NEURAL 3D-MNLS v3");
  ipcMain.handle("rip:grafo-fontes",e=>{guard(e);
   const lig=[["BAIXAR-VIDEOS","projeto:ext-video-hunter","melhorou"],["Mesa3D","projeto:mesa3d","e-o-mesmo"],["CIS","projeto:rip-studio","recebeu-clone-httrack"]];
-  return {fontes:F.grafosDoRIP(repoRIP()),repos:F.grafoRepos(path.join(docs(),"GitHub"),Date.now(),lig)};
+  const fontes=F.grafosDoRIP(repoRIP());
+  try{fontes.push(require('./learning-seed.cjs').packagedGraph(path.join(__dirname,'learning-seeds','20261230')))}catch(e){console.warn('RIP seed de grafo: '+e.message)}
+  return {fontes,repos:F.grafoRepos(path.join(docs(),"GitHub"),Date.now(),lig)};
  });
  ipcMain.handle("rip:grafo-nerael",async(e,grafo)=>{guard(e);
   const dir=nerael();if(!fs.existsSync(dir))throw Error("Pasta do NERAEL não encontrada: "+dir);

@@ -1,0 +1,70 @@
+{
+  "schema": "rip-study-proof/1",
+  "scope": "sem hardware, código proprietário, credenciais, perfil privado ou treinamento neural",
+  "history": {
+    "before": 0,
+    "afterOctoPrint": 1,
+    "afterRoboDK": 2
+  },
+  "library": {
+    "before": 548,
+    "afterOctoPrint": 1088,
+    "afterRoboDK": 1118,
+    "delta": 570,
+    "uniqueSkills": 300,
+    "curatedContracts": 21,
+    "seedRecords": 321,
+    "skillScopes": {
+      "RoboDK — fixture própria": 10,
+      "RoboDK SDK": 20,
+      "OctoPrint 2.0.3": 270
+    }
+  },
+  "nativeGraphHeuristic": {
+    "nodes": 14,
+    "edges": 25,
+    "events": 1,
+    "warning": "Heurística VS Code/G-code inadequada para software geral; falso positivo STEP rejeitado, não importado"
+  },
+  "curatedGraph": {
+    "nodes": 25,
+    "edges": 23,
+    "events": 2
+  },
+  "OctoPrint": {
+    "source": "https://github.com/OctoPrint/OctoPrint/tree/7bcf9431e3d9fa06484fcebc24dda7fb41ac2c5e",
+    "license": "AGPL-3.0-only; verificar upstream antes de reutilização",
+    "files": 1092,
+    "pythonFiles": 331,
+    "definitions": 5712,
+    "routes": 86,
+    "nativeSymbols": 1500,
+    "nativeSources": 499,
+    "tests": 28,
+    "passed": 28
+  },
+  "RoboDK": {
+    "source": "https://github.com/RoboDK/RoboDK-API/tree/333a69d961ac2b439b580abf2b87c57308a71fa9",
+    "license": "SDK público; verificar licença por arquivo; sem software proprietário",
+    "sdkSymbols": 577,
+    "sdkAstDefs": 573,
+    "sdkReferences": 68,
+    "areas": 13,
+    "tests": 23,
+    "passed": 23,
+    "catalogReferenceCount": 91
+  },
+  "migrationQA": {
+    "passed": 10,
+    "mode": "isolated temporary profiles and actual IPC handlers, mock Electron only",
+    "freshSeedRecords": 321,
+    "repeatAdded": 0,
+    "existingFixtureRecordsPreserved": 1118,
+    "curatedGraph": {
+      "nodes": 25,
+      "edges": 23,
+      "events": 2
+    },
+    "noProprietaryCode": true
+  }
+}

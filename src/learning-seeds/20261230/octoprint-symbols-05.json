@@ -1,0 +1,3002 @@
+[
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__del__",
+  "line": 887,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_active",
+  "line": 891,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_capability_supported",
+  "line": 894,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "received_resends",
+  "line": 900,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "transmitted_lines",
+  "line": 904,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "resend_ratio",
+  "line": 908,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_reevaluate_resend_ratio",
+  "line": 914,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_changeState",
+  "line": 934,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_dual_log",
+  "line": 959,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_log",
+  "line": 963,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_to_logfile_with_terminal",
+  "line": 969,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_addToLastLines",
+  "line": 977,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getState",
+  "line": 982,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getStateId",
+  "line": 985,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getStateString",
+  "line": 998,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getErrorString",
+  "line": 1046,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isClosedOrError",
+  "line": 1049,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isError",
+  "line": 1056,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isOperational",
+  "line": 1059,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isPrinting",
+  "line": 1062,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isCancelling",
+  "line": 1065,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isPausing",
+  "line": 1068,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isResuming",
+  "line": 1071,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isStarting",
+  "line": 1074,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isFinishing",
+  "line": 1077,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isSdPrinting",
+  "line": 1080,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isSdFileSelected",
+  "line": 1083,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isStreaming",
+  "line": 1088,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isPaused",
+  "line": 1095,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isBusy",
+  "line": 1098,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "isSdReady",
+  "line": 1105,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getPrintProgress",
+  "line": 1108,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getPrintFilepos",
+  "line": 1113,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getPrintTime",
+  "line": 1118,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getCleanedPrintTime",
+  "line": 1128,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getPrintTimeLeft",
+  "line": 1134,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getTemp",
+  "line": 1141,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getBedTemp",
+  "line": 1144,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getOffsets",
+  "line": 1147,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getCurrentTool",
+  "line": 1150,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getConnection",
+  "line": 1153,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getTransport",
+  "line": 1165,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "job_put_on_hold",
+  "line": 1171,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "job_on_hold",
+  "line": 1185,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "set_job_on_hold",
+  "line": 1188,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "close",
+  "line": 1211,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "setTemperatureOffset",
+  "line": 1321,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "fakeOk",
+  "line": 1324,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "sendCommand",
+  "line": 1327,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_getGcodeScript",
+  "line": 1370,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "sendGcodeScript",
+  "line": 1470,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "startPrint",
+  "line": 1503,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "get_remote_name",
+  "line": 1590,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "startFileTransfer",
+  "line": 1614,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "cancelFileTransfer",
+  "line": 1659,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_finishFileTransfer",
+  "line": 1666,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "selectFile",
+  "line": 1703,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "unselectFile",
+  "line": 1743,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_cancel_preparation_failed",
+  "line": 1753,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_cancel_preparation_done",
+  "line": 1763,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "cancelPrint",
+  "line": 1788,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_pause_preparation_failed",
+  "line": 1914,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_pause_preparation_done",
+  "line": 1924,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "setPause",
+  "line": 1952,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getSdFiles",
+  "line": 2086,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "deleteSdFile",
+  "line": 2097,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "refreshSdFiles",
+  "line": 2124,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "initSdCard",
+  "line": 2159,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "releaseSdCard",
+  "line": 2175,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "sayHello",
+  "line": 2199,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "resetLineNumbers",
+  "line": 2214,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getFilePosition",
+  "line": 2232,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_recordFilePosition",
+  "line": 2242,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_processTemperatures",
+  "line": 2252,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_monitor",
+  "line": 2331,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_send_firmware_info",
+  "line": 3404,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_handle_ok",
+  "line": 3431,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_handle_timeout",
+  "line": 3460,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_perform_detection_step",
+  "line": 3533,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_finish_heatup",
+  "line": 3651,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_continue_sending",
+  "line": 3660,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_process_registered_message",
+  "line": 3694,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_poll_temperature",
+  "line": 3750,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_poll_sd_status",
+  "line": 3774,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_set_autoreport_temperature_interval",
+  "line": 3799,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_set_autoreport_sdstatus_interval",
+  "line": 3810,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_set_autoreport_pos_interval",
+  "line": 3821,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_set_busy_protocol_interval",
+  "line": 3835,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_onConnected",
+  "line": 3849,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_on_external_reset",
+  "line": 3884,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_get_temperature_timer_interval",
+  "line": 3910,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_get_sd_status_timer_interval",
+  "line": 3939,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_get_communication_timeout_interval",
+  "line": 3945,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_get_new_communication_timeout",
+  "line": 3972,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_send_from_command_queue",
+  "line": 3975,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_open_serial",
+  "line": 4010,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_handle_errors",
+  "line": 4138,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_trigger_error",
+  "line": 4239,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_payload_for_error",
+  "line": 4270,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_readline",
+  "line": 4292,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_get_next_from_job",
+  "line": 4352,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_send_from_job",
+  "line": 4380,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_send_from_job_queue",
+  "line": 4424,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_handle_resend_request",
+  "line": 4438,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_resendSimulateOk",
+  "line": 4548,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_resendSameCommand",
+  "line": 4556,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_resendNextCommand",
+  "line": 4559,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_resendCheckPossibility",
+  "line": 4602,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_sendCommand",
+  "line": 4629,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_enqueue_for_sending",
+  "line": 4729,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_use_up_clear",
+  "line": 4767,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_send_loop",
+  "line": 4780,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_log_command_phase",
+  "line": 4921,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_process_command_phase",
+  "line": 4941,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_process_atcommand_phase",
+  "line": 5074,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_needs_checksum",
+  "line": 5117,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_checksum_enabled",
+  "line": 5129,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_do_send",
+  "line": 5137,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_do_increment_and_send_with_checksum",
+  "line": 5144,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_do_send_with_checksum",
+  "line": 5151,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_do_send_without_checksum",
+  "line": 5163,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_T_queuing",
+  "line": 5258,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_T_sending",
+  "line": 5299,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_T_sent",
+  "line": 5319,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_G0_sent",
+  "line": 5333,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_G28_sent",
+  "line": 5362,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M28_sent",
+  "line": 5374,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M29_sent",
+  "line": 5384,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M140_queuing",
+  "line": 5393,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M141_queuing",
+  "line": 5412,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M104_sent",
+  "line": 5433,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M140_sent",
+  "line": 5471,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M141_sent",
+  "line": 5499,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M109_sent",
+  "line": 5527,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M190_sent",
+  "line": 5535,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M191_sent",
+  "line": 5543,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M116_sent",
+  "line": 5551,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M155_sending",
+  "line": 5558,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M27_sending",
+  "line": 5568,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M154_sending",
+  "line": 5578,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M33_sending",
+  "line": 5588,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M110_sending",
+  "line": 5598,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_trigger_emergency_stop",
+  "line": 5618,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M112_queuing",
+  "line": 5653,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M114_queued",
+  "line": 5657,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_G4_sent",
+  "line": 5662,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_G90_sent",
+  "line": 5678,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_G91_sent",
+  "line": 5683,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M82_sent",
+  "line": 5688,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M83_sent",
+  "line": 5693,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M106_sent",
+  "line": 5698,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M107_sent",
+  "line": 5709,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_gcode_M73_sent",
+  "line": 5714,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_emergency_force_send",
+  "line": 5738,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_validate_tool",
+  "line": 5753,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_reset_position_timers",
+  "line": 5759,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_atcommand_pause_queuing",
+  "line": 5767,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_atcommand_cancel_queuing",
+  "line": 5773,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_atcommand_resume_queuing",
+  "line": 5781,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_command_phase_queuing",
+  "line": 5789,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_command_phase_sending",
+  "line": 5847,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_log",
+  "line": 5862,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_temperature_update",
+  "line": 5865,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_position_update",
+  "line": 5868,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_state_change",
+  "line": 5871,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_message",
+  "line": 5874,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_error",
+  "line": 5877,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_progress",
+  "line": 5880,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_print_job_started",
+  "line": 5883,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_print_job_failed",
+  "line": 5886,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_print_job_done",
+  "line": 5889,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_print_job_cancelling",
+  "line": 5892,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_print_job_cancelled",
+  "line": 5895,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_print_job_paused",
+  "line": 5898,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_print_job_resumed",
+  "line": 5901,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_file_selected",
+  "line": 5904,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_sd_state_change",
+  "line": 5907,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_sd_files",
+  "line": 5910,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_file_transfer_started",
+  "line": 5913,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_file_transfer_done",
+  "line": 5918,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_file_transfer_failed",
+  "line": 5921,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_force_disconnect",
+  "line": 5924,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_record_fileposition",
+  "line": 5927,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_firmware_info",
+  "line": 5930,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 5947,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getStartTime",
+  "line": 5956,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getFilename",
+  "line": 5959,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getFilesize",
+  "line": 5962,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getFilepos",
+  "line": 5965,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getFileLocation",
+  "line": 5968,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getUser",
+  "line": 5971,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getProgress",
+  "line": 5974,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "reset",
+  "line": 5983,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "start",
+  "line": 5989,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "close",
+  "line": 5996,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "done",
+  "line": 6003,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "done",
+  "line": 6007,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 6018,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getFileLocation",
+  "line": 6022,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "size",
+  "line": 6026,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "size",
+  "line": 6030,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "pos",
+  "line": 6034,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "pos",
+  "line": 6038,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 6048,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getProgress",
+  "line": 6091,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getRemainingPrintTime",
+  "line": 6103,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "fromM73",
+  "line": 6106,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "seek",
+  "line": 6112,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "start",
+  "line": 6121,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "close",
+  "line": 6146,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "getNext",
+  "line": 6159,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_process",
+  "line": 6206,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_report_stats",
+  "line": 6209,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 6216,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "fromM73",
+  "line": 6221,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "start",
+  "line": 6224,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "local_name",
+  "line": 6229,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "remote_name",
+  "line": 6233,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_process",
+  "line": 6236,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_report_stats",
+  "line": 6239,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_process",
+  "line": 6266,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 6278,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "block",
+  "line": 6283,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "unblock",
+  "line": 6286,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "blocked",
+  "line": 6290,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "get",
+  "line": 6297,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "put",
+  "line": 6301,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "clear",
+  "line": 6305,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 6317,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "resend_active",
+  "line": 6330,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "resend_active",
+  "line": 6334,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "block",
+  "line": 6338,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "unblock",
+  "line": 6341,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "blocked",
+  "line": 6345,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "prepend",
+  "line": 6352,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "put",
+  "line": 6358,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "get",
+  "line": 6364,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "clear",
+  "line": 6369,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_put",
+  "line": 6379,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_prepend",
+  "line": 6396,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_get",
+  "line": 6411,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_qsize",
+  "line": 6427,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "preprocess_feedback_control",
+  "line": 6548,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "prepare_result_entry",
+  "line": 6571,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 7122,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "run",
+  "line": 7125,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 7138,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "readline",
+  "line": 7142,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "MyMachineComCallback",
+  "line": 7203,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "deactivate_monitoring_and_send_queue",
+  "line": 1257,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "process",
+  "line": 1451,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "log",
+  "line": 3534,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "attempt_handshake",
+  "line": 3568,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "get",
+  "line": 3914,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "default",
+  "line": 4011,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "__init__",
+  "line": 7206,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_file_transfer_started",
+  "line": 7218,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_file_transfer_done",
+  "line": 7223,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "on_comm_state_change",
+  "line": 7228,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "finalize",
+  "line": 1686,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "finalize",
+  "line": 1782,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_reenable_pos_autoreport",
+  "line": 1839,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_on_M400_sent",
+  "line": 1843,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "finalize",
+  "line": 1943,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "process",
+  "line": 4669,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "convert",
+  "line": 5288,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "to_list",
+  "line": 1420,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "finalize",
+  "line": 2014,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "convert_line",
+  "line": 2582,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "finalize",
+  "line": 4374,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_reenable_pos_autoreport",
+  "line": 2035,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "_on_M400_sent",
+  "line": 2039,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "run",
+  "line": 7239,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "busyIntervalSet",
+  "line": 2428,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/serial_connector/serial_comm.py",
+  "name": "finalize",
+  "line": 3266,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "SoftwareUpdatePlugin",
+  "line": 56,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_register_custom_events",
+  "line": 2593,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "__plugin_load__",
+  "line": 2610,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "__init__",
+  "line": 81,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "initialize",
+  "line": 120,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_additional_permissions",
+  "line": 147,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_additional_bundle_files",
+  "line": 176,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "on_startup",
+  "line": 206,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "on_after_startup",
+  "line": 227,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_configured_checks",
+  "line": 232,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_check_environment",
+  "line": 347,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_check_storage",
+  "line": 373,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_check_overlays_stale",
+  "line": 421,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_check_overlay",
+  "line": 428,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_check_overlays",
+  "line": 440,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_load_version_cache",
+  "line": 474,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_save_version_cache",
+  "line": 514,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_invalidate_version_cache",
+  "line": 529,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_load_update_log",
+  "line": 537,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_save_update_log",
+  "line": 569,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_add_update_log_entry",
+  "line": 585,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_is_octoprint_outdated_and_can_update",
+  "line": 617,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_restart_type",
+  "line": 635,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_has_restart_command",
+  "line": 645,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 655,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "on_settings_load",
+  "line": 704,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 769,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "on_settings_save",
+  "line": 788,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_settings_version",
+  "line": 941,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "on_settings_migrate",
+  "line": 944,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_clean_settings_check",
+  "line": 1091,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_update_log",
+  "line": 1125,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "check_for_update",
+  "line": 1152,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "perform_update",
+  "line": 1308,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "cancel_queued",
+  "line": 1380,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "configure_update",
+  "line": 1419,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "is_blueprint_protected",
+  "line": 1491,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 1494,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_assets",
+  "line": 1499,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_template_configs",
+  "line": 1509,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_is_wizard_update_required",
+  "line": 1540,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_is_settings_wizard_required",
+  "line": 1548,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "is_wizard_required",
+  "line": 1554,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_wizard_version",
+  "line": 1557,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_wizard_details",
+  "line": 1560,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "on_event",
+  "line": 1570,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "get_current_versions",
+  "line": 1612,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_release_notes",
+  "line": 1798,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_check_hash",
+  "line": 1816,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_current_version",
+  "line": 1837,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_queued_updates_timer_start",
+  "line": 1961,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_queued_updates_timer_stop",
+  "line": 1973,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_queued_updates_timer_task",
+  "line": 1985,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "perform_updates",
+  "line": 2007,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_update_worker",
+  "line": 2063,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_perform_update",
+  "line": 2147,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_persist_check_current",
+  "line": 2324,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_perform_restart",
+  "line": 2341,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_populated_check",
+  "line": 2358,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_log",
+  "line": 2485,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_send_client_message",
+  "line": 2496,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_version_checker",
+  "line": 2501,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_update_method",
+  "line": 2517,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_updater",
+  "line": 2544,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_octoprint_checkout_folder",
+  "line": 2560,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_octoprint_tracked_branch",
+  "line": 2574,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "_get_octoprint_pip_target",
+  "line": 2583,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "refresh_checks",
+  "line": 138,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "updatelog",
+  "line": 179,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "view",
+  "line": 1126,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "etag",
+  "line": 1129,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "lastmodified",
+  "line": 1139,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "view",
+  "line": 1175,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "etag",
+  "line": 1257,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "condition",
+  "line": 1298,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "dict_to_sorted_repr",
+  "line": 1817,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "hash_update",
+  "line": 1830,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "add_update_log",
+  "line": 2155,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "trigger_event",
+  "line": 2194,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "hash_update",
+  "line": 1132,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "hash_update",
+  "line": 1266,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/__init__.py",
+  "name": "to_release_channel",
+  "line": 1755,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/cli.py",
+  "name": "commands",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/cli.py",
+  "name": "check_command",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/cli.py",
+  "name": "update_command",
+  "line": 114,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/cli.py",
+  "name": "on_message",
+  "line": 156,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/cli.py",
+  "name": "on_open",
+  "line": 212,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/cli.py",
+  "name": "on_close",
+  "line": 218,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "NoUpdateAvailable",
+  "line": 6,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "UpdateAlreadyInProgress",
+  "line": 10,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "UnknownUpdateType",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "UnknownCheckType",
+  "line": 18,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "NetworkError",
+  "line": 22,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "CheckError",
+  "line": 37,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "ApiCheckError",
+  "line": 45,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "RateLimitCheckError",
+  "line": 53,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "UpdateError",
+  "line": 61,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "ScriptError",
+  "line": 70,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "RestartFailed",
+  "line": 77,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "ConfigurationInvalid",
+  "line": 81,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "CannotCheckOffline",
+  "line": 85,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "CannotUpdateOffline",
+  "line": 89,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__init__",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__str__",
+  "line": 28,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__init__",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__str__",
+  "line": 41,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__init__",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__init__",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__init__",
+  "line": 62,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__str__",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/exceptions.py",
+  "name": "__init__",
+  "line": 71,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_log_call",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_log_stdout",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_log_stderr",
+  "line": 28,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_log",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_to_unicode",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_to_bytes",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_execute",
+  "line": 61,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_get_git_executables",
+  "line": 138,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_git",
+  "line": 145,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_python",
+  "line": 181,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_to_error",
+  "line": 198,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "_rescue_changes",
+  "line": 209,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "update_source",
+  "line": 244,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "install_source",
+  "line": 312,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "parse_arguments",
+  "line": 332,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/scripts/update-octoprint.py",
+  "name": "main",
+  "line": 392,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "can_perform_update",
+  "line": 30,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "_get_pip_caller",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "perform_update",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "_log_call",
+  "line": 76,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "_log_stdout",
+  "line": 79,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "_log_stderr",
+  "line": 82,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "_log_message",
+  "line": 85,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/pip.py",
+  "name": "_log",
+  "line": 88,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/python_updater.py",
+  "name": "can_perform_update",
+  "line": 6,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/python_updater.py",
+  "name": "perform_update",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/single_file_plugin.py",
+  "name": "can_perform_update",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/single_file_plugin.py",
+  "name": "perform_update",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/single_file_plugin.py",
+  "name": "_log_call",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/single_file_plugin.py",
+  "name": "_log_message",
+  "line": 37,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/single_file_plugin.py",
+  "name": "_log",
+  "line": 40,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/sleep_a_bit.py",
+  "name": "can_perform_update",
+  "line": 8,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/sleep_a_bit.py",
+  "name": "perform_update",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/update_script.py",
+  "name": "_get_caller",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/update_script.py",
+  "name": "can_perform_update",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/update_script.py",
+  "name": "perform_update",
+  "line": 55,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/update_script.py",
+  "name": "_log_call",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/update_script.py",
+  "name": "_log_stdout",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/update_script.py",
+  "name": "_log_stderr",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/updaters/update_script.py",
+  "name": "_log",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/util.py",
+  "name": "execute",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "check_apiresponse",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "GitHubApiError",
+  "line": 42,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "check_github_apiresponse",
+  "line": 46,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "GitHubRateLimitCheckError",
+  "line": 50,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "check_github_ratelimit",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "ForgejoApiError",
+  "line": 93,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "check_forgejo_apiresponse",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/__init__.py",
+  "name": "__init__",
+  "line": 51,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/always_current.py",
+  "name": "get_latest",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/bitbucket_commit.py",
+  "name": "BitbucketApiError",
+  "line": 20,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/bitbucket_commit.py",
+  "name": "check_bitbucket_api_response",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/bitbucket_commit.py",
+  "name": "_get_latest_commit",
+  "line": 40,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/bitbucket_commit.py",
+  "name": "get_latest",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/commandline.py",
+  "name": "get_latest",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_commit.py",
+  "name": "_get_latest_commit",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_commit.py",
+  "name": "get_latest",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_filter_out_latest",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_get_latest_release",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_get_sanitized_version",
+  "line": 133,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_get_comparable_version_semantic",
+  "line": 150,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_get_sanitized_compare_type",
+  "line": 162,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_get_comparable_factory",
+  "line": 180,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_get_comparator",
+  "line": 191,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "_is_current",
+  "line": 200,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/forgejo_release.py",
+  "name": "get_latest",
+  "line": 244,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/git_commit.py",
+  "name": "_get_git_executables",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/git_commit.py",
+  "name": "_git",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/git_commit.py",
+  "name": "get_latest",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_commit.py",
+  "name": "_get_latest_commit",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_commit.py",
+  "name": "get_latest",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_filter_out_latest",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_get_latest_release",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_get_sanitized_version",
+  "line": 154,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_get_comparable_version_semantic",
+  "line": 171,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_get_sanitized_compare_type",
+  "line": 183,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_get_comparable_factory",
+  "line": 201,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_get_comparator",
+  "line": 212,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "_is_current",
+  "line": 221,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/github_release.py",
+  "name": "get_latest",
+  "line": 265,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/httpheader.py",
+  "name": "get_latest",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/jsondata.py",
+  "name": "get_latest",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/never_current.py",
+  "name": "get_latest",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "ReleaseFile",
+  "line": 25,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "Release",
+  "line": 31,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "_fetch_files",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "_parse_version_from_filename",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "_releases_from_files",
+  "line": 89,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "_get_latest_release",
+  "line": 121,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "_is_current",
+  "line": 141,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/pypi_release.py",
+  "name": "get_latest",
+  "line": 151,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/softwareupdate/version_checks/python_checker.py",
+  "name": "get_latest",
+  "line": 8,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "TrackingPlugin",
+  "line": 26,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "__init__",
+  "line": 37,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "initialize",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "get_settings_restricted_paths",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "on_settings_save",
+  "line": 86,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "get_api_commands",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "on_api_command",
+  "line": 100,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "is_api_protected",
+  "line": 115,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "on_environment_detected",
+  "line": 120,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "on_after_startup",
+  "line": 125,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "on_shutdown",
+  "line": 130,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "on_event",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "get_template_configs",
+  "line": 204,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "get_assets",
+  "line": 223,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "is_wizard_required",
+  "line": 228,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "_init_id",
+  "line": 233,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "_start_tracking",
+  "line": 240,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "_track_ping",
+  "line": 279,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "_track_pong",
+  "line": 287,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "_track_startup",
+  "line": 309,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/plugins/tracking/__init__.py",
+  "name": "_track_shutdown",
+  "line": 317,
+  "kind": "function"
+ }
+]

@@ -1,0 +1,3002 @@
+[
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "setUp",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "tearDown",
+  "line": 62,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_add_file",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_add_file_overwrite",
+  "line": 72,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_add_file_with_display",
+  "line": 90,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_remove_file",
+  "line": 100,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_file",
+  "line": 123,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_move_file",
+  "line": 144,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_file_same_name",
+  "line": 168,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_file_different_display",
+  "line": 177,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_file_same",
+  "line": 189,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_file_missing_source",
+  "line": 198,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_file_missing_destination_folder",
+  "line": 206,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_file_existing_destination_path",
+  "line": 216,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_add_folder",
+  "line": 227,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_add_folder_with_display",
+  "line": 230,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_add_subfolder",
+  "line": 237,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_remove_folder",
+  "line": 252,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_remove_folder_with_display",
+  "line": 276,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_folder",
+  "line": 287,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_move_folder",
+  "line": 321,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_folder_same_name",
+  "line": 357,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_folder_different_display",
+  "line": 366,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_folder_same",
+  "line": 378,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_folder_missing_source",
+  "line": 387,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_folder_missing_destination_folder",
+  "line": 395,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_copy_move_folder_existing_destination_path",
+  "line": 406,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_list",
+  "line": 418,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_list_with_filter",
+  "line": 458,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_list_without_recursive",
+  "line": 498,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_get_entries",
+  "line": 531,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_get_entries_with_filter",
+  "line": 572,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_get_entries_without_recursive",
+  "line": 613,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_split_path",
+  "line": 657,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_join_path",
+  "line": 669,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize_name",
+  "line": 691,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize_name_invalid",
+  "line": 698,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize_path",
+  "line": 712,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize_path_invalid",
+  "line": 720,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize_path_invalid_prefix",
+  "line": 727,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize",
+  "line": 764,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "_add_and_verify_file",
+  "line": 782,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_migrate_metadata_to_json",
+  "line": 792,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_validate_additional_metadata",
+  "line": 816,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_validate_additional_metadata_invalid",
+  "line": 821,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_set_additional_metadata_invalid",
+  "line": 825,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize_analysis",
+  "line": 998,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "test_sanitize_statistics",
+  "line": 1080,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "_add_file",
+  "line": 1088,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "_add_and_verify_folder",
+  "line": 1124,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "_add_folder",
+  "line": 1130,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "get_file_type",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "filter_machinecode",
+  "line": 480,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_localstorage.py",
+  "name": "filter_machinecode",
+  "line": 594,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "test_get_files",
+  "line": 55,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "test_list_storage_entries",
+  "line": 81,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "test_set_additional_metadata",
+  "line": 105,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "test_set_additional_metadata_unsupported",
+  "line": 131,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "test_set_additional_metadata_invalid",
+  "line": 160,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "test_validate_additional_metadata",
+  "line": 189,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "_extract_paths_from_files",
+  "line": 199,
+  "kind": "function"
+ },
+ {
+  "file": "tests/filemanager/test_printerstorage.py",
+  "name": "_extract_paths_from_storage_entries",
+  "line": 211,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/conftest.py",
+  "name": "base_url",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/conftest.py",
+  "name": "admin_credentials",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/conftest.py",
+  "name": "user_credentials",
+  "line": 25,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_settings_api.py",
+  "name": "_verify_tree_restricted",
+  "line": 7,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_settings_api.py",
+  "name": "_not_none",
+  "line": 30,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_settings_api.py",
+  "name": "test_user",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_settings_api.py",
+  "name": "test_user_pre_2_0_0",
+  "line": 87,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_settings_api.py",
+  "name": "test_admin",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "_percent_encode_fully",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_regular_uploads_working",
+  "line": 108,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_request_parameter_rejection",
+  "line": 120,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_form_rejection",
+  "line": 133,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_multipart_rejection",
+  "line": 202,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_multipart_obs_fold_rejection",
+  "line": 210,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_multipart_noop",
+  "line": 284,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_multipart_large_header",
+  "line": 313,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_multipart_large_part",
+  "line": 336,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "test_multipart_too_many_parts",
+  "line": 379,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "_ensure_path_unknown",
+  "line": 391,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "_verify_created",
+  "line": 404,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "_verify_rejected",
+  "line": 415,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "_verify_noop",
+  "line": 427,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "_verify_path_missing",
+  "line": 443,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "headers",
+  "line": 456,
+  "kind": "function"
+ },
+ {
+  "file": "tests/http_api/test_upload_storage_fallback_handler_security.py",
+  "name": "setup",
+  "line": 461,
+  "kind": "function"
+ },
+ {
+  "file": "tests/manual_tests/always_update.py",
+  "name": "Foo",
+  "line": 20,
+  "kind": "class"
+ },
+ {
+  "file": "tests/manual_tests/always_update.py",
+  "name": "get_update_information",
+  "line": 79,
+  "kind": "function"
+ },
+ {
+  "file": "tests/manual_tests/always_update.py",
+  "name": "get_latest",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "tests/manual_tests/always_update.py",
+  "name": "can_perform_update",
+  "line": 29,
+  "kind": "function"
+ },
+ {
+  "file": "tests/manual_tests/always_update.py",
+  "name": "perform_update",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "tests/manual_tests/always_update.py",
+  "name": "log_cb",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/_plugins/another_ordered_hook_plugin.py",
+  "name": "callback",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/_plugins/asset_plugin.py",
+  "name": "TestAssetPlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/_plugins/hook_plugin.py",
+  "name": "hook_startup",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/_plugins/mixed_plugin/__init__.py",
+  "name": "TestMixedPlugin",
+  "line": 8,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/_plugins/mixed_plugin/__init__.py",
+  "name": "get_sorting_key",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/_plugins/one_ordered_hook_plugin.py",
+  "name": "callback",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/_plugins/settings_plugin.py",
+  "name": "TestSettingsPlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/_plugins/startup_plugin.py",
+  "name": "TestStartupPlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/_plugins/startup_plugin.py",
+  "name": "get_sorting_key",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "A",
+  "line": 12,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "A_1",
+  "line": 16,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "A_2",
+  "line": 20,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "A_3",
+  "line": 24,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "A1_1",
+  "line": 28,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "B",
+  "line": 32,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "B_1",
+  "line": 36,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "C",
+  "line": 40,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "C_1",
+  "line": 44,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "D",
+  "line": 48,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "PluginTestCase",
+  "line": 53,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "setUp",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_plugin_loading",
+  "line": 102,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_plugin_initializing",
+  "line": 163,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_get_plugin",
+  "line": 205,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_get_plugin_info",
+  "line": 217,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_get_hooks",
+  "line": 225,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_sorted_hooks",
+  "line": 234,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_get_implementations",
+  "line": 242,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_get_filtered_implementations",
+  "line": 272,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_get_sorted_implementations",
+  "line": 278,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_client_registration",
+  "line": 287,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_send_plugin_message",
+  "line": 303,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_broken_plugin",
+  "line": 316,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_has_any_of_hooks",
+  "line": 336,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_has_any_of_hooks_varargs",
+  "line": 345,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_has_any_of_hooks_nohooks",
+  "line": 356,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_hook_matches_hooks",
+  "line": 377,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_hook_matches_hooks_varargs",
+  "line": 381,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_has_any_of_mixins",
+  "line": 398,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_has_any_of_mixins_varargs",
+  "line": 410,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_has_any_of_mixins_noimplementation",
+  "line": 421,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_mixins_matching_bases",
+  "line": 438,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_factory",
+  "line": 164,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "verify_injection_order",
+  "line": 167,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_core.py",
+  "name": "test_client",
+  "line": 288,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "settings",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "plugin_settings",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_forwarded_getter",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_global_getter",
+  "line": 85,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_deprecated_forwarded_getter",
+  "line": 105,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_forwarded_setter",
+  "line": 208,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_global_setter",
+  "line": 305,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_deprecated_forwarded_setter",
+  "line": 325,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_global_get_basefolder",
+  "line": 352,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_logfile_path",
+  "line": 357,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_logfile_path_with_postfix",
+  "line": 368,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_settings.py",
+  "name": "test_unhandled_method",
+  "line": 379,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "BlueprintPluginTest",
+  "line": 7,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "setUp",
+  "line": 8,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_route",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_errorhandler",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_get_blueprint_kwargs",
+  "line": 65,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_get_blueprint_kwargs_assetplugin",
+  "line": 77,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_get_blueprint_kwargs_templateplugin",
+  "line": 89,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_get_blueprint",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_get_blueprint_cached",
+  "line": 145,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "MyAssetPlugin",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "MyTemplatePlugin",
+  "line": 20,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_method",
+  "line": 33,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "test_method",
+  "line": 55,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "MyPlugin",
+  "line": 109,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "get_asset_folder",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "get_template_folder",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "route_method",
+  "line": 111,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "errorhandler_method",
+  "line": 115,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_blueprint.py",
+  "name": "_hidden_method",
+  "line": 119,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "TestSettingsPlugin",
+  "line": 7,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "setUp",
+  "line": 8,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_cleanup",
+  "line": 14,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_cleanup_configversion",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_cleanup_noconfigversion",
+  "line": 74,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_cleanup_emptydiff",
+  "line": 96,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_cleanup_nosuchpath",
+  "line": 118,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_cleanup_none",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_save",
+  "line": 156,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_save_nodiff",
+  "line": 181,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_save_configversion",
+  "line": 202,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugin/test_types_settings.py",
+  "name": "test_on_settings_load",
+  "line": 232,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "initialized_plugin",
+  "line": 37,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_load_year",
+  "line": 52,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_year_change",
+  "line": 62,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_fix_5223_all_increasing",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_fix_5223_all_increasing_but_current_longest_print",
+  "line": 124,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_fix_5223_longest_print_mismatch",
+  "line": 179,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_fix_5223_noop_1",
+  "line": 214,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_fix_5223_noop_2",
+  "line": 248,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/achievements/test_yearly_stats.py",
+  "name": "test_fix_5223_sentinel_set",
+  "line": 285,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/announcements/conftest.py",
+  "name": "plugin",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/announcements/test_cache.py",
+  "name": "test_cache_hit",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/announcements/test_cache.py",
+  "name": "test_cache_miss",
+  "line": 43,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/announcements/test_feed_conversion.py",
+  "name": "generate_malicious_tests",
+  "line": 112,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/announcements/test_feed_conversion.py",
+  "name": "test_to_internal_feed_basic",
+  "line": 131,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/announcements/test_feed_conversion.py",
+  "name": "test_to_internal_feed_sanitization",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/pluginmanager/test_notification_filter.py",
+  "name": "NotificationFilterTest",
+  "line": 7,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugins/pluginmanager/test_notification_filter.py",
+  "name": "test_notification_filter",
+  "line": 94,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "test_serial_list",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "test_serial_list_windows",
+  "line": 167,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "test_baudrate_list",
+  "line": 269,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "test_baudrate_list_copied",
+  "line": 302,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "settings_get",
+  "line": 110,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "settings_get",
+  "line": 277,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "settings_get",
+  "line": 305,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "hook",
+  "line": 132,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_baudrate_lists.py",
+  "name": "mocked_enumvalue",
+  "line": 185,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "TestSerialCommErrorHandling",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_autodetection",
+  "line": 295,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test__validate_m20_timestamp",
+  "line": 479,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_parse_file_list_line",
+  "line": 564,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "setUp",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_lineno_mismatch",
+  "line": 58,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_lineno_missing",
+  "line": 67,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_checksum_mismatch",
+  "line": 79,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_checksum_missing",
+  "line": 91,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_sd_error",
+  "line": 111,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_unknown_command",
+  "line": 123,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_unknown_handled",
+  "line": 130,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_other_error_disconnect",
+  "line": 142,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_other_error_no_m112",
+  "line": 158,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_other_error_cancel",
+  "line": 176,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_other_error_ignored",
+  "line": 194,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_not_an_error",
+  "line": 211,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_already_error",
+  "line": 217,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "test_line_none",
+  "line": 225,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_handle_ok",
+  "line": 231,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_not_handle_ok",
+  "line": 234,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_last_comm_error",
+  "line": 237,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_not_last_comm_error",
+  "line": 240,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_m112_sent",
+  "line": 243,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_not_m112_sent",
+  "line": 246,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_disconnected",
+  "line": 249,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_not_disconnected",
+  "line": 254,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_print_cancelled",
+  "line": 259,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_not_print_cancelled",
+  "line": 262,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_cleared_to_send",
+  "line": 265,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_not_cleared_to_send",
+  "line": 268,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_nop",
+  "line": 271,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_recoverable",
+  "line": 278,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "assert_resend",
+  "line": 286,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "settings_get",
+  "line": 319,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "settings_global_get",
+  "line": 327,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "mock_serial_write",
+  "line": 350,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "mock_serial_readline",
+  "line": 362,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "mock_serial_list",
+  "line": 373,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "mock_baudrate_list",
+  "line": 381,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "handler",
+  "line": 133,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "TestCallback",
+  "line": 392,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "mock_open_serial",
+  "line": 429,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "__init__",
+  "line": 393,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm.py",
+  "name": "on_comm_state_change",
+  "line": 401,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "TestSerialCommHelpers",
+  "line": 13,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "TestPositionRecord",
+  "line": 507,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "TestTemperatureRecord",
+  "line": 570,
+  "kind": "class"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_strip_comment",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_process_gcode_line",
+  "line": 33,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_apply_temperature_offsets",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_convert_pause_triggers",
+  "line": 75,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_convert_feedback_controls",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_parameter_regexes",
+  "line": 196,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_gcode_command_for_cmd",
+  "line": 217,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_gcode_and_subcode_for_cmd",
+  "line": 233,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_process_temperature_line",
+  "line": 334,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_canonicalize_temperatures",
+  "line": 379,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_parse_firmware_line",
+  "line": 434,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_parse_capability_line",
+  "line": 449,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_parse_resend_line",
+  "line": 463,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_parse_position_line",
+  "line": 499,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_as_dict_regular",
+  "line": 508,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_as_dict_extra_e",
+  "line": 517,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_copy_from_regular",
+  "line": 526,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_copy_from_extra_e",
+  "line": 537,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_copy_from_extra_e_changed",
+  "line": 548,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "_create_position",
+  "line": 565,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_set_custom",
+  "line": 572,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "test_set_custom_reserved",
+  "line": 580,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "_create_temperature",
+  "line": 589,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_helpers.py",
+  "name": "md5sum",
+  "line": 102,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_serial_comm_regex.py",
+  "name": "test_blocked_while_streaming",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "plugin",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_with_needed_migration",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_serial_printer_connection",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_serial_printer_connection_other_connector",
+  "line": 113,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_serial_behaviour",
+  "line": 163,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_autorefresh",
+  "line": 188,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_autorefresh_interval",
+  "line": 216,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_blocklists",
+  "line": 253,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_blocklists_unmodified",
+  "line": 275,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_logging_warning",
+  "line": 345,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_logging_navbar_order",
+  "line": 373,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_logging_navbar_disabled",
+  "line": 395,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_path_version_none",
+  "line": 437,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_path_version_1",
+  "line": 457,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_path_version_2",
+  "line": 475,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "test_migration_path_current_version",
+  "line": 491,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 81,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 169,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 194,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 222,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 257,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 281,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 355,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 377,
+  "kind": "function"
+ },
+ {
+  "file": "tests/plugins/serial_connector/test_settings_migration.py",
+  "name": "settings_global_get",
+  "line": 399,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_estimation.py",
+  "name": "EstimationTestCase",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "tests/printer/test_estimation.py",
+  "name": "setUp",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_estimation.py",
+  "name": "test_average_total",
+  "line": 28,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_estimation.py",
+  "name": "test_average_distance",
+  "line": 51,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_estimation.py",
+  "name": "test_average_total_rolling",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_estimation.py",
+  "name": "test_is_stable",
+  "line": 88,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_script.py",
+  "name": "ScriptsTestCase",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "tests/printer/test_script.py",
+  "name": "setUp",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_script.py",
+  "name": "tearDown",
+  "line": 43,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_script.py",
+  "name": "test_event_name",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_script.py",
+  "name": "test_event_order",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "tests/printer/test_script.py",
+  "name": "test_payload_handling",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_system.py",
+  "name": "GetFolderUsageTest",
+  "line": 14,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/api/test_system.py",
+  "name": "test_readUsageForFolder",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "MockResponse",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "TestUrlContentTypeFiltering",
+  "line": 26,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "__init__",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "close",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "__enter__",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "__exit__",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "setUp",
+  "line": 29,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "_call",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_allowlist_exact_allows",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_allowlist_exact_blocks",
+  "line": 48,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_allowlist_wildcard_allows",
+  "line": 53,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_allowlist_wildcard_blocks",
+  "line": 56,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_blocklist_exact_blocks",
+  "line": 61,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_blocklist_exact_allows",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_blocklist_wildcard_blocks",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_blocklist_wildcard_allows",
+  "line": 72,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_legacy_whitelist_key",
+  "line": 77,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_legacy_blacklist_key",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_in_allowlist_and_blocklist_blocks",
+  "line": 85,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/api/test_util.py",
+  "name": "test_no_filters_allows_all",
+  "line": 96,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "ReverseProxiedEnvironmentTest",
+  "line": 33,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "OctoPrintFlaskRequestTest",
+  "line": 424,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "OctoPrintFlaskResponseTest",
+  "line": 494,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_stock",
+  "line": 209,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_nohost",
+  "line": 278,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_fallbacks",
+  "line": 340,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_fallbacks_nohost",
+  "line": 391,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_header_config_ok",
+  "line": 406,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_header_config_string",
+  "line": 412,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_header_config_none",
+  "line": 416,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "setUp",
+  "line": 425,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "tearDown",
+  "line": 431,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_environment_wrapper",
+  "line": 436,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_server_name",
+  "line": 446,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_server_port",
+  "line": 450,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_cookie_suffix",
+  "line": 454,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_cookie_suffix_with_root",
+  "line": 458,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_cookies",
+  "line": 465,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "setUp",
+  "line": 495,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "tearDown",
+  "line": 506,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "test_cookie_set_and_delete",
+  "line": 521,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_flask.py",
+  "name": "environment_wrapper",
+  "line": 437,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_path_restrictions.py",
+  "name": "data",
+  "line": 11,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_path_restrictions.py",
+  "name": "generate_anonymous_user",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_path_restrictions.py",
+  "name": "generate_user_with",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_path_restrictions.py",
+  "name": "test_apply_path_restrictions",
+  "line": 167,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_sockjs.py",
+  "name": "test_fnmatch_or_boolean",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_sockjs.py",
+  "name": "test_fnmatch_or_boolean_error",
+  "line": 47,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_sockjs.py",
+  "name": "test_filter_lines",
+  "line": 65,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_sockjs.py",
+  "name": "test_to_pattern",
+  "line": 80,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "ParseHeaderTest",
+  "line": 18,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "QuotesHandlingTest",
+  "line": 73,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "ExtendedHeaderValueTest",
+  "line": 112,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "test_parse_header_strip_quotes",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "test_parse_header_leave_quotes",
+  "line": 60,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "test_strip_value_quotes",
+  "line": 84,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "test_add_value_quotes",
+  "line": 100,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_tornado.py",
+  "name": "test_extended_header_value",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_util.py",
+  "name": "test_validate_local_redirect",
+  "line": 50,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_util.py",
+  "name": "test_get_user_for_remote_user_header",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_util.py",
+  "name": "settings_get",
+  "line": 170,
+  "kind": "function"
+ },
+ {
+  "file": "tests/server/util/test_webassets.py",
+  "name": "UrlReplaceTest",
+  "line": 18,
+  "kind": "class"
+ },
+ {
+  "file": "tests/server/util/test_webassets.py",
+  "name": "test_replace_url",
+  "line": 46,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "_load_yaml",
+  "line": 31,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "_dump_yaml",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "SettingsTest",
+  "line": 42,
+  "kind": "class"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "HelpersTest",
+  "line": 1058,
+  "kind": "class"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "_key",
+  "line": 1098,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "_prefix",
+  "line": 1102,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "ChainmapTest",
+  "line": 1107,
+  "kind": "class"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "setUp",
+  "line": 43,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_basedir_initialization",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_basedir_folder_creation",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_basedir_initialization_with_custom_basedir",
+  "line": 92,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_basedir_initialization_with_custom_config",
+  "line": 116,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_should_have_regex_filters",
+  "line": 147,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_should_have_suppress_temperature_regex",
+  "line": 156,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_temperature_regex_should_not_match",
+  "line": 170,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_temperature_regex_matches",
+  "line": 199,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get",
+  "line": 232,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_int",
+  "line": 241,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_int_converted",
+  "line": 250,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_int_invalid",
+  "line": 255,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_float",
+  "line": 260,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_float_converted",
+  "line": 269,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_float_invalid",
+  "line": 274,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_boolean",
+  "line": 279,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_list",
+  "line": 284,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_map",
+  "line": 290,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_map_merged",
+  "line": 295,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_multiple",
+  "line": 304,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_multiple_asdict",
+  "line": 314,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_invalid",
+  "line": 324,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_invalid_error",
+  "line": 330,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_custom_config",
+  "line": 338,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_custom_defaults",
+  "line": 346,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_empty_path",
+  "line": 354,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set",
+  "line": 364,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_int",
+  "line": 369,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_int_convert",
+  "line": 374,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_float",
+  "line": 379,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_float_convert",
+  "line": 384,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_boolean",
+  "line": 389,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_boolean_convert_string_true",
+  "line": 397,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_boolean_convert_any_false",
+  "line": 408,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_default",
+  "line": 414,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_default_subtree",
+  "line": 423,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_none",
+  "line": 435,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_invalid",
+  "line": 446,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_remove",
+  "line": 456,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_remove_invalid",
+  "line": 468,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_has",
+  "line": 478,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_effective",
+  "line": 485,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_effective_hash",
+  "line": 490,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_config_hash",
+  "line": 502,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_last_modified",
+  "line": 512,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_preprocessor",
+  "line": 520,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_preprocessor_parent_path",
+  "line": 535,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_preprocessor",
+  "line": 550,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_preprocessor_parent_path",
+  "line": 566,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_external_modification",
+  "line": 582,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_update_callback_change",
+  "line": 605,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_update_callback_reset_to_default",
+  "line": 618,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_update_callback_wrong_path",
+  "line": 629,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_update_callback_removal",
+  "line": 640,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_update_callback_child_write",
+  "line": 660,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_overlay_add_and_remove",
+  "line": 673,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_overlay_add_and_remove_deprecated",
+  "line": 688,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_serial_compat_overlay",
+  "line": 730,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_serial_compat_overlay_updates",
+  "line": 741,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_blocklist_compat_overlay",
+  "line": 753,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_webcam_compat_overlay",
+  "line": 758,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_save",
+  "line": 785,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_save_unmodified",
+  "line": 805,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_migrate_trusted_proxies",
+  "line": 866,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_migrate_terminal_filters",
+  "line": 938,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_migrate_terminal_filters_no_key",
+  "line": 945,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "mocked_basedir",
+  "line": 954,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "mocked_config",
+  "line": 971,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "settings",
+  "line": 984,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "serial_compat_settings",
+  "line": 991,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "blocklist_compat_settings",
+  "line": 1031,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "mocked_backup",
+  "line": 1046,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_valid_boolean_trues",
+  "line": 1076,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_recursive_paths",
+  "line": 1094,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "setUp",
+  "line": 1108,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_has_path",
+  "line": 1121,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_get_by_path",
+  "line": 1130,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_by_path",
+  "line": 1166,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_set_empty_dict",
+  "line": 1175,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_del_by_path",
+  "line": 1182,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_del_by_path_with_subtree",
+  "line": 1198,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_flatten",
+  "line": 1224,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_unflatten",
+  "line": 1253,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_prefix_caching_has_populates",
+  "line": 1262,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_prefix_caching_get_populates",
+  "line": 1270,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_prefix_caching_scalars_ignored",
+  "line": 1278,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_prefix_caching_set_invalidates",
+  "line": 1285,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_prefix_caching_del_invalidates",
+  "line": 1306,
+  "kind": "function"
+ },
+ {
+  "file": "tests/settings/test_settings.py",
+  "name": "test_prefix_caching_custom_defaults",
+  "line": 1325,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "TestSlicingManager",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "setUp",
+  "line": 12,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "tearDown",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "cleanUp",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "_mock_slicer_plugins",
+  "line": 58,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "test_registered_slicers",
+  "line": 70,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "test_slicing_enabled",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "test_default_slicer",
+  "line": 76,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "test_default_slicer_unknown",
+  "line": 87,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "test_slice",
+  "line": 101,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "get_implementations",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "get",
+  "line": 77,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "get",
+  "line": 88,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "get",
+  "line": 108,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "MockThread",
+  "line": 119,
+  "kind": "class"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "get_printer_profile",
+  "line": 144,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "__init__",
+  "line": 120,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "constructor",
+  "line": 125,
+  "kind": "function"
+ },
+ {
+  "file": "tests/slicing/test_slicingmanager.py",
+  "name": "start",
+  "line": 132,
+  "kind": "function"
+ },
+ {
+  "file": "tests/test_daemon.py",
+  "name": "ExpectedExit",
+  "line": 7,
+  "kind": "class"
+ }
+]

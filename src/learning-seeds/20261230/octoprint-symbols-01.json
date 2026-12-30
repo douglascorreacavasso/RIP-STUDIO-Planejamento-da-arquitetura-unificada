@@ -1,0 +1,3002 @@
+[
+ {
+  "file": ".github/ci/csrf_test.py",
+  "name": "CsrfTestPlugin",
+  "line": 6,
+  "kind": "class"
+ },
+ {
+  "file": ".github/ci/csrf_test.py",
+  "name": "active_route",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": ".github/ci/csrf_test.py",
+  "name": "exempt_route",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": ".github/ci/csrf_test.py",
+  "name": "is_blueprint_csrf_protected",
+  "line": 18,
+  "kind": "function"
+ },
+ {
+  "file": ".github/ci/csrf_test.py",
+  "name": "get_api_commands",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": ".github/ci/csrf_test.py",
+  "name": "on_api_command",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": ".github/ci/mfa_dummy/__init__.py",
+  "name": "MfaDummyPlugin",
+  "line": 5,
+  "kind": "class"
+ },
+ {
+  "file": ".github/ci/mfa_dummy/__init__.py",
+  "name": "is_mfa_enabled",
+  "line": 6,
+  "kind": "function"
+ },
+ {
+  "file": ".github/ci/mfa_dummy/__init__.py",
+  "name": "has_mfa_credentials",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "docs/conf.py",
+  "name": "_monkeypatch_immaterial_apidoc_loggers",
+  "line": 189,
+  "kind": "function"
+ },
+ {
+  "file": "docs/conf.py",
+  "name": "setup",
+  "line": 225,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/add_tornado_route.py",
+  "name": "TornadoRoutePlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/add_tornado_route.py",
+  "name": "__plugin_load__",
+  "line": 41,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/add_tornado_route.py",
+  "name": "route_hook",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/comm_error_handler_test.py",
+  "name": "handle_error",
+  "line": 6,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_action_command.py",
+  "name": "CustomActionCommandPlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/custom_action_command.py",
+  "name": "__plugin_load__",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_action_command.py",
+  "name": "custom_action_handler",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_atcommand.py",
+  "name": "custom_atcommand_handler",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_cli_command.py",
+  "name": "clitest_commands",
+  "line": 6,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_cli_command.py",
+  "name": "greet_command",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_cli_command.py",
+  "name": "random_greet_command",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_keyvalidator.py",
+  "name": "hook",
+  "line": 4,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_template_consumer/__init__.py",
+  "name": "CustomTemplateTypeConsumer",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/custom_template_consumer/__init__.py",
+  "name": "get_template_configs",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_template_provider/__init__.py",
+  "name": "CustomTemplateTypeProvider",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/custom_template_provider/__init__.py",
+  "name": "__plugin_load__",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/custom_template_provider/__init__.py",
+  "name": "add_templatetype",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/dummy_mobile_ui/__init__.py",
+  "name": "DummyMobileUiPlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/dummy_mobile_ui/__init__.py",
+  "name": "will_handle_ui",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/dummy_mobile_ui/__init__.py",
+  "name": "on_ui_render",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/gcode_script_variables.py",
+  "name": "gcode_script_variables",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/helloworld/octoprint_helloworld/__init__.py",
+  "name": "HelloWorldPlugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/helloworld/octoprint_helloworld/__init__.py",
+  "name": "on_after_startup",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/helloworld/octoprint_helloworld/__init__.py",
+  "name": "get_settings_defaults",
+  "line": 13,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/helloworld/octoprint_helloworld/__init__.py",
+  "name": "get_template_configs",
+  "line": 16,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/helloworld/octoprint_helloworld/__init__.py",
+  "name": "get_assets",
+  "line": 22,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/increase_bodysize.py",
+  "name": "BodySizePlugin",
+  "line": 6,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/increase_bodysize.py",
+  "name": "__plugin_load__",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/increase_bodysize.py",
+  "name": "__init__",
+  "line": 7,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/increase_bodysize.py",
+  "name": "api_endpoint",
+  "line": 11,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/increase_bodysize.py",
+  "name": "bodysize_hook",
+  "line": 29,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/log_command_phases.py",
+  "name": "handle_gcode_phase",
+  "line": 6,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/message_on_connect.py",
+  "name": "message_on_connect",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/read_m115_response.py",
+  "name": "detect_machine_type",
+  "line": 4,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/rewrite_m107.py",
+  "name": "RewriteM107Plugin",
+  "line": 4,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/rewrite_m107.py",
+  "name": "__plugin_load__",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/rewrite_m107.py",
+  "name": "rewrite_m107",
+  "line": 5,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/rewrite_m107.py",
+  "name": "sent_m106",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/sanitize_temperatures.py",
+  "name": "sanitize_temperatures",
+  "line": 1,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/sanitize_temperatures.py",
+  "name": "is_sane",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/strip_all_comments.py",
+  "name": "CommentStripper",
+  "line": 7,
+  "kind": "class"
+ },
+ {
+  "file": "docs/plugins/examples/strip_all_comments.py",
+  "name": "strip_all_comments",
+  "line": 15,
+  "kind": "function"
+ },
+ {
+  "file": "docs/plugins/examples/strip_all_comments.py",
+  "name": "process_line",
+  "line": 8,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "_merge_dict",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "literal_block_ext",
+  "line": 28,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "CodeBlockExt",
+  "line": 60,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "PygmentsBridgeExt",
+  "line": 103,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "whitespace_highlighter",
+  "line": 225,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "visit_literal_block_ext",
+  "line": 248,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "depart_literal_block_ext",
+  "line": 257,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "setup",
+  "line": 265,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "from_literal_block",
+  "line": 35,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "run",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "_wrap_literal_block",
+  "line": 97,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__init__",
+  "line": 109,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__getattr__",
+  "line": 113,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "highlight_block",
+  "line": 116,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__init__",
+  "line": 230,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__enter__",
+  "line": 236,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__exit__",
+  "line": 244,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "find_and_wrap_literal_block",
+  "line": 73,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "whitespace",
+  "line": 129,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__init__",
+  "line": 130,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__enter__",
+  "line": 135,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/codeblockext.py",
+  "name": "__exit__",
+  "line": 146,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_load_clz",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_prefix_lines",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "PydanticFieldDoc",
+  "line": 43,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "PydanticModelInspector",
+  "line": 53,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "PydanticExampleExt",
+  "line": 262,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "PydanticTableExt",
+  "line": 324,
+  "kind": "class"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "setup",
+  "line": 426,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "__init__",
+  "line": 56,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "process_model",
+  "line": 59,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_create_scanner",
+  "line": 65,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_convert_name",
+  "line": 95,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_convert_enum",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_strip_container_types",
+  "line": 113,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_type_name",
+  "line": 123,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_type_doc",
+  "line": 139,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_field_doc",
+  "line": 149,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_model_doc",
+  "line": 198,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "run",
+  "line": 269,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_dump_example_yaml",
+  "line": 284,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "__init__",
+  "line": 335,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "run",
+  "line": 360,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_convert_subs",
+  "line": 373,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "_to_output",
+  "line": 386,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "token_identifier",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "token_lbracket",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "token_rbracket",
+  "line": 72,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "token_comma",
+  "line": 75,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "token_pipe",
+  "line": 78,
+  "kind": "function"
+ },
+ {
+  "file": "docs/sphinxext/pydanticext.py",
+  "name": "token_whitespace",
+  "line": 81,
+  "kind": "function"
+ },
+ {
+  "file": "setup.py",
+  "name": "copy_files_build_py_factory",
+  "line": 6,
+  "kind": "function"
+ },
+ {
+  "file": "setup.py",
+  "name": "get_version_and_cmdclass",
+  "line": 38,
+  "kind": "function"
+ },
+ {
+  "file": "setup.py",
+  "name": "get_cmdclass",
+  "line": 50,
+  "kind": "function"
+ },
+ {
+  "file": "setup.py",
+  "name": "copy_files_build_py",
+  "line": 7,
+  "kind": "class"
+ },
+ {
+  "file": "setup.py",
+  "name": "run",
+  "line": 10,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "FatalStartupError",
+  "line": 44,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_platform",
+  "line": 60,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_settings",
+  "line": 206,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "preinit_logging",
+  "line": 219,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_logging",
+  "line": 254,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "octoprint_plugin_inject_factory",
+  "line": 427,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "settings_plugin_inject_factory",
+  "line": 483,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_settings_plugin_config_migration_and_cleanup",
+  "line": 506,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_serial_compat_overlay",
+  "line": 555,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_blocklist_compat_overlay",
+  "line": 627,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_webcam_compat_overlay",
+  "line": 668,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_custom_events",
+  "line": 704,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "set_logging_config",
+  "line": 737,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_pluginsystem",
+  "line": 777,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "get_plugin_blocklist",
+  "line": 912,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_event_manager",
+  "line": 1046,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_connectivity_checker",
+  "line": 1052,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "init_environment_detector",
+  "line": 1090,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "main",
+  "line": 1099,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "__init__",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "__str__",
+  "line": 49,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "f",
+  "line": 430,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "f",
+  "line": 486,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "settings_plugin_config_migration_and_cleanup",
+  "line": 511,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "set_overlay",
+  "line": 560,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "callback",
+  "line": 618,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "set_overlay",
+  "line": 632,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "callback",
+  "line": 660,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "set_overlay",
+  "line": 673,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "callback",
+  "line": 697,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "handle_plugin_loaded",
+  "line": 844,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "handle_plugins_loaded",
+  "line": 865,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "handle_plugin_enabled",
+  "line": 900,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "format_blocklist",
+  "line": 926,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "process_blocklist",
+  "line": 934,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "fetch_blocklist_from_cache",
+  "line": 976,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "fetch_blocklist_from_url",
+  "line": 990,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "on_connectivity_change",
+  "line": 1063,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "exception_logger",
+  "line": 765,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "safe_mode_validator",
+  "line": 816,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "tagwrap",
+  "line": 441,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "TaggedFuncsPrinter",
+  "line": 454,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "wrapper",
+  "line": 443,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/__init__.py",
+  "name": "__getattribute__",
+  "line": 455,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_git",
+  "line": 131,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_long",
+  "line": 175,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_short",
+  "line": 179,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_tag",
+  "line": 183,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_branch",
+  "line": 189,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_dirty",
+  "line": 193,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_distance",
+  "line": 198,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_parse_branch_versions",
+  "line": 211,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_validate_version",
+  "line": 242,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_data_from_git",
+  "line": 247,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_data_from_static_file",
+  "line": 316,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_get_data_from_keywords",
+  "line": 328,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_write_static_file",
+  "line": 392,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "get_data",
+  "line": 406,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "get_cmdclass",
+  "line": 423,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_build_py",
+  "line": 428,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "_sdist",
+  "line": 440,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "version",
+  "line": 446,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "run",
+  "line": 429,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "make_release_tree",
+  "line": 441,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "initialize_options",
+  "line": 450,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "finalize_options",
+  "line": 453,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/_version.py",
+  "name": "run",
+  "line": 456,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/__init__.py",
+  "name": "auth_log",
+  "line": 9,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "GroupPermission",
+  "line": 19,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "GroupManager",
+  "line": 25,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "GroupChangeListener",
+  "line": 193,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "FilebasedGroupManager",
+  "line": 207,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "GroupAlreadyExists",
+  "line": 506,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "UnknownGroup",
+  "line": 511,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "GroupUnremovable",
+  "line": 516,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "GroupCantBeChanged",
+  "line": 521,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "CyclicSubgroupReference",
+  "line": 526,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "Group",
+  "line": 536,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 20,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "default_permissions_for_group",
+  "line": 27,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "groups",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "admin_group",
+  "line": 46,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "user_group",
+  "line": 50,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "guest_group",
+  "line": 54,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_init_defaults",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "register_listener",
+  "line": 115,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "unregister_listener",
+  "line": 118,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "add_group",
+  "line": 121,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "update_group",
+  "line": 137,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "remove_group",
+  "line": 149,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "find_group",
+  "line": 152,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_to_permissions",
+  "line": 155,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_from_permissions",
+  "line": 163,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_from_groups",
+  "line": 166,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_to_groups",
+  "line": 169,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_to_group",
+  "line": 172,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_notify_listeners",
+  "line": 182,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "on_group_added",
+  "line": 194,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "on_group_removed",
+  "line": 197,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "on_group_permissions_changed",
+  "line": 200,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "on_group_subgroups_changed",
+  "line": 203,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 210,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_load",
+  "line": 224,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "_save",
+  "line": 318,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "groups",
+  "line": 348,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "default_groups",
+  "line": 352,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "find_group",
+  "line": 355,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "add_group",
+  "line": 360,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "remove_group",
+  "line": 407,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "update_group",
+  "line": 425,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 507,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 512,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 517,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 522,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 527,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__init__",
+  "line": 537,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "as_dict",
+  "line": 569,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "key",
+  "line": 587,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "get_name",
+  "line": 590,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "get_description",
+  "line": 593,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "is_default",
+  "line": 596,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "is_changeable",
+  "line": 599,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "is_removable",
+  "line": 602,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "is_toggleable",
+  "line": 605,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "dangerous",
+  "line": 609,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "add_permissions_to_group",
+  "line": 614,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "remove_permissions_from_group",
+  "line": 637,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "has_subgroup_transitive",
+  "line": 656,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "add_subgroups_to_group",
+  "line": 668,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "remove_subgroups_from_group",
+  "line": 693,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "change_default",
+  "line": 712,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "change_description",
+  "line": 719,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "permissions",
+  "line": 724,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "subgroups",
+  "line": 731,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "needs",
+  "line": 735,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "has_permission",
+  "line": 745,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__repr__",
+  "line": 751,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__hash__",
+  "line": 766,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/groups.py",
+  "name": "__eq__",
+  "line": 769,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "OctoPrintPermission",
+  "line": 15,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "PluginOctoPrintPermission",
+  "line": 133,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "PluginIdentityContext",
+  "line": 144,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "PluginPermissionDecorator",
+  "line": 195,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "PermissionsMetaClass",
+  "line": 208,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "Permissions",
+  "line": 270,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "PermissionAlreadyExists",
+  "line": 450,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "UnknownPermission",
+  "line": 455,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "convert_needs_to_dict",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "convert_to_needs",
+  "line": 25,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__init__",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "as_dict",
+  "line": 46,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "key",
+  "line": 57,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "key",
+  "line": 61,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "dangerous",
+  "line": 65,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "default_groups",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "get_name",
+  "line": 72,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "get_description",
+  "line": 75,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "allows",
+  "line": 78,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "union",
+  "line": 95,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "difference",
+  "line": 105,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__repr__",
+  "line": 116,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__hash__",
+  "line": 124,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__eq__",
+  "line": 127,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__init__",
+  "line": 134,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "as_dict",
+  "line": 138,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__init__",
+  "line": 152,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "identity",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "can",
+  "line": 163,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__call__",
+  "line": 171,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__enter__",
+  "line": 180,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__exit__",
+  "line": 191,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__init__",
+  "line": 201,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "require",
+  "line": 204,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__new__",
+  "line": 211,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__setattr__",
+  "line": 222,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__getattr__",
+  "line": 229,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "all",
+  "line": 237,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "filter",
+  "line": 240,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "find",
+  "line": 243,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "match",
+  "line": 257,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__init__",
+  "line": 451,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "__init__",
+  "line": 456,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/permissions.py",
+  "name": "_decorated",
+  "line": 173,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "UserManager",
+  "line": 44,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "LoginStatusListener",
+  "line": 397,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "FilebasedUserManager",
+  "line": 417,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "UserAlreadyExists",
+  "line": 905,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "InvalidUsername",
+  "line": 910,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "UnknownUser",
+  "line": 915,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "UnknownRole",
+  "line": 920,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "CorruptUserStorage",
+  "line": 925,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "User",
+  "line": 932,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "AnonymousUser",
+  "line": 1161,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "SessionUser",
+  "line": 1185,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "ApiUser",
+  "line": 1224,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "InternalUser",
+  "line": 1229,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 45,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "register_login_status_listener",
+  "line": 63,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "unregister_login_status_listener",
+  "line": 66,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "anonymous_user_factory",
+  "line": 69,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "api_user_factory",
+  "line": 72,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "internal_user_factory",
+  "line": 75,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "enabled",
+  "line": 81,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "initialized",
+  "line": 86,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "login_user",
+  "line": 90,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "logout_user",
+  "line": 127,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_cleanup_sessions",
+  "line": 163,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "create_password_hash",
+  "line": 174,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "create_legacy_password_hash",
+  "line": 180,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "check_password",
+  "line": 185,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "cleanup_legacy_hashes",
+  "line": 210,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "signature_key_for_user",
+  "line": 213,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_user",
+  "line": 218,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_activation",
+  "line": 221,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_permissions",
+  "line": 224,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_permissions_to_user",
+  "line": 227,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_permissions_from_user",
+  "line": 230,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_groups",
+  "line": 233,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_groups_to_user",
+  "line": 236,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_groups_from_user",
+  "line": 239,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_groups_from_users",
+  "line": 242,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_password",
+  "line": 245,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_user_setting",
+  "line": 248,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_all_user_settings",
+  "line": 251,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_setting",
+  "line": 254,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_settings",
+  "line": 257,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_user",
+  "line": 260,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "validate_user_session",
+  "line": 268,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "find_user",
+  "line": 277,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "find_sessions_for",
+  "line": 288,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_all_users",
+  "line": 309,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "has_been_customized",
+  "line": 312,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_group_removed",
+  "line": 315,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_group_permissions_changed",
+  "line": 319,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_group_subgroups_changed",
+  "line": 331,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_trigger_on_user_added",
+  "line": 344,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_trigger_on_user_modified",
+  "line": 354,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_trigger_on_user_removed",
+  "line": 386,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_user_logged_in",
+  "line": 398,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_user_logged_out",
+  "line": 401,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_user_added",
+  "line": 404,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_user_modified",
+  "line": 407,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_user_removed",
+  "line": 410,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 420,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_load",
+  "line": 438,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_save",
+  "line": 523,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_refresh_groups",
+  "line": 548,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "initialized",
+  "line": 552,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_user",
+  "line": 555,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_activation",
+  "line": 592,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_permissions",
+  "line": 603,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_permissions_to_user",
+  "line": 626,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_permissions_from_user",
+  "line": 637,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_permissions_from_users",
+  "line": 648,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_groups",
+  "line": 661,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_groups_to_user",
+  "line": 681,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_groups_from_user",
+  "line": 694,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_groups_from_users",
+  "line": 707,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_password",
+  "line": 721,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "cleanup_legacy_hashes",
+  "line": 732,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "signature_key_for_user",
+  "line": 748,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_setting",
+  "line": 760,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "change_user_settings",
+  "line": 771,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_all_user_settings",
+  "line": 782,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_user_setting",
+  "line": 789,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "generate_api_key",
+  "line": 796,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "delete_api_key",
+  "line": 806,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_user",
+  "line": 815,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "find_user",
+  "line": 825,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_all_users",
+  "line": 847,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "has_been_customized",
+  "line": 850,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_group_permissions_changed",
+  "line": 853,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "on_group_subgroups_changed",
+  "line": 864,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_to_groups",
+  "line": 875,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_to_permissions",
+  "line": 885,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_from_groups",
+  "line": 895,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_from_permissions",
+  "line": 898,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 906,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 911,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 916,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 921,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 933,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "is_active",
+  "line": 961,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "as_dict",
+  "line": 964,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "has_password",
+  "line": 978,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "check_password",
+  "line": 981,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_id",
+  "line": 997,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_name",
+  "line": 1000,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_all_settings",
+  "line": 1003,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "get_setting",
+  "line": 1006,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "set_setting",
+  "line": 1014,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_get_setting",
+  "line": 1021,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "_set_setting",
+  "line": 1030,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_permissions_to_user",
+  "line": 1045,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_permissions_from_user",
+  "line": 1060,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "add_groups_to_user",
+  "line": 1075,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "remove_groups_from_user",
+  "line": 1090,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "permissions",
+  "line": 1106,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "groups",
+  "line": 1116,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "effective_permissions",
+  "line": 1120,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "needs",
+  "line": 1128,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "has_permission",
+  "line": 1141,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "has_needs",
+  "line": 1144,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__repr__",
+  "line": 1147,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 1162,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "is_anonymous",
+  "line": 1166,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "is_authenticated",
+  "line": 1170,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "check_password",
+  "line": 1173,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "as_dict",
+  "line": 1176,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__repr__",
+  "line": 1181,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 1186,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "session",
+  "line": 1193,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "created",
+  "line": 1197,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "touched",
+  "line": 1201,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "touch",
+  "line": 1204,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "update_user",
+  "line": 1207,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "as_dict",
+  "line": 1210,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__repr__",
+  "line": 1215,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 1225,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/access/users.py",
+  "name": "__init__",
+  "line": 1230,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "OctoPrintContext",
+  "line": 16,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "init_settings_for_cli",
+  "line": 32,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "init_pluginsystem_for_cli",
+  "line": 55,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "init_platform_for_cli",
+  "line": 76,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "HiddenOption",
+  "line": 152,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "hidden_option",
+  "line": 159,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "set_ctx_obj_option",
+  "line": 183,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "get_ctx_obj_option",
+  "line": 198,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "bulk_options",
+  "line": 209,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "standard_options",
+  "line": 229,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "subcommands",
+  "line": 308,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "analysis",
+  "line": 315,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "client",
+  "line": 321,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "config",
+  "line": 327,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "dev",
+  "line": 333,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "plugins",
+  "line": 339,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "timelapse",
+  "line": 347,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "user",
+  "line": 353,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "octo",
+  "line": 377,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "__init__",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "get_help_record",
+  "line": 155,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "decorator",
+  "line": 171,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/__init__.py",
+  "name": "decorator",
+  "line": 217,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "empty_result",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "validate_result",
+  "line": 24,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "cli",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "gcode_command",
+  "line": 82,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "validate_list",
+  "line": 25,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "validate_dict",
+  "line": 28,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "invalid_float",
+  "line": 34,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "throttle_callback",
+  "line": 105,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/analysis.py",
+  "name": "progress_callback",
+  "line": 124,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "JsonStringParamType",
+  "line": 16,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "create_client",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "cli",
+  "line": 75,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "log_response",
+  "line": 110,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "get",
+  "line": 125,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "post_json",
+  "line": 136,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "patch_json",
+  "line": 147,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "post_from_file",
+  "line": 162,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "command",
+  "line": 213,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "upload",
+  "line": 242,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "delete",
+  "line": 263,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "listen",
+  "line": 271,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "convert",
+  "line": 19,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "on_connect",
+  "line": 272,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "on_close",
+  "line": 275,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "on_error",
+  "line": 278,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "on_sent",
+  "line": 281,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "on_heartbeat",
+  "line": 284,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/client.py",
+  "name": "on_message",
+  "line": 287,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "LazyGroup",
+  "line": 11,
+  "kind": "class"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "__init__",
+  "line": 21,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "_impl",
+  "line": 26,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "get_command",
+  "line": 30,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "list_commands",
+  "line": 33,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "invoke",
+  "line": 36,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "get_usage",
+  "line": 39,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/common.py",
+  "name": "get_params",
+  "line": 42,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "_to_settings_path",
+  "line": 17,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "_set_helper",
+  "line": 23,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "init_ctx",
+  "line": 46,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "cli",
+  "line": 64,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "set_command",
+  "line": 77,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "remove_command",
+  "line": 106,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "append_value_command",
+  "line": 122,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "insert_value_command",
+  "line": 154,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "remove_value_command",
+  "line": 185,
+  "kind": "function"
+ },
+ {
+  "file": "src/octoprint/cli/config.py",
+  "name": "get_command",
+  "line": 224,
+  "kind": "function"
+ }
+]
