@@ -1,0 +1,36 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "rip33-cromaveu",
+  "role": "CROMAVEU",
+  "source": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/tree/aulas/rip-33-experiencias",
+  "nodes": [
+    {
+      "id": "lesson",
+      "type": "lesson",
+      "label": "Preservar os tons de destaque quente e sucesso usados na interface junto da paleta de origem.",
+      "tags": [
+        "rip33",
+        "CROMAVEU"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "paleta",
+      "type": "evidence",
+      "label": "CROMAVEU / paleta",
+      "source": "amostras.json#/0",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "paleta",
+      "to": "lesson",
+      "type": "supports"
+    }
+  ],
+  "neural_training": false
+}

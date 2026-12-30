@@ -1,0 +1,17 @@
+[
+  {
+    "id": "paleta",
+    "tokens": {
+      "surface": "#100C22",
+      "primary": "#826BFF",
+      "accent": "#F05EA8",
+      "warm": "#FFB18E",
+      "success": "#55E1CF",
+      "ink": "#F7F4FF"
+    },
+    "used": [
+      "success",
+      "warm"
+    ]
+  }
+]

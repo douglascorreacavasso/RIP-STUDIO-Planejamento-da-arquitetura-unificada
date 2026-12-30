@@ -168,9 +168,35 @@ module.exports=win=>{
   const lang=files.map(f=>({'.cs':'C#','.vb':'VB','.py':'Python','.js':'JS','.html':'HTML','.ts':'TS','.java':'Java'})[p.extname(f).toLowerCase()]).find(Boolean)
   return {lang:lang||'—',git:files.includes('.git'),count:1+Number(!!lang)+Number(files.some(f=>/\.exe$/i.test(f)))}
  }
- if(key==='library7')return library()
+  // As opções chegam ao renderer como rótulos. A raiz é sempre resolvida aqui.
+ function lessonRoots(){
+  const roots=new Map()
+  function include(title,root){
+   try{
+    if(!p.isAbsolute(root)||!fs.lstatSync(root).isDirectory())return
+    if(!roots.has(title))roots.set(title,root)
+   }catch(e){if(!['ENOENT','EPERM','EACCES','ENOTDIR'].includes(e.code))throw e}
+  }
+  const programs=p.join(process.env.LOCALAPPDATA||app.getPath('appData'),'Programs')
+  include('Instalado · Origami Studio',p.join(programs,'Origami-Studio'))
+  include('Instalado · CIS (web)',p.join(programs,'CIS','web'))
+  const clones=p.join(app.getPath('documents'),'RIP','Clones')
+  if(fs.existsSync(clones))for(const ent of fs.readdirSync(clones,{withFileTypes:true})){
+   if(ent.isDirectory()&&!ent.isSymbolicLink()&&!/^[._]/.test(ent.name))include('Clone · '+ent.name,p.join(clones,ent.name))
+  }
+  const known=new Set()
+  for(const item of load8()){
+   if(!item.root||known.has(item.root))continue
+   known.add(item.root)
+   include('Biblioteca · '+p.basename(item.root)+' · '+known.size,item.root)
+  }
+  for(const n of library())include('GitHub · '+n,p.join(base,n))
+  return roots
+ }
+
+ if(key==='library7')return d?.lesson?[...lessonRoots().keys()]:library()
  if(key==='study7'){
-  const root=d.project?(library().includes(d.project)?p.join(base,d.project):null):d.session?sessions.get(d.session)?.root:await choose('Escolha o programa para estudar')
+  const root=d.project?(d.lesson?lessonRoots().get(d.project):(library().includes(d.project)?p.join(base,d.project):null)):d.session?sessions.get(d.session)?.root:await choose('Escolha o programa para estudar')
   if(!root)return
   const map=study.inspect(root),id=require('crypto').randomUUID()
   sessions.set(id,{root,map,readOnly:true});gather8(root,map)

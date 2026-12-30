@@ -545,7 +545,7 @@ show=function(v){
  if(v==='home')start()
  if(names8[v]){$('viewname').textContent=names8[v];document.title='RIP Studio • '+names8[v]}
  if(v==='ferramentas')W.prepend(bar(b('Bancada de estresse',()=>show('benchmark')),b('n8n',n8nPanel),b('Biblioteca',()=>show('acervo')),b('Salvar projeto',()=>$('save').click()),b('Abrir projeto',()=>$('load').click())))
- if(v==='lessons')W.prepend(bar(b('Estudar projeto',()=>W.querySelector('.class7')?.scrollIntoView()),b('Cursos anteriores',()=>{const d=W.querySelector('details:not(.tree details)');if(d){d.open=true;d.scrollIntoView()}})))
+ if(v==='lessons')W.prepend(bar(b('Laboratório · Jogos e terminal',()=>RIPLab.open()),b('Estudar projeto',()=>W.querySelector('.class7')?.scrollIntoView()),b('Cursos anteriores',()=>{const d=W.querySelector('details:not(.tree details)');if(d){d.open=true;d.scrollIntoView()}})))
 
  if(['history','learning-graph'].includes(v)){let panel=el('section',undefined,'archive');if(v==='home')W.firstChild.after(panel);else W.prepend(panel);if(v==='learning-graph')graph(panel);else historyPanel(panel).catch(e=>status(e.message))}
  if(v==='novaobs')mimic9()
@@ -797,19 +797,18 @@ async function classRoom(session){
  earlier.append(el('summary','Cursos e exercícios anteriores'),...Array.from(W.children));W.append(shell,earlier)
  const projects=el('select'),pages=el('select'),search=el('input'),tree=el('div',undefined,'tree'),middle=el('div'),detail=el('div',undefined,'detail7')
  search.placeholder='Buscar programa…'
- nav.append(el('h2','Aula visual'),search,projects,b('Outra pasta',()=>open('')),pages)
+ nav.append(el('h2','Aula visual'),b('Arquivos',()=>tree.classList.toggle('rx-open')),search,projects,b('Outra pasta',()=>open('').catch(fail)),pages)
  shell.append(nav,report,area);area.append(tree,middle,detail)
  let map,revision=0
- const all=await call('library7')
- function options(){projects.replaceChildren();for(const s of all.filter(n=>n.toLowerCase().includes(search.value.toLowerCase())))projects.append(el('option',s))}
- options();search.oninput=options;search.onkeydown=e=>{if(e.key==='Enter'&&projects.value)open(projects.value).catch(fail)}
+ const all=await call('library7',{lesson:true})
+ function options(){projects.replaceChildren(el('option','Escolha um programa…'));projects.firstChild.value='';projects.firstChild.disabled=true;projects.firstChild.selected=true;for(const s of all.filter(n=>n.toLowerCase().includes(search.value.toLowerCase())))projects.append(el('option',s))}
+ options();search.oninput=options;search.onkeydown=e=>{if(e.key==='Enter'&&projects.options[1])open(projects.options[1].value).catch(fail)}
  projects.onchange=()=>open(projects.value).catch(fail);pages.onchange=()=>screen(pages.value).catch(fail)
  function fail(e){report.textContent=e.message}
  async function open(project,token){
-  const rev=++revision,antes=report.textContent;report.textContent='Indexando telas e símbolos…'
-  const result=await call('study7',{project,session:token});if(rev!==revision)return
-  if(!result){report.textContent=antes;return}
-  map=result;projects.value=project
+  const rev=++revision;report.textContent='Indexando telas e símbolos…'
+  const result=await call('study7',{project,session:token,lesson:true});if(rev!==revision)return;if(!result){report.textContent='Nenhum projeto aberto. Selecione uma pasta disponível.';return}
+  map=result;area.hidden=false;shell.querySelector('.rx-gallery')?.remove();projects.value=project
   report.textContent=map.root+'  •  '+map.files.length+' fontes  /  '+map.screens.length+' documentos HTML  /  '+map.symbols.length+' símbolos indexados  /  '+map.skipped+' ignorados'+(map.limited?' • leitura parcial':'')
   pages.replaceChildren();tree.replaceChildren();middle.replaceChildren();detail.replaceChildren()
   const dirs=new Map([['',tree]])
@@ -839,7 +838,9 @@ async function classRoom(session){
   if(!/\.html?$/i.test(name)){
    const symbols=map.symbols.filter(s=>s[0]===name),list=el('div',undefined,'tree')
    middle.append(el('h3',name),list)
-   const focus=i=>{detail.replaceChildren();excerpt('FONTE',name,i+1,lines[0][1].slice(i,i+10).join('\n'))}
+   const focus=i=>{detail.replaceChildren();RIPLab.inspect({detail,info:{desc:name,tipo:'arquivo',tag:'fonte',fonte:{arquivo:name,linha:i+1,doMesmo:true},regras:[]},docs,map,name,cmd:()=>{},call})}
+   const line=el('input');line.type='number';line.min=1;line.max=lines[0][1].length;line.value=1;line.title='Número da linha'
+   list.append(line,b('Ir à linha',()=>focus(Math.max(0,Math.min(+line.max-1,Math.floor(+line.value)-1)))))
    for(const [,symbol] of symbols)list.append(b(symbol,()=>focus(Math.max(0,lines[0][1].findIndex(x=>x.includes(symbol))))))
    list.append(el('pre',src.slice(0,60000)));focus(0);return
   }
@@ -920,8 +921,20 @@ async function classRoom(session){
   d.addEventListener('click',e=>{e.preventDefault();const n=e.target.closest('[data-rip7]');if(targets.includes(n))focus(targets.indexOf(n))},true)
   focus(0)
  }
- if(!session&&!all.length){report.textContent='Nenhum programa encontrado na pasta GitHub. Use Outra pasta para escolher um.';return}
-  await open(session?'':all.find(n=>n.toLowerCase()==='origami')||all[0],session)
+ if(session)await open('',session)
+ else{
+  report.textContent='Escolha um projeto de confiança para carregar a prévia. O primeiro clique explica o código e o segundo usa o controle.'
+  const gallery=el('section',undefined,'rx-gallery')
+  function cards(){
+   gallery.replaceChildren()
+   for(const item of all.filter(n=>n.toLowerCase().includes(search.value.toLowerCase()))){
+    const card=b('',()=>open(item).catch(fail)),[kind,...rest]=item.split(' · ')
+    card.append(el('small',kind),el('strong',rest.join(' · ')||kind),el('span','Estudar →'))
+    gallery.append(card)
+   }
+  }
+  area.after(gallery);area.hidden=true;cards();search.addEventListener('input',cards)
+ }
 }
 
 
@@ -1293,17 +1306,22 @@ function aulaViva10({middle,detail,map,name,docs,excerpt,voltar}){
  const tools=bar(),tools2=bar(),frame=el('iframe'),guia=el('p','1 · Use o site normalmente (clique em Iniciar etc.).   2 · Quando a animação aparecer, ⏸ Congelar.   3 · Apontar e clique nela — ou clique numa linha de “O que aconteceu”.','guia10')
  const linhaTempo=el('div',undefined,'tempo10'),contagem=el('span','')
  frame.className='vivo10';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock');frame.allow='autoplay; fullscreen';frame.title='Prévia ao vivo: o site roda como no navegador'
- let modo='usar',pausado=false,cliques=[],ultimoClique=0,ultimoInfo=null,eventos=[]
+ let modo='explorar',pausado=false,cliques=[],ultimoClique=0,ultimoInfo=null,eventos=[]
  const cmd=m=>frame.contentWindow&&frame.contentWindow.postMessage(Object.assign({rip:'aula'},m),'*')
  const bUsar=b('🖱 Usar o site',()=>setModo('usar')),bApontar=b('🎯 Apontar elemento',()=>setModo('apontar'))
- function setModo(m){modo=m;bUsar.classList.toggle('accent',m==='usar');bApontar.classList.toggle('accent',m==='apontar');cmd({cmd:'modo',modo:m})}
+ const explore=b('Explorar código',()=>setModo('explorar')),track=el('div','Primeiro clique seleciona e explica. Clique de novo no mesmo item para usar.','rx-note')
+ function setModo(m){modo=m;explore.classList.toggle('accent',m==='explorar');track.hidden=m!=='explorar';guia.hidden=m==='explorar';bUsar.classList.toggle('accent',m==='usar');bApontar.classList.toggle('accent',m==='apontar');cmd({cmd:'modo',modo:m})}
  const bPausa=b('⏸ Congelar',()=>{pausado=!pausado;cmd({cmd:pausado?'pausar':'tocar'});bPausa.textContent=pausado?'▶ Continuar':'⏸ Congelar'})
  const vel=el('select');for(const v of [0.1,0.25,0.5,1,2])vel.append(Object.assign(el('option',v===1?'Velocidade normal':'Velocidade ×'+v),{value:v}));vel.value=1;vel.onchange=()=>cmd({cmd:'velocidade',vel:+vel.value})
  const passo=b('+1 quadro',()=>{if(!pausado){pausado=true;cmd({cmd:'pausar'});bPausa.textContent='▶ Continuar'}cmd({cmd:'passo',ms:50})});passo.title='Avança 50 ms com tudo congelado'
  const repetir=b('↻ Repetir em câmera lenta',()=>{const c=cliques.slice();carregar(()=>{vel.value=0.25;cmd({cmd:'velocidade',vel:0.25});cmd({cmd:'repetir',cliques:c})})});repetir.title='Recarrega o site e refaz os seus cliques a 25% da velocidade'
- tools.append(bUsar,bApontar,bPausa,passo,vel)
+ tools.append(explore,bUsar,bApontar,bPausa,passo,vel)
  tools2.append(repetir,b('Recarregar',()=>carregar()),b('Desfazer edições',()=>cmd({cmd:'desfazer'})),b('Prévia estática',voltar),contagem)
- middle.append(tools,tools2,guia,frame,el('small','O QUE ACONTECEU (clique numa linha para ver o código e o elemento)'),linhaTempo)
+ const more=el('details');more.append(el('summary','Animações, reprodução e prévia estática'),tools2)
+ for(const item of [bPausa,passo,vel])tools2.prepend(item)
+ tools.append(b('Miniatura',()=>frame.classList.toggle('rx-mini')),b('Texto maior',()=>detail.classList.toggle('rx-large')))
+ detail.append(el('small','MENTOR  /  CÓDIGO-FONTE'),el('h3','Selecione algo na prévia'),el('p','Escolha uma borda, imagem, campo ou botão. Aqui aparecem as linhas, os eventos e os estilos encontrados.'))
+ middle.append(tools,more,guia,track,frame,el('small','O QUE ACONTECEU (clique numa linha para ver o código e o elemento)'),linhaTempo)
  let aoCarregar=null
  function carregar(depois){eventos=[];linhaTempo.replaceChildren();cliques=[];aoCarregar=depois||null;pausado=false;bPausa.textContent='⏸ Congelar';frame.src=frame.dataset.base+name.split('/').map(encodeURIComponent).join('/')+'?rip='+Date.now()}
  function mostrarEvento(ev){
@@ -1357,6 +1375,10 @@ function aulaViva10({middle,detail,map,name,docs,excerpt,voltar}){
  }
  function renderInfo(info){
   ultimoInfo=info;detail.replaceChildren();detail.scrollTop=0
+  if(modo==='explorar'){
+   track.textContent='Selecionado · '+info.desc+'   →   clique novamente para usar'
+   RIPLab.inspect({detail,info,docs,map,name,cmd,call})
+  }
   detail.append(el('h3','➜  '+info.desc),el('p',info.caminho+'  •  '+info.tipo+(info.texto?'  •  “'+info.texto.slice(0,40)+'”':'')))
   if(info.camadas&&info.camadas.length>1){const c=bar(el('span','Camadas aqui:'));for(const k of info.camadas.slice(0,8)){const x=b(k.desc+(k.anim?' 🎞':''),()=>{cmd({cmd:'realcar',alvo:k.id});cmd({cmd:'info',alvo:k.id})});if(k.id===info.id)x.classList.add('accent');c.append(x)}detail.append(c)}
   // 01 elemento
@@ -1393,13 +1415,14 @@ function aulaViva10({middle,detail,map,name,docs,excerpt,voltar}){
  }
  if(ouvinteAula10)removeEventListener('message',ouvinteAula10)
  ouvinteAula10=ev=>{if(ev.source!==frame.contentWindow)return;const m=ev.data;if(!m||m.rip!=='aula')return
-  if(m.tipo==='pronto'){setModo(modo);if(aoCarregar){const f=aoCarregar;aoCarregar=null;setTimeout(f,150)}}
+  if(m.tipo==='passoReal'){track.textContent=String(m.texto).slice(0,260);track.animate([{background:'#385969'},{background:'#203743'}],650)}
+  else if(m.tipo==='pronto'){track.textContent='Página aberta · '+String(m.url).split('?')[0]+'   /   1º clique explica · 2º clique usa';setModo(modo);if(aoCarregar){const f=aoCarregar;aoCarregar=null;setTimeout(f,150)}}
   else if(m.tipo==='evento'){const e=m.evento;eventos.push(e);if(e.tipo==='clique'&&modo==='usar'){const agora=Date.now();cliques.push({seletor:e.seletor,dt:cliques.length?agora-ultimoClique:600});ultimoClique=agora}
    mostrarEvento(e);const n=eventos.filter(x=>x.tipo==='animacao').length;contagem.textContent=n?n+' animações vistas':''}
   else if(m.tipo==='selecionado')renderInfo(m.info)
   else if(m.tipo==='erro')status(m.texto)}
  addEventListener('message',ouvinteAula10)
- return call('aulaviva7',{id:map.id}).then(base=>{frame.dataset.base=base;carregar();setModo('usar')})
+ return call('aulaviva7',{id:map.id}).then(base=>{frame.dataset.base=base;carregar();setModo('explorar')})
 }
 /* experimentos da prévia estática também variam conforme o elemento (antes era sempre “+2 px”) */
 function experimentosEstaticos10(n,w){

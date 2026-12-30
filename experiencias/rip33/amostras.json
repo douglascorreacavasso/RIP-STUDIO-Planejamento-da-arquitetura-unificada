@@ -1,0 +1,1563 @@
+[
+  {
+    "id": "DroneFarm-01",
+    "title": "Primeiro voo",
+    "goal": "Ajuste a altitude para 3 metros. Visite o talhão 1 e meça a maturidade.",
+    "topic": "Argumentos e leitura de sensor",
+    "python": "decolar(3)\nir(1)\nescanear()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        1.2419595949289333
+      ],
+      [
+        "escanear",
+        1.2
+      ]
+    ],
+    "limit": 4,
+    "visual": "concluída",
+    "capture": "15845e433b5a40ca2ea7bd2008e6d4979b663092d8623b8e62245868c620fdbc",
+    "at": 1798641004696
+  },
+  {
+    "id": "DroneFarm-02",
+    "title": "Safra seletiva",
+    "goal": "Percorra os quatro talhões. Colha apenas o milho com maturidade de pelo menos 80%.",
+    "topic": "Repetição com filtro",
+    "python": "decolar(3)\nfor i in range(1, 5):\n    ir(i)\n    escanear()\n    if maduro():\n        colher()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        1.2419595949289333
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "ir",
+        1.57
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "ir",
+        1.9382204137828511
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "ir",
+        1.57
+      ],
+      [
+        "escanear",
+        1.2
+      ]
+    ],
+    "limit": 18,
+    "visual": "concluída",
+    "capture": "8b716f7ad21af8791ec9119362be433d45b99445dfea0e0d1d1da0cbd7284288",
+    "at": 1798641007045
+  },
+  {
+    "id": "DroneFarm-03",
+    "title": "Logística",
+    "goal": "Entregue as duas cargas no celeiro e recarregue a bateria.",
+    "topic": "Capacidade e ciclo de entrega",
+    "python": "decolar(3)\nir(1)\nescanear()\ncolher()\nir(3)\nescanear()\ncolher()\nvoltar()\ndescarregar()\nrecarregar()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        1.2419595949289333
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "ir",
+        1.4300000000000002
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "voltar",
+        2.088657987500748
+      ],
+      [
+        "descarregar",
+        0.65
+      ],
+      [
+        "recarregar",
+        0.65
+      ]
+    ],
+    "limit": 15,
+    "visual": "concluída",
+    "capture": "65c7ffa11401572e6ec4511c9681572feb2901ff370c5edc307dce6f14615883",
+    "at": 1798641013787
+  },
+  {
+    "id": "DroneFarm-04",
+    "title": "Frota autônoma",
+    "goal": "Distribua a colheita entre dois drones. Cada um deve entregar uma carga e voltar à base.",
+    "topic": "Estado de duas máquinas",
+    "python": "decolar(3)\nir(1)\nescanear()\ncolher()\nvoltar()\ndescarregar()\ntrocar()\ndecolar(3)\nir(3)\nescanear()\ncolher()\nvoltar()\ndescarregar()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        1.2419595949289333
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "voltar",
+        1.2419595949289333
+      ],
+      [
+        "descarregar",
+        0.65
+      ],
+      [
+        "trocar",
+        0.65
+      ],
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        2.2041949720598337
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "voltar",
+        2.2041949720598337
+      ],
+      [
+        "descarregar",
+        0.65
+      ]
+    ],
+    "limit": 19,
+    "visual": "concluída",
+    "capture": "0f5b7fae433a4ed67a3fe76fa72d5277748adc5ce349283619b4632cb2b55a4a",
+    "at": 1798641017323
+  },
+  {
+    "id": "DroneFarm-05",
+    "title": "Solo em descanso",
+    "goal": "Recupere o talhão 2. Prepare o solo, semeie trigo e aplique uma dose de água.",
+    "topic": "Ordem de operações",
+    "python": "decolar(3)\nir(2)\narar()\nsemear()\nregar()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        1.2419595949289333
+      ],
+      [
+        "arar",
+        1.4
+      ],
+      [
+        "semear",
+        1.1
+      ],
+      [
+        "regar",
+        1.6
+      ]
+    ],
+    "limit": 7,
+    "visual": "concluída",
+    "capture": "21c1a195a7c7a3f074c20ad40503eacdc4e09facbd3315307226f13c2ec03f92",
+    "at": 1798641022195
+  },
+  {
+    "id": "DroneFarm-06",
+    "title": "Estação seca",
+    "goal": "Recupere o talhão 4 e entregue uma safra nova. Use até duas doses de água.",
+    "topic": "Recursos limitados",
+    "python": "decolar(3)\nir(4)\narar()\nsemear()\nfor i in range(1, 3):\n    regar()\nescanear()\ncolher()\nvoltar()\ndescarregar()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        2.088657987500748
+      ],
+      [
+        "arar",
+        1.4
+      ],
+      [
+        "semear",
+        1.1
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "voltar",
+        2.088657987500748
+      ],
+      [
+        "descarregar",
+        0.65
+      ]
+    ],
+    "limit": 16,
+    "visual": "concluída",
+    "capture": "1aa945ebda167e7efed3d80ad7f42e7cc7e46a664e070208dcb27e8aa27085f6",
+    "at": 1798641025482
+  },
+  {
+    "id": "DroneFarm-07",
+    "title": "Irrigação seletiva",
+    "goal": "Cultive os dois talhões em repouso com quatro doses. Colha os dois sem voltar à base.",
+    "topic": "Laços aninhados",
+    "python": "decolar(3)\nfor i in range(1, 5):\n    ir(i)\n    escanear()\n    if seco():\n        arar()\n        semear()\n        for i in range(1, 3):\n            regar()\n        escanear()\n        colher()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        1.2419595949289333
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "ir",
+        1.57
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "arar",
+        1.4
+      ],
+      [
+        "semear",
+        1.1
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "ir",
+        1.9382204137828511
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "ir",
+        1.57
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "arar",
+        1.4
+      ],
+      [
+        "semear",
+        1.1
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ]
+    ],
+    "limit": 33,
+    "visual": "concluída",
+    "capture": "f386434a9ea9bc8bdf217f5b2e0879328b7fba6263e1309323bde785bc3fc2c4",
+    "at": 1798641031397
+  },
+  {
+    "id": "DroneFarm-08",
+    "title": "Cooperativa solar",
+    "goal": "Descarregue quatro caixas com dois drones. Plante nos talhões 2 e 4. No retorno recarregue cada drone.",
+    "topic": "Planejamento da frota",
+    "python": "decolar(3)\nir(1)\nescanear()\ncolher()\nir(2)\narar()\nsemear()\nfor i in range(1, 3):\n    regar()\nescanear()\ncolher()\nvoltar()\ndescarregar()\nrecarregar()\ntrocar()\ndecolar(3)\nir(3)\nescanear()\ncolher()\nir(4)\narar()\nsemear()\nfor i in range(1, 3):\n    regar()\nescanear()\ncolher()\nvoltar()\ndescarregar()\nrecarregar()",
+    "actions": [
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        1.2419595949289333
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "ir",
+        1.57
+      ],
+      [
+        "arar",
+        1.4
+      ],
+      [
+        "semear",
+        1.1
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "voltar",
+        1.2419595949289333
+      ],
+      [
+        "descarregar",
+        0.65
+      ],
+      [
+        "recarregar",
+        0.65
+      ],
+      [
+        "trocar",
+        0.65
+      ],
+      [
+        "decolar",
+        0.65
+      ],
+      [
+        "ir",
+        2.2041949720598337
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "ir",
+        1.57
+      ],
+      [
+        "arar",
+        1.4
+      ],
+      [
+        "semear",
+        1.1
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "regar",
+        1.6
+      ],
+      [
+        "escanear",
+        1.2
+      ],
+      [
+        "colher",
+        1.7
+      ],
+      [
+        "voltar",
+        2.015247584249853
+      ],
+      [
+        "descarregar",
+        0.65
+      ],
+      [
+        "recarregar",
+        0.65
+      ]
+    ],
+    "limit": 43,
+    "visual": "concluída",
+    "capture": "4a4c7d8e8677892fedfa68fdcc935e93fafeb699f3eaf85b6258af1b4daef0af",
+    "at": 1798641042464
+  },
+  {
+    "id": "MarsCode-01",
+    "title": "Curva no cânion",
+    "goal": "Avance 3 m, gire 90° à direita e chegue ao sinal azul em (4, 3).",
+    "topic": "Coordenadas e orientação",
+    "python": "avancar(3)\ngirar(90)\navancar(4)",
+    "actions": [
+      [
+        "avancar",
+        1.2
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        1.6
+      ]
+    ],
+    "limit": 5,
+    "visual": "concluída",
+    "capture": "3413b7b45ea4391f986c85411efc9fd38cfb7a6890e6372bc39967a7103dbc36",
+    "at": 1798641328208
+  },
+  {
+    "id": "MarsCode-02",
+    "title": "Radar de proximidade",
+    "goal": "Aproxime-se da rocha. Leia o radar e gire à direita se houver obstáculo. Vá até (4, 4).",
+    "topic": "Decisão pelo radar",
+    "python": "avancar(4)\nmedir()\nif obstaculo():\n    girar(90)\navancar(4)",
+    "actions": [
+      [
+        "avancar",
+        1.6
+      ],
+      [
+        "medir",
+        1.4
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        1.6
+      ]
+    ],
+    "limit": 7,
+    "visual": "concluída",
+    "capture": "171dee59d813bf23647f41ba19910e8af43d52c3b8621c82e416004a45f75cdf",
+    "at": 1798641050443
+  },
+  {
+    "id": "MarsCode-03",
+    "title": "Salto marciano",
+    "goal": "Transponha a fissura e pouse no planalto em (0, 8). Gravidade de 3,71 m/s².",
+    "topic": "Movimento vertical",
+    "python": "avancar(3)\nsaltar(3)\navancar(1)",
+    "actions": [
+      [
+        "avancar",
+        1.2
+      ],
+      [
+        "saltar",
+        1.6172506738544474
+      ],
+      [
+        "avancar",
+        0.4
+      ]
+    ],
+    "limit": 4,
+    "visual": "concluída",
+    "capture": "b980534759d856c6cf5e569059a4cd2663418daa14027988a1cc2c29952a8f14",
+    "at": 1798641052398
+  },
+  {
+    "id": "MarsCode-04",
+    "title": "Expedição mineral",
+    "goal": "Colete amostras em (4, 3) e (4, 9). Regresse à estação inicial.",
+    "topic": "Amostras e retorno",
+    "python": "avancar(3)\ngirar(90)\navancar(4)\ncoletar()\ngirar(-90)\navancar(6)\ncoletar()\ngirar(180)\navancar(9)\ngirar(90)\navancar(4)",
+    "actions": [
+      [
+        "avancar",
+        1.2
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        1.6
+      ],
+      [
+        "coletar",
+        0.65
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        2.4
+      ],
+      [
+        "coletar",
+        0.65
+      ],
+      [
+        "girar",
+        1.7863636363636364
+      ],
+      [
+        "avancar",
+        3.6
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        1.6
+      ]
+    ],
+    "limit": 19,
+    "visual": "concluída",
+    "capture": "4d33d0107a18d5d53bb23b412a487714d2c815e55d75678433d3705c5d3accb6",
+    "at": 1798641055623
+  },
+  {
+    "id": "MarsCode-05",
+    "title": "Painel sob poeira",
+    "goal": "Vá ao coletor solar em (−7, 1). Limpe o painel, carregue e chegue a (−7, 11).",
+    "topic": "Energia e manutenção",
+    "python": "avancar(1)\ngirar(-90)\navancar(7)\nlimpar()\ncarregar()\ngirar(90)\navancar(10)",
+    "actions": [
+      [
+        "avancar",
+        0.4
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        2.8
+      ],
+      [
+        "limpar",
+        1.8
+      ],
+      [
+        "carregar",
+        1.8
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        4
+      ]
+    ],
+    "limit": 15,
+    "visual": "concluída",
+    "capture": "85d870c4a180c3cfde27b14f46b6836ccc37d7ff77b79e0f4393978cad21b927",
+    "at": 1798641331633
+  },
+  {
+    "id": "MarsCode-06",
+    "title": "Gelo enterrado",
+    "goal": "Alcance (4, 9), analise o subsolo e perfure até 3 metros. Transmita a descoberta.",
+    "topic": "Sondagem e telemetria",
+    "python": "avancar(3)\ngirar(90)\navancar(4)\ngirar(-90)\navancar(6)\nanalisar()\nperfurar(3)\ntransmitir()",
+    "actions": [
+      [
+        "avancar",
+        1.2
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        1.6
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        2.4
+      ],
+      [
+        "analisar",
+        2
+      ],
+      [
+        "perfurar",
+        2
+      ],
+      [
+        "transmitir",
+        2.4
+      ]
+    ],
+    "limit": 16,
+    "visual": "concluída",
+    "capture": "ba881b0c9de3334b8f7d8a865bad377fc22b27d04ea2285fd3ddf93ec8b1a476",
+    "at": 1798641065933
+  },
+  {
+    "id": "MarsCode-07",
+    "title": "Rede de balizas",
+    "goal": "Instale três repetidores em (−7, 1), (−7, 6) e (−7, 11). Transmita no último ponto.",
+    "topic": "Cobertura por repetidores",
+    "python": "avancar(1)\ngirar(-90)\navancar(7)\nbaliza()\ngirar(90)\nfor i in range(1, 3):\n    avancar(5)\n    baliza()\ntransmitir()",
+    "actions": [
+      [
+        "avancar",
+        0.4
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        2.8
+      ],
+      [
+        "baliza",
+        1.5
+      ],
+      [
+        "girar",
+        0.9681818181818183
+      ],
+      [
+        "avancar",
+        2
+      ],
+      [
+        "baliza",
+        1.5
+      ],
+      [
+        "avancar",
+        2
+      ],
+      [
+        "baliza",
+        1.5
+      ],
+      [
+        "transmitir",
+        2.4
+      ]
+    ],
+    "limit": 19,
+    "visual": "concluída",
+    "capture": "9fd1eb2f4980a26a77f2c791b3b10ac24009b3031274794e28d775a38699019f",
+    "at": 1798641070200
+  },
+  {
+    "id": "CyberGrid-01",
+    "title": "Primeiro bairro",
+    "goal": "Construa a usina no lote 1, uma estrada no 2 e uma casa no 3.",
+    "topic": "Vizinhança e custo",
+    "python": "usina(1)\nestrada(2)\ncasa(3)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "casa",
+        1.05
+      ]
+    ],
+    "limit": 4,
+    "visual": "concluída",
+    "capture": "1a2123f0b369a9a0cc46b46e29e4c6d2ce5af491cf6ed61055e2f5aea3268ce7",
+    "at": 1798641073582
+  },
+  {
+    "id": "CyberGrid-02",
+    "title": "Distrito comercial",
+    "goal": "Ligue a usina 1 à torre 9 por três vias. Use os lotes 2, 3 e 6.",
+    "topic": "Caminho em grade",
+    "python": "usina(1)\nestrada(2)\nestrada(3)\nestrada(6)\ntorre(9)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "torre",
+        1.05
+      ]
+    ],
+    "limit": 6,
+    "visual": "concluída",
+    "capture": "9c368958301932f4ec839329688b0a2a4752b8329e9dea146f082e564b4702a3",
+    "at": 1798641076027
+  },
+  {
+    "id": "CyberGrid-03",
+    "title": "Linha de defesa",
+    "goal": "Alimente a torre 9 e intercepte uma incursão com bateria no lote 5.",
+    "topic": "Cobertura de defesa",
+    "python": "usina(1)\nestrada(2)\nestrada(3)\nestrada(6)\ntorre(9)\ndefesa(5)\nataque(9)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "torre",
+        1.05
+      ],
+      [
+        "defesa",
+        1.05
+      ],
+      [
+        "ataque",
+        2.8
+      ]
+    ],
+    "limit": 11,
+    "visual": "concluída",
+    "capture": "c5dd1424e9f8004a09765131828bbc5bfc47d7b157998237060985464c99a459",
+    "at": 1798641078699
+  },
+  {
+    "id": "CyberGrid-04",
+    "title": "Cerco duplo",
+    "goal": "Proteja os lotes 9 e 7 de duas ondas. Construa ruas, torre, casa e defesas.",
+    "topic": "Consumo por onda",
+    "python": "usina(1)\nestrada(2)\nestrada(3)\nestrada(6)\ntorre(9)\nestrada(4)\ncasa(7)\ndefesa(5)\ndefesa(8)\nataque(9)\nataque(7)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "torre",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "casa",
+        1.05
+      ],
+      [
+        "defesa",
+        1.05
+      ],
+      [
+        "defesa",
+        1.05
+      ],
+      [
+        "ataque",
+        2.8
+      ],
+      [
+        "ataque",
+        2.8
+      ]
+    ],
+    "limit": 18,
+    "visual": "concluída",
+    "capture": "adc6f77971933a937ccc1fe7b83abbcededf2a43797c72b449234a4ae4ff2846",
+    "at": 1798641083446
+  },
+  {
+    "id": "CyberGrid-05",
+    "title": "Enxame no viveiro",
+    "goal": "Plante uma estufa circular no lote 3. Intercepte um enxame com laser antes que ele alcance a cobertura.",
+    "topic": "Ataque em grupo",
+    "python": "usina(1)\nestrada(2)\nestufa(3)\nlaser(5)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estufa",
+        1.05
+      ],
+      [
+        "laser",
+        1.05
+      ],
+      [
+        "ataque",
+        3.4
+      ]
+    ],
+    "limit": 9,
+    "visual": "concluída",
+    "capture": "d47daf48bc9551f1401578c1275fd538240cde561d463d9176224ce09e03b34e",
+    "at": 1798641087083
+  },
+  {
+    "id": "CyberGrid-06",
+    "title": "Hospital de campanha",
+    "goal": "Erga um hospital em cruz no lote 7. Proteja sua entrada do veículo pesado com uma barreira.",
+    "topic": "Bloqueio terrestre",
+    "python": "usina(1)\nestrada(4)\nhospital(7)\nbarreira(5)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "hospital",
+        1.05
+      ],
+      [
+        "barreira",
+        1.05
+      ],
+      [
+        "ataque",
+        3.4
+      ]
+    ],
+    "limit": 9,
+    "visual": "concluída",
+    "capture": "ae0156d48a557472a8ae9391d380820a72d05e75666f275ff586c2d164737e0a",
+    "at": 1798641090045
+  },
+  {
+    "id": "CyberGrid-07",
+    "title": "Tormenta elétrica",
+    "goal": "Leve energia ao arquivo cilíndrico no lote 9. Desvie a descarga com aterramento.",
+    "topic": "Proteção elétrica",
+    "python": "usina(1)\nestrada(2)\nestrada(3)\nestrada(6)\narquivo(9)\nterra(5)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "arquivo",
+        1.05
+      ],
+      [
+        "terra",
+        1.05
+      ],
+      [
+        "ataque",
+        3.4
+      ]
+    ],
+    "limit": 11,
+    "visual": "concluída",
+    "capture": "5e15265803d9df0f342b322b4d4addfaf58a047ab437eb3362fe240fadaab329",
+    "at": 1798641093535
+  },
+  {
+    "id": "CyberGrid-08",
+    "title": "Três frentes",
+    "goal": "Proteja a estufa 3, o hospital 7 e o arquivo 9 das três ondas. Use no máximo 44 créditos.",
+    "topic": "Alocação sob orçamento",
+    "python": "usina(1)\nestrada(2)\nestufa(3)\nestrada(4)\nhospital(7)\nlaser(5)\nbarreira(8)\nterra(6)\narquivo(9)",
+    "actions": [
+      [
+        "usina",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "estufa",
+        1.05
+      ],
+      [
+        "estrada",
+        1.05
+      ],
+      [
+        "hospital",
+        1.05
+      ],
+      [
+        "laser",
+        1.05
+      ],
+      [
+        "barreira",
+        1.05
+      ],
+      [
+        "terra",
+        1.05
+      ],
+      [
+        "arquivo",
+        1.05
+      ],
+      [
+        "ataque",
+        3.4
+      ],
+      [
+        "ataque",
+        3.4
+      ],
+      [
+        "ataque",
+        3.4
+      ]
+    ],
+    "limit": 23,
+    "visual": "concluída",
+    "capture": "2a9284c95897bbf87a27ded5d2cad8ea65748c6b878ca6683279ac083ef8d669",
+    "at": 1798641098716
+  },
+  {
+    "id": "EcoCode-01",
+    "title": "Asas articuladas",
+    "goal": "Programe a frequência das asas e suba a 2 metros.",
+    "topic": "Frequência e sustentação",
+    "python": "asas(12)\nvoar(2)",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ]
+    ],
+    "limit": 3,
+    "visual": "concluída",
+    "capture": "d1d0d9e2e9bc88e54d1d9e511f36884b788136d2492dc9856b589fa213bbb6b7",
+    "at": 1798641101837
+  },
+  {
+    "id": "EcoCode-02",
+    "title": "Seis pernas",
+    "goal": "Ative as pernas. Voe até a folha e pouse sobre ela.",
+    "topic": "Articulações e pouso",
+    "python": "asas(12)\npernas(6)\nvoar(2)\nbuscar(\"folha\")\npousar()",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "pernas",
+        0.65
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "buscar",
+        1.8576450198781715
+      ],
+      [
+        "pousar",
+        0.65
+      ]
+    ],
+    "limit": 7,
+    "visual": "concluída",
+    "capture": "68d38de07efc962c619ebd024f0f10b90273a1a37d9987441243aebd02b93a6d",
+    "at": 1798641104438
+  },
+  {
+    "id": "EcoCode-03",
+    "title": "Visão e transporte",
+    "goal": "Localize o bloco de pedra, pegue-o, retorne ao ninho e solte-o.",
+    "topic": "Alcance e carga",
+    "python": "asas(12)\npernas(6)\nvisao(10)\nvoar(2)\nbuscar(\"pedra\")\npegar()\nbuscar(\"ninho\")\nsoltar()",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "pernas",
+        0.65
+      ],
+      [
+        "visao",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "buscar",
+        2.1
+      ],
+      [
+        "pegar",
+        1.5
+      ],
+      [
+        "buscar",
+        2.1
+      ],
+      [
+        "soltar",
+        0.65
+      ]
+    ],
+    "limit": 13,
+    "visual": "concluída",
+    "capture": "d663110b63f36e9aad76f2f55548687b1d281e266c6f16f2bcf23cc0f4da05e0",
+    "at": 1798641107458
+  },
+  {
+    "id": "EcoCode-04",
+    "title": "Voo em linha reta",
+    "goal": "Voe 7 metros à frente, encontre a flor amarela e polinize-a.",
+    "topic": "Voo retilíneo",
+    "python": "asas(12)\nvisao(9)\nvoar(2)\nreto(7)\npolinizar()",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "visao",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "reto",
+        2.74
+      ],
+      [
+        "polinizar",
+        1.6
+      ]
+    ],
+    "limit": 10,
+    "visual": "concluída",
+    "capture": "a172e5322ebc7d100e604b8913687c5cc7f34a6b83dc82ea9d7ca24b30e9961f",
+    "at": 1798641111373
+  },
+  {
+    "id": "EcoCode-05",
+    "title": "Jardim inteligente",
+    "goal": "Use a visão para polinizar a flor amarela, a rosa e a azul. Volte ao ninho.",
+    "topic": "Visita sem repetição",
+    "python": "asas(12)\nvisao(12)\nvoar(2)\nbuscar(\"amarela\")\npolinizar()\nbuscar(\"rosa\")\npolinizar()\nbuscar(\"azul\")\npolinizar()\nbuscar(\"ninho\")",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "visao",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "buscar",
+        2.74
+      ],
+      [
+        "polinizar",
+        1.6
+      ],
+      [
+        "buscar",
+        2.1316862443496913
+      ],
+      [
+        "polinizar",
+        1.6
+      ],
+      [
+        "buscar",
+        3.7633724886993827
+      ],
+      [
+        "polinizar",
+        1.6
+      ],
+      [
+        "buscar",
+        4.077708763999664
+      ]
+    ],
+    "limit": 25,
+    "visual": "concluída",
+    "capture": "29b6e88e54bb8668e73f940e28a8c9c8d61f4d9e548e03b8215caa6f7ee46fd9",
+    "at": 1798641115040
+  },
+  {
+    "id": "EcoCode-06",
+    "title": "Abelha • cozinha de mel",
+    "goal": "Extraia néctar das flores amarela e rosa. Retorne à colmeia e processe as duas porções em mel.",
+    "topic": "Coleta e produção de mel",
+    "python": "asas(12)\nvisao(11)\nvoar(2)\nbuscar(\"amarela\")\nnectar()\nbuscar(\"rosa\")\nnectar()\nbuscar(\"ninho\")\nprocessar()",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "visao",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "buscar",
+        2.74
+      ],
+      [
+        "nectar",
+        1.5
+      ],
+      [
+        "buscar",
+        2.1316862443496913
+      ],
+      [
+        "nectar",
+        1.5
+      ],
+      [
+        "buscar",
+        3.518873962258113
+      ],
+      [
+        "processar",
+        2.2
+      ]
+    ],
+    "limit": 20,
+    "visual": "concluída",
+    "capture": "3c1b3d5da6c4e5f4fb7ddc997fe5c403f7e88b375899ea4e6b5a38d2d7f9f672",
+    "at": 1798641122570
+  },
+  {
+    "id": "EcoCode-07",
+    "title": "Abelha • engenharia de cera",
+    "goal": "Use uma reserva de mel para fabricar três placas. Repare o favo 2 e construa os favos 4 e 5.",
+    "topic": "Reparo e expansão",
+    "python": "cera()\nreparar(2)\nconstruir(4)\nconstruir(5)",
+    "actions": [
+      [
+        "cera",
+        0.65
+      ],
+      [
+        "reparar",
+        1.5
+      ],
+      [
+        "construir",
+        1.5
+      ],
+      [
+        "construir",
+        1.5
+      ]
+    ],
+    "limit": 6,
+    "visual": "concluída",
+    "capture": "b2d6c8db6c1228ddd6241ed07b977af6d0309ea861de3b9385934d32ce96c4b5",
+    "at": 1798641125529
+  },
+  {
+    "id": "EcoCode-08",
+    "title": "Formiga • solo vivo",
+    "goal": "Programe seis pernas. Recolha uma folha caída e transporte-a ao canteiro para fazer composto.",
+    "topic": "Formiga e compostagem",
+    "python": "pernas(6)\nandar(\"folha\")\ncortar()\nandar(\"canteiro\")\ncompostar()",
+    "actions": [
+      [
+        "pernas",
+        0.65
+      ],
+      [
+        "andar",
+        2.333452377915607
+      ],
+      [
+        "cortar",
+        0.65
+      ],
+      [
+        "andar",
+        1.739252713092609
+      ],
+      [
+        "compostar",
+        2
+      ]
+    ],
+    "limit": 9,
+    "visual": "concluída",
+    "capture": "3547914a0d2b0130d9b10e62402109947b93e45bbe991098dbd32f22df72c485",
+    "at": 1798641127886
+  },
+  {
+    "id": "EcoCode-09",
+    "title": "Ave • floresta futura",
+    "goal": "Voe até a árvore, pegue uma semente e deposite-a no canteiro adubado.",
+    "topic": "Dispersão por uma ave",
+    "python": "asas(10)\nvisao(14)\nvoar(3)\nbuscar(\"arvore\")\nsemente()\nbuscar(\"canteiro\")\nplantar()",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "visao",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "buscar",
+        2.762741699796952
+      ],
+      [
+        "semente",
+        0.65
+      ],
+      [
+        "buscar",
+        3.3977232442039735
+      ],
+      [
+        "plantar",
+        2.6
+      ]
+    ],
+    "limit": 15,
+    "visual": "concluída",
+    "capture": "ef2f5e064c70ac640b72ad07a153d152698fd154d4906b15eb4460b75e63311d",
+    "at": 1798641132020
+  },
+  {
+    "id": "EcoCode-10",
+    "title": "Cúpula • ciclo completo",
+    "goal": "Faça mel, repare a colmeia, adube o canteiro com a formiga e plante uma árvore com a ave.",
+    "topic": "Cooperação entre espécies",
+    "python": "asas(12)\nvisao(12)\nvoar(2)\nbuscar(\"amarela\")\nnectar()\nbuscar(\"rosa\")\nnectar()\nbuscar(\"ninho\")\nprocessar()\ncera()\nreparar(2)\nagente(\"formiga\")\npernas(6)\nandar(\"folha\")\ncortar()\nandar(\"canteiro\")\ncompostar()\nagente(\"ave\")\nasas(10)\nvisao(14)\nvoar(3)\nbuscar(\"arvore\")\nsemente()\nbuscar(\"canteiro\")\nplantar()",
+    "actions": [
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "visao",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "buscar",
+        2.74
+      ],
+      [
+        "nectar",
+        1.5
+      ],
+      [
+        "buscar",
+        2.1316862443496913
+      ],
+      [
+        "nectar",
+        1.5
+      ],
+      [
+        "buscar",
+        3.518873962258113
+      ],
+      [
+        "processar",
+        2.2
+      ],
+      [
+        "cera",
+        0.65
+      ],
+      [
+        "reparar",
+        1.5
+      ],
+      [
+        "agente",
+        0.65
+      ],
+      [
+        "pernas",
+        0.65
+      ],
+      [
+        "andar",
+        2.333452377915607
+      ],
+      [
+        "cortar",
+        0.65
+      ],
+      [
+        "andar",
+        1.739252713092609
+      ],
+      [
+        "compostar",
+        2
+      ],
+      [
+        "agente",
+        0.65
+      ],
+      [
+        "asas",
+        1.3
+      ],
+      [
+        "visao",
+        1.3
+      ],
+      [
+        "voar",
+        1.2
+      ],
+      [
+        "buscar",
+        2.762741699796952
+      ],
+      [
+        "semente",
+        0.65
+      ],
+      [
+        "buscar",
+        3.3977232442039735
+      ],
+      [
+        "plantar",
+        2.6
+      ]
+    ],
+    "limit": 47,
+    "visual": "concluída",
+    "capture": "5d6ee5d3c6e6d7c29ef6fd98350b9a53c204ee8eead67e7da90b7596274486ec",
+    "at": 1798641143784
+  }
+]

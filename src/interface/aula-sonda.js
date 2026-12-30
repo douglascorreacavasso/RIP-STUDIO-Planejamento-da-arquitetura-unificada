@@ -50,7 +50,78 @@ for(const tipo of ['animationstart','transitionstart']){document.addEventListene
  evento({tipo:tipo==='animationstart'?'animacao':'transicao',alvo:idDe(e),alvoDesc:desc(e),nome,duracao:ev.elapsedTime,quadros,texto:(tipo==='animationstart'?'Animação CSS "'+nome+'"':'Transição de '+nome)+' começou em '+desc(e)});
  if(pausado||vel!==1)aplicarTempo()},true)}
 /* ---------- modo: usar o site ou apontar ---------- */
-let modo='usar';const caixa=document.createElement('div');caixa.className='rip-sonda';caixa.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;border:2px solid #ffb22e;background:rgba(255,178,46,.08);border-radius:3px;display:none;transition:all .05s';
+let modo='explorar';
+// Só guarda referências fracas. Os listeners originais continuam sob controle do navegador.
+const links=new WeakMap(), created=new WeakMap()
+const add=EventTarget.prototype.addEventListener
+EventTarget.prototype.addEventListener=function(type,fn,...rest){
+ const result=add.call(this,type,fn,...rest)
+ if(fn && ['click','change','input','pointerdown','submit'].includes(type)){
+  const at=origem()
+  if(at && this instanceof Element){
+   const list=links.get(this)||[]
+   if(list.length<10)list.push({...at,type,body:typeof fn==='function'?Function.prototype.toString.call(fn).slice(0,500):''})
+   links.set(this,list)
+  }
+ }
+ return result
+}
+for(const key of ['createElement','createElementNS']){
+ const make=Document.prototype[key]
+ Document.prototype[key]=function(...args){
+  const e=make.apply(this,args),at=origem()
+  if(at)created.set(e,at)
+  return e
+ }
+}
+function explain(e){
+ const c=getComputedStyle(e), handlers=[]
+ let dest='',inline='',control='',component=''
+ for(let x=e;x&&handlers.length<12;x=x.parentElement){
+  const react=Object.keys(x).find(k=>k.startsWith('__reactFiber$'))
+  let fiber=react&&x[react]
+  for(let i=0;fiber&&i<24&&!component;i++,fiber=fiber.return)component=String(fiber.type?.displayName||fiber.type?.name||'').slice(0,80)
+  if(!control&&x.matches('a,button,input,select,textarea,[role=button]'))control=desc(x)
+  if(!dest&&x.matches('a[href]'))dest=x.getAttribute('href')
+  if(!inline&&typeof x.onclick==="function")inline=x.getAttribute('onclick')||String(x.onclick).slice(0,500)
+  for(const h of links.get(x)||[])handlers.push({...h,element:desc(x)})
+ }
+ return {handlers,component,creation:created.get(e),dest:dest.slice(0,220),inline:inline.slice(0,500),control,
+ style:[c.display,c.backgroundColor,c.color,c.border,c.padding],parents:[e,e.parentElement,e.parentElement?.parentElement].filter(Boolean).map(x=>({id:idDe(x),desc:desc(x)}))}
+}
+let armed=null
+function stop(ev){ev.preventDefault();ev.stopImmediatePropagation()}
+function target(ev){return ev.composedPath().find(n=>n instanceof Element)}
+for(const t of ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click']){
+ window.addEventListener(t,ev=>{
+  if(modo!=='explorar'||!ev.isTrusted)return
+  const e=target(ev)
+  if(!e)return
+  if(e===armed){
+   if(t==='click'){
+    armed=null;caixa.style.display=etiqueta.style.display='none'
+    manda({tipo:'passoReal',texto:'Clique liberado em '+desc(e)})
+    const before=location.href
+    let changes=0
+    const obs=new MutationObserver(ms=>{changes+=ms.length})
+    obs.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true})
+    realST(()=>{obs.disconnect();manda({tipo:'passoReal',texto:before!==location.href?'Rota aberta → '+location.pathname+location.hash:changes?'Após o clique · '+changes+' alterações na página':'Clique entregue · sem mudança visual detectada em 450 ms'})},450)
+   }
+   return
+  }
+  if(t.startsWith('touch'))ev.stopImmediatePropagation()
+  else stop(ev)
+  if(t==='click'){
+   armed=selecionado=e;mostrar(e)
+   ultimasCamadas=document.elementsFromPoint(ev.clientX,ev.clientY).slice(0,7).map(x=>({id:idDe(x),desc:desc(x)}))
+   manda({tipo:'selecionado',info:info(e)})
+  }
+ },{capture:true,passive:false})
+}
+window.addEventListener('scroll',()=>{if(armed&&armed.isConnected)mostrar(armed)},true)
+
+
+const caixa=document.createElement('div');caixa.className='rip-sonda';caixa.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;border:2px solid #ffb22e;background:rgba(255,178,46,.08);border-radius:3px;display:none;transition:all .05s';
 const etiqueta=document.createElement('div');etiqueta.className='rip-sonda';etiqueta.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;background:#102732;color:#ffd38a;font:12px system-ui;padding:2px 6px;border-radius:4px;display:none';
 document.addEventListener('DOMContentLoaded',()=>document.documentElement.append(caixa,etiqueta));
 function mostrar(e){const r=e.getBoundingClientRect();Object.assign(caixa.style,{display:'block',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});const an=animDe(e).length;etiqueta.textContent=desc(e)+(an?'  · '+an+' animação(ões)':'');Object.assign(etiqueta.style,{display:'block',left:Math.max(0,r.left)+'px',top:Math.max(0,r.top-20)+'px'})}
@@ -96,7 +167,7 @@ function info(e){const r=e.getBoundingClientRect();const brutas=animDe(e);const 
  const kfUsados={};for(const n of nomes)if(keyframes[n])kfUsados[n]=keyframes[n];
  const ligados=diario.filter(x=>x.alvo!=null&&(x.alvo===idDe(e)||(els[x.alvo]&&els[x.alvo].contains&&els[x.alvo].contains(e)))).slice(-25);
  return {id:idDe(e),tag:e.tagName.toLowerCase(),desc:desc(e),caminho:caminho(e),idAttr:e.id||'',classes:[...e.classList].filter(c=>!/^rip-/.test(c)),texto:(e.textContent||'').trim().slice(0,80),
-  fonte:linhaDe(e),tipo:tipoDe(e),retangulo:{x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)},
+  study:explain(e),fonte:linhaDe(e),tipo:tipoDe(e),retangulo:{x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)},
   animacoes:an,regras,keyframes:kfUsados,estilo:estilo(e),antes:estilo(e,'::before'),depois:estilo(e,'::after'),
   camadas:ultimasCamadas,lacos:[...lacos.values()].filter(l=>Date.now()-l.ultimo<4000||l.quadros<3).slice(0,8),historico:ligados,experimentos:experimentos(e,an)}}
 /* ---------- experimentos que fazem sentido PARA ESTE elemento (nada fixo) ---------- */
@@ -128,14 +199,14 @@ const originais=new Map();
 window.addEventListener('message',ev=>{if(ev.source!==pai)return;const m=ev.data;if(!m||m.rip!=='aula')return;
  const e=m.alvo!=null?els[m.alvo]:selecionado;
  switch(m.cmd){
-  case 'modo':modo=m.modo;if(modo!=='apontar'){caixa.style.display='none';etiqueta.style.display='none'}break;
+  case 'modo':armed=null;modo=m.modo;if(modo!=='apontar'){caixa.style.display='none';etiqueta.style.display='none'}break;
   case 'pausar':ajustar();pausado=true;aplicarTempo();manda({tipo:'tempo',pausado,vel});break;
   case 'tocar':ajustar();pausado=false;const f=filaPausa;filaPausa=[];f.forEach(fn=>realRAF(()=>fn(agora())));for(const a of todasAnimacoes())a.__ripUsuario=false;aplicarTempo();manda({tipo:'tempo',pausado,vel});break;
   case 'velocidade':ajustar();vel=+m.vel||1;aplicarTempo();manda({tipo:'tempo',pausado,vel});break;
   case 'passo':{for(const a of todasAnimacoes()){try{a.pause();a.currentTime=(a.currentTime||0)+(m.ms||100)}catch(_){}}ajustar();virt+=m.ms||100;base=realNow();const fila=filaPausa;filaPausa=[];fila.forEach(fn=>{try{fn(agora())}catch(_){}});break}
   case 'quadro':{if(!e)break;for(const [a] of animDe(e)){try{const t=a.effect.getComputedTiming();const tot=(t.activeDuration===Infinity?t.duration:t.activeDuration)||0;a.pause();a.__ripUsuario=true;a.currentTime=(t.delay||0)+tot*m.fracao}catch(_){}}break}
-  case 'info':if(e)manda({tipo:'selecionado',info:info(e)});break;
-  case 'realcar':if(e){mostrar(e);e.scrollIntoView({block:'center',behavior:'smooth'})}break;
+  case 'info':armed=null;if(e)manda({tipo:'selecionado',info:info(e)});break;
+  case 'realcar':if(e){mostrar(e);if(modo!=='explorar')e.scrollIntoView({block:'center',behavior:'smooth'})}break;
   case 'estilo':{if(!e)break;const k=idDe(e);if(!originais.has(k))originais.set(k,e.getAttribute('style'));for(const [p,v] of Object.entries(m.css||{}))e.style.setProperty(p,v,'important');
    if(m.reiniciar){const n=e.style.animationName;e.style.setProperty('animation-name','none','important');void e.offsetWidth;e.style.removeProperty('animation-name');if(m.css&&m.css['animation-name'])e.style.setProperty('animation-name',m.css['animation-name'],'important')}
    manda({tipo:'selecionado',info:info(e)});break}

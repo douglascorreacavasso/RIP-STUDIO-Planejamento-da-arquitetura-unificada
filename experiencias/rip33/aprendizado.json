@@ -1,0 +1,2200 @@
+{
+  "schema": "rip-learning-graph/1",
+  "version": 1,
+  "enabled": true,
+  "nodes": [
+    {
+      "id": "project:rip33",
+      "type": "projeto",
+      "label": "rip33",
+      "count": 33,
+      "last": 1798641143784
+    },
+    {
+      "id": "course:DroneFarm",
+      "type": "curso",
+      "label": "DroneFarm",
+      "count": 8,
+      "last": 1798641042464
+    },
+    {
+      "id": "lesson:DroneFarm:01",
+      "type": "aula",
+      "label": "Aula DroneFarm.01",
+      "count": 1,
+      "last": 1798641004696
+    },
+    {
+      "id": "topic:b8884d20",
+      "type": "tema",
+      "label": "Argumentos e leitura de sensor",
+      "count": 1,
+      "last": 1798641004696
+    },
+    {
+      "id": "file:f4da4867",
+      "type": "arquivo",
+      "label": "course.js",
+      "count": 33,
+      "last": 1798641143784
+    },
+    {
+      "id": "evidence:60be738b",
+      "type": "evidencia",
+      "label": "Evidência 60be738b",
+      "count": 1,
+      "last": 1798641004696
+    },
+    {
+      "id": "lesson:DroneFarm:02",
+      "type": "aula",
+      "label": "Aula DroneFarm.02",
+      "count": 1,
+      "last": 1798641007045
+    },
+    {
+      "id": "topic:28612470",
+      "type": "tema",
+      "label": "Repetição com filtro",
+      "count": 1,
+      "last": 1798641007045
+    },
+    {
+      "id": "evidence:122f9de0",
+      "type": "evidencia",
+      "label": "Evidência 122f9de0",
+      "count": 1,
+      "last": 1798641007045
+    },
+    {
+      "id": "lesson:DroneFarm:03",
+      "type": "aula",
+      "label": "Aula DroneFarm.03",
+      "count": 1,
+      "last": 1798641013787
+    },
+    {
+      "id": "topic:c22fe210",
+      "type": "tema",
+      "label": "Capacidade e ciclo de entrega",
+      "count": 1,
+      "last": 1798641013787
+    },
+    {
+      "id": "evidence:7b4f5a72",
+      "type": "evidencia",
+      "label": "Evidência 7b4f5a72",
+      "count": 1,
+      "last": 1798641013787
+    },
+    {
+      "id": "lesson:DroneFarm:04",
+      "type": "aula",
+      "label": "Aula DroneFarm.04",
+      "count": 1,
+      "last": 1798641017323
+    },
+    {
+      "id": "topic:fe9234a4",
+      "type": "tema",
+      "label": "Estado de duas máquinas",
+      "count": 1,
+      "last": 1798641017323
+    },
+    {
+      "id": "evidence:29ec2e48",
+      "type": "evidencia",
+      "label": "Evidência 29ec2e48",
+      "count": 1,
+      "last": 1798641017323
+    },
+    {
+      "id": "lesson:DroneFarm:05",
+      "type": "aula",
+      "label": "Aula DroneFarm.05",
+      "count": 1,
+      "last": 1798641022195
+    },
+    {
+      "id": "topic:b33cd8a6",
+      "type": "tema",
+      "label": "Ordem de operações",
+      "count": 1,
+      "last": 1798641022195
+    },
+    {
+      "id": "evidence:7b4c5948",
+      "type": "evidencia",
+      "label": "Evidência 7b4c5948",
+      "count": 1,
+      "last": 1798641022195
+    },
+    {
+      "id": "lesson:DroneFarm:06",
+      "type": "aula",
+      "label": "Aula DroneFarm.06",
+      "count": 1,
+      "last": 1798641025482
+    },
+    {
+      "id": "topic:7fa271a9",
+      "type": "tema",
+      "label": "Recursos limitados",
+      "count": 1,
+      "last": 1798641025482
+    },
+    {
+      "id": "evidence:42ef3e81",
+      "type": "evidencia",
+      "label": "Evidência 42ef3e81",
+      "count": 1,
+      "last": 1798641025482
+    },
+    {
+      "id": "lesson:DroneFarm:07",
+      "type": "aula",
+      "label": "Aula DroneFarm.07",
+      "count": 1,
+      "last": 1798641031397
+    },
+    {
+      "id": "topic:a1d80246",
+      "type": "tema",
+      "label": "Laços aninhados",
+      "count": 1,
+      "last": 1798641031397
+    },
+    {
+      "id": "evidence:10f2cdb0",
+      "type": "evidencia",
+      "label": "Evidência 10f2cdb0",
+      "count": 1,
+      "last": 1798641031397
+    },
+    {
+      "id": "lesson:DroneFarm:08",
+      "type": "aula",
+      "label": "Aula DroneFarm.08",
+      "count": 1,
+      "last": 1798641042464
+    },
+    {
+      "id": "topic:ea20f29e",
+      "type": "tema",
+      "label": "Planejamento da frota",
+      "count": 1,
+      "last": 1798641042464
+    },
+    {
+      "id": "evidence:ec691638",
+      "type": "evidencia",
+      "label": "Evidência ec691638",
+      "count": 1,
+      "last": 1798641042464
+    },
+    {
+      "id": "course:MarsCode",
+      "type": "curso",
+      "label": "MarsCode",
+      "count": 7,
+      "last": 1798641070200
+    },
+    {
+      "id": "lesson:MarsCode:01",
+      "type": "aula",
+      "label": "Aula MarsCode.01",
+      "count": 1,
+      "last": 1798641328208
+    },
+    {
+      "id": "topic:bc671a12",
+      "type": "tema",
+      "label": "Coordenadas e orientação",
+      "count": 1,
+      "last": 1798641328208
+    },
+    {
+      "id": "evidence:a4724542",
+      "type": "evidencia",
+      "label": "Evidência a4724542",
+      "count": 1,
+      "last": 1798641328208
+    },
+    {
+      "id": "lesson:MarsCode:02",
+      "type": "aula",
+      "label": "Aula MarsCode.02",
+      "count": 1,
+      "last": 1798641050443
+    },
+    {
+      "id": "topic:be6dd8a9",
+      "type": "tema",
+      "label": "Decisão pelo radar",
+      "count": 1,
+      "last": 1798641050443
+    },
+    {
+      "id": "evidence:2c8039ad",
+      "type": "evidencia",
+      "label": "Evidência 2c8039ad",
+      "count": 1,
+      "last": 1798641050443
+    },
+    {
+      "id": "lesson:MarsCode:03",
+      "type": "aula",
+      "label": "Aula MarsCode.03",
+      "count": 1,
+      "last": 1798641052398
+    },
+    {
+      "id": "topic:dad09aa5",
+      "type": "tema",
+      "label": "Movimento vertical",
+      "count": 1,
+      "last": 1798641052398
+    },
+    {
+      "id": "evidence:6ce8a54f",
+      "type": "evidencia",
+      "label": "Evidência 6ce8a54f",
+      "count": 1,
+      "last": 1798641052398
+    },
+    {
+      "id": "lesson:MarsCode:04",
+      "type": "aula",
+      "label": "Aula MarsCode.04",
+      "count": 1,
+      "last": 1798641055623
+    },
+    {
+      "id": "topic:76b7c965",
+      "type": "tema",
+      "label": "Amostras e retorno",
+      "count": 1,
+      "last": 1798641055623
+    },
+    {
+      "id": "evidence:532c8d8a",
+      "type": "evidencia",
+      "label": "Evidência 532c8d8a",
+      "count": 1,
+      "last": 1798641055623
+    },
+    {
+      "id": "lesson:MarsCode:05",
+      "type": "aula",
+      "label": "Aula MarsCode.05",
+      "count": 1,
+      "last": 1798641331633
+    },
+    {
+      "id": "topic:5fd5effc",
+      "type": "tema",
+      "label": "Energia e manutenção",
+      "count": 1,
+      "last": 1798641331633
+    },
+    {
+      "id": "evidence:b5cb6066",
+      "type": "evidencia",
+      "label": "Evidência b5cb6066",
+      "count": 1,
+      "last": 1798641331633
+    },
+    {
+      "id": "lesson:MarsCode:06",
+      "type": "aula",
+      "label": "Aula MarsCode.06",
+      "count": 1,
+      "last": 1798641065933
+    },
+    {
+      "id": "topic:858eef16",
+      "type": "tema",
+      "label": "Sondagem e telemetria",
+      "count": 1,
+      "last": 1798641065933
+    },
+    {
+      "id": "evidence:b6bcfc93",
+      "type": "evidencia",
+      "label": "Evidência b6bcfc93",
+      "count": 1,
+      "last": 1798641065933
+    },
+    {
+      "id": "lesson:MarsCode:07",
+      "type": "aula",
+      "label": "Aula MarsCode.07",
+      "count": 1,
+      "last": 1798641070200
+    },
+    {
+      "id": "topic:3aec2fcd",
+      "type": "tema",
+      "label": "Cobertura por repetidores",
+      "count": 1,
+      "last": 1798641070200
+    },
+    {
+      "id": "evidence:f8afe52c",
+      "type": "evidencia",
+      "label": "Evidência f8afe52c",
+      "count": 1,
+      "last": 1798641070200
+    },
+    {
+      "id": "course:CyberGrid",
+      "type": "curso",
+      "label": "CyberGrid",
+      "count": 8,
+      "last": 1798641098716
+    },
+    {
+      "id": "lesson:CyberGrid:01",
+      "type": "aula",
+      "label": "Aula CyberGrid.01",
+      "count": 1,
+      "last": 1798641073582
+    },
+    {
+      "id": "topic:1ebdacdb",
+      "type": "tema",
+      "label": "Vizinhança e custo",
+      "count": 1,
+      "last": 1798641073582
+    },
+    {
+      "id": "evidence:143faf34",
+      "type": "evidencia",
+      "label": "Evidência 143faf34",
+      "count": 1,
+      "last": 1798641073582
+    },
+    {
+      "id": "lesson:CyberGrid:02",
+      "type": "aula",
+      "label": "Aula CyberGrid.02",
+      "count": 1,
+      "last": 1798641076027
+    },
+    {
+      "id": "topic:a5621263",
+      "type": "tema",
+      "label": "Caminho em grade",
+      "count": 1,
+      "last": 1798641076027
+    },
+    {
+      "id": "evidence:6b041ba4",
+      "type": "evidencia",
+      "label": "Evidência 6b041ba4",
+      "count": 1,
+      "last": 1798641076027
+    },
+    {
+      "id": "lesson:CyberGrid:03",
+      "type": "aula",
+      "label": "Aula CyberGrid.03",
+      "count": 1,
+      "last": 1798641078699
+    },
+    {
+      "id": "topic:540a13f1",
+      "type": "tema",
+      "label": "Cobertura de defesa",
+      "count": 1,
+      "last": 1798641078699
+    },
+    {
+      "id": "evidence:d00f61e5",
+      "type": "evidencia",
+      "label": "Evidência d00f61e5",
+      "count": 1,
+      "last": 1798641078699
+    },
+    {
+      "id": "lesson:CyberGrid:04",
+      "type": "aula",
+      "label": "Aula CyberGrid.04",
+      "count": 1,
+      "last": 1798641083446
+    },
+    {
+      "id": "topic:ecbbf6c8",
+      "type": "tema",
+      "label": "Consumo por onda",
+      "count": 1,
+      "last": 1798641083446
+    },
+    {
+      "id": "evidence:d1e96d56",
+      "type": "evidencia",
+      "label": "Evidência d1e96d56",
+      "count": 1,
+      "last": 1798641083446
+    },
+    {
+      "id": "lesson:CyberGrid:05",
+      "type": "aula",
+      "label": "Aula CyberGrid.05",
+      "count": 1,
+      "last": 1798641087083
+    },
+    {
+      "id": "topic:4d233933",
+      "type": "tema",
+      "label": "Ataque em grupo",
+      "count": 1,
+      "last": 1798641087083
+    },
+    {
+      "id": "evidence:3dd5fa1d",
+      "type": "evidencia",
+      "label": "Evidência 3dd5fa1d",
+      "count": 1,
+      "last": 1798641087083
+    },
+    {
+      "id": "lesson:CyberGrid:06",
+      "type": "aula",
+      "label": "Aula CyberGrid.06",
+      "count": 1,
+      "last": 1798641090045
+    },
+    {
+      "id": "topic:6a696b49",
+      "type": "tema",
+      "label": "Bloqueio terrestre",
+      "count": 1,
+      "last": 1798641090045
+    },
+    {
+      "id": "evidence:39766fc4",
+      "type": "evidencia",
+      "label": "Evidência 39766fc4",
+      "count": 1,
+      "last": 1798641090045
+    },
+    {
+      "id": "lesson:CyberGrid:07",
+      "type": "aula",
+      "label": "Aula CyberGrid.07",
+      "count": 1,
+      "last": 1798641093535
+    },
+    {
+      "id": "topic:758bc3bf",
+      "type": "tema",
+      "label": "Proteção elétrica",
+      "count": 1,
+      "last": 1798641093535
+    },
+    {
+      "id": "evidence:27769a7d",
+      "type": "evidencia",
+      "label": "Evidência 27769a7d",
+      "count": 1,
+      "last": 1798641093535
+    },
+    {
+      "id": "lesson:CyberGrid:08",
+      "type": "aula",
+      "label": "Aula CyberGrid.08",
+      "count": 1,
+      "last": 1798641098716
+    },
+    {
+      "id": "topic:9e8ca892",
+      "type": "tema",
+      "label": "Alocação sob orçamento",
+      "count": 1,
+      "last": 1798641098716
+    },
+    {
+      "id": "evidence:6fb4a765",
+      "type": "evidencia",
+      "label": "Evidência 6fb4a765",
+      "count": 1,
+      "last": 1798641098716
+    },
+    {
+      "id": "course:EcoCode",
+      "type": "curso",
+      "label": "EcoCode",
+      "count": 10,
+      "last": 1798641143784
+    },
+    {
+      "id": "lesson:EcoCode:01",
+      "type": "aula",
+      "label": "Aula EcoCode.01",
+      "count": 1,
+      "last": 1798641101837
+    },
+    {
+      "id": "topic:905d3208",
+      "type": "tema",
+      "label": "Frequência e sustentação",
+      "count": 1,
+      "last": 1798641101837
+    },
+    {
+      "id": "evidence:24264c0f",
+      "type": "evidencia",
+      "label": "Evidência 24264c0f",
+      "count": 1,
+      "last": 1798641101837
+    },
+    {
+      "id": "lesson:EcoCode:02",
+      "type": "aula",
+      "label": "Aula EcoCode.02",
+      "count": 1,
+      "last": 1798641104438
+    },
+    {
+      "id": "topic:b2b3a503",
+      "type": "tema",
+      "label": "Articulações e pouso",
+      "count": 1,
+      "last": 1798641104438
+    },
+    {
+      "id": "evidence:2c1145be",
+      "type": "evidencia",
+      "label": "Evidência 2c1145be",
+      "count": 1,
+      "last": 1798641104438
+    },
+    {
+      "id": "lesson:EcoCode:03",
+      "type": "aula",
+      "label": "Aula EcoCode.03",
+      "count": 1,
+      "last": 1798641107458
+    },
+    {
+      "id": "topic:ba1561bf",
+      "type": "tema",
+      "label": "Alcance e carga",
+      "count": 1,
+      "last": 1798641107458
+    },
+    {
+      "id": "evidence:c67f2dc7",
+      "type": "evidencia",
+      "label": "Evidência c67f2dc7",
+      "count": 1,
+      "last": 1798641107458
+    },
+    {
+      "id": "lesson:EcoCode:04",
+      "type": "aula",
+      "label": "Aula EcoCode.04",
+      "count": 1,
+      "last": 1798641111373
+    },
+    {
+      "id": "topic:98596de2",
+      "type": "tema",
+      "label": "Voo retilíneo",
+      "count": 1,
+      "last": 1798641111373
+    },
+    {
+      "id": "evidence:8d1bdf68",
+      "type": "evidencia",
+      "label": "Evidência 8d1bdf68",
+      "count": 1,
+      "last": 1798641111373
+    },
+    {
+      "id": "lesson:EcoCode:05",
+      "type": "aula",
+      "label": "Aula EcoCode.05",
+      "count": 1,
+      "last": 1798641115040
+    },
+    {
+      "id": "topic:1b2c30d4",
+      "type": "tema",
+      "label": "Visita sem repetição",
+      "count": 1,
+      "last": 1798641115040
+    },
+    {
+      "id": "evidence:167fe6db",
+      "type": "evidencia",
+      "label": "Evidência 167fe6db",
+      "count": 1,
+      "last": 1798641115040
+    },
+    {
+      "id": "lesson:EcoCode:06",
+      "type": "aula",
+      "label": "Aula EcoCode.06",
+      "count": 1,
+      "last": 1798641122570
+    },
+    {
+      "id": "topic:ce6641f4",
+      "type": "tema",
+      "label": "Coleta e produção de mel",
+      "count": 1,
+      "last": 1798641122570
+    },
+    {
+      "id": "evidence:1c7c8811",
+      "type": "evidencia",
+      "label": "Evidência 1c7c8811",
+      "count": 1,
+      "last": 1798641122570
+    },
+    {
+      "id": "lesson:EcoCode:07",
+      "type": "aula",
+      "label": "Aula EcoCode.07",
+      "count": 1,
+      "last": 1798641125529
+    },
+    {
+      "id": "topic:25f36a52",
+      "type": "tema",
+      "label": "Reparo e expansão",
+      "count": 1,
+      "last": 1798641125529
+    },
+    {
+      "id": "evidence:2b728c27",
+      "type": "evidencia",
+      "label": "Evidência 2b728c27",
+      "count": 1,
+      "last": 1798641125529
+    },
+    {
+      "id": "lesson:EcoCode:08",
+      "type": "aula",
+      "label": "Aula EcoCode.08",
+      "count": 1,
+      "last": 1798641127886
+    },
+    {
+      "id": "topic:7bfbd130",
+      "type": "tema",
+      "label": "Formiga e compostagem",
+      "count": 1,
+      "last": 1798641127886
+    },
+    {
+      "id": "evidence:74c60c4f",
+      "type": "evidencia",
+      "label": "Evidência 74c60c4f",
+      "count": 1,
+      "last": 1798641127886
+    },
+    {
+      "id": "lesson:EcoCode:09",
+      "type": "aula",
+      "label": "Aula EcoCode.09",
+      "count": 1,
+      "last": 1798641132020
+    },
+    {
+      "id": "topic:5b579633",
+      "type": "tema",
+      "label": "Dispersão por uma ave",
+      "count": 1,
+      "last": 1798641132020
+    },
+    {
+      "id": "evidence:21c7f9e7",
+      "type": "evidencia",
+      "label": "Evidência 21c7f9e7",
+      "count": 1,
+      "last": 1798641132020
+    },
+    {
+      "id": "lesson:EcoCode:10",
+      "type": "aula",
+      "label": "Aula EcoCode.10",
+      "count": 1,
+      "last": 1798641143784
+    },
+    {
+      "id": "topic:4cfd4564",
+      "type": "tema",
+      "label": "Cooperação entre espécies",
+      "count": 1,
+      "last": 1798641143784
+    },
+    {
+      "id": "evidence:2c3c792c",
+      "type": "evidencia",
+      "label": "Evidência 2c3c792c",
+      "count": 1,
+      "last": 1798641143784
+    }
+  ],
+  "edges": [
+    {
+      "from": "course:DroneFarm",
+      "to": "project:rip33",
+      "type": "curso-do-projeto",
+      "count": 8,
+      "last": 1798641042464
+    },
+    {
+      "from": "lesson:DroneFarm:01",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641004696
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:b8884d20",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641004696
+    },
+    {
+      "from": "file:f4da4867",
+      "to": "project:rip33",
+      "type": "arquivo-do-projeto",
+      "count": 33,
+      "last": 1798641143784
+    },
+    {
+      "from": "lesson:DroneFarm:01",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641004696
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:60be738b",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641004696
+    },
+    {
+      "from": "lesson:DroneFarm:02",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641007045
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:28612470",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641007045
+    },
+    {
+      "from": "lesson:DroneFarm:02",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641007045
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:122f9de0",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641007045
+    },
+    {
+      "from": "lesson:DroneFarm:03",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641013787
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:c22fe210",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641013787
+    },
+    {
+      "from": "lesson:DroneFarm:03",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641013787
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:7b4f5a72",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641013787
+    },
+    {
+      "from": "lesson:DroneFarm:04",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641017323
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:fe9234a4",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641017323
+    },
+    {
+      "from": "lesson:DroneFarm:04",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641017323
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:29ec2e48",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641017323
+    },
+    {
+      "from": "lesson:DroneFarm:05",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641022195
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:b33cd8a6",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641022195
+    },
+    {
+      "from": "lesson:DroneFarm:05",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641022195
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:7b4c5948",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641022195
+    },
+    {
+      "from": "lesson:DroneFarm:06",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641025482
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:7fa271a9",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641025482
+    },
+    {
+      "from": "lesson:DroneFarm:06",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641025482
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:42ef3e81",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641025482
+    },
+    {
+      "from": "lesson:DroneFarm:07",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641031397
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:a1d80246",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641031397
+    },
+    {
+      "from": "lesson:DroneFarm:07",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641031397
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:10f2cdb0",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641031397
+    },
+    {
+      "from": "lesson:DroneFarm:08",
+      "to": "course:DroneFarm",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641042464
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "topic:ea20f29e",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641042464
+    },
+    {
+      "from": "lesson:DroneFarm:08",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641042464
+    },
+    {
+      "from": "course:DroneFarm",
+      "to": "evidence:ec691638",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641042464
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "project:rip33",
+      "type": "curso-do-projeto",
+      "count": 7,
+      "last": 1798641070200
+    },
+    {
+      "from": "lesson:MarsCode:01",
+      "to": "course:MarsCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641328208
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "topic:bc671a12",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641328208
+    },
+    {
+      "from": "lesson:MarsCode:01",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641328208
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "evidence:a4724542",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641328208
+    },
+    {
+      "from": "lesson:MarsCode:02",
+      "to": "course:MarsCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641050443
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "topic:be6dd8a9",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641050443
+    },
+    {
+      "from": "lesson:MarsCode:02",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641050443
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "evidence:2c8039ad",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641050443
+    },
+    {
+      "from": "lesson:MarsCode:03",
+      "to": "course:MarsCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641052398
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "topic:dad09aa5",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641052398
+    },
+    {
+      "from": "lesson:MarsCode:03",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641052398
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "evidence:6ce8a54f",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641052398
+    },
+    {
+      "from": "lesson:MarsCode:04",
+      "to": "course:MarsCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641055623
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "topic:76b7c965",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641055623
+    },
+    {
+      "from": "lesson:MarsCode:04",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641055623
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "evidence:532c8d8a",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641055623
+    },
+    {
+      "from": "lesson:MarsCode:05",
+      "to": "course:MarsCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641331633
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "topic:5fd5effc",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641331633
+    },
+    {
+      "from": "lesson:MarsCode:05",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641331633
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "evidence:b5cb6066",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641331633
+    },
+    {
+      "from": "lesson:MarsCode:06",
+      "to": "course:MarsCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641065933
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "topic:858eef16",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641065933
+    },
+    {
+      "from": "lesson:MarsCode:06",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641065933
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "evidence:b6bcfc93",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641065933
+    },
+    {
+      "from": "lesson:MarsCode:07",
+      "to": "course:MarsCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641070200
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "topic:3aec2fcd",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641070200
+    },
+    {
+      "from": "lesson:MarsCode:07",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641070200
+    },
+    {
+      "from": "course:MarsCode",
+      "to": "evidence:f8afe52c",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641070200
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "project:rip33",
+      "type": "curso-do-projeto",
+      "count": 8,
+      "last": 1798641098716
+    },
+    {
+      "from": "lesson:CyberGrid:01",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641073582
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:1ebdacdb",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641073582
+    },
+    {
+      "from": "lesson:CyberGrid:01",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641073582
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:143faf34",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641073582
+    },
+    {
+      "from": "lesson:CyberGrid:02",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641076027
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:a5621263",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641076027
+    },
+    {
+      "from": "lesson:CyberGrid:02",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641076027
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:6b041ba4",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641076027
+    },
+    {
+      "from": "lesson:CyberGrid:03",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641078699
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:540a13f1",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641078699
+    },
+    {
+      "from": "lesson:CyberGrid:03",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641078699
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:d00f61e5",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641078699
+    },
+    {
+      "from": "lesson:CyberGrid:04",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641083446
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:ecbbf6c8",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641083446
+    },
+    {
+      "from": "lesson:CyberGrid:04",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641083446
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:d1e96d56",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641083446
+    },
+    {
+      "from": "lesson:CyberGrid:05",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641087083
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:4d233933",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641087083
+    },
+    {
+      "from": "lesson:CyberGrid:05",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641087083
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:3dd5fa1d",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641087083
+    },
+    {
+      "from": "lesson:CyberGrid:06",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641090045
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:6a696b49",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641090045
+    },
+    {
+      "from": "lesson:CyberGrid:06",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641090045
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:39766fc4",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641090045
+    },
+    {
+      "from": "lesson:CyberGrid:07",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641093535
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:758bc3bf",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641093535
+    },
+    {
+      "from": "lesson:CyberGrid:07",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641093535
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:27769a7d",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641093535
+    },
+    {
+      "from": "lesson:CyberGrid:08",
+      "to": "course:CyberGrid",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641098716
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "topic:9e8ca892",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641098716
+    },
+    {
+      "from": "lesson:CyberGrid:08",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641098716
+    },
+    {
+      "from": "course:CyberGrid",
+      "to": "evidence:6fb4a765",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641098716
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "project:rip33",
+      "type": "curso-do-projeto",
+      "count": 10,
+      "last": 1798641143784
+    },
+    {
+      "from": "lesson:EcoCode:01",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641101837
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:905d3208",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641101837
+    },
+    {
+      "from": "lesson:EcoCode:01",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641101837
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:24264c0f",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641101837
+    },
+    {
+      "from": "lesson:EcoCode:02",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641104438
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:b2b3a503",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641104438
+    },
+    {
+      "from": "lesson:EcoCode:02",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641104438
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:2c1145be",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641104438
+    },
+    {
+      "from": "lesson:EcoCode:03",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641107458
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:ba1561bf",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641107458
+    },
+    {
+      "from": "lesson:EcoCode:03",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641107458
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:c67f2dc7",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641107458
+    },
+    {
+      "from": "lesson:EcoCode:04",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641111373
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:98596de2",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641111373
+    },
+    {
+      "from": "lesson:EcoCode:04",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641111373
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:8d1bdf68",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641111373
+    },
+    {
+      "from": "lesson:EcoCode:05",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641115040
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:1b2c30d4",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641115040
+    },
+    {
+      "from": "lesson:EcoCode:05",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641115040
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:167fe6db",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641115040
+    },
+    {
+      "from": "lesson:EcoCode:06",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641122570
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:ce6641f4",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641122570
+    },
+    {
+      "from": "lesson:EcoCode:06",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641122570
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:1c7c8811",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641122570
+    },
+    {
+      "from": "lesson:EcoCode:07",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641125529
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:25f36a52",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641125529
+    },
+    {
+      "from": "lesson:EcoCode:07",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641125529
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:2b728c27",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641125529
+    },
+    {
+      "from": "lesson:EcoCode:08",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641127886
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:7bfbd130",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641127886
+    },
+    {
+      "from": "lesson:EcoCode:08",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641127886
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:74c60c4f",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641127886
+    },
+    {
+      "from": "lesson:EcoCode:09",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641132020
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:5b579633",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641132020
+    },
+    {
+      "from": "lesson:EcoCode:09",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641132020
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:21c7f9e7",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641132020
+    },
+    {
+      "from": "lesson:EcoCode:10",
+      "to": "course:EcoCode",
+      "type": "parte-de",
+      "count": 1,
+      "last": 1798641143784
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "topic:4cfd4564",
+      "type": "ensina",
+      "count": 1,
+      "last": 1798641143784
+    },
+    {
+      "from": "lesson:EcoCode:10",
+      "to": "file:f4da4867",
+      "type": "usa-arquivo",
+      "count": 1,
+      "last": 1798641143784
+    },
+    {
+      "from": "course:EcoCode",
+      "to": "evidence:2c3c792c",
+      "type": "fundamenta-se-em",
+      "count": 1,
+      "last": 1798641143784
+    }
+  ],
+  "events": [
+    {
+      "id": "event:0:62900a22",
+      "kind": "evidence",
+      "at": 1798641004696,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:01",
+        "topic:b8884d20",
+        "file:f4da4867",
+        "evidence:60be738b"
+      ],
+      "outcome": "Primeiro voo / concluída",
+      "source": "QA RIP 3D / DroneFarm-01"
+    },
+    {
+      "id": "event:1:23a6cd62",
+      "kind": "evidence",
+      "at": 1798641007045,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:02",
+        "topic:28612470",
+        "file:f4da4867",
+        "evidence:122f9de0"
+      ],
+      "outcome": "Safra seletiva / concluída",
+      "source": "QA RIP 3D / DroneFarm-02"
+    },
+    {
+      "id": "event:2:9a156d81",
+      "kind": "evidence",
+      "at": 1798641013787,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:03",
+        "topic:c22fe210",
+        "file:f4da4867",
+        "evidence:7b4f5a72"
+      ],
+      "outcome": "Logística / concluída",
+      "source": "QA RIP 3D / DroneFarm-03"
+    },
+    {
+      "id": "event:3:b073bdff",
+      "kind": "evidence",
+      "at": 1798641017323,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:04",
+        "topic:fe9234a4",
+        "file:f4da4867",
+        "evidence:29ec2e48"
+      ],
+      "outcome": "Frota autônoma / concluída",
+      "source": "QA RIP 3D / DroneFarm-04"
+    },
+    {
+      "id": "event:4:702606e1",
+      "kind": "evidence",
+      "at": 1798641022195,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:05",
+        "topic:b33cd8a6",
+        "file:f4da4867",
+        "evidence:7b4c5948"
+      ],
+      "outcome": "Solo em descanso / concluída",
+      "source": "QA RIP 3D / DroneFarm-05"
+    },
+    {
+      "id": "event:5:74792188",
+      "kind": "evidence",
+      "at": 1798641025482,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:06",
+        "topic:7fa271a9",
+        "file:f4da4867",
+        "evidence:42ef3e81"
+      ],
+      "outcome": "Estação seca / concluída",
+      "source": "QA RIP 3D / DroneFarm-06"
+    },
+    {
+      "id": "event:6:d775e2e5",
+      "kind": "evidence",
+      "at": 1798641031397,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:07",
+        "topic:a1d80246",
+        "file:f4da4867",
+        "evidence:10f2cdb0"
+      ],
+      "outcome": "Irrigação seletiva / concluída",
+      "source": "QA RIP 3D / DroneFarm-07"
+    },
+    {
+      "id": "event:7:5f897866",
+      "kind": "evidence",
+      "at": 1798641042464,
+      "nodes": [
+        "project:rip33",
+        "course:DroneFarm",
+        "lesson:DroneFarm:08",
+        "topic:ea20f29e",
+        "file:f4da4867",
+        "evidence:ec691638"
+      ],
+      "outcome": "Cooperativa solar / concluída",
+      "source": "QA RIP 3D / DroneFarm-08"
+    },
+    {
+      "id": "event:8:ef5e7937",
+      "kind": "evidence",
+      "at": 1798641328208,
+      "nodes": [
+        "project:rip33",
+        "course:MarsCode",
+        "lesson:MarsCode:01",
+        "topic:bc671a12",
+        "file:f4da4867",
+        "evidence:a4724542"
+      ],
+      "outcome": "Curva no cânion / concluída",
+      "source": "QA RIP 3D / MarsCode-01"
+    },
+    {
+      "id": "event:9:f63ce996",
+      "kind": "evidence",
+      "at": 1798641050443,
+      "nodes": [
+        "project:rip33",
+        "course:MarsCode",
+        "lesson:MarsCode:02",
+        "topic:be6dd8a9",
+        "file:f4da4867",
+        "evidence:2c8039ad"
+      ],
+      "outcome": "Radar de proximidade / concluída",
+      "source": "QA RIP 3D / MarsCode-02"
+    },
+    {
+      "id": "event:10:c9b02d92",
+      "kind": "evidence",
+      "at": 1798641052398,
+      "nodes": [
+        "project:rip33",
+        "course:MarsCode",
+        "lesson:MarsCode:03",
+        "topic:dad09aa5",
+        "file:f4da4867",
+        "evidence:6ce8a54f"
+      ],
+      "outcome": "Salto marciano / concluída",
+      "source": "QA RIP 3D / MarsCode-03"
+    },
+    {
+      "id": "event:11:8007f41d",
+      "kind": "evidence",
+      "at": 1798641055623,
+      "nodes": [
+        "project:rip33",
+        "course:MarsCode",
+        "lesson:MarsCode:04",
+        "topic:76b7c965",
+        "file:f4da4867",
+        "evidence:532c8d8a"
+      ],
+      "outcome": "Expedição mineral / concluída",
+      "source": "QA RIP 3D / MarsCode-04"
+    },
+    {
+      "id": "event:12:e6b6cecd",
+      "kind": "evidence",
+      "at": 1798641331633,
+      "nodes": [
+        "project:rip33",
+        "course:MarsCode",
+        "lesson:MarsCode:05",
+        "topic:5fd5effc",
+        "file:f4da4867",
+        "evidence:b5cb6066"
+      ],
+      "outcome": "Painel sob poeira / concluída",
+      "source": "QA RIP 3D / MarsCode-05"
+    },
+    {
+      "id": "event:13:a81a45b9",
+      "kind": "evidence",
+      "at": 1798641065933,
+      "nodes": [
+        "project:rip33",
+        "course:MarsCode",
+        "lesson:MarsCode:06",
+        "topic:858eef16",
+        "file:f4da4867",
+        "evidence:b6bcfc93"
+      ],
+      "outcome": "Gelo enterrado / concluída",
+      "source": "QA RIP 3D / MarsCode-06"
+    },
+    {
+      "id": "event:14:f977b706",
+      "kind": "evidence",
+      "at": 1798641070200,
+      "nodes": [
+        "project:rip33",
+        "course:MarsCode",
+        "lesson:MarsCode:07",
+        "topic:3aec2fcd",
+        "file:f4da4867",
+        "evidence:f8afe52c"
+      ],
+      "outcome": "Rede de balizas / concluída",
+      "source": "QA RIP 3D / MarsCode-07"
+    },
+    {
+      "id": "event:15:1f8dd36f",
+      "kind": "evidence",
+      "at": 1798641073582,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:01",
+        "topic:1ebdacdb",
+        "file:f4da4867",
+        "evidence:143faf34"
+      ],
+      "outcome": "Primeiro bairro / concluída",
+      "source": "QA RIP 3D / CyberGrid-01"
+    },
+    {
+      "id": "event:16:525abb01",
+      "kind": "evidence",
+      "at": 1798641076027,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:02",
+        "topic:a5621263",
+        "file:f4da4867",
+        "evidence:6b041ba4"
+      ],
+      "outcome": "Distrito comercial / concluída",
+      "source": "QA RIP 3D / CyberGrid-02"
+    },
+    {
+      "id": "event:17:cf85e69b",
+      "kind": "evidence",
+      "at": 1798641078699,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:03",
+        "topic:540a13f1",
+        "file:f4da4867",
+        "evidence:d00f61e5"
+      ],
+      "outcome": "Linha de defesa / concluída",
+      "source": "QA RIP 3D / CyberGrid-03"
+    },
+    {
+      "id": "event:18:6efa6535",
+      "kind": "evidence",
+      "at": 1798641083446,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:04",
+        "topic:ecbbf6c8",
+        "file:f4da4867",
+        "evidence:d1e96d56"
+      ],
+      "outcome": "Cerco duplo / concluída",
+      "source": "QA RIP 3D / CyberGrid-04"
+    },
+    {
+      "id": "event:19:4146fdb5",
+      "kind": "evidence",
+      "at": 1798641087083,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:05",
+        "topic:4d233933",
+        "file:f4da4867",
+        "evidence:3dd5fa1d"
+      ],
+      "outcome": "Enxame no viveiro / concluída",
+      "source": "QA RIP 3D / CyberGrid-05"
+    },
+    {
+      "id": "event:20:ef4956e8",
+      "kind": "evidence",
+      "at": 1798641090045,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:06",
+        "topic:6a696b49",
+        "file:f4da4867",
+        "evidence:39766fc4"
+      ],
+      "outcome": "Hospital de campanha / concluída",
+      "source": "QA RIP 3D / CyberGrid-06"
+    },
+    {
+      "id": "event:21:9318d630",
+      "kind": "evidence",
+      "at": 1798641093535,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:07",
+        "topic:758bc3bf",
+        "file:f4da4867",
+        "evidence:27769a7d"
+      ],
+      "outcome": "Tormenta elétrica / concluída",
+      "source": "QA RIP 3D / CyberGrid-07"
+    },
+    {
+      "id": "event:22:dddec0b4",
+      "kind": "evidence",
+      "at": 1798641098716,
+      "nodes": [
+        "project:rip33",
+        "course:CyberGrid",
+        "lesson:CyberGrid:08",
+        "topic:9e8ca892",
+        "file:f4da4867",
+        "evidence:6fb4a765"
+      ],
+      "outcome": "Três frentes / concluída",
+      "source": "QA RIP 3D / CyberGrid-08"
+    },
+    {
+      "id": "event:23:ed8585a6",
+      "kind": "evidence",
+      "at": 1798641101837,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:01",
+        "topic:905d3208",
+        "file:f4da4867",
+        "evidence:24264c0f"
+      ],
+      "outcome": "Asas articuladas / concluída",
+      "source": "QA RIP 3D / EcoCode-01"
+    },
+    {
+      "id": "event:24:4272ff02",
+      "kind": "evidence",
+      "at": 1798641104438,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:02",
+        "topic:b2b3a503",
+        "file:f4da4867",
+        "evidence:2c1145be"
+      ],
+      "outcome": "Seis pernas / concluída",
+      "source": "QA RIP 3D / EcoCode-02"
+    },
+    {
+      "id": "event:25:dfedaf87",
+      "kind": "evidence",
+      "at": 1798641107458,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:03",
+        "topic:ba1561bf",
+        "file:f4da4867",
+        "evidence:c67f2dc7"
+      ],
+      "outcome": "Visão e transporte / concluída",
+      "source": "QA RIP 3D / EcoCode-03"
+    },
+    {
+      "id": "event:26:54c88d4c",
+      "kind": "evidence",
+      "at": 1798641111373,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:04",
+        "topic:98596de2",
+        "file:f4da4867",
+        "evidence:8d1bdf68"
+      ],
+      "outcome": "Voo em linha reta / concluída",
+      "source": "QA RIP 3D / EcoCode-04"
+    },
+    {
+      "id": "event:27:625da747",
+      "kind": "evidence",
+      "at": 1798641115040,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:05",
+        "topic:1b2c30d4",
+        "file:f4da4867",
+        "evidence:167fe6db"
+      ],
+      "outcome": "Jardim inteligente / concluída",
+      "source": "QA RIP 3D / EcoCode-05"
+    },
+    {
+      "id": "event:28:2b40c22f",
+      "kind": "evidence",
+      "at": 1798641122570,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:06",
+        "topic:ce6641f4",
+        "file:f4da4867",
+        "evidence:1c7c8811"
+      ],
+      "outcome": "Abelha • cozinha de mel / concluída",
+      "source": "QA RIP 3D / EcoCode-06"
+    },
+    {
+      "id": "event:29:28c9c20d",
+      "kind": "evidence",
+      "at": 1798641125529,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:07",
+        "topic:25f36a52",
+        "file:f4da4867",
+        "evidence:2b728c27"
+      ],
+      "outcome": "Abelha • engenharia de cera / concluída",
+      "source": "QA RIP 3D / EcoCode-07"
+    },
+    {
+      "id": "event:30:5c0c91c3",
+      "kind": "evidence",
+      "at": 1798641127886,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:08",
+        "topic:7bfbd130",
+        "file:f4da4867",
+        "evidence:74c60c4f"
+      ],
+      "outcome": "Formiga • solo vivo / concluída",
+      "source": "QA RIP 3D / EcoCode-08"
+    },
+    {
+      "id": "event:31:6b691034",
+      "kind": "evidence",
+      "at": 1798641132020,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:09",
+        "topic:5b579633",
+        "file:f4da4867",
+        "evidence:21c7f9e7"
+      ],
+      "outcome": "Ave • floresta futura / concluída",
+      "source": "QA RIP 3D / EcoCode-09"
+    },
+    {
+      "id": "event:32:b3c06421",
+      "kind": "evidence",
+      "at": 1798641143784,
+      "nodes": [
+        "project:rip33",
+        "course:EcoCode",
+        "lesson:EcoCode:10",
+        "topic:4cfd4564",
+        "file:f4da4867",
+        "evidence:2c3c792c"
+      ],
+      "outcome": "Cúpula • ciclo completo / concluída",
+      "source": "QA RIP 3D / EcoCode-10"
+    }
+  ]
+}
