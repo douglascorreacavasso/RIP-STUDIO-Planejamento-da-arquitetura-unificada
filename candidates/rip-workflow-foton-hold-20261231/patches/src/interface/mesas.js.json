@@ -1,0 +1,44 @@
+{
+  "path": "src/interface/mesas.js",
+  "before": "71d80cb3aa43f5be0e0771d493ab89d6a096bd6c6aeea7a1d56cb23ff821f6f3",
+  "after": "24ab1a66317351ff151a837e284f0cdcf98776cc4da07d82c90d71a8b92eb54a",
+  "size": 136396,
+  "splices": [
+    {
+      "start": 38456,
+      "end": 38692,
+      "removed_sha256": "461ab150172a76c21a9696ace12af49d4be95065f860b12aca4d88f59e412f32",
+      "insert_base64": "ICAgaWYoYy5vYmplY3RpdmVQcm9ncmVzcyl7Y29uc3QgZz1jLm9iamVjdGl2ZVByb2dyZXNzO25vbWUuYXBwZW5kKGVsKCdzcGFuJyxnLmVycm9yPydPYmpldGl2b3M6IGxlaXR1cmEgaW5kaXNwb27DrXZlbCc6KGcucGhhc2V8fCdTZW0gb2JqZXRpdm8gYWJlcnRvJykrJyDCtyAnK2cucGVuZGluZysnIHBlbmRlbnRlKHMpIMK3ICcrZy5wcm92ZWQrJyBleGVjdcOnw6NvKMO1ZXMpIGNvbXByb3ZhZGEocyknKyhnLnJldmlld0hvbGRzPycgwrcgJytnLnJldmlld0hvbGRzKycgcmV2aXPDo28ow7VlcykgYW50ZXJpb3IoZXMpIGVtIEhPTEQnOicnKSkpO30K"
+    },
+    {
+      "start": 44141,
+      "end": 44429,
+      "removed_sha256": "15a30ca386a6b5e2c7901431ed6b8d184004a5b4acae936baabe1fc49a16d3f6",
+      "insert_base64": "IGZvcihjb25zdCBjIG9mIFt7aWQ6Jycsbm9tZTonVG9kb3Mgb3MgcHJvamV0b3MnfSwuLi5jcy5maWx0ZXIoeD0+IXguY2Fub25pY2FsUHJvamVjdElkfHx4LmNhbm9uaWNhbFByb2plY3RJZD09PXguaWQpLC4uLmNzLmZpbHRlcih4PT54LmNhbm9uaWNhbFByb2plY3RJZCYmeC5jYW5vbmljYWxQcm9qZWN0SWQhPT14LmlkKS5tYXAoeD0+KHsuLi54LG5vbWU6J+KGsyAnK3gubm9tZSsoeC5yZXZpZXdPbmx5PycgKEhPTEQgLyByZXZpc8OjbyBhbnRlcmlvciknOnguc291cmNlQWxpYXM/JyAoZm9udGUgLyBoaXN0w7NyaWNvKSc6JyAoZmljaGEgLyBoaXN0w7NyaWNvKScpfSkpXSl7Cg=="
+    },
+    {
+      "start": 46422,
+      "end": 46857,
+      "removed_sha256": "249c21f642bb5cba4d9b7ce1af3fbb27caea3fa95f589f38b959ddbe17382f15",
+      "insert_base64": "ICBpZihjLmxvY2FsKXtpZihjLnJldmlld0VsaWdpYmxlJiYhYy5yZXZpZXdPbmx5KWhlYWQuYXBwZW5kKGIoJ0Fzc29jaWFyIHByb2pldG8gaW5kZXBlbmRlbnRlIChyZXZpc8OjbyknLGFzeW5jKCk9Pnt0cnl7aWYoYXdhaXQgY2FsbCgnYXNzb2NpYXJSZXZpc2FvNycse2lkOmMuaWR9KSl7Y2Fzb0ZvY289Yy5pZDtob3N0LnJlcGxhY2VDaGlsZHJlbigpO2hpc3RvcnlQYW5lbChob3N0KX19Y2F0Y2goZSl7c3RhdHVzKGxpbXBvKGUpKX19KSk7aWYoYy5yZXZpZXdPbmx5KWhlYWQuYXBwZW5kKGVsKCdwJywnUmV2aXPDo28gYW50ZXJpb3I6ICcrYy5yZXZpZXdTdGF0dXMrJyDigJQgbmVuaHVtYSBhdXRvcml6YcOnw6NvIGRlIGV4ZWN1w6fDo28uJykpO2lmKCFzZWxlY3RlZCloZWFkLmFwcGVuZChiKCdDb250aW51YXInLCgpPT57Y2Fzb0ZvY289Yy5pZDtob3N0LnJlcGxhY2VDaGlsZHJlbigpO2hpc3RvcnlQYW5lbChob3N0KX0pKTtpZighYy5vYmpldGl2byYmIWMuc291cmNlTGluayYmIWMuc291cmNlQWxpYXMpaGVhZC5hcHBlbmQoYignVmluY3VsYXIgZm9udGVzIHZlcmlmaWNhZGFzJyxhc3luYygpPT57dHJ5e2lmKGF3YWl0IGNhbGwoJ3ZpbmN1bGFyRm9udGU3Jyx7aWQ6Yy5pZH0pKXtjYXNvRm9jbz1jLmlkO2hvc3QucmVwbGFjZUNoaWxkcmVuKCk7aGlzdG9yeVBhbmVsKGhvc3QpfX1jYXRjaChlKXtzdGF0dXMobGltcG8oZSkpfX0pKTtpZihjLnNvdXJjZVJvb3QpaGVhZC5hcHBlbmQoZWwoJ3AnLCdGb250ZSBkZSB0cmFiYWxobyB2aW5jdWxhZGE6ICcrYy5zb3VyY2VSb290KSk7fQo="
+    },
+    {
+      "start": 46908,
+      "end": 47165,
+      "removed_sha256": "94bd8c210b565b58ba6fdd35cb64c5e9c59dd8ccb8e8813a2d8cf8935688bfab",
+      "insert_base64": "ICBjb25zdCBhbGlhc2VzPWNzLmZpbHRlcih4PT54LmlkIT09Yy5pZCYmeC5jYW5vbmljYWxQcm9qZWN0SWQ9PT1jLmlkKTtpZihhbGlhc2VzLmxlbmd0aCljYXJkLmFwcGVuZChmb2xkUklQKCdGaWNoYXMgYXNzb2NpYWRhcyBlIGhpc3TDs3JpY28gKCcrYWxpYXNlcy5sZW5ndGgrJyknLC4uLmFsaWFzZXMubWFwKHg9PmIoeC5ub21lKyh4LnJldmlld09ubHk/JyDCtyBIT0xEIC8gJyt4LnJldmlld1N0YXR1czonJyksKCk9PntjYXNvRm9jbz14LmlkO2hvc3QucmVwbGFjZUNoaWxkcmVuKCk7aGlzdG9yeVBhbmVsKGhvc3QpfSkpKSk7Cg=="
+    },
+    {
+      "start": 106701,
+      "end": 106853,
+      "removed_sha256": "6a9cb6e05de9e053fbff0433961833a6272a79860aec77409593022c0da1a11a",
+      "insert_base64": "IGZvcihjb25zdCByIG9mIHJvd3Mpe2NvbnN0IG9wdD1uZXcgT3B0aW9uKHIucm9vdC5zcGxpdCgvW1xcL10vKS5wb3AoKSsnICAg4oCUICAgJytyLnJvb3Qsci5rZXkpO2Nob29zZXIuYWRkKG9wdCk7aWYoci5yb290PT09cm9vdHx8ci5wcm9qZWN0Um9vdD09PXJvb3QpY2hvb3Nlci52YWx1ZT1yLmtleX0K"
+    },
+    {
+      "start": 108222,
+      "end": 108335,
+      "removed_sha256": "4cc1ea275b7ff079f10629d9b9c642f55bcb5289382071e678ddc61cb169b7d5",
+      "insert_base64": "IFcuYXBwZW5kKGxpbmUsaGludCxjYWluUGFuZWwoJ2xvZ28nLCgpPT5zZWxlY3RlZFByb2plY3Q/LmlkfHxudWxsKSk7d2luZG93LlJJUEZvdG9uTG9nb01lc2E/Lm1vdW50KHtob3N0OlcsY2FsbCxnZXRQcm9qZWN0OigpPT5zZWxlY3RlZFByb2plY3R9KTtzeW5jKCkuY2F0Y2goZT0+aGludC50ZXh0Q29udGVudD1lLm1lc3NhZ2UpCg=="
+    }
+  ]
+}

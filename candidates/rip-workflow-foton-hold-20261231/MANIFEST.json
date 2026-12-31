@@ -1,0 +1,176 @@
+{
+  "schema": "rip.reviewed-runtime-overlay/2",
+  "base_reference": "b3b0035a507cc4c3366465b7552ec08950f89315",
+  "not_installer": true,
+  "scope": "source-only overlay; existing src files not overwritten; no user profiles, input media, original icons, binary dependencies, source snapshots, real project receipts or copies of private baseline files",
+  "installed_manifest_sha256": "ac404c4d9985c3f19d222fb281f33971c2f544c7147822a94517d1982dcb3d6e",
+  "installed_receipt_sha256": "41ae6a80521f4c5576a86ec3d00bdaa5bcea7a2b724a5a3d014d6b69933d9990",
+  "reported_windows_checks": {
+    "foton_python": 11,
+    "foton_ipc_dom": 16,
+    "hold": 17,
+    "player_r3": 52,
+    "player_cas": 37,
+    "total": 133,
+    "failed": 0
+  },
+  "source_provenance": {
+    "foton_existing_public_repo": "douglascorreacavasso/FOTON-Studio-Est-dio-de-Efeitos-e-Mimetismo-Fotogr-fico",
+    "foton_existing_blobs": {
+      "app/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "app/effects.py": "33e24251c2b41169e714cf4fb90667f9ee87cb66",
+      "app/fotografia.py": "c209e28306ac5e7ce68e49ce16579f46e1edff91"
+    },
+    "foton_new_code": "original task-specific code; stdlib + Pillow, no third-party files copied",
+    "rip_new_code": "own RIP candidate work; exact staged and installed receipt hashes"
+  },
+  "files": [
+    {
+      "path": "src/mesa-ipc.cjs",
+      "before": "2ef97e0b4573e7d3840b46a26f5eff7bf7af1fd79c7d7bd852f381b996f5fe66",
+      "after": "36891f7a2f0224133a7e8b7e1c0b4f8a9d07a875c3f77ac9893caef08325612e",
+      "size": 31930,
+      "artifact": "patches/src/mesa-ipc.cjs.json"
+    },
+    {
+      "path": "src/interface/mesas.js",
+      "before": "71d80cb3aa43f5be0e0771d493ab89d6a096bd6c6aeea7a1d56cb23ff821f6f3",
+      "after": "24ab1a66317351ff151a837e284f0cdcf98776cc4da07d82c90d71a8b92eb54a",
+      "size": 136396,
+      "artifact": "patches/src/interface/mesas.js.json"
+    },
+    {
+      "path": "src/interface/app.html",
+      "before": "af9908b5fabe94dd8b09367976177769d840f8f8876d46e8b548471a3bd9a227",
+      "after": "9cfd97a8f74338cb169737ba313370e4b0e6ad22f4f12a0f1c1be49b48b4ed3a",
+      "size": 4304,
+      "artifact": "patches/src/interface/app.html.json"
+    },
+    {
+      "path": "src/rip-project-links.cjs",
+      "before": "b67442a4a812919816c719ea35bef954c74d94c04262f3494183994086c53ced",
+      "after": "bcb0bf21287336cec3191fd202f7d5cac51e0568a74a55759ca33dce4a6ea6e0",
+      "size": 14707,
+      "artifact": "patches/src/rip-project-links.cjs.json"
+    },
+    {
+      "path": "src/rip-logo-foton-ipc.cjs",
+      "before": null,
+      "after": "5c7afc87d5e13f11a61b04eafda3a38f39a443385a661e9866f62e7046038e38",
+      "size": 5758,
+      "artifact": "payload/src/rip-logo-foton-ipc.cjs"
+    },
+    {
+      "path": "src/rip-foton-frames.cjs",
+      "before": null,
+      "after": "866a250aa0042592b5fbbdb38163a7821521f68d7c721f0f47cf6087ddf10dd7",
+      "size": 4033,
+      "artifact": "payload/src/rip-foton-frames.cjs"
+    },
+    {
+      "path": "src/rip-foton-ico-apply.cjs",
+      "before": null,
+      "after": "86bb13e9fd2fb5977a881363cc51cb1554859b7ef7176681ee7fd7ca82aa4956",
+      "size": 2277,
+      "artifact": "payload/src/rip-foton-ico-apply.cjs"
+    },
+    {
+      "path": "src/interface/rip-foton-logo-view.js",
+      "before": null,
+      "after": "718c27cd9cbfbcb85e2daee206850cf0eabe8cbbb855669e03463bea34059450",
+      "size": 3754,
+      "artifact": "payload/src/interface/rip-foton-logo-view.js"
+    },
+    {
+      "path": "src/vendor/foton-icon/run_rip_icon_frames.py",
+      "before": null,
+      "after": "78cc77ce3f7468d58f76165635c882581c4f3f4e44989102273daaafd802ded2",
+      "size": 158,
+      "artifact": "payload/src/vendor/foton-icon/run_rip_icon_frames.py"
+    },
+    {
+      "path": "src/vendor/foton-icon/app/__init__.py",
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "artifact": "payload/src/vendor/foton-icon/app/__init__.py"
+    },
+    {
+      "path": "src/vendor/foton-icon/app/effects.py",
+      "before": null,
+      "after": "eb29aa8fc8a1603fa5470eae5cf00d5f5486f20fa02210ea04dd4240ee48a27c",
+      "size": 3090,
+      "artifact": "payload/src/vendor/foton-icon/app/effects.py"
+    },
+    {
+      "path": "src/vendor/foton-icon/app/fotografia.py",
+      "before": null,
+      "after": "202088353ed043d6b88aa0041f62ee8a756d2dc9a4a0986b66c890321b0778d2",
+      "size": 6399,
+      "artifact": "payload/src/vendor/foton-icon/app/fotografia.py"
+    },
+    {
+      "path": "src/vendor/foton-icon/app/rip_icon_frames.py",
+      "before": null,
+      "after": "912d4053a4a799a3efa41396a55f1d642f9edb5027f0276a8277165e1e9e94a3",
+      "size": 6329,
+      "artifact": "payload/src/vendor/foton-icon/app/rip_icon_frames.py"
+    },
+    {
+      "path": "src/mesas/intencao-pedido.cjs",
+      "before": "5ed04b3ee971f555368d1b8225effe1b879dc3f1e817368a9ee56b95a2e7973c",
+      "after": "9f4e2135fb9e18eeea35d5129f114f92b5ab106983da6ed64df82e9c4625cf66",
+      "size": 4532,
+      "artifact": "patches/src/mesas/intencao-pedido.cjs.json"
+    },
+    {
+      "path": "src/mesas-ipc.cjs",
+      "before": "ac2ac290bb4213fefd3c18fc9cefe0f773c149188acbe450b88c92936b984097",
+      "after": "1fc31d34cbced8734f0fcc09f20e138de0d4ca09029e5132ca8addd5dc3f8d65",
+      "size": 21869,
+      "artifact": "patches/src/mesas-ipc.cjs.json"
+    },
+    {
+      "path": "src/rip-native-correlation.cjs",
+      "before": "a910c641cc591ab905c0b02dac35209cd94d503daf18a56f6fdc32163a37e279",
+      "after": "8bc012e2b31dc130eb12cb276ef36895626bdc928852c16509a01213a6512082",
+      "size": 17060,
+      "artifact": "patches/src/rip-native-correlation.cjs.json"
+    },
+    {
+      "path": "src/interface/mesas-novas-view.js",
+      "before": "aa6a6773857897854bfb05915c853ea00cb8d7a239b90deb2b24f59984d6adcc",
+      "after": "695f0eff51e0ed4860741b19cb14ec7cbd51cdb05e56818441070a48d69ed2e0",
+      "size": 46709,
+      "artifact": "patches/src/interface/mesas-novas-view.js.json"
+    },
+    {
+      "path": "src/rip-compound-intent.cjs",
+      "before": null,
+      "after": "97592b0451cc4c58f07aff65510de4f500d0a6a8c538bcee563ada00722403dd",
+      "size": 1821,
+      "artifact": "payload/src/rip-compound-intent.cjs"
+    },
+    {
+      "path": "src/rip-compound-mesa.cjs",
+      "before": null,
+      "after": "cac7c24d37d14ace34f537dd22b33a19a91c347ba8ba239a9eb2ee25a944a197",
+      "size": 4765,
+      "artifact": "payload/src/rip-compound-mesa.cjs"
+    },
+    {
+      "path": "src/rip-typed-workflow-r2.cjs",
+      "before": null,
+      "after": "1c30f73f2f52c02a2df678f8769610468670bae963612e39a5ede14717b03f53",
+      "size": 15211,
+      "artifact": "payload/src/rip-typed-workflow-r2.cjs"
+    },
+    {
+      "path": "src/rip-native-observation-host.cjs",
+      "before": null,
+      "after": "63f256c33c7d089d0c5b23d784281bd8f8acd763497caf3cb93df8d5b1eb5b78",
+      "size": 14873,
+      "artifact": "payload/src/rip-native-observation-host.cjs"
+    }
+  ]
+}

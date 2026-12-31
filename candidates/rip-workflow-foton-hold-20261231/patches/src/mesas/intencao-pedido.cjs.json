@@ -1,0 +1,20 @@
+{
+  "path": "src/mesas/intencao-pedido.cjs",
+  "before": "5ed04b3ee971f555368d1b8225effe1b879dc3f1e817368a9ee56b95a2e7973c",
+  "after": "9f4e2135fb9e18eeea35d5129f114f92b5ab106983da6ed64df82e9c4625cf66",
+  "size": 4532,
+  "splices": [
+    {
+      "start": 2309,
+      "end": 2309,
+      "removed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "insert_base64": "IGlmKHJlcXVpcmUoJy4uL3JpcC1jb21wb3VuZC1pbnRlbnQuY2pzJykuY2xhc3NpZnlDb21wb3VuZCh0ZXh0bykpcmV0dXJuIHtraW5kOidmdW5jdGlvbmFsX2NvbXBvdW5kJyxyZWFzb246J09iamV0aXZvIGZ1bmNpb25hbCBjb21wb3N0bzsgcmVxdWlzaXRvcyBkb2N1bWVudGFpcyBzZWN1bmRhcmlvcy4gU29tZW50ZSBldGFwYXMgbmF0aXZhcyB2ZXJpZmljYWRhcyBwb2RlbSBzZXIgYWNpb25hZGFzLid9Owo="
+    },
+    {
+      "start": 3256,
+      "end": 3256,
+      "removed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "insert_base64": "IGlmKGs9PT0nZnVuY3Rpb25hbF9jb21wb3VuZCcpdGhyb3cgRXJyb3IoJ09iamV0aXZvIGNvbXBvc3RvIHVzYSBzb21lbnRlIGFzIGV0YXBhcyBkZSBvYnNlcnZhY2FvIGRhIG1lc2E7IG5lbmh1bWEgYWx0ZXJhY2FvIGRlIGNvZGlnbyBhdXRvcml6YWRhIG5lc3RlIHBsYW5vLicpOwo="
+    }
+  ]
+}

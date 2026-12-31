@@ -1,0 +1,19 @@
+# RIP — overlay R3 composto, FOTON e HOLD independente
+
+Esta publicação preserva o conjunto de 21 alterações verificadas no candidato Windows, como **overlay de fontes** sobre a reconciliação R2, não como instalação/release e nunca como autorização para executar o binário anterior em revisão. Nenhum perfil, diálogo, arquivo de fonte de projeto real, referência de usuário, licença/ativo externo desconhecido, mídia, ícone original, binário, credencial ou recibo bruto foi copiado. O manifesto contém somente pinos de código e contagens de provas.
+
+## Conteúdo e proveniência
+- 13 arquivos novos próprios em `payload/src`, 8 deltas de bytes em `patches/src`. Os deltas gravam intervalo e hash dos bytes removidos, e somente os bytes novos em Base64 (para preservar CRLF e UTF-8); não incluem cópia dos arquivos-base antigos. A reconstrução validou SHA-256 anterior e posterior em todos os oito arquivos no candidato. Todos os 21 SHA-256 dos arquivos instalados e staged conferiram com os pinos do manifesto/recibo informado. O programa instalado não foi modificado por esta publicação.
+- FOTON: `app/effects.py`, `app/fotografia.py` e `app/__init__.py` conferem com blobs próprios já publicados na main do repositório FOTON (ver manifesto); `run_rip_icon_frames.py` e `app/rip_icon_frames.py` são código original produzido para esta integração. Dependências stdlib + Pillow não foram incluídas. Não há ativo de VisiPics nem referência de arquivos privados; a proteção contra uso de original restrito segue mantida.
+- R3: reconhecimento do pedido funcional composto, etapas tipadas, observação estática nativa pinada, recibos e bloqueio de execução sem prova; três capacidades não implementadas seguem assinaladas como ausentes. Não converte planejamento em entrega.
+- HOLD: associação somente de revisão, identidade própria e fonte limpa com recibo e SHA; nenhuma aprovação do legado transferida.
+
+## Verificação segura
+Na raiz deste diretório: `python verify_overlay.py ../..` verifica sem gravar. Contra a candidata R2 conhecida, o verificador confirmou 13/13 novos payloads e 1/8 preimagens (`src/rip-project-links.cjs`). Cinco preimagens divergiram e duas não existem. Por isso os patches permanecem separados; não aplicar à força, não copiar o snapshot instalado por cima da base, não remover recursos anteriores. Os demais sete precisam ser reconciliados com as respectivas fontes legítimas antes de integrar o runtime. A ferramenta de revisão verifica/aplica os splices apenas em memória quando o SHA inicial é exato; recusa desvio.
+
+`node test-synthetic.cjs` (Node com Acorn 8.15.0, Python 3 com Pillow) cria apenas uma árvore temporária de código próprio fictício e imagem RGBA em memória, e reaproveita os motores da base pública somente se os sete SHA-256 de código e Acorn coincidirem. Se necessário, CRLF/LF é reproduzido apenas sob hash exato. O teste exercita inventário/mapa real, erro de preimagem, manifest/tamper, registro e reuso de recibos, bloqueio de três capacidades ausentes, associação HOLD independente, FOTON preview e recusas. Não executa o código do projeto-fonte. Diretório descartável removido ao final.
+
+## Provas
+- Recibo Windows informado: 133/133 (11 FOTON Python, 16 FOTON IPC/DOM, 17 HOLD, 52 R3, 37 CAS), sem falhas.
+- Nuvem: 42/42 provas novas, em fixtures sintéticas próprias, com dependências reais pinadas da árvore pública e Acorn 8.15.0/Pillow 13.0.0. 13/13 payloads exatos, 8/8 deltas reconstruídos em memória no candidato original; R2 coincide com 1/8 preimagens. Esta validação não substitui os testes completos de integração Windows do futuro source unificado. Nenhum estágio do projeto real foi iniciado por esta publicação.
+- CI da branch valida a base cumulativa R2; o teste específico do overlay é manual/reproduzível, pois requer Pillow e pré-requisitos explicitados. Não equivale à validação de todos os 21 arquivos em `src` remoto.
