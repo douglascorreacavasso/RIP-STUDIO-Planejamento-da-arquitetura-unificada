@@ -1,0 +1,60 @@
+{
+  "schema": "rip.continuation.qa/2",
+  "realInstalledIPCWithCopiedProfile": {
+    "canonicalCards": 8,
+    "statesOK": 8,
+    "continueResults": {
+      "empty": 3,
+      "clarification": 2,
+      "historicalClosed": 3
+    },
+    "legacyHoldPending": true,
+    "holdDispatches": 0,
+    "turnCalls": 0,
+    "planDispatches": 0,
+    "dialogueFilesUnchanged": true,
+    "syntheticLegacyCards": true
+  },
+  "realPlannerSynthetic": {
+    "state": "native_planned",
+    "planCalls": 1,
+    "receipts": 1,
+    "sourceUnchanged": true,
+    "executionStarted": false
+  },
+  "chromium": [
+    {
+      "width": 1415,
+      "buttonWidth": 120,
+      "height": 42,
+      "gap": 8,
+      "passed": true
+    },
+    {
+      "width": 600,
+      "buttonWidth": 112,
+      "height": 42,
+      "gap": 8,
+      "passed": true
+    }
+  ],
+  "ui": {
+    "fixture": true,
+    "realRendererFunctions": true,
+    "ipcMocked": true,
+    "initialReason": true,
+    "continueStaysOnRow": true,
+    "nameOpensHistory": true
+  },
+  "install": {
+    "verifiedFiles": 3,
+    "profileWrites": 0,
+    "reopened": true,
+    "visualInspectionPending": true
+  },
+  "limits": [
+    "No automatic execution",
+    "No authorization of security hold",
+    "Real IPC tested from copied profile, not direct user-window clicks"
+  ]
+}
