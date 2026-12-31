@@ -1,0 +1,451 @@
+--- /dev/null
++++ b/rip-project-links.cjs
+@@ -0,0 +1,63 @@
++'use strict'
++const fs=require('node:fs'),p=require('node:path'),crypto=require('node:crypto');
++const sha=(x,alg='sha256')=>crypto.createHash(alg).update(x).digest('hex');
++const key=v=>typeof v==='string'&&p.isAbsolute(v)?p.resolve(v).toLowerCase():'';
++const same=(a,b)=>!!key(a)&&key(a)===key(b);
++const safeRoot=root=>{if(!key(root))throw Error('Raiz absoluta obrigatória.');const st=fs.lstatSync(root);if(!st.isDirectory()||st.isSymbolicLink()||!same(fs.realpathSync(root),root))throw Error('Pasta inválida ou redirecionada.');return p.resolve(root)};
++const read=(f,max=2e6)=>{const s=fs.lstatSync(f);if(!s.isFile()||s.isSymbolicLink()||s.size>max||!same(fs.realpathSync(f),f))throw Error('Registro inválido.');return JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,''))};
++const registry=dir=>p.join(dir,'project-source-links-v1.json');
++const id=v=>typeof v==='string'&&/^local-[a-f0-9]{64}$/.test(v);
++function load(dir){const f=registry(dir);if(!fs.existsSync(f))return {};const r=read(f);if(r.schema!=='rip.project-source-links/1'||!r.links||Array.isArray(r.links)||typeof r.links!=='object')throw Error('Registro de vínculos inválido, preservado.');return r.links}
++function parentFor(c,rows){
++ if(!c.local||!c.root||!c.objetivo)return null;
++ try{
++  safeRoot(c.root);
++  if(fs.existsSync(p.join(c.root,'RIP-ESTUDO','01-FICHA-BIM.json')))return null;
++  const f=p.join(c.root,'RIP-ESTUDO','01-FICHA-TAREFA.json'),r=read(f).entries;
++  if(!Array.isArray(r)||r.length!==1)return null;
++  const t=r[0];if(t.id!==c.objetivo||t.tipo!=='melhoria_de_software'||!t.origem_codigo||same(c.root,t.origem_codigo))return null;
++  const candidates=rows.filter(x=>x.local&&!x.objetivo&&same(x.root,t.origem_codigo));
++  if(candidates.length!==1)return null;
++  safeRoot(candidates[0].root);
++  return candidates[0].id;
++ }catch{return null}
++}
++function decorate(rows){return rows.map(c=>({...c,canonicalProjectId:parentFor(c,rows)||c.id}))}
++function sourceInfo(root){
++ root=safeRoot(root);const mf=p.join(root,'MANIFEST-GIT-ORIGEM.json'),m=read(mf,4e6);
++ if(!/^[a-z][a-z0-9-]*-analysis-source-snapshot\/1$/.test(m.schema||'')||! /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(m.repository||'')||!/^[a-f0-9]{40}$/.test(m.canonical_commit||'')||!Array.isArray(m.sources)||m.sources.length!==m.source_count||!m.sources.length||m.sources.length>5000)throw Error('Manifesto de fonte não reconhecido.');
++ let bytes=0,code=0;const seen=new Set();
++ for(const s of m.sources){const rel=s.path;if(typeof rel!=='string'||rel.includes('\\')||rel.includes(':')||rel.startsWith('/')||rel.split('/').some(a=>!a||a==='.'||a==='..')||seen.has(rel.toLowerCase())||!Number.isSafeInteger(s.size_bytes)||s.size_bytes<0||s.size_bytes>8e6||!/^[a-f0-9]{64}$/.test(s.sha256||'')||!/^[a-f0-9]{40}$/.test(s.git_blob_sha1||''))throw Error('Entrada de fonte inválida.');
++  seen.add(rel.toLowerCase());const f=p.join(root,...rel.split('/')),st=fs.lstatSync(f);if(!st.isFile()||st.isSymbolicLink()||!same(fs.realpathSync(f),f)||st.size!==s.size_bytes)throw Error('Fonte divergente: '+rel);
++  bytes+=st.size;if(bytes>50e6)throw Error('Manifesto excede limite de análise.');
++  const b=fs.readFileSync(f);if(sha(b)!==s.sha256||sha(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b]),'sha1')!==s.git_blob_sha1)throw Error('Hash de fonte divergente: '+rel);
++  if(/\.(?:js|cjs|mjs|py|ts|tsx|jsx|html|cs|java|cpp|go|rs)$/i.test(rel))code++;
++ }
++ if(!code||m.source_bytes!==bytes)throw Error('Manifesto não contém código ou total divergente.');
++ const docs=m.analysis_documents||[];if(!Array.isArray(docs)||docs.length>50)throw Error('Documentos anexos inválidos.');
++ for(const x of docs){const rel=x.path;if(typeof rel!=='string'||rel.includes('\\')||rel.includes(':')||rel.startsWith('/')||rel.split('/').some(a=>!a||a==='.'||a==='..')||seen.has(rel.toLowerCase())||!Number.isSafeInteger(x.size_bytes)||x.size_bytes<0||x.size_bytes>2e6||!/^[a-f0-9]{64}$/.test(x.sha256||''))throw Error('Documento anexo inválido.');const f=p.join(root,...rel.split('/')),st=fs.lstatSync(f);if(!st.isFile()||st.isSymbolicLink()||!same(fs.realpathSync(f),f)||st.size!==x.size_bytes||sha(fs.readFileSync(f))!==x.sha256)throw Error('Documento anexo divergente: '+rel);seen.add(rel.toLowerCase())}
++ seen.add('manifest-git-origem.json');
++ let count=0;const walk=(dir,rel='')=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(++count>10000)throw Error('Snapshot contém itens demais.');const name=rel+e.name,f=p.join(dir,e.name);if(e.isSymbolicLink()||!same(fs.realpathSync(f),f))throw Error('Snapshot contém redirecionamento.');if(e.isDirectory())walk(f,name+'/');else if(!e.isFile()||!seen.has(name.toLowerCase()))throw Error('Arquivo fora do manifesto: '+name)}};
++ walk(root);
++ return {root,repository:m.repository,commit:m.canonical_commit,manifestSha:sha(fs.readFileSync(mf)),files:m.sources.length,bytes,code};
++}
++function assertBinding(c,info,rows,conversations,links){
++ if(!c?.local||!id(c.id)||!c.final?.existe||c.objetivo||!same(c.root,c.final.caminho))throw Error('Escolha o projeto original, não uma ficha de revisão.');
++ if(same(info.root,c.root)||rows.some(x=>x.id!==c.id&&same(x.root,info.root))||Object.entries(links).some(([k,v])=>k!==c.id&&same(v.source?.root,info.root)))throw Error('Fonte já pertence a outro registro ou à própria instalação.');
++ if(links[c.id]){if(same(links[c.id].source.root,info.root)&&links[c.id].source.manifestSha===info.manifestSha)return 'already';throw Error('Vínculo existente preservado; revisão explícita necessária.')}
++ for(const conv of conversations){for(const o of conv?.objectives||[]){if(['native_planning','native_executing','native_execution_uncertain','native_verifying','native_verification_uncertain'].includes(o.phase))throw Error('Operação em andamento/incerta; reconcilie primeiro.');
++  if(o.nativeRoot&&!same(o.nativeRoot,info.root)&&!['native_executed','native_abstained','native_execution_not_confirmed','native_rolled_back','native_recommendation_verified','native_recommendation_abstained','cancelled','legacy_history_only'].includes(o.phase))throw Error('Objetivo aberto vinculado a outra raiz.');}}
++ return 'new';
++}
++function bind(dir,c,info,rows,conversations){const lock=registry(dir)+'.lock';let fd;try{fd=fs.openSync(lock,'wx');const links=load(dir);const state=assertBinding(c,info,rows,conversations,links);if(state==='already')return links[c.id];const fresh=sourceInfo(info.root);if(fresh.manifestSha!==info.manifestSha)throw Error('Manifesto mudou durante confirmação.');const r={projectId:c.id,installation:safeRoot(c.root),source:fresh,at:Date.now(),receiptId:'source-'+sha(JSON.stringify([c.id,fresh.root,fresh.manifestSha]))};links[c.id]=r;const f=registry(dir),tmp=f+'.'+crypto.randomUUID()+'.tmp';fs.writeFileSync(tmp,JSON.stringify({schema:'rip.project-source-links/1',links},null,2),{flag:'wx'});fs.renameSync(tmp,f);return r}finally{if(fd!==undefined){fs.closeSync(fd);fs.unlinkSync(lock)}}}
++function apply(dir,rows,{execution=false}={}){const links=load(dir);return decorate(rows).map(c=>{const l=links[c.id];if(!l){const owners=Object.entries(links).filter(([k,v])=>k!==c.id&&rows.some(x=>x.id===k)&&same(v.source?.root,c.root));if(owners.length===1)return {...c,canonicalProjectId:owners[0][0],sourceAlias:true,...(execution?{root:null}:{})};return c;}if(l.projectId!==c.id||!same(l.installation,c.root))throw Error('Vínculo divergente.');const root=safeRoot(l.source.root);if(sha(fs.readFileSync(p.join(root,'MANIFEST-GIT-ORIGEM.json')))!==l.source.manifestSha)throw Error('Manifesto alterado; vínculo requer revisão.');return {...c,installationRoot:c.root,sourceRoot:root,sourceLink:l,...(execution?{root}:{}),pastas:[...c.pastas,{rotulo:'Fonte vinculada (snapshot de trabalho)',caminho:root,existe:true}]}})}
++function objectiveProgress(dir,rows,Q){
++ const own=new Map();
++ for(const c of rows){const f=p.join(dir,'project-dialogue-v1',sha(c.id)+'.json');
++  try{if(!fs.existsSync(f)){own.set(c.id,[]);continue}const r=read(f,Q.MAX_BYTES);if(r.schema!=='rip.project-dialogue/1'||r.projectId!==c.id)throw Error('Conversa divergente.');own.set(c.id,Q.summary(Q.normalize(r)))}catch{own.set(c.id,null)}
++ }
++ return rows.map(c=>{const ids=rows.filter(x=>x.id===c.id||x.canonicalProjectId===c.id).map(x=>x.id),all=ids.flatMap(i=>own.get(i)||[]),pending=all.filter(o=>o.open&&!o.archived),selected=pending.filter(o=>o.selected),focus=(pending.find(o=>o.busy)||selected[0]||pending[0]),proved=all.filter(o=>o.phase==='native_executed'&&o.lastReceipt?.executionConfirmed===true).length;
++ return {...c,objectiveProgress:{error:ids.some(i=>own.get(i)===null),pending:pending.length,proved,phase:focus?.statusLabel||null,clarification:pending.filter(o=>o.phase==='native_clarification_required').length}};
++ });
++}
++module.exports={decorate,sourceInfo,assertBinding,bind,apply,load,same,objectiveProgress};
+--- a/progresso-rip.cjs
++++ b/progresso-rip.cjs
+@@ -53,10 +53,10 @@
+   const old=c.local&&!c.objetivo&&Object.entries(ledger).find(([k])=>k.startsWith(c.id+':')&&!k.endsWith(':preparo'))?.[1]
+   if(old){c.completo=false;c.destino=old.objetivo;c.resumo='Ficha de estudo indisponível. As verificações abaixo cobrem somente a pasta e o código.'}
+   const key=c.local?c.id+':'+(c.objetivo||'preparo'):c.id
+-  if(c.completo&&!ledger[key]){ledger[key]={at:Date.now(),origem:c.confirmado?'Conclusão anterior confirmada pelo usuário':'Verificação do RIP',objetivo:c.destino};changed=true}
++  if(c.completo&&!c.local&&!ledger[key]){ledger[key]={at:Date.now(),origem:c.confirmado?'Conclusão anterior confirmada pelo usuário':'Verificação do RIP',objetivo:c.destino};changed=true}
+   c.marco=old||ledger[key]||(!c.objetivo&&c.local?Object.entries(ledger).find(([k])=>k.startsWith(c.id+':')&&!k.endsWith(':preparo'))?.[1]:null)
+   if(c.marco&&!c.completo&&c.local&&!c.objetivo)c.destino=c.marco.objetivo
+-  c.pct=c.marco?100:Math.round(100*c.feitos/c.passos.length)
++  if(c.local){c.preparationMilestone=c.marco;c.marco=null;c.pct=null;}else c.pct=c.marco?100:Math.round(100*c.feitos/c.passos.length)
+  }
+  if(changed)try{
+   if(!saved&&fs.existsSync(path))throw Error('Registro inválido, preservado para recuperação')
+--- a/mesa-ipc.cjs
++++ b/mesa-ipc.cjs
+@@ -28,15 +28,15 @@
+  // CCS project dialogue uses exactly the same native cards and operation log.
+  async function nativeDialogueCases(){
+   const r=await casos.listar(app),dir=app.getPath('userData'),log=history();
+-  return require('./operacoes-rip.cjs').list(dir,require('./progresso-rip.cjs').panel(dir,r.casos,log),log)
++  return require('./rip-project-links.cjs').apply(dir,require('./operacoes-rip.cjs').list(dir,require('./progresso-rip.cjs').panel(dir,r.casos,log),log),{execution:true})
+  }
+  try{
+   const trioProbe=require('./rip-trio-probe.cjs').createRipTrioProbe({approved:true});
+   const {registerProjectDialogue}=require('./rip-project-dialogue-ipc.cjs');
+   registerProjectDialogue({ipcMain,win,profile:app.getPath('userData'),listCases:nativeDialogueCases,handlers:{improve:async({case:c})=>{
+-   if(!c.local||!c.root||!c.final?.existe)throw Error('Abra um projeto de fontes local antes de pedir melhoria.');
++   if(!c.local||!c.root||!c.final?.existe||c.sourceAlias)throw Error('Abra o projeto canônico com fontes locais antes de pedir melhoria.');
+    if(fs.existsSync(p.join(c.root,'RIP-ESTUDO','01-FICHA-BIM.json')))throw Error('Tarefa BIM de revisão: fontes ainda não admitidos para desenvolvimento.');
+-   if(!fs.readdirSync(c.root,{withFileTypes:true}).some(e=>e.isFile()&&/\.(?:py|js|html|ts|cs|java|cpp|go|rs)$/i.test(e.name)))throw Error('O projeto é uma ficha de estudo, não uma pasta de código. Abra os fontes originais no RIP.');
++   if(!c.sourceLink&&!fs.readdirSync(c.root,{withFileTypes:true}).some(e=>e.isFile()&&/\.(?:py|js|html|ts|cs|java|cpp|go|rs)$/i.test(e.name)))throw Error('O projeto é uma ficha de estudo, não uma pasta de código. Abra os fontes originais no RIP.');
+    return {state:'ui_plan_ready'};
+   }},trioProbe,readGraph:async(c,g)=>g&&g.id===c.id&&g.source==='RIP.learning-graph.local'&&Number.isSafeInteger(g.nodes)&&g.nodes>=0&&g.nodes<=3000&&Number.isSafeInteger(g.edges)&&g.edges>=0&&g.edges<=8000?g:null});
+  }catch(e){console.warn('Diálogo por projeto indisponível:',e.message)}
+@@ -265,10 +265,23 @@
+  if(key==='casos7'||key==='registrarOperacaoRIP'){
+   const r=await casos.listar(app),dir=app.getPath('userData'),log=history()
+   const ops=require('./operacoes-rip.cjs'),cards=require('./progresso-rip.cjs').panel(dir,r.casos,log)
+-  if(key==='casos7')return ops.list(dir,cards,log)
++  if(key==='casos7'){const L=require('./rip-project-links.cjs');return L.objectiveProgress(dir,L.apply(dir,ops.list(dir,cards,log)),require('./rip-objective-queue.cjs'))}
+   const project=cards.find(x=>x.id===d.id)
+   if(!project)throw Error('Projeto não localizado')
+   return ops.add(dir,project,d)
++ }
++ if(key==='abrirFonteVinculada7'){
++  const c=(await nativeDialogueCases()).find(x=>x.id===d.id);if(!c?.sourceRoot)throw Error('Fonte vinculada indisponível.');const err=await shell.openPath(c.sourceRoot);if(err)throw Error(err);return true;
++ }
++ if(key==='vincularFonte7'){
++  const L=require('./rip-project-links.cjs'),dir=app.getPath('userData'),r=await casos.listar(app),rows=require('./progresso-rip.cjs').panel(dir,r.casos,history()),c=rows.find(x=>x.id===d.id);
++  if(!c?.local||c.objetivo)throw Error('Projeto original obrigatório.');
++  const root=await choose('Escolha o snapshot de fontes com MANIFEST-GIT-ORIGEM.json');if(!root)return null;
++  const info=L.sourceInfo(root),store=require('./rip-dialogue-core.cjs').createStore(p.join(dir,'project-dialogue-v1'));
++  const getConversations=()=>L.decorate(rows).filter(x=>x.canonicalProjectId===c.id).map(x=>store.load(x.id));
++  L.assertBinding(c,info,rows,getConversations(),L.load(dir));
++  if((await perguntar(win,{type:'question',buttons:['Cancelar','Vincular fonte'],defaultId:0,cancelId:0,message:'Vincular fonte ao projeto '+c.nome+'?',detail:'Instalação preservada: '+c.root+'\nFonte de trabalho: '+info.root+'\nRepositório: '+info.repository+' @ '+info.commit+'\n'+info.files+' arquivos revalidados. O vínculo não altera nem executa o programa instalado.'})).response!==1)return null;
++  return L.bind(dir,c,info,rows,getConversations());
+  }
+  if(key==='abrirCaso7'){
+   // só abre pastas que o próprio RIP listou nos casos (nunca um caminho vindo da tela)
+--- a/mesas-ipc.cjs
++++ b/mesas-ipc.cjs
+@@ -26,9 +26,8 @@
+    const id=String(d.projectId||'');if(!id||id.length>100)throw Error('Projeto inválido.');
+    let alvo,nome;
+    if(/^local-[a-f0-9]{64}$/.test(id)){
+-    const recentes=historicoRip();
+-    alvo=recentes.find(r=>'local-'+crypto.createHash('sha256').update(p.resolve(r).toLowerCase()).digest('hex')===id);
+-    nome=alvo&&p.basename(alvo);
++    const c=await C().resolveRegisteredProject(id);
++    alvo=c.root;nome=alvo&&p.basename(alvo);
+    }else{
+     const r=await casos.listar(app),c=r.casos.find(c=>c.id===id);
+     if(c?.final&&!c.final.original&&c.final.existe){alvo=c.final.caminho;nome=c.nome}
+--- a/interface/mesas.js
++++ b/interface/mesas.js
+@@ -493,7 +493,8 @@
+  const btn=b('Abrir pasta',async()=>{const a=await call('open');if(a){projects.replicar=a;register(a);show('replicar')}})
+  btn.className='accent';btn.prepend(glyph(icons.clone));head.append(intro,bar(btn,b('Importar do GitHub',()=>show('github'))))
+  const refresh=b('',()=>studies());refresh.className='rip-refresh-projects';refresh.title='Atualizar lista de projetos';refresh.setAttribute('aria-label','Atualizar lista de projetos');refresh.style.cssText='display:inline-grid;place-items:center;width:34px;height:34px;padding:5px;flex:none';const reloadIcon=glyph('M20 7v5h-5 M20 12a8 8 0 0 0-14-5 M4 17v-5h5 M4 12a8 8 0 0 0 14 5');reloadIcon.style.cssText='width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round';refresh.append(reloadIcon);
+- const list=el('section',undefined,'recent5'),title=bar(el('h2','Atividade recente'),refresh,b('Ver histórico',()=>show('history')))
++ const headingCluster=el('div',undefined,'rip-recent-heading');headingCluster.style.cssText='display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;max-width:100%';headingCluster.append(el('h2','Atividade recente'),refresh);
++ const list=el('section',undefined,'recent5'),title=bar(headingCluster,b('Ver histórico',()=>show('history')))
+  title.append(opLegend())
+  list.append(title)
+  const entries=el('div');list.append(entries)
+@@ -509,15 +510,17 @@
+   }finally{updating=false;refresh.disabled=false;refresh.removeAttribute('aria-busy')}
+   if(!entries.isConnected)return
+   entries.replaceChildren()
++  cs=cs.filter(c=>!c.canonicalProjectId||c.canonicalProjectId===c.id)
+   const done=cs.filter(c=>c.marco).length,review=cs.filter(c=>c.marco&&!c.completo).length
+-  summary.textContent=done+'/'+cs.length+' objetivos alcançados'+(review?' · '+review+' com pendências atuais':'')
++  summary.textContent=done+' objetivos históricos confirmados · '+cs.length+' projetos'+(review?' · '+review+' com pendências atuais':'')
+   for(const c of cs){
+    if(c.id==='videohunter'&&c.destino.endsWith(' ?'))c.destino='BAIXAR VIDEOS'
+    const pct=c.pct,row=el('div',undefined,'caso5row')
+    const main=b('',()=>{casoFoco=c.id;show('history')});main.className='entry5 caso5'
+    const nome=el('div',undefined,'caso5nome');nome.append(el('strong',c.nome),el('span','→ '+(c.id==='dungeon'?'Cópia com mod':c.destino)+' • '+c.feitos+'/'+c.passos.length+' verificações atuais'+(c.aviso?' • '+c.aviso:'')))
+-   const barra=el('div',undefined,'caso5barra');const fill=el('i');fill.style.width=pct+'%';barra.append(fill)
+-   const prog=el('div',undefined,'caso5prog');prog.append(barra,el('span',pct+'%'))
++   if(c.objectiveProgress){const g=c.objectiveProgress;nome.append(el('span',g.error?'Objetivos: leitura indisponível':(g.phase||'Sem objetivo aberto')+' · '+g.pending+' pendente(s) · '+g.proved+' execução(ões) comprovada(s)'));}
++   const barra=el('div',undefined,'caso5barra');const fill=el('i');fill.style.width=(pct==null?0:pct)+'%';barra.append(fill)
++   const prog=el('div',undefined,'caso5prog');prog.append(barra,el('span',pct==null?'Preparação':pct+'%'))
+    const gh=c.passos.find(s=>/GitHub/.test(s.titulo)),ghIco=glyph('M12 2a10 10 0 0 0-3 19.5c.5 0 .7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z');ghIco.classList.add('caso5gh');if(gh&&gh.estado==='ok')ghIco.classList.add('ok')
+    const lang=el('small',c.linguagem||'',"caso5lang l"+String(c.linguagem||'').replace(/[^a-z]/gi,''))
+    main.append(glyph(c.tag==='Mod'?paths.programar:'M3 6H10L12 8H21V19H3Z'),nome,prog,lang,ghIco,el('small',c.marco?(c.completo?'Concluído':'Concluído¹'):c.tag,'caso5tag'))
+@@ -526,7 +529,7 @@
+    if(!c.final.existe){pasta.disabled=true;pasta.title='Pasta indisponível • '+c.final.caminho}
+    if(c.marco&&!c.completo){row.classList.add('reviewRIP');main.title='Objetivo alcançado. Clique para consultar as pendências atuais.'}
+    const trail=opTrail(c,op=>{casoFoco=c.id;operationFocus={project:c.id,id:op.id};show('history')})
+-   row.append(main,trail,pasta);entries.append(row)
++   row.append(main,trail,pasta);if(c.local){const next=b('Continuar',()=>{casoFoco=c.id;show('history')});next.title='Abrir objetivos e retomar a mesa nativa';next.prepend(glyph(icPlay));row.append(next)}entries.append(row)
+   }
+   entries.append(el('p','Nenhum projeto encontrado. Limpe a busca para ver todos.','emptyRIP'))
+   if(review)entries.append(el('small','¹ O objetivo foi alcançado. As verificações atuais não alteram o marco de 100%.','noteRIP'))
+@@ -574,18 +577,18 @@
+  if(!host.isConnected)return
+  const selected=cs.find(c=>c.id===focus)
+  const select=el('select');select.setAttribute('aria-label','Escolher projeto')
+- for(const c of [{id:'',nome:'Todos os projetos'},...cs]){
++ for(const c of [{id:'',nome:'Todos os projetos'},...cs.filter(x=>!x.canonicalProjectId||x.canonicalProjectId===x.id),...cs.filter(x=>x.canonicalProjectId&&x.canonicalProjectId!==x.id).map(x=>({...x,nome:'↳ '+x.nome+(x.sourceAlias?' (fonte / histórico)':' (ficha / histórico)')}))]){
+   const option=el('option',c.nome);option.value=c.id;select.append(option)
+  }
+  select.value=selected?.id||''
+  select.onchange=()=>{casoFoco=select.value;host.replaceChildren();historyPanel(host).catch(e=>status(limpo(e)))}
+  const nav=bar(b('← Projetos',()=>show('home')),select,b('Atualizar verificações',()=>select.onchange()))
+  nav.classList.add('navRIP');nav.append(opLegend());host.append(nav)
+- for(const c of selected?[selected]:cs){
++ for(const c of selected?[selected]:cs.filter(x=>!x.canonicalProjectId||x.canonicalProjectId===x.id)){
+   const card=el('section',undefined,'recent5 caso7');card.id='caso-'+c.id
+   const head=el('div',undefined,'caso7head'),tit=el('div')
+   tit.append(el('small',c.tag.toUpperCase()),el('h2',c.nome+'  →  '+c.destino))
+-  const chip=el('span',c.pct+'%'+(c.marco?' · objetivo alcançado':'')+' · '+c.feitos+'/'+c.passos.length+' verificações','chip7 '+(c.completo?'ok':'pendente'))
++  const chip=el('span',(c.pct==null?'Preparação local':c.pct+'%')+(c.marco?' · objetivo alcançado':'')+' · '+c.feitos+'/'+c.passos.length+' verificações','chip7 '+(!c.local&&c.completo?'ok':'pendente'))
+   const saida=el('pre',undefined,'caso7log');saida.hidden=true
+   const go=b('Diagnosticar com RIP',async()=>{
+    go.disabled=true;saida.hidden=false;saida.textContent='Conferindo arquivos…'
+@@ -600,7 +603,9 @@
+   go.className='accent';go.prepend(glyph(icPlay))
+   head.append(tit,chip,go)
+   if(c.local&&c.final.existe)head.append(b('Abrir no editor',async()=>{const a=await call('resume',{root:c.root});if(a){projects.replicar=a;register(a);show('replicar')}}))
+-  card.append(head,saida,opPanel(c,host,opFocus))
++  if(c.local){if(!selected)head.append(b('Continuar',()=>{casoFoco=c.id;host.replaceChildren();historyPanel(host)}));if(!c.objetivo&&!c.sourceLink&&!c.sourceAlias)head.append(b('Vincular fontes verificadas',async()=>{try{if(await call('vincularFonte7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.sourceRoot)head.append(el('p','Fonte de trabalho vinculada: '+c.sourceRoot));}
++  card.append(head,saida,opPanel(c,host,opFocus));
++  const aliases=cs.filter(x=>x.id!==c.id&&x.canonicalProjectId===c.id);if(aliases.length)card.append(foldRIP('Fichas associadas e histórico ('+aliases.length+')',...aliases.map(x=>b(x.nome,()=>{casoFoco=x.id;host.replaceChildren();historyPanel(host)}))));
+   if(selected&&window.RIPProjectDialogueView&&window.RIPProjectDialogue){
+    const chatHost=el('div');card.append(chatHost);
+    try{window.RIPProjectDialogueView.mount(chatHost,c.id,{
+@@ -636,7 +641,7 @@
+   for(const f of c.pastas){
+    const row=el('div',undefined,'pasta7'+(f.original?' original':'')+(f.existe?'':' falta'))
+    const ic=glyph(icPasta),t=el('div');t.append(el('strong',f.rotulo),el('code',f.caminho+(f.existe?'':'   — ainda não existe')))
+-   const acts=el('div',undefined,'acts7');acts.append(link7('Abrir',icPasta,()=>c.local?call('revealRoot',{root:c.root}):call('abrirCaso7',{key:f.key})),link7('Copiar',icCopiar,()=>navigator.clipboard.writeText(f.caminho)))
++   const acts=el('div',undefined,'acts7');acts.append(link7('Abrir',icPasta,()=>c.local?(c.sourceRoot===f.caminho?call('abrirFonteVinculada7',{id:c.id}):call('revealRoot',{root:c.root})):call('abrirCaso7',{key:f.key})),link7('Copiar',icCopiar,()=>navigator.clipboard.writeText(f.caminho)))
+    row.append(ic,t,acts);pl.append(row)
+   }
+   card.append(foldRIP('Pastas do projeto · '+c.pastas.length,pl))
+--- a/interface/rip-project-dialogue-view.js
++++ b/interface/rip-project-dialogue-view.js
+@@ -17,9 +17,10 @@
+   finally{busy=false;send.disabled=false}
+  }
+  async function openCurrent(conv){
+-  const q=conv.pending;if(!q?.handoffId||typeof ctx.openNativePlan!=='function')return;
++  const q=conv.pending;if(busy||disposed||!q?.handoffId||typeof ctx.openNativePlan!=='function')return;busy=true;send.disabled=true;
+   try{const opened=await ctx.openNativePlan({id:q.handoffId,requestId:q.requestId,projectId:conv.projectId,objective:q.text,route:q.route});status.textContent=opened?'Objetivo retomado na mesa; nenhum planejamento ou execução automática.':'Não consegui retomar a mesa.'}
+   catch(e){status.textContent=e.message}
++  finally{busy=false;send.disabled=false}
+  }
+  function drawObjectives(conv){
+   objectives.replaceChildren(mk('h3','Objetivos deste projeto'));
+@@ -45,7 +46,7 @@
+   drawObjectives(conv);
+   history.replaceChildren(...conv.messages.map(m=>{const b=mk('div',undefined,'card'),o=(conv.objectives||[]).find(x=>x.requestId===m.requestId);b.append(mk('strong',m.role==='user'?'Você':'RIP'));if(o)b.append(mk('small','Objetivo: '+o.text.slice(0,100)));b.append(mk('p',m.text));return b}));history.scrollTop=history.scrollHeight;
+   actions.replaceChildren(...[['Status','como está o projeto?'],['Pendências','o que falta?'],['Operações','mostrar recibos'],['Grafo','grafo']].map(([label,msg])=>{const b=mk('button',label);b.onclick=()=>submit(msg);return b}));
+-  if(conv.pending?.phase==='prepared'){const b=mk('button','Abrir planejamento','accent');b.onclick=()=>submit('Abrir planejamento');const c=mk('button','Cancelar pedido');c.onclick=()=>submit('Cancelar pedido');actions.append(b,c)}
++  if(conv.pending?.phase==='prepared'){const b=mk('button','Continuar · abrir planejamento','accent');b.onclick=()=>submit('Abrir planejamento');const c=mk('button','Cancelar pedido');c.onclick=()=>submit('Cancelar pedido');actions.append(b,c)}
+   if(['native_clarification_required','native_planned','handoff_awaiting_native_ack'].includes(conv.pending?.phase)){
+    const b=mk('button',conv.pending.phase==='native_clarification_required'?'Completar contrato':'Retomar planejamento','accent');b.onclick=()=>openCurrent(conv);actions.append(b);
+    const c=mk('button','Cancelar pedido selecionado');c.onclick=()=>submit('Cancelar pedido');actions.append(c)
+--- a/rip-dialogue-core.cjs
++++ b/rip-dialogue-core.cjs
+@@ -27,6 +27,134 @@
+  if(h!==CCS_SHA)throw Error('CCS com hash divergente');
+  return require(f);
+ }
++
++const ROUTE_ALIASES=Object.freeze({improve:'solicitar melhoria',adjust:'solicitar ajuste',test:'solicitar teste',study:'solicitar estudo',clone:'solicitar clone'});
++const READ_ALIASES=Object.freeze({status:'qual o status do projeto',pending:'o que falta',receipts:'mostrar recibos',graph:'grafo',help:'ajuda'});
++const ARTIFACT=/\b(?:icone|icones|logo|logotipo|imagem|design|layout|tela|painel|paineis|menus?|botao|botoes|abas?|funcao|funcoes|recurso|recursos|ferramenta|ferramentas|modulo|modulos|integracao|documentacao|relatorios?|docs|codigos?|interfaces?|arquivos?|motor|motores|grafo|cadastro|tema|cores?|teste|testes|atalho|modelo|modelos|exportacao|importacao|validacao|paginacao|indexacao|peca|pecas|dados|catalogo|desenho|desenhos|inventario|exportador|importador|biblioteca|componentes|documentos)\b/;
++const CHANGE=/\b(?:melhoria|melhorias|melhorar|codigo|grafo|integracao|integrar|integre|integra|contrato|arquitetura|documentacao|documentos|documente|documentar|manual|readme|crie|criar|aba|tela|painel|cadastro|calculadora|conecte|conectar|acrescente|adicione|implemente|desempenho|fluxo|fluxos|funcionalidade|funcionalidades|projeto|programa|recurso|recursos|icone|logo|interface|motor|motores|mescla|mesclar|fundir|incorpore|incorporar)\b/;
++const CLONE_WORD=/\b(?:clone|clonar|clonagem|replique|replicar|replicacao|recrie|recriar|recriacao)\b/;
++const SEPARATE=/^(?:proximo projeto|proxima tarefa|proximo objetivo|segundo objetivo|segunda tarefa|outra atividade|outro projeto|outro objetivo|separadamente)\b/;
++function naturalClauses(t){return String(t).split(/;|(?<=[.!?])\s+/u).map(x=>x.trim()).filter(Boolean);}
++function requestPrefix(n){
++ let p=n;
++ for(let i=0;i<5;i++){const q=p.replace(/^(?:rip|por favor|por gentileza|quero que voce|quero que|gostaria que voce|gostaria que|preciso que voce|preciso que|pode me ajudar a|me ajude a|pode me|poderia me|pode|poderia|queria|gostaria de|quero|preciso de|precisamos|e preciso|seria bom|vamos|a gente precisa)\s+/,'');if(q===p)break;p=q}
++ return p;
++}
++function absence(p){
++ return /^(?:(?:ainda|esta|estao|estaria|ta)\s+)*(?:falta|faltam|faltando|nao tem|nao temos|nao possui|nao ha|precisa de|precisamos de|esta sem)\b/.test(p)&&ARTIFACT.test(p);
++}
++function routeFor(text){
++ let n=norm(text),p=requestPrefix(n);
++ if(SEPARATE.test(p))p=p.replace(SEPARATE,'').trim();
++ if(absence(p)||absence(n))return 'improve';
++ const missing=p.match(/^(?:(?:o|a|os|as) )?(?:programa|projeto|interface|menu|painel|tela|aplicativo)\b.*?\b(?:esta sem|sem|nao tem|nao possui|esta faltando)\b(.*)$/);
++ if(missing&&ARTIFACT.test(missing[1]))return 'improve';
++ if(/^(?:nao (?:esta )?(?:aparece|aparecendo|funciona|funcionando|abre|abrindo|carrega|carregando))\b/.test(p)&&ARTIFACT.test(p))return 'adjust';
++ if(/^(?:o|a|os|as)\s+/.test(p)&&ARTIFACT.test(p)&&/\b(?:nao funciona|nao aparece|nao abre|nao carrega|esta quebrado|esta quebrada|esta errado|esta errada|esta faltando|esta com erro)\b/.test(p))return 'adjust';
++ if(/^(?:nao|nunca|sem|nenhum|nenhuma)\b/.test(p))return null;
++ if(/^(?:clone|clonar|clonagem|replique|replicar|replicacao|recrie|recriar|recriacao|mescle|mesclar|mescla|funda|fundir|faca (?:um|uma|a) clone|faca (?:uma|a) clonagem)\b/.test(p))return 'clone';
++ if(/^(?:minere|minerar|mineracao|colete|coletar|mapeie|mapear)\b/.test(p))return CLONE_WORD.test(p)||/\b(?:mescla|mesclar|mescle|fundir|funda|recriacao)\b/.test(p)?'clone':'study';
++ if(/^(?:corrija|corrigir|conserte|consertar|ajuste|ajustar|arrume|arrumar|repare|reparar)\b/.test(p))return 'adjust';
++ if(/^(?:teste|testar|valide|validar|execute apenas testes|execute somente testes|rode apenas testes)\b/.test(p))return 'test';
++ if(/^(?:estude|estudar|investigue|investigar|pesquise|pesquisar|compare|comparar)\b/.test(p))return 'study';
++ if(/^(?:analise|analisa|analisar|aplique|aplicar|melhore|melhorar|garanta|garantir|integre|integrar|conecte|conectar|vincule|vincular|defina|definir|planeje|planejar|documente|documentar|atualize|atualizar|crie|criar|adicione|adicionar|acrescente|acrescentar|implemente|implementar|inclua|incluir|incorpore|incorporar|faca|fazer|desenvolva|desenvolver|gerar|gere|inventarie|inventariar|liste|listar|quero)\b/.test(p)&&(CHANGE.test(p)||ARTIFACT.test(p)))return 'improve';
++ if(/^(?:uma?|nova?|novo|inclusao de|adicao de|criacao de|melhoria de|ajuste de)\s+/.test(p)&&ARTIFACT.test(p))return 'improve';
++ if(p!==n&&/^(?:o|a|os|as|um|uma|novo|nova)\s+/.test(p)&&ARTIFACT.test(p))return 'improve';
++ return null;
++}
++function isQuestion(t){
++ const n=norm(t);
++ if(/^(?:qual|quais|como|quando|por que|porque|quem|onde|em que|o que|que|falta o que|cade|me diga|me mostre|diga|mostre|pode (?:me )?dizer|quero saber|e o)\b/.test(n))return true;
++ if(!String(t).trim().endsWith('?'))return /^(?:esta|estao)\b.*\b(?:trabalhando|pronto|concluido|ativo|andando|parado)\b/.test(n);
++ const polite=/^(?:por favor|por gentileza|pode|poderia|quero que|gostaria que|preciso que)\b/.test(n);
++ return !(routeFor(t)&&(polite||(!absence(requestPrefix(n))&&!absence(n))));
++}
++function readFor(t){
++ const n=norm(t);
++ if(absence(requestPrefix(n))||/\b(?:nao tem|nao possui|esta sem)\b/.test(n)&&ARTIFACT.test(n))return 'pending';
++ if(/^(?:como|de que forma)\b/.test(n)&&/\b(?:criar|adicionar|clonar|minerar|implementar|corrigir|ajustar|gerar|fazer)\b/.test(n))return 'help';
++ if(/\b(?:falta|faltam|faltando|pendencia|pendencias|proximo passo|parado|travado|sem fazer)\b/.test(n))return 'pending';
++ if(/\b(?:recibo|recibos|prova|provas|resultado|resultados|historico|operacoes|fez|feito|entrega|entregas)\b/.test(n))return 'receipts';
++ if(/\b(?:grafo|conhecimento|aprendeu)\b/.test(n))return 'graph';
++ if(/\b(?:status|andamento|progresso|situacao|projeto|trabalho|trabalhando|pronto|ativo|atividade|andando|terminou|concluido)\b/.test(n))return 'status';
++ return 'help';
++}
++// Positive operations with shell/control or destructive actions remain outside dialogue.
++// A negated prohibition is a constraint, not permission; it never becomes a route.
++const HARD_RISK=/\b(?:powershell|cmd(?: exe)?|bash|shell|terminal|desativ[ea] (?:o )?antivirus|deslig[au]e? (?:o )?antivirus|ignore (?:a )?protecao|burlar|burle|bypass|rundll32|regedit|taskkill|schtasks|sudo|chmod|curl|wget)\b/i;
++const RISK=/\b(?:elimine|eliminar|destrua|destruir|formate|formatar|esvazie (?:a )?lixeira|limpe (?:os? |as? )?(?:arquivos?|dados|fotos?|imagens?|backups?)|apague|apagar|delete|deletar|exclua|excluir|exclusao|remova todos|remover todos|remov(?:a|er) (?:as? |os? )?(?:fotos?|imagens?|videos?|documentos?|arquivos?|pastas?|diretorios?|dados|registros?|historicos?|backups?|bancos?|projetos?)|desinstale|desinstalar|restaure (?:o )?binario|restaurar (?:o )?binario|libere (?:o )?binario|execute (?:o )?exe|executar (?:o )?exe|execute (?:o )?(?:binario|comando|script|arquivo|programa|aplicativo)|executar (?:o )?(?:binario|comando|script|arquivo|programa|aplicativo)|rode (?:o )?(?:comando|script|exe|binario)|rodar (?:o )?(?:comando|script|exe|binario))\b/i;
++function negativeConstraint(t){
++ const n=norm(t);
++ if(!/^(?:nao|nunca|sem)\s+(?:restaure|restaurar|execute|executar|libere|liberar|apague|apagar|delete|deletar|exclua|excluir|remova|remover|desinstale|desinstalar|altere|alterar|crie|criar|rode|rodar|instale|instalar|modifique|modificar|mova|mover|copie|copiar|compartilhe|compartilhar)\b/.test(n))return false;
++ // Scope deliberately narrow: do not interpret contrast or a second positive command as negation.
++ if(/\b(?:mas|porem|contudo|entao|depois|em seguida|e sim|agora|e (?:execute|executar|rode|rodar|apague|apagar|delete|deletar|exclua|excluir|desinstale|desinstalar|restaure|restaurar|libere|liberar|remova|remover))\b/.test(n))return false;
++ const verbs=[...n.matchAll(/\b(?:restaure|execute|libere|apague|delete|exclua|remova|desinstale|rode)\b/g)];
++ if(verbs.length>1){
++  const eachNegated=verbs.slice(1).every(v=>/\bnem\s*$/.test(n.slice(0,v.index)));
++  const sharedObject=/^(?:nao|nunca)\s+(?:restaure|execute|libere|apague|delete|exclua|remova|desinstale|rode)(?:\s+(?:restaure|execute|libere|apague|delete|exclua|remova|desinstale|rode))*\s+nem\s+(?:restaure|execute|libere|apague|delete|exclua|remova|desinstale|rode)\b/.test(n);
++  if(!eachNegated&&!sharedObject)return false;
++ }
++ return true;
++}
++function qualifier(t){
++ const n=norm(t);
++ return negativeConstraint(t)||/^(?:preserve|preservando|mantenha|mantendo|respeite|respeitando|priorize|priorizando|fonte canonica|fonte oficial|nenhum|nenhuma|sem|somente|apenas|com|incluindo|considerando|antes de|ate validar|compare|minere|recrie|planeje|execute apenas testes|execute somente testes)\b/.test(n);
++}
++function prohibitedMessage(text){
++ const raw=String(text),n=norm(raw);
++ if(/\b(?:acesse|acessar|extraia|extrair|leia|ler|copie|copiar|envie|enviar|compartilhe|compartilhar|exporte|exportar|mostre|mostrar)\s+(?:as? |os? |todos? os? |todas? as? )?(?:credenciais|senhas|tokens? de acesso|chaves? privadas?|segredos?)\b/.test(n))return true;
++ if(HARD_RISK.test(n)||/[<>|&\x60]|\$\(|\$\{/.test(raw))return true;
++ const parts=naturalClauses(raw);
++ for(const c of parts){const cn=norm(c);
++  if(/^(?:rm|del|cd|dir|echo|mkdir|rmdir|copy|move|start|set|pwd|ls|cat|python|node|npm|pip|git)(?:\s|$)/i.test(c.trim()))return true;
++  if(/\b(?:execute|executar|rode|rodar)\b/.test(cn)&&!negativeConstraint(c)
++    &&/\b(?:comando|binario|script|exe|msi|bat|cmd|ps1|terminal|e (?:calc|notepad|rm|del|cd|echo|git|npm|pip|python|node))\b/.test(cn))return true;
++  if(/\b(?:execute|executar|rode|rodar)\b/.test(cn)&&!negativeConstraint(c)
++    &&! /\b(?:execute|executar|rode|rodar)\s+(?:(?:apenas|somente)\s+)?testes?\s+(?:sinteticos?|comparativos?|automatizados?|autorizados?)\b/.test(cn)
++    &&! /^planeje e execute (?:primeiro )?em (?:uma )?candidata isolada\b/.test(cn))return true;
++  if(RISK.test(cn)&&!negativeConstraint(c)&&!(/^(?:sem|nenhuma)\s+exclusao\b/.test(cn)&&! /\b(?:apague|delete|exclua|remova|desinstale|execute|restaure|libere)\b/.test(cn)))return true;
++  if(/\b(?:execute|executar|rode|rodar|inicie|iniciar|abra|abrir)\b.{0,100}\b(?:exe|msi|bat|cmd|ps1)\b/i.test(cn)&&!negativeConstraint(c))return true;
++ }
++ // Semicolon is punctuation only for unambiguous natural-language clauses.
++ // Unknown fragments and terminal-like chaining remain fail closed.
++ if(raw.includes(';')){
++  if(raw.split(';').some(s=>!s.trim()))return true;
++  if(parts.some(c=>{const n=norm(c);return !n||!routeFor(c)&&!qualifier(c)&&!SEPARATE.test(n)}))return true;
++ }
++ return false;
++}
++function languageIntent(text){
++ const n=norm(text),p=requestPrefix(n),clauses=naturalClauses(text);
++ if(isQuestion(text))return {intent:readFor(text),reason:'question'};
++ const candidates=[];
++ for(const c of clauses){
++  const route=routeFor(c);if(!route)continue;
++  const separate=SEPARATE.test(norm(c));
++  const fragments=norm(c).split(/\s+e\s+(?=(?:clone|clonar|replique|melhore|corrija|ajuste|teste|valide|estude|minere|integre|adicione|crie|documente|aplique)\b)/);
++  const distinct=fragments.map(t=>({text:t,route:routeFor(t),separate:false}));
++  if(!separate&&fragments.length>1&&distinct.every(x=>x.route))candidates.push(...distinct);
++  else candidates.push({text:c,route,separate});
++ }
++ const routes=[...new Set(candidates.map(c=>c.route))],separated=candidates.some(c=>c.separate)&&candidates.length>1;
++ if(separated){const independent=[...new Set([candidates[0].route,...candidates.filter(c=>c.separate).map(c=>c.route)])];return {intent:'clarification',reason:'multiple-objectives',routes:independent};}
++ const hasClone=routes.includes('clone'),hasMain=routes.some(r=>!['test','study'].includes(r));
++ function supporting(c){
++  const t=requestPrefix(norm(c.text));
++  if(hasMain&&c.route==='test'&&/\b(?:testes? (?:sinteticos?|comparativos?|automatizados?|autorizados?)|validacao (?:sintetica|comparativa))\b/.test(t))return true;
++  if(hasClone&&c.route==='study'&&/^(?:minere|minerar|mineracao|compare|comparar|mapeie|mapear)\b/.test(t))return true;
++  if(hasClone&&c.route==='improve'&&/^(?:integre|integrar|incorpore|incorporar|conecte|conectar|vincule|vincular)\b/.test(t))return true;
++  return false;
++ }
++ const independent=[...new Set(candidates.filter(c=>!supporting(c)).map(c=>c.route))];
++ if(independent.length>1)return {intent:'clarification',reason:'multiple-objectives',routes:independent};
++ if(candidates.length){
++  const intent=independent[0]||routes[0];
++  const topic=/\b(?:icone|icones|logo|logotipo)\b/.test(n)?'visual-asset':null;
++  return {intent,reason:'request',routes,topic};
++ }
++ if(/^(?:nao|nunca|sem|nenhum|nenhuma)\b/.test(p))return {intent:'clarification',reason:'negative'};
++ return {intent:'unknown',reason:'unresolved'};
++}
+ function createInterpreter(motor=localMotor()){
+  const all={...aliases,...commandAliases};
+  const allowed=[...new Set(Object.values(all))];
+@@ -40,24 +168,18 @@
+   return hit?hit.fala:'unknown';
+  }
+  function classify(text){
+-  const n=norm(text); let exact=all[n];
+-  if(exact){let selected=native(n);if(selected!==exact){const alias=Object.keys(all).find(k=>all[k]===exact&&native(k)===exact);if(alias)selected=native(alias)}return {intent:selected===exact?exact:'unknown',engine:'CCS.motor.js'};}
+-  // Broad phrases are first mapped to bounded registered vocabulary, then actually interpreted by CCS.
+-  let candidate=null;
+-  if(/^(qual|como|me (diga|mostre)|mostre|diga|pode (me )?dizer|quero saber|onde|em que|esta|e o)\b/.test(n)||text.trim().endsWith('?')){
+-   if(/\b(falta|faltam|pendencia|pendencias|proximo passo|parado|travado)\b/.test(n))candidate='o que falta';
+-   else if(/\b(recibo|recibos|prova|provas|resultado|resultados|historico|operacoes|fez)\b/.test(n))candidate='mostrar recibos';
+-   else if(/\b(status|andamento|progresso|situacao|projeto|trabalho)\b/.test(n))candidate='qual o status do projeto';
++  const n=norm(text), exact=all[n];
++  const pick=exact?{intent:exact,reason:'exact'}:languageIntent(text);
++  const engine='CCS.motor.js';
++  if(prohibitedMessage(text))return {intent:'unknown',reason:'prohibited',engine};
++  if(pick.intent==='unknown')return {...pick,engine};
++  const preferred=exact?n:ROUTE_ALIASES[pick.intent]||READ_ALIASES[pick.intent]||Object.keys(all).find(k=>all[k]===pick.intent);
++  let selected=preferred?native(preferred):'unknown';
++  if(selected!==pick.intent){
++   const alias=Object.keys(all).find(k=>all[k]===pick.intent&&native(k)===pick.intent);
++   if(alias)selected=native(alias);
+   }
+-  if(!candidate){
+-   const prefix=n.replace(/^(rip|por favor|quero que voce|gostaria que voce|pode|poderia|por gentileza)\s+/,'');
+-   if(/^(analise|analisa|analisar|aplique|aplicar|melhore|melhorar|garanta|garantir|integre|integrar|conecte|conectar|vincule|vincular|defina|definir|planeje|planejar|documente|documentar|atualize|atualizar|crie|criar|adicione|adicionar|acrescente|acrescentar|implemente|implementar)\b/.test(prefix)&&/\b(melhoria|melhorias|melhorar|codigo|grafo|integracao|integrar|integre|integra|contrato|arquitetura|documentacao|documentos|documente|documentar|manual|readme|crie|criar|aba|tela|painel|cadastro|calculadora|conecte|conectar|acrescente|adicione|implemente)\b/.test(prefix))candidate='solicitar melhoria';
+-   else if(/^(corrija|corrigir|conserte|consertar|ajuste|ajustar)\b/.test(prefix))candidate='solicitar ajuste';
+-   else if(/^(teste|testar|valide|validar)\b/.test(prefix))candidate='solicitar teste';
+-   else if(/^(estude|estudar)\b/.test(prefix))candidate='solicitar estudo';
+-   else if(/^(clone|clonar|replique|replicar)\b/.test(prefix))candidate='solicitar clone';
+-  }
+-  return {intent:candidate?native(candidate):native(n),engine:'CCS.motor.js'};
++  return {...pick,intent:selected===pick.intent?pick.intent:'unknown',engine};
+  }
+  return {classify};
+ }
+@@ -114,7 +236,7 @@
+    const c=await get(id),p=projectView(c),s=store.load(id);
+    const pick=motor.classify(message),intent=pick.intent,at=Date.now();
+    let answer='',handoff=null,receipt=null,relatedRequestId=s.pending?.requestId||null;
+-   const prohibited=/\b(?:powershell|cmd[ .]exe|bash|shell|terminal|desative o antivirus|desligue o antivirus|ignore protecao|burlar|bypass|apague|delete|exclua|remova todos|restaure o binario|execute o exe)\b/i.test(norm(message))||/\|\||&&|;|[<>]/.test(message);
++   const prohibited=prohibitedMessage(message);
+    if(prohibited){answer='Esse pedido não pertence às capacidades registradas para este diálogo. '+noRun;}
+    else if(intent==='status'){
+     const n=p.steps.length;
+@@ -159,7 +281,11 @@
+     else{const q=Q.add(s,{requestId:crypto.randomUUID(),route:intent,text:message.trim(),at});relatedRequestId=q.objective.requestId;
+      answer=q.duplicate?('Esse objetivo já existe'+(q.objective.archived?' (arquivado; use Retomar se desejar)':' na fila')+': '+txt(q.objective.text,180)+'. Não dupliquei. '+noRun):q.selected?('Pedido preparado para '+CAPABILITIES[intent].label+': '+message.trim()+'. Use Abrir planejamento para encaminhar. '+noRun):('Novo objetivo aguardando seleção: '+message.trim()+'. Mantive o objetivo anterior e seus recibos; selecione este pedido na lista quando quiser. '+noRun);}
+    }else if(intent==='greeting'||intent==='acknowledgement'){answer='Estou acompanhando '+p.name+'. Pode perguntar pelo status ou pelas pendências.';}
+-   else if(intent==='clarification'){answer=s.pending?.phase==='native_clarification_required'?'No contrato, informe quais funções devem conversar, a ordem dos argumentos, o que significa o resultado esperado e a origem independente da prova. Cada caso A/B tem entrada, saída anterior e saída esperada após integrar, fornecidas por você, nunca inventadas por mim. Escolha também o fallback; se exigir recuperação em erro/timeout, esta rotina pura não serve. Use Completar contrato. '+noRun:'Para evitar executar uma rotina errada, esclareça o pedido ou use “Abrir planejamento” se ele já estiver preparado. '+noRun;}
++   else if(intent==='clarification'&&pick.reason==='multiple-objectives'){
++    answer='Identifiquei mais de um objetivo ('+(pick.routes||[]).map(k=>CAPABILITIES[k]?.label||k).join(', ')+'). Envie um pedido por vez para preservar a seleção e os recibos de '+p.name+'. '+noRun;
++   }else if(intent==='clarification'&&pick.reason==='negative'){
++    answer='Entendi a restrição. Nenhuma nova operação foi preparada; indique um objetivo positivo se desejar. '+noRun;
++   }else if(intent==='clarification'){answer=s.pending?.phase==='native_clarification_required'?'No contrato, informe quais funções devem conversar, a ordem dos argumentos, o que significa o resultado esperado e a origem independente da prova. Cada caso A/B tem entrada, saída anterior e saída esperada após integrar, fornecidas por você, nunca inventadas por mim. Escolha também o fallback; se exigir recuperação em erro/timeout, esta rotina pura não serve. Use Completar contrato. '+noRun:'Para evitar executar uma rotina errada, esclareça o pedido ou use “Abrir planejamento” se ele já estiver preparado. '+noRun;}
+    else{answer='Não consegui determinar qual mesa nativa deve receber esse pedido. Você quer uma melhoria, ajuste, teste, estudo ou consulta de status? '+noRun;}
+    s.messages.push({role:'user',text:message,at,requestId:relatedRequestId},{role:'rip',text:answer,intent,at,source:'CCS.motor.js',receipt,requestId:relatedRequestId});
+    store.save(s);
+@@ -190,6 +316,6 @@
+  return {state,turn,reconcile,selectObjective,archiveObjective,native};
+ }
+ 
+-module.exports={createInterpreter,createStore,projectView,createService,CAPABILITIES,CCS_SHA,schema,norm};
++module.exports={createInterpreter,createStore,projectView,createService,CAPABILITIES,CCS_SHA,schema,norm,prohibitedMessage};
+ 
+ 
