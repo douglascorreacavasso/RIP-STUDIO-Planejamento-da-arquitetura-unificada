@@ -1,0 +1,22 @@
+{
+  "schema": "rip.continuation.patch/1",
+  "created": "2026-12-31T22:30:56.037Z",
+  "files": [
+    {
+      "file": "src/interface/mesas.js",
+      "before": "24ab1a66317351ff151a837e284f0cdcf98776cc4da07d82c90d71a8b92eb54a",
+      "after": "b9f7ea062e45cf58a93d99b0cd1f2c25a3a7ecac3490da2dc788159404e9cb13"
+    },
+    {
+      "file": "src/interface/mesas.css",
+      "before": "c8462efe6ad9a4fa73d7d1ab2fa66996d55995f9c13c9e9cd2cf674a7871fa8e",
+      "after": "3d966f563eac7ae3ef883a2c42002831d830f40c65d3c84df1d014f8f3ee1f7e"
+    },
+    {
+      "file": "src/interface/rip-project-dialogue-view.js",
+      "before": "e625c0f7ed74345db9e113856d486458964d6a46f85d3b4eaa518927d51cd0e8",
+      "after": "2556a87b7be7cd4287514f8a574fa62a10d509e1d85c1c990e8c3344296aa840"
+    }
+  ],
+  "scope": "renderer; existing IPC only; no automatic apply"
+}

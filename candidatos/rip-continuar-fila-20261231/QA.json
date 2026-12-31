@@ -1,0 +1,58 @@
+{
+  "schema": "rip.continuation.qa/1",
+  "native": {
+    "actualCCS": true,
+    "actualQueue": true,
+    "actualCorrelation": true,
+    "actualPlanner": true,
+    "syntheticOnly": true,
+    "state": "native_planned",
+    "planCalls": 1,
+    "planReceipts": 1,
+    "sourceUnchanged": true,
+    "executionStarted": false,
+    "duplicateBlocked": true,
+    "blockedPhases": [
+      "native_clarification_required",
+      "native_planning",
+      "native_executing",
+      "native_execution_uncertain",
+      "native_verifying",
+      "native_verification_uncertain",
+      "native_verification_ready"
+    ],
+    "ambiguousQueueBlocked": true,
+    "blockedReview": true,
+    "blockedMissingPath": true,
+    "blockedD": true
+  },
+  "chromium": [
+    {
+      "width": 1415,
+      "buttonWidth": 120,
+      "buttonHeight": 42,
+      "gap": 8,
+      "rows": 3
+    },
+    {
+      "width": 600,
+      "buttonWidth": 112,
+      "buttonHeight": 42,
+      "gap": 8,
+      "rows": 3
+    }
+  ],
+  "fixtureRenderer": {
+    "startAndControlActual": true,
+    "ipcMock": true,
+    "spinnerWhilePlanning": true,
+    "continueStayedOnList": true,
+    "nameOpenedHistory": true,
+    "phaseReasons": true
+  },
+  "syntax": [
+    "mesas.js",
+    "rip-project-dialogue-view.js"
+  ],
+  "productionInstallation": false
+}

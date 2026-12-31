@@ -1,0 +1,169 @@
+--- a/src/interface/mesas.js
++++ b/src/interface/mesas.js
+@@ -485,6 +485,20 @@
+  const index=c.ops.findIndex(o=>o.id===focus?.id&&focus.project===c.id)
+  if(index>=0)requestAnimationFrame(()=>{if(box.isConnected)reveal(index)})
+  return box
++}
++
++
++const continuation=window.RIPProjectContinue?.create({dialogue:(method,d)=>window.RIPProjectDialogue.call(method,d),mesas:(method,d)=>window.RIPMesas.call(method,d),legacy:id=>call('continuarCaso7',{id})});
++function continueProjectControl(c,{detail=false,openDetails}={}){
++ const wrap=el('div',undefined,detail?'rip-continue-detail':'rip-project-actions'),feedback=el('div',undefined,'rip-continue-feedback');
++ feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
++ const label=el('span','Continuar'),spinner=el('span',undefined,'rip-continue-spinner');spinner.setAttribute('aria-hidden','true');spinner.hidden=true;
++ const next=b('',async ev=>{ev?.stopPropagation?.();if(continuation)await continuation.resume(c)});next.className='rip-project-action rip-continue-button';next.append(spinner,label);
++ next.title='Retomar etapa elegível da fila; não abre conversa e não autoriza Fazer automaticamente.';
++ const apply=s=>{const busy=!!s?.busy;next.disabled=busy||!continuation;next.setAttribute('aria-busy',String(busy));spinner.hidden=!busy;label.textContent=busy?({planning:'Planejando',checking:'Consultando',legacy:'Aguardando'}[s.state]||'Aguarde'):'Continuar';feedback.textContent=s?.message||'';feedback.hidden=!s?.message;feedback.classList.toggle('pendingRIP',['blocked','error'].includes(s?.state));feedback.title=s?.message||'';if(s&&!busy&&openDetails){const details=b('Ver detalhes',()=>openDetails());details.className='rip-continue-link';feedback.append(' ',details)}};
++ apply(continuation?.state(c.id)||(!continuation?{message:'Continuação nativa indisponível.'}:null));
++ if(continuation){const off=continuation.subscribe((id,s)=>{if(!wrap.isConnected){off();return}if(id===c.id)apply(s)})}
++ return {wrap,next,feedback};
+ }
+ 
+ function start(){
+@@ -529,7 +543,10 @@
+    if(!c.final.existe){pasta.disabled=true;pasta.title='Pasta indisponível • '+c.final.caminho}
+    if(c.marco&&!c.completo){row.classList.add('reviewRIP');main.title='Objetivo alcançado. Clique para consultar as pendências atuais.'}
+    const trail=opTrail(c,op=>{casoFoco=c.id;operationFocus={project:c.id,id:op.id};show('history')})
+-   row.append(main,trail,pasta);if(c.local){const next=b('Continuar',()=>{casoFoco=c.id;show('history')});next.title='Abrir objetivos e retomar a mesa nativa';next.prepend(glyph(icPlay));row.append(next)}entries.append(row)
++   row.append(main,trail);
++   pasta.classList.add('rip-project-action');const action=continueProjectControl(c,{openDetails:()=>{casoFoco=c.id;show('history')}});action.wrap.append(pasta);
++   if(c.local||['httrack','videohunter','dungeon'].includes(c.id)&&!c.marco&&!c.completo)action.wrap.append(action.next);
++   row.append(action.wrap,action.feedback);entries.append(row)
+   }
+   entries.append(el('p','Nenhum projeto encontrado. Limpe a busca para ver todos.','emptyRIP'))
+   if(review)entries.append(el('small','¹ O objetivo foi alcançado. As verificações atuais não alteram o marco de 100%.','noteRIP'))
+@@ -603,7 +620,10 @@
+   go.className='accent';go.prepend(glyph(icPlay))
+   head.append(tit,chip,go)
+   if(c.local&&c.final.existe)head.append(b('Abrir no editor',async()=>{const a=await call('resume',{root:c.root});if(a){projects.replicar=a;register(a);show('replicar')}}))
+-  if(c.local){if(c.reviewEligible&&!c.reviewOnly)head.append(b('Associar projeto independente (revisão)',async()=>{try{if(await call('associarRevisao7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.reviewOnly)head.append(el('p','Revisão anterior: '+c.reviewStatus+' — nenhuma autorização de execução.'));if(!selected)head.append(b('Continuar',()=>{casoFoco=c.id;host.replaceChildren();historyPanel(host)}));if(!c.objetivo&&!c.sourceLink&&!c.sourceAlias)head.append(b('Vincular fontes verificadas',async()=>{try{if(await call('vincularFonte7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.sourceRoot)head.append(el('p','Fonte de trabalho vinculada: '+c.sourceRoot));}
++  if(c.local){if(c.reviewEligible&&!c.reviewOnly)head.append(b('Associar projeto independente (revisão)',async()=>{try{if(await call('associarRevisao7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.reviewOnly)head.append(el('p','Revisão anterior: '+c.reviewStatus+' — nenhuma autorização de execução.'));if(!c.objetivo&&!c.sourceLink&&!c.sourceAlias)head.append(b('Vincular fontes verificadas',async()=>{try{if(await call('vincularFonte7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.sourceRoot)head.append(el('p','Fonte de trabalho vinculada: '+c.sourceRoot));}
++  if(c.local||['httrack','videohunter','dungeon'].includes(c.id)&&!c.marco&&!c.completo){
++   const action=continueProjectControl(c,{detail:true});action.wrap.append(action.next,action.feedback);head.append(action.wrap)
++  }
+   card.append(head,saida,opPanel(c,host,opFocus));
+   const aliases=cs.filter(x=>x.id!==c.id&&x.canonicalProjectId===c.id);if(aliases.length)card.append(foldRIP('Fichas associadas e histórico ('+aliases.length+')',...aliases.map(x=>b(x.nome+(x.reviewOnly?' · HOLD / '+x.reviewStatus:''),()=>{casoFoco=x.id;host.replaceChildren();historyPanel(host)}))));
+   if(selected&&window.RIPProjectDialogueView&&window.RIPProjectDialogue){
+--- a/src/interface/mesas.css
++++ b/src/interface/mesas.css
+@@ -332,3 +332,23 @@
+ .mn-telinha{width:140px;height:140px;border:1px solid;border-radius:12px;padding:10px;overflow:hidden;font-size:10px}.mn-telinha b{display:block;font-size:12px;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mn-telinha div{display:grid;gap:5px}.mn-telinha i{font-style:normal;border:1px solid;border-radius:5px;padding:4px 6px;display:block}.mn-telinha u{display:block;width:32px;height:5px;border-radius:3px;margin-top:3px}
+ .mn-paletas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.mn-paletas button{text-align:left;padding:12px;border-radius:12px;display:grid;gap:4px;align-content:start}.mn-paletas div{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid #2a4356;margin-bottom:4px}.mn-paletas i{flex:1}.mn-paletas small{color:#8eacbe;font-weight:400}
+ .mn-hl{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid #224151;padding:10px 0}.mn-hl time{color:#8eacbe;font-size:12px}.mn-hl strong,.mn-hl span{display:block}.mn-hl div span{font-size:13px;color:#a4c5d8;overflow-wrap:anywhere}
++
++/* Recent project actions: same size, spacing and responsive wrapping. */
++.recent5 .caso5row{gap:8px;align-items:center;flex-wrap:wrap;padding-block:6px}
++.recent5 .caso5row>.entry5{flex:1 1 420px;min-width:0}
++.recent5 .caso5row .rip-project-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex:0 0 auto;margin-left:auto;max-width:100%;flex-wrap:wrap}
++.recent5 .caso5row .rip-project-actions button.rip-project-action,.recent5 .rip-continue-detail button.rip-project-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;min-height:42px;width:120px;min-width:0;max-width:100%;box-sizing:border-box;margin:0;padding:0 8px;border:1px solid #2a5a66;border-radius:8px;font-size:12px;line-height:1.1;color:#d7e6f2;white-space:nowrap;background:transparent}
++.recent5 .caso5row .rip-project-action:hover:not(:disabled),.recent5 .rip-continue-detail .rip-project-action:hover:not(:disabled){background:#163141;border-color:#69decd}
++.recent5 .caso5row>.rip-continue-feedback{order:10;flex:1 0 100%;padding:0 8px 5px 42px}
++.rip-continue-feedback{font-size:12px;color:#a8c4d7;overflow-wrap:anywhere;line-height:1.4}
++.rip-continue-feedback[hidden],.rip-continue-spinner[hidden]{display:none!important}
++.rip-continue-spinner{width:13px;height:13px;border:2px solid #507784;border-top-color:#69decd;border-radius:50%;flex:none;animation:rip-continue-spin .9s linear infinite}
++@keyframes rip-continue-spin{to{transform:rotate(360deg)}}
++@media(prefers-reduced-motion:reduce){.rip-continue-spinner{animation:none;border-top-color:#fff}}
++.recent5 .rip-continue-detail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%}
++.recent5 .rip-continue-link{display:inline!important;border:0!important;background:transparent!important;color:#69decd;padding:0 4px!important;font-size:12px!important;text-decoration:underline;white-space:nowrap}
++@media(max-width:1180px){.recent5 .caso5row>.rip-project-actions{order:2}.recent5 .caso5row>.opTrail{order:3}}
++@media(max-width:650px){.recent5 .caso5row>.entry5{flex-basis:100%}.recent5 .caso5row>.rip-project-actions{justify-content:flex-end}.recent5 .caso5row>.rip-continue-feedback{padding-left:8px}.recent5 .caso5row .rip-project-actions button.rip-project-action{width:112px}}
++
++.recent5 .caso5row .rip-project-actions>.rip-project-action{flex:0 0 auto;order:0;align-self:center}
++.recent5 .caso5row .rip-project-actions>.caso5pasta{order:0;align-self:center}
+--- a/src/interface/rip-project-dialogue-view.js
++++ b/src/interface/rip-project-dialogue-view.js
+@@ -1,6 +1,92 @@
+ 'use strict';
++
++/* RIP continuation is scoped to read-only native planning or the existing explicitly confirmed legacy routine.
++ * No approval, contract, observation, execution or completion is fabricated. */
++(function(g){
++ const BUSY=new Set(['native_planning','native_executing','native_execution_uncertain','native_verifying','native_verification_uncertain']);
++ const LEGACY=new Set(['httrack','videohunter','dungeon']);
++ const result=(state,message,extra={})=>({state,message,executionConfirmed:false,...extra});
++ const unsafeRoot=v=>typeof v==='string'&&/(?:^|[\s"'(])D:[\\/]/i.test(v);
++ function rowState(c){
++  if(c.reviewOnly||c.reviewEligible)return result('blocked','Ficha HOLD: revisão anterior sem autorização de desenvolvimento.');
++  if(c.sourceAlias||c.canonicalProjectId&&c.canonicalProjectId!==c.id)return result('blocked','Use o projeto canônico, não a ficha associada.');
++  if(c.objectiveProgress?.error)return result('blocked','Fila indisponível; atualize as verificações.');
++  if(c.local&&!c.final?.existe)return result('blocked','Pasta indisponível; confira a origem.');
++  if(!c.local&&(!LEGACY.has(c.id)||c.marco||c.completo))return result('closed','Sem rotina local pendente.');
++  if(unsafeRoot(c.root)||unsafeRoot(c.sourceRoot))return result('blocked','Fonte fora do escopo desta continuação.');
++  return null;
++ }
++ function phaseState(q){
++  if(!q)return result('empty','Sem objetivo aberto. Clique no nome do projeto e registre um pedido.');
++  if(BUSY.has(q.phase))return result('blocked',q.phase.includes('uncertain')?'Resultado incerto: reconcilie o recibo antes de repetir.':'Operação já registrada em andamento. Não será duplicada; confira o recibo se não houver atividade real.');
++  if(q.phase==='native_clarification_required')return result('blocked','Em esclarecimento: '+((q.missingFields||[]).join('; ')||'complete o contrato e autorize a etapa indicada nos detalhes.')+'. Nenhuma execução automática.');
++  if(q.phase==='native_planned')return result('ready','Plano pronto. Revise o plano nativo e confirme Fazer; nenhuma execução iniciada.');
++  if(q.phase==='native_verification_ready')return result('blocked','Consulta pronta, falta autorizar os dados e o provedor na mesa nativa.');
++  if(!['prepared','handoff_awaiting_native_ack'].includes(q.phase))return result('closed','Objetivo encerrado ou etapa sem retomada automática. Confira os detalhes.');
++  if(q.route!=='improve')return result('blocked','Não há retomada nativa automática registrada para esta mesa.');
++  if(unsafeRoot(q.nativeRoot)||unsafeRoot(q.text))return result('blocked','Pedido contém referência fora do escopo desta continuação.');
++  return null;
++ }
++ function create({dialogue,mesas,legacy}) {
++  const running=new Map();
++  const subscribers=new Set();
++  const notify=(id,s)=>{running.set(id,s);for(const f of subscribers){try{f(id,s)}catch{}}};
++  const state=id=>running.get(id)||null;
++  const subscribe=fn=>{subscribers.add(fn);return()=>subscribers.delete(fn)};
++  async function resume(c){
++   if(state(c.id)?.busy)return result('busy','Já existe uma continuação deste projeto nesta sessão.');
++   const initial=rowState(c);if(initial){notify(c.id,initial);return initial}
++   notify(c.id,result('checking','Conferindo a fila nativa.',{busy:true}));
++   const finish=s=>{notify(c.id,s);return s};
++   try{
++    if(!c.local){
++     notify(c.id,result('legacy','Aguardando confirmação / rotina nativa.',{busy:true}));
++     const r=await legacy(c.id);
++     return finish(r===null?result('cancelled','Rotina cancelada.'):result('review','Rotina retornou; confira as verificações e os recibos nativos.'));
++    }
++    let r=await dialogue('state',{id:c.id}),q=r.conversation?.pending;
++    if(r.project?.id!==c.id||r.conversation?.projectId!==c.id)throw Error('Identidade do projeto divergente.');
++    if(!q){
++     const queued=(r.conversation.objectives||[]).filter(o=>o.open&&!o.archived);
++     if(queued.length!==1)return finish(queued.length>1?result('blocked','Há vários objetivos aguardando. Selecione qual retomar nos detalhes.'):result('empty','Nenhum objetivo aberto neste registro. Clique no nome para consultar pedidos e fichas associadas.'));
++     const parked=phaseState(queued[0]);if(parked)return finish(parked);
++     if(!r.available?.includes('improve'))return finish(result('blocked','Mesa Melhorias não disponível.'));
++     r=await dialogue('selectObjective',{id:c.id,requestId:queued[0].requestId,resume:false});q=r.conversation?.pending;
++     if(q?.requestId!==queued[0].requestId||r.project?.id!==c.id||r.conversation?.projectId!==c.id)throw Error('Objetivo selecionado divergente.');
++    }
++    let stop;
++    if((stop=phaseState(q)))return finish(stop);
++    if(!r.available?.includes('improve'))return finish(result('blocked','Mesa Melhorias não disponível.'));
++    if(r.conversation.selectedId!==q.requestId)throw Error('Seleção nativa divergente.');
++    const requestId=q.requestId;
++    if(q.phase==='prepared'){
++     // "Abrir planejamento" is the existing read-only continuation intent; not Fazer.
++     r=await dialogue('turn',{id:c.id,message:'Abrir planejamento'});
++     if(r.project?.id!==c.id||r.conversation?.projectId!==c.id)throw Error('Identidade divergente após encaminhar.');
++     q=r.conversation?.pending;
++     if(q?.requestId!==requestId||q.phase!=='handoff_awaiting_native_ack'||r.handoff?.id!==q.handoffId)return finish(result('blocked',r.answer||'A mesa não confirmou o encaminhamento.'));
++    }
++    if(q.phase!=='handoff_awaiting_native_ack'||typeof q.handoffId!=='string'||!q.handoffId||typeof q.text!=='string'||!q.text.trim())throw Error('Vínculo nativo incompleto.');
++    const selected=await mesas('selecionarProjeto',{projectId:c.id});
++    if(!selected?.key||unsafeRoot(selected.caminho))throw Error('Fonte nativa indisponível ou fora do escopo.');
++    notify(c.id,result('planning','Planejando na mesa nativa (sem aplicar alterações).',{busy:true}));
++    const p=await mesas('planejar',{key:selected.key,texto:q.text,handoffId:q.handoffId});
++    const after=await dialogue('state',{id:c.id}),now=after.conversation?.pending,objective=(after.conversation?.objectives||[]).find(o=>o.requestId===requestId);
++    if(after.project?.id!==c.id||after.conversation?.projectId!==c.id||!objective||objective.phase!==p?.dialogueState)return finish(result('blocked','Retorno sem correlação nativa; confira os recibos antes de repetir.'));
++    if(now&&now.requestId!==requestId)return finish(result('blocked','Objetivo mudou durante a operação; confira os detalhes.'));
++    if(objective.phase==='native_planned')return finish(result('ready','Planejamento registrado. Revise o plano na ficha e confirme Fazer; sem execução.'));
++    if(objective.phase==='native_clarification_required')return finish(result('blocked','A mesa precisa de esclarecimento: '+((now?.missingFields||p.missingFields||[]).join('; ')||'revise os detalhes')+'. Nenhuma execução.'));
++    if(objective.phase==='native_abstained')return finish(result('closed','A mesa encerrou o plano sem ação aplicável. Nenhuma execução.'));
++    return finish(result('review','Resultado nativo: '+objective.phase+'. Confira os recibos.'));
++   }catch(e){return finish(result('error','Continuação não confirmada: '+String(e?.message||e).slice(0,350)+'. Não será repetida automaticamente.'))}
++  }
++  return {resume,state,subscribe};
++ }
++ const api=Object.freeze({create,rowState,phaseState});if(typeof module==='object'&&module.exports)module.exports=api;else g.RIPProjectContinue=api;
++})(typeof window==='object'?window:globalThis);
++
+ // Renderer only: host opens the existing native mesa, not this module.
+-(()=>{function mount(host,projectId,ctx={}){
++if(typeof window==='object')(()=>{function mount(host,projectId,ctx={}){
+  if(!host||!window.RIPProjectDialogue)throw Error('Diálogo nativo indisponível');
+  const mk=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e};
+  const call=(method,data={})=>window.RIPProjectDialogue.call(method,{id:projectId,...data});
