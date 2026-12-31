@@ -1,0 +1,168 @@
+{
+  "schema": "megavisi-fonte-limpa-release/1",
+  "versao": "R1.4-integrado",
+  "origem": "fonte independente R1.3 + VIZI P12/R2/R3B + UX R1.4",
+  "executavel_antigo": "HOLD intocado",
+  "legacyApproval": false,
+  "arquivos": [
+    {
+      "arquivo": "app.py",
+      "bytes": 64745,
+      "sha256": "c490728a4d2aa64ecad926efcf05ff2a6201b82a17c66c0456b3487e1df24cfd"
+    },
+    {
+      "arquivo": "engine.py",
+      "bytes": 23621,
+      "sha256": "8e056029a0ae32d676165166b26de32b07592e69aff7754de678cfc6ab7bb77b"
+    },
+    {
+      "arquivo": "eco_documental.py",
+      "bytes": 3004,
+      "sha256": "c11740bc1f92b47ab318c44396bf67020961b1151c075c30d668462645db58ee"
+    },
+    {
+      "arquivo": "espelho_angular.py",
+      "bytes": 3916,
+      "sha256": "3d9173bd933a686b524927f9dba63e84a8c481ada868814757f0e6950c753c89"
+    },
+    {
+      "arquivo": "feedback.py",
+      "bytes": 3846,
+      "sha256": "67d2b106cfe29f9932fdd572bb363cd5553b969ac1d48612148950dd83c3566b"
+    },
+    {
+      "arquivo": "gemeo_visual.py",
+      "bytes": 3842,
+      "sha256": "81fe549851f554e88c210f8e4b5b7c9da09b28ae3f542c400acd12c9ab005876"
+    },
+    {
+      "arquivo": "media_engines.py",
+      "bytes": 8681,
+      "sha256": "1bc8d16581c849756f38353fe17200dd159c189a75977fd3bce114ad01691e28"
+    },
+    {
+      "arquivo": "neurona_adaptativa.py",
+      "bytes": 7573,
+      "sha256": "24c8498cfc2ef9152205037070b173650ee17b6210ef1093868e0d2dcf377530"
+    },
+    {
+      "arquivo": "trilha_quadros.py",
+      "bytes": 3420,
+      "sha256": "11b9597abc5c6419861e8695ab9e984482f9c247f46000e5370a9e759f414527"
+    },
+    {
+      "arquivo": "upstream_visual.py",
+      "bytes": 1401,
+      "sha256": "36ce818d55bc2cdf677d8bc57018777fabc46403d80de7a65742eba461a9e4e6"
+    },
+    {
+      "arquivo": "trecho_visual.py",
+      "bytes": 7122,
+      "sha256": "6790dacf1978cd1bce378b0d3f35a23c7a4e4ca15d7b31f1feb89695b32ce29b"
+    },
+    {
+      "arquivo": "progress_ui.py",
+      "bytes": 7539,
+      "sha256": "63e75319dba00ee965a0222145a284dd9b766a70d65d4add6ebf173404b075f6"
+    },
+    {
+      "arquivo": "window_shell.py",
+      "bytes": 3517,
+      "sha256": "55b1a8d878e88fa6ef98ee8b5aabf74637908b8e6e95232af8149eb1cc5f064f"
+    },
+    {
+      "arquivo": "vizi_icon.py",
+      "bytes": 554,
+      "sha256": "fe5df0d12ae5f2d4ef529a9e0234fce6e21e2f688f2adf6d63b2c8723671d317"
+    },
+    {
+      "arquivo": "rank_order.py",
+      "bytes": 7838,
+      "sha256": "985df19cfb2a561b10479d92adc0741b026b9318029cf7fba1ff6aa1dc3bfd96"
+    },
+    {
+      "arquivo": "neural_evidence.py",
+      "bytes": 4566,
+      "sha256": "dd867a8f004c6582f572c679c7b29c1a742619dea403d85459068fd265727036"
+    },
+    {
+      "arquivo": "neural_evidence_r2.py",
+      "bytes": 1150,
+      "sha256": "3ddfba54d5553d906283670673bbd78d2aa2c6890fd15d86053e2cea50ef65e9"
+    },
+    {
+      "arquivo": "neurona_010.py",
+      "bytes": 7573,
+      "sha256": "24c8498cfc2ef9152205037070b173650ee17b6210ef1093868e0d2dcf377530"
+    },
+    {
+      "arquivo": "neurona_011.py",
+      "bytes": 10672,
+      "sha256": "e9f5b9bad35bf281a4c1d6575f7137f22957430d7342b98f44597a9c229e31c6"
+    },
+    {
+      "arquivo": "vigia_010.py",
+      "bytes": 4110,
+      "sha256": "b3fbbee69b8e26bf07c5bd0392e037f9c9f12fe1db0a3f7f7c91d91889369606"
+    },
+    {
+      "arquivo": "vigia_011.py",
+      "bytes": 6194,
+      "sha256": "855edf5e2387a3334036bf5631e82cb2e0db6b3258a80401bc68e9664194a48b"
+    },
+    {
+      "arquivo": "rank-pins.json",
+      "bytes": 1718,
+      "sha256": "f2087f64cee1c400f504404b5df7bf6bc88fd0ae3328d3e2a8e401ad0d18934e"
+    },
+    {
+      "arquivo": "rank-state-research-only.json",
+      "bytes": 289093,
+      "sha256": "03825e9ed3d132166b83dc8fd259647ae924214f54c58b8d8971a9e20283bd2d"
+    },
+    {
+      "arquivo": "README.md",
+      "bytes": 7772,
+      "sha256": "a6f409aa178093c6f986293027acd7135bf77cb9c568c0f124365154e503eecc"
+    }
+  ],
+  "assets": [
+    {
+      "path": "logo.png",
+      "size_bytes": 8532,
+      "sha256": "5811164d719b6358fa942cc22c3de7362eb5b96d8dc7c229ca50eb5ec397c2ca"
+    },
+    {
+      "path": "icone.ico",
+      "size_bytes": 8554,
+      "sha256": "6db19c5ad6b081ff9903e8554ce51fd9ddedc4f09964d2baceaf30eea874cedd"
+    },
+    {
+      "path": "icone-candidato.ico",
+      "size_bytes": 18046,
+      "sha256": "9e192d6328c12e56bb28cb1900841445d3edd70b55fc2428298d38be8345cd11"
+    }
+  ],
+  "qa": {
+    "unitarios": 59,
+    "fixtures_gui": 5,
+    "ranking_r3b_checks": 22,
+    "progress_checks": 12,
+    "native_icon": true,
+    "classify_approved": false,
+    "ranking_default": false,
+    "auto_delete": false,
+    "synthetic_only": true,
+    "legacy_executed": false
+  },
+  "rip": {
+    "source_manifest_r13": "c789f8bcf576a093f509cbce6d3f8b3685bf58b396b2bbe7960509b5ce813222",
+    "native_plan_pode": false,
+    "native_plan_items": 0,
+    "native_logo_files": [
+      "logo.png",
+      "icone.ico"
+    ],
+    "native_logo_png_sha256": "5811164d719b6358fa942cc22c3de7362eb5b96d8dc7c229ca50eb5ec397c2ca"
+  }
+}
