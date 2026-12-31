@@ -1,0 +1,110 @@
+--- a/src/interface/mesas.js
++++ b/src/interface/mesas.js
+@@ -488,15 +488,15 @@
+ }
+ 
+ 
+-const continuation=window.RIPProjectContinue?.create({dialogue:(method,d)=>window.RIPProjectDialogue.call(method,d),mesas:(method,d)=>window.RIPMesas.call(method,d),legacy:id=>call('continuarCaso7',{id})});
++const continuation=(window.RIPProjectDialogue?.call&&window.RIPMesas?.call&&window.RIPProjectContinue)?.create({dialogue:(method,d)=>window.RIPProjectDialogue.call(method,d),mesas:(method,d)=>window.RIPMesas.call(method,d),legacy:id=>call('continuarCaso7',{id})});
+ function continueProjectControl(c,{detail=false,openDetails}={}){
+  const wrap=el('div',undefined,detail?'rip-continue-detail':'rip-project-actions'),feedback=el('div',undefined,'rip-continue-feedback');
+  feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+  const label=el('span','Continuar'),spinner=el('span',undefined,'rip-continue-spinner');spinner.setAttribute('aria-hidden','true');spinner.hidden=true;
+  const next=b('',async ev=>{ev?.stopPropagation?.();if(continuation)await continuation.resume(c)});next.className='rip-project-action rip-continue-button';next.append(spinner,label);
+  next.title='Retomar etapa elegível da fila; não abre conversa e não autoriza Fazer automaticamente.';
+- const apply=s=>{const busy=!!s?.busy;next.disabled=busy||!continuation;next.setAttribute('aria-busy',String(busy));spinner.hidden=!busy;label.textContent=busy?({planning:'Planejando',checking:'Consultando',legacy:'Aguardando'}[s.state]||'Aguarde'):'Continuar';feedback.textContent=s?.message||'';feedback.hidden=!s?.message;feedback.classList.toggle('pendingRIP',['blocked','error'].includes(s?.state));feedback.title=s?.message||'';if(s&&!busy&&openDetails){const details=b('Ver detalhes',()=>openDetails());details.className='rip-continue-link';feedback.append(' ',details)}};
+- apply(continuation?.state(c.id)||(!continuation?{message:'Continuação nativa indisponível.'}:null));
++ const apply=s=>{const busy=!!s?.busy;next.disabled=busy||!continuation;next.setAttribute('aria-busy',String(busy));spinner.hidden=!busy;label.textContent=busy?({planning:'Planejando',checking:'Consultando',legacy:'Aguardando'}[s.state]||'Aguarde'):'Continuar';feedback.textContent=s?.message||'';feedback.hidden=!s?.message;feedback.classList.toggle('pendingRIP',['blocked','error'].includes(s?.state));feedback.title=s?.message||'';if(s&&!busy&&openDetails){const details=b(s.action||({empty:'Novo pedido',ready:'Revisar plano',review:'Conferir recibos'}[s.state]||'Ver detalhes'),()=>openDetails());details.className='rip-continue-link';feedback.append(' ',details)}};
++ apply(continuation?.state(c.id)||(!continuation?{message:'Ponte de continuação nativa indisponível; reabra o RIP.',state:'error'}:window.RIPProjectContinue.hint(c)));
+  if(continuation){const off=continuation.subscribe((id,s)=>{if(!wrap.isConnected){off();return}if(id===c.id)apply(s)})}
+  return {wrap,next,feedback};
+ }
+@@ -622,7 +622,7 @@
+   if(c.local&&c.final.existe)head.append(b('Abrir no editor',async()=>{const a=await call('resume',{root:c.root});if(a){projects.replicar=a;register(a);show('replicar')}}))
+   if(c.local){if(c.reviewEligible&&!c.reviewOnly)head.append(b('Associar projeto independente (revisão)',async()=>{try{if(await call('associarRevisao7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.reviewOnly)head.append(el('p','Revisão anterior: '+c.reviewStatus+' — nenhuma autorização de execução.'));if(!c.objetivo&&!c.sourceLink&&!c.sourceAlias)head.append(b('Vincular fontes verificadas',async()=>{try{if(await call('vincularFonte7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.sourceRoot)head.append(el('p','Fonte de trabalho vinculada: '+c.sourceRoot));}
+   if(c.local||['httrack','videohunter','dungeon'].includes(c.id)&&!c.marco&&!c.completo){
+-   const action=continueProjectControl(c,{detail:true});action.wrap.append(action.next,action.feedback);head.append(action.wrap)
++   const action=continueProjectControl(c,{detail:true,openDetails:()=>{if(!selected){casoFoco=c.id;host.replaceChildren();historyPanel(host);return}const input=card.querySelector('.rip-project-dialogue [data-rip-next]')||card.querySelector('.rip-project-dialogue textarea');if(input){input.scrollIntoView({block:'center'});input.focus()}else card.querySelector('.rip-project-dialogue')?.scrollIntoView({block:'center'})}});action.wrap.append(action.next,action.feedback);head.append(action.wrap)
+   }
+   card.append(head,saida,opPanel(c,host,opFocus));
+   const aliases=cs.filter(x=>x.id!==c.id&&x.canonicalProjectId===c.id);if(aliases.length)card.append(foldRIP('Fichas associadas e histórico ('+aliases.length+')',...aliases.map(x=>b(x.nome+(x.reviewOnly?' · HOLD / '+x.reviewStatus:''),()=>{casoFoco=x.id;host.replaceChildren();historyPanel(host)}))));
+--- a/src/interface/mesas.css
++++ b/src/interface/mesas.css
+@@ -352,3 +352,5 @@
+ 
+ .recent5 .caso5row .rip-project-actions>.rip-project-action{flex:0 0 auto;order:0;align-self:center}
+ .recent5 .caso5row .rip-project-actions>.caso5pasta{order:0;align-self:center}
++
++.recent5 .caso5row>.rip-continue-feedback{font-size:12px;line-height:1.5;padding-bottom:5px}.recent5 .rip-continue-feedback .rip-continue-link{white-space:normal!important;text-align:left;padding-left:5px!important}
+--- a/src/interface/rip-project-dialogue-view.js
++++ b/src/interface/rip-project-dialogue-view.js
+@@ -16,11 +16,27 @@
+   if(unsafeRoot(c.root)||unsafeRoot(c.sourceRoot))return result('blocked','Fonte fora do escopo desta continuação.');
+   return null;
+  }
++
++ function hint(c){
++  const base=rowState(c);
++  if(base)return {...base,action:base.state==='closed'?'Ver histórico':'Ver restrição'};
++  const g=c.objectiveProgress;
++  if(!c.local)return result('available','Rotina histórica pendente; Continuar solicita confirmação nativa.',{action:'Ver detalhes'});
++  if(!g)return result('checking','Confira o estado da fila antes de continuar.',{action:'Ver detalhes'});
++  if(g.reviewHolds&&!g.pending)return result('empty','Fonte independente sem pedido aberto. Ficha antiga separada em revisão de segurança. Nenhuma tarefa autorizada para ela.',{action:'Novo pedido na fonte limpa'});
++  if(!g.pending)return result('empty','Sem objetivo aberto. A pasta ou estudo pode estar pronto, mas não há uma tarefa para retomar.',{action:'Novo pedido'});
++  if(g.clarification>0)return result('blocked','Pausa necessária: contrato, dados ou autorização ainda pendentes. Continuar confere o motivo registrado.',{action:'Ver contrato'});
++  if(g.phase==='Aguarda execução')return result('ready','Plano registrado. Revise e confirme Fazer na mesa nativa, sem autorização automática.',{action:'Revisar plano'});
++  if(g.phase&&/incert|sem confirmaç/i.test(g.phase))return result('blocked','Resultado anterior sem confirmação. Concilie recibos antes de repetir.',{action:'Conferir recibos'});
++  if(g.phase&&/Planejando|Aplicando melhorias|Consultando somente leitura/.test(g.phase))return result('blocked','Operação registrada como ativa; confira o recibo. Não inicie outra cópia.',{action:'Conferir recibos'});
++  return result('available','Continuar verifica a fila e retoma somente etapa elegível, sem aplicar alterações.',{action:'Ver detalhes'});
++ }
++ const readableFields=fields=>(Array.isArray(fields)?fields:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().replace(/[.;]+$/,'')).join('; ');
+  function phaseState(q){
+-  if(!q)return result('empty','Sem objetivo aberto. Clique no nome do projeto e registre um pedido.');
++  if(!q)return result('empty','Sem objetivo aberto. Registre um novo pedido para este projeto.',{action:'Novo pedido'});
+   if(BUSY.has(q.phase))return result('blocked',q.phase.includes('uncertain')?'Resultado incerto: reconcilie o recibo antes de repetir.':'Operação já registrada em andamento. Não será duplicada; confira o recibo se não houver atividade real.');
+-  if(q.phase==='native_clarification_required')return result('blocked','Em esclarecimento: '+((q.missingFields||[]).join('; ')||'complete o contrato e autorize a etapa indicada nos detalhes.')+'. Nenhuma execução automática.');
+-  if(q.phase==='native_planned')return result('ready','Plano pronto. Revise o plano nativo e confirme Fazer; nenhuma execução iniciada.');
++  if(q.phase==='native_clarification_required')return result('blocked','Pausa necessária: '+(readableFields(q.missingFields)||'complete o contrato e autorize a etapa indicada nos detalhes')+'. Nenhuma execução automática.',{action:'Ver contrato'});
++  if(q.phase==='native_planned')return result('ready','Plano pronto. Revise o plano nativo e confirme Fazer; nenhuma execução iniciada.',{action:'Revisar plano'});
+   if(q.phase==='native_verification_ready')return result('blocked','Consulta pronta, falta autorizar os dados e o provedor na mesa nativa.');
+   if(!['prepared','handoff_awaiting_native_ack'].includes(q.phase))return result('closed','Objetivo encerrado ou etapa sem retomada automática. Confira os detalhes.');
+   if(q.route!=='improve')return result('blocked','Não há retomada nativa automática registrada para esta mesa.');
+@@ -48,7 +64,7 @@
+     if(r.project?.id!==c.id||r.conversation?.projectId!==c.id)throw Error('Identidade do projeto divergente.');
+     if(!q){
+      const queued=(r.conversation.objectives||[]).filter(o=>o.open&&!o.archived);
+-     if(queued.length!==1)return finish(queued.length>1?result('blocked','Há vários objetivos aguardando. Selecione qual retomar nos detalhes.'):result('empty','Nenhum objetivo aberto neste registro. Clique no nome para consultar pedidos e fichas associadas.'));
++     if(queued.length!==1)return finish(queued.length>1?result('blocked','Há vários objetivos aguardando. Selecione qual retomar nos detalhes.'):result('empty',c.objectiveProgress?.reviewHolds?'Fonte limpa sem objetivo próprio. O pedido da ficha antiga é somente revisão de segurança; não é autorização para executar.':'Nenhum objetivo aberto neste registro. Registre um pedido na ficha para retomar.',{action:c.objectiveProgress?.reviewHolds?'Novo pedido na fonte limpa':'Novo pedido'}));
+      const parked=phaseState(queued[0]);if(parked)return finish(parked);
+      if(!r.available?.includes('improve'))return finish(result('blocked','Mesa Melhorias não disponível.'));
+      r=await dialogue('selectObjective',{id:c.id,requestId:queued[0].requestId,resume:false});q=r.conversation?.pending;
+@@ -75,14 +91,14 @@
+     if(after.project?.id!==c.id||after.conversation?.projectId!==c.id||!objective||objective.phase!==p?.dialogueState)return finish(result('blocked','Retorno sem correlação nativa; confira os recibos antes de repetir.'));
+     if(now&&now.requestId!==requestId)return finish(result('blocked','Objetivo mudou durante a operação; confira os detalhes.'));
+     if(objective.phase==='native_planned')return finish(result('ready','Planejamento registrado. Revise o plano na ficha e confirme Fazer; sem execução.'));
+-    if(objective.phase==='native_clarification_required')return finish(result('blocked','A mesa precisa de esclarecimento: '+((now?.missingFields||p.missingFields||[]).join('; ')||'revise os detalhes')+'. Nenhuma execução.'));
++    if(objective.phase==='native_clarification_required')return finish(result('blocked','A mesa precisa de esclarecimento: '+(readableFields(now?.missingFields||p.missingFields)||'revise os detalhes')+'. Nenhuma execução.'));
+     if(objective.phase==='native_abstained')return finish(result('closed','A mesa encerrou o plano sem ação aplicável. Nenhuma execução.'));
+     return finish(result('review','Resultado nativo: '+objective.phase+'. Confira os recibos.'));
+-   }catch(e){return finish(result('error','Continuação não confirmada: '+String(e?.message||e).slice(0,350)+'. Não será repetida automaticamente.'))}
++   }catch(e){return finish(result('error','Falha real na comunicação da continuação: '+String(e?.message||e).replace(/^Error invoking remote method [^:]+: (Error: )?/,'').slice(0,350)+'. Nenhuma repetição automática.',{action:'Conferir detalhes'}))}
+   }
+   return {resume,state,subscribe};
+  }
+- const api=Object.freeze({create,rowState,phaseState});if(typeof module==='object'&&module.exports)module.exports=api;else g.RIPProjectContinue=api;
++ const api=Object.freeze({create,rowState,phaseState,hint});if(typeof module==='object'&&module.exports)module.exports=api;else g.RIPProjectContinue=api;
+ })(typeof window==='object'?window:globalThis);
+ 
+ // Renderer only: host opens the existing native mesa, not this module.
+@@ -132,9 +148,9 @@
+   drawObjectives(conv);
+   history.replaceChildren(...conv.messages.map(m=>{const b=mk('div',undefined,'card'),o=(conv.objectives||[]).find(x=>x.requestId===m.requestId);b.append(mk('strong',m.role==='user'?'Você':'RIP'));if(o)b.append(mk('small','Objetivo: '+o.text.slice(0,100)));b.append(mk('p',m.text));return b}));history.scrollTop=history.scrollHeight;
+   actions.replaceChildren(...[['Status','como está o projeto?'],['Pendências','o que falta?'],['Operações','mostrar recibos'],['Grafo','grafo']].map(([label,msg])=>{const b=mk('button',label);b.onclick=()=>submit(msg);return b}));
+-  if(conv.pending?.phase==='prepared'){const b=mk('button','Continuar · abrir planejamento','accent');b.onclick=()=>submit('Abrir planejamento');const c=mk('button','Cancelar pedido');c.onclick=()=>submit('Cancelar pedido');actions.append(b,c)}
++  if(conv.pending?.phase==='prepared'){const b=mk('button','Continuar · abrir planejamento','accent');b.dataset.ripNext='plan';b.onclick=()=>submit('Abrir planejamento');const c=mk('button','Cancelar pedido');c.onclick=()=>submit('Cancelar pedido');actions.append(b,c)}
+   if(['native_clarification_required','native_planned','handoff_awaiting_native_ack'].includes(conv.pending?.phase)){
+-   const b=mk('button',conv.pending.phase==='native_clarification_required'?'Completar contrato':'Retomar planejamento','accent');b.onclick=()=>openCurrent(conv);actions.append(b);
++   const b=mk('button',conv.pending.phase==='native_clarification_required'?'Completar contrato':'Retomar planejamento','accent');b.dataset.ripNext='contract';b.onclick=()=>openCurrent(conv);actions.append(b);
+    const c=mk('button','Cancelar pedido selecionado');c.onclick=()=>submit('Cancelar pedido');actions.append(c)
+   }
+   if(conv.pending?.handoffId&&conv.pending?.phase!=='prepared'){const b=mk('button','Conferir resultado');b.onclick=async()=>{const ack=await call('reconcile',{handoffId:conv.pending.handoffId});status.textContent=ack.confirmed?('Estado nativo: '+ack.state+(ack.executionConfirmed?' (execução comprovada)':' (sem execução comprovada)')):ack.reason||'Sem confirmação nativa.';await load()};actions.append(b)}

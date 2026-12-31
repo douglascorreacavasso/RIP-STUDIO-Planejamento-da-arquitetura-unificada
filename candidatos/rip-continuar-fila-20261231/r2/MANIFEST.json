@@ -1,0 +1,21 @@
+{
+  "schema": "rip.continuation.patch/2",
+  "files": [
+    {
+      "file": "src/interface/mesas.js",
+      "before": "b9f7ea062e45cf58a93d99b0cd1f2c25a3a7ecac3490da2dc788159404e9cb13",
+      "after": "ac8b666017f462cc04de83e24a8b1d8c19f0e9dfc87c5efa643c3ae6e4a11eed"
+    },
+    {
+      "file": "src/interface/mesas.css",
+      "before": "3d966f563eac7ae3ef883a2c42002831d830f40c65d3c84df1d014f8f3ee1f7e",
+      "after": "acc513555cd3ca37a6a59ee0b89470694a5872e629b0c56bfdf5bc13c20cab25"
+    },
+    {
+      "file": "src/interface/rip-project-dialogue-view.js",
+      "before": "2556a87b7be7cd4287514f8a574fa62a10d509e1d85c1c990e8c3344296aa840",
+      "after": "984d0330f0f591a2c49ccfaff913bebf368c0dea43cdaf37a5704d1f4362e9b4"
+    }
+  ],
+  "scope": "renderer status projection; no changes to execution gates"
+}
