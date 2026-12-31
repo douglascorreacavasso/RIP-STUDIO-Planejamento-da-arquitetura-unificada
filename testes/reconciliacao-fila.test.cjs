@@ -1,0 +1,21 @@
+'use strict'
+const assert=require('node:assert/strict'),Q=require('../src/rip-objective-queue.cjs')
+let n=0
+function check(name,fn){fn();console.log('PASS '+(++n)+' '+name)}
+const s=Q.normalize({projectId:'fixture-project',handoffs:[],messages:[],pending:null})
+const item=(id,text)=>({requestId:id,route:'improve',text,at:1})
+check('initial objective selected',()=>{assert.equal(Q.add(s,item('a','Melhorar módulo A')).selected,true);assert.equal(s.pending.requestId,'a')})
+check('second objective queued without execution',()=>{assert.equal(Q.add(s,item('b','Melhorar módulo B')).selected,false);assert.equal(s.pending.requestId,'a');assert.equal(Q.queued(s).length,1)})
+check('equivalent text deduplicated',()=>{assert.equal(Q.add(s,item('c','  MELHORAR módulo A. ')).duplicate,true);assert.equal(s.objectives.length,2)})
+check('same id different objective rejected',()=>assert.throws(()=>Q.add(s,item('a','Outro módulo'))))
+check('busy operation cannot switch or archive',()=>{s.pending.phase='native_executing';Q.sync(s);assert.throws(()=>Q.select(s,'b'));assert.throws(()=>Q.archive(s,'a'));assert.throws(()=>Q.cancel(s))})
+check('uncertain operation cannot switch',()=>{s.pending.phase='native_execution_uncertain';Q.sync(s);assert.throws(()=>Q.select(s,'b'))})
+check('nonbusy explicitly selected',()=>{s.pending.phase='native_planned';Q.sync(s);assert.equal(Q.select(s,'b').objective.requestId,'b');assert.equal(s.selectedId,'b')})
+check('archive only selected objective and does not execute queued',()=>{Q.archive(s,'b');assert.equal(s.pending,null);assert.equal(s.selectedId,null);assert.throws(()=>Q.select(s,'b'))})
+check('explicit resume preserves objective',()=>{Q.select(s,'b',{resume:true});assert.equal(s.selectedId,'b');assert.equal(s.objectives.length,2)})
+check('cancel preserves history',()=>{assert.equal(Q.cancel(s).phase,'cancelled');assert.equal(s.objectives.length,2);assert.throws(()=>Q.select(s,'b'))})
+check('persistence validates selected consistency',()=>{const copy=JSON.parse(JSON.stringify(s));Q.normalize(copy);copy.selectedId='unknown';assert.throws(()=>Q.normalize(copy))})
+check('legacy receipt creates historical record only',()=>{const old=Q.normalize({projectId:'fixture-project',messages:[],handoffs:[{projectId:'fixture-project',requestId:'z',route:'improve',objective:'old',state:'native_planning',id:'h',at:1}],pending:null});assert.equal(old.pending,null);assert.equal(old.objectives[0].phase,'legacy_history_only');assert.equal(old.selectedId,null)})
+check('foreign project receipt ignored',()=>{const old=Q.normalize({projectId:'fixture-project',messages:[],handoffs:[{projectId:'other',requestId:'x',route:'improve',objective:'other',state:'native_executed',id:'h',at:1}],pending:null});assert.equal(old.objectives.length,0)})
+check('receipt cannot attach to another text',()=>{const old=Q.normalize({projectId:'fixture-project',messages:[],handoffs:[],pending:null});Q.add(old,item('x','valid text'));old.handoffs.push({projectId:'fixture-project',requestId:'x',route:'improve',objective:'different text',state:'native_executed',id:'h',at:1});assert.throws(()=>Q.sync(old))})
+console.log('TOTAL '+n)
