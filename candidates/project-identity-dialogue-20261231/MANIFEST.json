@@ -1,0 +1,59 @@
+{
+  "schema": "rip.canonical-project-staging/1",
+  "candidate_only": true,
+  "installed": false,
+  "checks": {
+    "local_identity_binding": 22,
+    "local_native_continuation": 1,
+    "local_renderer_refresh": 1,
+    "portable_synthetic": 20,
+    "parser_agent_reported_intent_service": 129,
+    "parser_agent_reported_correlation": 30,
+    "remote_runtime_integration": false
+  },
+  "paths": [
+    {
+      "path": "rip-project-links.cjs",
+      "baseline_sha256": null,
+      "candidate_sha256": "b67442a4a812919816c719ea35bef954c74d94c04262f3494183994086c53ced"
+    },
+    {
+      "path": "progresso-rip.cjs",
+      "baseline_sha256": "a495680f3a4a962857fe59d14f3e0f84da18f57339bbb914dbc3d6c52d0f9ec3",
+      "candidate_sha256": "4c9976f6f43860ac56f0711dbfeee1819b61831251c614b0e3455dece4128f93"
+    },
+    {
+      "path": "mesa-ipc.cjs",
+      "baseline_sha256": "c17fd7ae132b5be5993fe86d63dab9772b0176a856aa060bcd5bd23df8296b3c",
+      "candidate_sha256": "2ef97e0b4573e7d3840b46a26f5eff7bf7af1fd79c7d7bd852f381b996f5fe66"
+    },
+    {
+      "path": "mesas-ipc.cjs",
+      "baseline_sha256": "6771bd972f0a037da9e69331173a487467805bc034188508a96a1ddf6a4ccb54",
+      "candidate_sha256": "ac2ac290bb4213fefd3c18fc9cefe0f773c149188acbe450b88c92936b984097"
+    },
+    {
+      "path": "interface/mesas.js",
+      "baseline_sha256": "4b1aca6529561edb755807df7c5e8953666c10fe950694a720c8679d10b66d63",
+      "candidate_sha256": "71d80cb3aa43f5be0e0771d493ab89d6a096bd6c6aeea7a1d56cb23ff821f6f3"
+    },
+    {
+      "path": "interface/rip-project-dialogue-view.js",
+      "baseline_sha256": "a162617b04e75b987707ff33602f47c034f2fa23582ea8cf5e23b1dfab42fce3",
+      "candidate_sha256": "e625c0f7ed74345db9e113856d486458964d6a46f85d3b4eaa518927d51cd0e8"
+    },
+    {
+      "path": "rip-dialogue-core.cjs",
+      "baseline_sha256": "0f72585709d41387430ae97e69428a58793af70d43d09bdd668ea3462e7c8e6a",
+      "candidate_sha256": "a5e8b4f63bcbaa8983e56a6e648a747fdac87de828e1872e36566768f75bb18b"
+    }
+  ],
+  "tests": [
+    {
+      "path": "test-synthetic.cjs",
+      "sha256": "3e5bf23af1a23003def69f902eb23005033f56f7aa537602a39f931a89b13df3"
+    }
+  ],
+  "repository_base": "5b930d6796a02345948508a7e98d7245e3c7ad8b",
+  "scope": "overlay source only; runtime base not equivalent; no promotion"
+}
