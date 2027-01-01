@@ -1,0 +1,37 @@
+name: RIP source patch review (synthetic)
+on:
+  push:
+    branches: ['candidate/bim-rip-source-patch-bridge-20270101']
+    paths: ['candidates/bim-rip-source-patch-bridge/**', '.github/workflows/rip-source-patch-review.yml']
+  pull_request:
+    paths: ['candidates/bim-rip-source-patch-bridge/**', '.github/workflows/rip-source-patch-review.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      BIM_BRIDGE_FILE: bim-peer/candidatos/bim-rip-source-patch-bridge/bim_source_patch_bridge.py
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: candidates/bim-rip-source-patch-bridge
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/BIM---o-Jarvis
+          ref: b8665cf7617d13814b7eda7b4fbf62eb9ce4f9c1
+          path: bim-peer
+          persist-credentials: false
+          sparse-checkout: candidatos/bim-rip-source-patch-bridge
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test candidates/bim-rip-source-patch-bridge/tests/test-bridge.cjs
