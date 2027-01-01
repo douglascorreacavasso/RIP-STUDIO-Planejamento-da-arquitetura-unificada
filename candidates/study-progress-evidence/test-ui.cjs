@@ -27,7 +27,7 @@ function base(id,nome){return {id,nome,local:true,tag:'Estudo',destino:'Estudo f
  const cards=await page.locator('.caso5row').evaluateAll(nodes=>nodes.map(n=>({text:n.querySelector('.caso5prog span').textContent,width:n.querySelector('.caso5barra i').style.width,tag:n.querySelector('.caso5tag').textContent,usb:!!n.querySelector('.rip-external-usb-capability'),aria:n.querySelector('.caso5barra').getAttribute('aria-valuenow')})));
  assert.deepEqual(cards.map(x=>[x.text,x.width,x.aria]),[['100% · Estudo','100%','100'],['100% · Estudo','100%','100'],['Preparação','0%',null],['Preparação','0%',null]]);
  assert.equal(cards[0].usb,true);assert.equal(cards[1].usb,false);assert.equal(cards[0].tag,'Estudo concluído');assert.equal(cards[2].tag,'Estudo');
- await page.screenshot({path:__dirname+'/study-progress-fixture.png'});
+ await page.screenshot({path:__dirname+'/study-progress-fixture.png',fullPage:true});
  console.log('4 real-renderer DOM rows PASS',JSON.stringify(cards));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
