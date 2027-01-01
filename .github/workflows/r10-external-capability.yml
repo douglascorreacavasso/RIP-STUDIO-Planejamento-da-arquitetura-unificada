@@ -1,0 +1,21 @@
+name: RIP R10 external capability contract
+on:
+  push:
+    paths: [src/integracoes/external-capability-r10.cjs, src/interface/external-capability-r10-view.js, testes/external-capability-r10.test.cjs, testes/fixtures/r10-external-receipt-synthetic.json, .github/workflows/r10-external-capability.yml]
+  pull_request:
+    paths: [src/integracoes/external-capability-r10.cjs, src/interface/external-capability-r10-view.js, testes/external-capability-r10.test.cjs, testes/fixtures/r10-external-receipt-synthetic.json, .github/workflows/r10-external-capability.yml]
+permissions:
+  contents: read
+jobs:
+  contract:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check src/interface/external-capability-r10-view.js
+      - run: node --test testes/external-capability-r10.test.cjs
