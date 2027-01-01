@@ -14,7 +14,7 @@ Module._load=function(r,parent,isMain){
 const P=require(p.join(dir,'rip-source-patch-review.cjs')),B=require(p.join(dir,'rip-bim-source-patch-bridge.cjs'));
 function write(f,b){fs.mkdirSync(p.dirname(f),{recursive:true});fs.writeFileSync(f,typeof b==='string'||Buffer.isBuffer(b)?b:JSON.stringify(b))}
 function make(t){
- const base=fs.realpathSync(fs.mkdtempSync(p.join(os.tmpdir(),'rip-review-fixture-'))),profile=p.join(base,'rip'),stage=p.join(base,'stage'),root=p.join(base,'fixture'),nativeDir=p.join(base,'native');
+ const tmp=spawnSync('python',['-B','-c',"import tempfile,pathlib; print(pathlib.Path(tempfile.mkdtemp(prefix='rip-review-fixture-')).resolve())"],{encoding:'utf8'});assert.equal(tmp.status,0,tmp.stderr);const base=tmp.stdout.trim(),profile=p.join(base,'rip'),stage=p.join(base,'stage'),root=p.join(base,'fixture'),nativeDir=p.join(base,'native');
  for(const d of [profile,stage,root,nativeDir])fs.mkdirSync(d);
  const id='local-'+sha(root.toLowerCase()),requestId='synthetic-request',old=Buffer.from('/* fixture base */'),next=Buffer.from('/* fixture next */'),extra=Buffer.from('/* fixture extra */'),dep=Buffer.from('/* fixture dep */');
  write(p.join(root,'src/base.js'),old);write(p.join(root,'src/dep.js'),dep);
