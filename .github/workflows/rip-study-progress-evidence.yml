@@ -1,0 +1,28 @@
+name: RIP study progress evidence
+on:
+  push:
+    paths: ['candidates/study-progress-evidence/**', '.github/workflows/rip-study-progress-evidence.yml']
+  pull_request:
+    paths: ['candidates/study-progress-evidence/**', '.github/workflows/rip-study-progress-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  presentation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: candidates/study-progress-evidence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test-study.cjs
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node test-ui.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-progress-synthetic-fixture
+          path: candidates/study-progress-evidence/study-progress-fixture.png
+          retention-days: 1
