@@ -1,0 +1,21 @@
+name: RIP causal recovery and neural evidence contracts
+on:
+  push:
+    paths: [src/core/neural.js, src/integracoes/causal-recovery-r13.cjs, src/integracoes/neural-evidence-r12.cjs, testes/causal-recovery-r13.test.cjs, testes/neural-evidence-r12.test.cjs, .github/workflows/r13-causal-evidence.yml]
+  pull_request:
+    paths: [src/core/neural.js, src/integracoes/causal-recovery-r13.cjs, src/integracoes/neural-evidence-r12.cjs, testes/causal-recovery-r13.test.cjs, testes/neural-evidence-r12.test.cjs, .github/workflows/r13-causal-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  contract:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node testes/neural.test.js
+      - run: node --test testes/causal-recovery-r13.test.cjs testes/neural-evidence-r12.test.cjs testes/external-capability-r10.test.cjs

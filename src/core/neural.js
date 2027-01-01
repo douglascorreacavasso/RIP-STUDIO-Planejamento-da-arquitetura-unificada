@@ -5,8 +5,8 @@ function createNeural(){
  function dataset(raw){
   if(!raw||raw.schema!=="rip-neural-dataset/1"||!Array.isArray(raw.train)||!Array.isArray(raw.validation)||!int(raw.inputs,1,16)||!int(raw.train.length,2,2000)||!int(raw.validation.length,2,1000))throw Error("Dataset inválido");
   const seen=new Set();
-  function part(rows,unique){return rows.map(r=>{if(!r||!Array.isArray(r.x)||r.x.length!==raw.inputs||!r.x.every(x=>finite(x,10))||![0,1].includes(r.y))throw Error("Exemplo inválido: entradas em [-10,10], rótulo 0 ou 1");const key=JSON.stringify(r.x);if(unique&&seen.has(key))throw Error("Vazamento: entrada repetida entre treino e validação");if(!unique)seen.add(key);return {x:[...r.x],y:r.y};});}
-  const train=part(raw.train,false),validation=part(raw.validation,true);
+  function part(rows){return rows.map(r=>{if(!r||!Array.isArray(r.x)||r.x.length!==raw.inputs||!r.x.every(x=>finite(x,10))||![0,1].includes(r.y))throw Error("Exemplo inválido: entradas em [-10,10], rótulo 0 ou 1");const key=JSON.stringify(r.x);if(seen.has(key))throw Error("Vazamento ou duplicata: entrada repetida no treino ou na validação");seen.add(key);return {x:[...r.x],y:r.y};});}
+  const train=part(raw.train),validation=part(raw.validation);
   if(new Set(train.map(r=>r.y)).size!==2||new Set(validation.map(r=>r.y)).size!==2)throw Error("Cada partição precisa das duas classes");
   return {schema:"rip-neural-dataset/1",inputs:raw.inputs,train,validation};
  }

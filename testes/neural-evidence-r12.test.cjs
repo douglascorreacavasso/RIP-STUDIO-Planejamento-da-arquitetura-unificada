@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),NN=require('../src/core/neural.js'),N=require('../src/integracoes/neural-evidence-r12.cjs'),{digest}=require('../src/integracoes/external-capability-r10.cjs');
+const fixture=()=>{const parts={train:[],validation:[],holdout:[]};let n=0;for(const [part,count] of [['train',32],['validation',10],['holdout',12]])for(let i=0;i<count;i++){const y=i%2;const x=[y?.75+n/1000:.05+n/1000,(n+1)/1000];parts[part].push({group:'fixture-group-'+n,cycle:n,receipt:digest('fixture-receipt-'+n),scope:'fixture-domain',x,y});n++}return {schema:'rip.neural-evidence/1',scope:'fixture-domain',...parts}};
+test('duplicate same partition now refused',()=>{const d=NN.sample();a.throws(()=>NN.dataset({...d,train:[...d.train,d.train[0]]}));a.throws(()=>NN.dataset({...d,validation:[...d.validation,d.validation[0]]}));});
+test('group isolated',()=>{const d=fixture();d.holdout[0].group=d.train[0].group;a.throws(()=>N.split(d,()=>true,2))});
+test('cycle isolated',()=>{const d=fixture();d.validation[0].cycle=d.train[0].cycle;a.throws(()=>N.split(d,()=>true,2))});
+test('receipt replay denied',()=>{const d=fixture();d.validation[0].receipt=d.train[0].receipt;a.throws(()=>N.split(d,()=>true,2))});
+test('feature duplicate denied',()=>{const d=fixture();d.train[1].x=d.train[0].x;a.throws(()=>N.split(d,()=>true,2))});
+test('unverified labels denied',()=>a.throws(()=>N.split(fixture(),()=>false,2)));
+test('holdout needs both classes',()=>{const d=fixture();d.holdout=d.holdout.filter(x=>x.y===1);a.throws(()=>N.split(d,()=>true,2))});
+test('false positives cannot be traded for loss',()=>a.equal(N.gate({loss:1,balanced:.7,fp:1},{loss:.5,balanced:.8,fp:2}),false));
+test('synthetic MLP shadow candidate with independent holdout',()=>{const d=fixture(),before=JSON.stringify(d),r=N.fitMLP(NN,d,()=>true,{epochs:180,hidden:8,seed:17});a.equal(JSON.stringify(d),before);a.equal(r.candidate.count,12);a.equal(r.accepted,true);a.equal(r.promoted,false);a.equal(r.executionAuthority,false);a(r.candidate.loss<r.baseline.loss)});
