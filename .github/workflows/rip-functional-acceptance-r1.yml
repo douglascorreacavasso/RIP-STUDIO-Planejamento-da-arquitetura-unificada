@@ -1,0 +1,19 @@
+name: RIP functional acceptance contract R1
+on:
+  push:
+    branches: [candidate/rip-functional-acceptance-contract-r1-20270101]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test testes/rip-functional-acceptance-contract.test.cjs

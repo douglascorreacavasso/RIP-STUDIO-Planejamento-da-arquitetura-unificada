@@ -1,0 +1,52 @@
+name: RIP pinned PLAYER and ROBO geometry fixture QA (candidate)
+on:
+  push:
+    branches: ['candidate/rip-robo-fixture-qa-r1-20270102']
+    paths: ['candidates/project-qa-player-r1/**', '.github/workflows/rip-robo-fixture-qa-r1.yml']
+  pull_request:
+    paths: ['candidates/project-qa-player-r1/**', '.github/workflows/rip-robo-fixture-qa-r1.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PLAYER_QA_PEER: player-peer
+      ROBO_QA_PEER: robo-peer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: candidates/project-qa-player-r1
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/PLAYER---criar-jogos
+          ref: 8079ac2e925fbc28cc08aa99ea8265165a82ff3f
+          path: player-peer
+          persist-credentials: false
+          sparse-checkout: |
+            PROGRAMA_V1/web/studio-runtime
+            PROGRAMA_V1/web/engines
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/ROBOFICINA
+          ref: 3434b645c72563f316aa6a8e2da556a449c7d3dc
+          path: robo-peer
+          persist-credentials: false
+          sparse-checkout: |
+            candidate/scanner-paired-flaps-r1
+            PROGRAMA/web/estudio/terceiros
+            PROGRAMA/nucleo/web/vendor/three
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      # CI peer fixture setup only; exact bytes from fixed commits, not a
+      # runtime executor and never a write to the user's PC.
+      - shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"),p=require("node:path"),c=require("node:child_process");for(const [q,root] of [[require("./candidates/project-qa-player-r1/player-qa-fixture.cjs"),"player-peer"],[require("./candidates/project-qa-player-r1/robo-qa-fixture.cjs"),"robo-peer"]])for(const n of Object.keys(q.PIN))fs.writeFileSync(p.join(root,n),c.execFileSync("git",["-C",root,"cat-file","blob",q.COMMIT+":"+n],{maxBuffer:2097152}));'
+      - run: node --test candidates/project-qa-player-r1/test-player-qa.cjs candidates/project-qa-player-r1/test-robo-qa.cjs
