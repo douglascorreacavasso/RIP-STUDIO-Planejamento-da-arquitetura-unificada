@@ -1,0 +1,36 @@
+name: RIP pinned PLAYER logic fixture QA (candidate)
+on:
+  push:
+    branches: ['candidate/rip-player-fixture-qa-r1-20270102']
+    paths: ['candidates/project-qa-player-r1/**', '.github/workflows/rip-player-fixture-qa-r1.yml']
+  pull_request:
+    paths: ['candidates/project-qa-player-r1/**', '.github/workflows/rip-player-fixture-qa-r1.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PLAYER_QA_PEER: player-peer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: candidates/project-qa-player-r1
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/PLAYER---criar-jogos
+          ref: 8079ac2e925fbc28cc08aa99ea8265165a82ff3f
+          path: player-peer
+          persist-credentials: false
+          sparse-checkout: |
+            PROGRAMA_V1/web/studio-runtime
+            PROGRAMA_V1/web/engines
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test candidates/project-qa-player-r1/test-player-qa.cjs
