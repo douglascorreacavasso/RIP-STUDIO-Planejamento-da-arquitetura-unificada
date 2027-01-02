@@ -7,3 +7,24 @@ A política pública vem vazia, sem identidade, grant, hash de ZIP ou projeto re
 O BIM propõe metadados sem autoridade. Operador escolhe o pacote ZIP aprovado e confirma grant nativo de uma revisão em até 15 minutos, apenas nesta sessão, revogável. Nunca reutilizar grant anterior de execução/estágio. RIP confere raiz/pedido/escopo, ZIP integral em memória, inventário, preimages, ausências, dependências, fence/fila, TTL e CAS. O timer só consome grant vivo; claim antes da revisão e recibo read-only após. No restart o grant não sobrevive; estados incertos não permitem replay. Sem Fazer, instalação, promoção, conclusão ou alterações de projeto. O BIM independente confere recibo/ledger/escopo/base. Código do par BIM: branch candidata correspondente, CI fixa seu commit.
 
 CI é fixture sintética com Node/Python, inclusive fluxo entre módulos BIM/RIP; não GUI Windows real, não homologação de programa instalado. Provas privadas anteriores não são publicadas, nem equivalem a execução de projeto.
+
+### Reconciliação de recebimento nativo após interrupção (candidato separado)
+
+Se a revisão nativa já confirmou e persistiu seu recibo, mas a sessão
+interrompeu entre este registro e o estado terminal do grant, o verificador
+agora identifica uma reconciliação pendente. RIP reconcilia somente um
+registro existente por ciclo, sob a cerca nativa, após conferir o escopo,
+o pedido atual, a origem autorizada e o conteúdo-base atual. O novo evento
+`reconciled_consumed` mantém seu horário real, mesmo depois de 15 minutos,
+e vincula o horário e os hashes da entrada de recibo e do claim originais.
+O recibo original teve de existir dentro do prazo do grant original.
+Nenhuma nova autorização, revisão, execução, alteração de fontes, aceite
+de critério ou conclusão de objetivo é criada. Se houver claim sem recibo,
+o estado permanece HOLD sem repetição automática ou novo grant para o
+mesmo pedido. A verificação independente BIM exige a cadeia completa.
+A integração e promoção em instalação existente ainda exigem revisão.
+
+Os casos sintéticos usam o provedor nativo real de inspeção e commit de
+recibo com adaptadores de host; incluem interrupção após a gravação,
+reconciliação idempotente após expiração, ausência de recibo, alteração
+de base/recibo, pausa e pedido obsoleto. Nenhum dado de produção é publicado.
