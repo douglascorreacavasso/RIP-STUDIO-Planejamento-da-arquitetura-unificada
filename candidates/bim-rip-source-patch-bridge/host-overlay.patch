@@ -1,0 +1,63 @@
+--- a/src/mesa-ipc.cjs
++++ b/src/mesa-ipc.cjs
+@@ -5,4 +5,13 @@
+ module.exports=win=>{
+  const trailReviewed=new Map();
++ let patchBridge=null,patchBridgeTimer=null;
++ const sourcePatchBridge=()=>{
++  if(!patchBridge){const native=require('./rip-project-dialogue-ipc.cjs').getNativeCorrelation(win);
++   patchBridge=require('./rip-bim-source-patch-bridge.cjs').makeBridge({profile:app.getPath('userData'),stage:p.join(process.env.LOCALAPPDATA,'BIM','supervisao-motriz-v1'),native,win,dialog,perguntar});
++  }
++  return patchBridge;
++ };
++ const startPatchBridge=()=>{if(!patchBridgeTimer){patchBridgeTimer=setInterval(()=>{if(win.isDestroyed()){clearInterval(patchBridgeTimer);patchBridgeTimer=null;return}sourcePatchBridge().tick().catch(()=>{})},2000);patchBridgeTimer.unref?.();win.once?.('closed',()=>{clearInterval(patchBridgeTimer);patchBridgeTimer=null;patchBridge=null})}};
++
+  const cain=require('./cain-mesas.cjs').create();
+  const logoSessions=new Map(),sessions=new Map(),events=p.join(app.getPath('userData'),'oficina.json');let fotonLogo
+@@ -42,5 +51,5 @@
+  }catch(e){console.warn('Diálogo por projeto indisponível:',e.message)}
+  ipcMain.handle('rip:mesa',async(e,key,d={})=>{
+- const fence=require('./rip-relocation-fence.cjs'),isRelocation=['prepararRevinculo7','revincularFonte7','retomarRevinculo7','desfazerRevinculo7','revisarBaseFonte7','admitirCandidatoFonte7','atestarBaseAtual7','revisarComparativoFonte7'].includes(key);
++ const fence=require('./rip-relocation-fence.cjs'),isRelocation=['prepararRevinculo7','revincularFonte7','retomarRevinculo7','desfazerRevinculo7','revisarBaseFonte7','admitirCandidatoFonte7','atestarBaseAtual7','revisarComparativoFonte7','revisarPatchFonte7','autorizarRevisaoBIM7','revogarRevisaoBIM7'].includes(key);
+  const release=isRelocation?fence.relocation():fence.action();try{return await (async()=>{
+  if(e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame||!e.senderFrame.url.startsWith('file:'))throw Error('Origem inválida')
+@@ -276,5 +285,7 @@
+   const ops=require('./operacoes-rip.cjs'),cards=require('./progresso-rip.cjs').panel(dir,r.casos,log)
+   if(key==='casos7'){
+-   const L=require('./rip-project-links.cjs'),rows=L.objectiveProgress(dir,L.apply(dir,ops.list(dir,cards,log)),require('./rip-objective-queue.cjs'));
++   const L=require('./rip-project-links.cjs'),rows=L.objectiveProgress(dir,L.apply(dir,ops.list(dir,cards,log)),require('./rip-objective-queue.cjs')).map(c=>{
++    try{const a=require('./rip-source-patch-review.cjs').policyFor(c.id);return a&&c.local&&!c.objetivo&&!c.sourceAlias&&!c.reviewOnly&&(!c.canonicalProjectId||c.canonicalProjectId===c.id)?{...c,sourcePatchReviewAvailable:true}:c}catch{return c}
++   });
+    // Show only the native confirmed external capability; never change project progress.
+    try{const E=require('./rip-external-capability-adoption-r10.cjs'),targets=rows.filter(c=>c.id===E.ID&&(!c.canonicalProjectId||c.canonicalProjectId===c.id));
+@@ -301,4 +312,16 @@
+   if((await perguntar(win,{type:'question',buttons:['Cancelar','Associar somente revisão'],defaultId:0,cancelId:0,message:'Agrupar revisão anterior com projeto de fonte independente?',detail:'Ficha: '+hold.nome+' · '+preview.holdProof.status+'\nProjeto independente: '+clean.nome+'\nA ficha continua em HOLD/revisão. Não libera, restaura, executa nem altera a proteção do executável anterior; objetivos e recibos permanecem separados.'})).response!==1)return null;
+   return L.associateReview(dir,hold,clean,rows);
++ }
++ if(['estadoRevisaoBIM7','autorizarRevisaoBIM7','revogarRevisaoBIM7'].includes(key)){
++  if(e.senderFrame.url.split('#')[0]!==require('node:url').pathToFileURL(p.join(__dirname,'interface','app.html')).href||Object.keys(d).sort().join(',')!=='id'||typeof d.id!=='string')throw Error('Origem ou pedido de autorização BIM inválido');
++  const bridge=sourcePatchBridge();
++  if(key==='estadoRevisaoBIM7')return bridge.status(d.id);
++  if(key==='revogarRevisaoBIM7')return bridge.revoke(d.id,isRelocation);
++  const r=await bridge.issue(d.id,isRelocation);if(r.state==='review_grant_authorized')startPatchBridge();return r;
++ }
++ if(key==='revisarPatchFonte7'){
++  if(e.senderFrame.url.split('#')[0]!==require('node:url').pathToFileURL(p.join(__dirname,'interface','app.html')).href||Object.keys(d).sort().join(',')!=='id'||typeof d.id!=='string')throw Error('Origem ou pedido de revisão de patch inválido');
++  const dir=app.getPath('userData'),native=require('./rip-project-dialogue-ipc.cjs').getNativeCorrelation(win);
++  return require('./rip-source-patch-review.cjs').run({profile:dir,native,win,dialog,perguntar,id:d.id,exclusiveHeld:isRelocation});
+  }
+  if(key==='revisarComparativoFonte7'){
+--- a/src/interface/mesas.js
++++ b/src/interface/mesas.js
+@@ -627,4 +627,11 @@
+   if(c.local){if(c.reviewEligible&&!c.reviewOnly)head.append(b('Associar projeto independente (revisão)',async()=>{try{if(await call('associarRevisao7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.reviewOnly)head.append(el('p','Revisão anterior: '+c.reviewStatus+' — nenhuma autorização de execução.'));if(!c.objetivo&&!c.sourceLink&&!c.sourceAlias)head.append(b('Vincular fontes verificadas',async()=>{try{if(await call('vincularFonte7',{id:c.id})){casoFoco=c.id;host.replaceChildren();historyPanel(host)}}catch(e){status(limpo(e))}}));if(c.sourceRoot)head.append(el('p','Fonte de trabalho vinculada: '+c.sourceRoot));}
+ 
++  if(c.sourcePatchReviewAvailable===true){
++   const bridgeBox=el('pre','');bridgeBox.hidden=true;
++   const bridgeCall=(key)=>async()=>{try{const r=await call(key,{id:c.id});bridgeBox.hidden=false;bridgeBox.textContent=[r.state,r.requestId?'Pedido '+r.requestId:'',r.proposalDigest?'Proposta '+r.proposalDigest:'',r.expiresAt?'Expira '+new Date(r.expiresAt).toLocaleTimeString():'','Somente revisão de fontes; nenhum Fazer, instalação ou execução.'].filter(Boolean).join('\n')}catch(e){bridgeBox.hidden=false;bridgeBox.textContent=limpo(e)}};
++   head.append(b('Proposta BIM',bridgeCall('estadoRevisaoBIM7')),b('Autorizar uma revisão BIM',bridgeCall('autorizarRevisaoBIM7')),b('Revogar revisão BIM',bridgeCall('revogarRevisaoBIM7')),bridgeBox);
++   const box=el('pre','');box.hidden=true;
++   head.append(b('Revisar pacote de fontes (sem executar)',async()=>{try{const r=await call('revisarPatchFonte7',{id:c.id});if(r.state==='cancelled')return;box.hidden=false;box.textContent=['REVISÃO INCREMENTAL DE FONTES',r.state+' · '+r.receiptId,'Pedido '+r.requestId,'Base '+r.baseDigest,'ZIP '+r.archiveSha,r.changed+' substituições, '+r.added+' inclusões, '+r.dependencies+' dependências conferidas.',...r.diff.map(x=>x.action+' '+x.path+' · '+x.afterSha),...r.holds.map(x=>'HOLD: '+x),...r.evidenceRefs.map(x=>x.kind+' · '+x.sha256+' (referência declarada, não homologada)'),'0 critérios funcionais aceitos; nenhuma instalação, execução ou promoção.'].join('\n');status('Revisão de fontes conferida; prova funcional pendente.')}catch(e){box.hidden=false;box.textContent='Revisão não concluída. '+limpo(e);status(limpo(e))}}),box);
++  }
+   if(c.local&&!c.objetivo&&!c.sourceAlias&&c.sourceLink?.source?.kind==='local-independent-source'){
+    const sourceButtons=[['Revisar base de fontes','revisarBaseFonte7'],['Admitir revisão candidata (sem executar)','admitirCandidatoFonte7']];
