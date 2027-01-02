@@ -17,6 +17,8 @@ jobs:
     env:
       PLAYER_QA_PEER: player-peer
     steps:
+      # Match immutable Git blob bytes on Windows; never relax the SHA pins.
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
