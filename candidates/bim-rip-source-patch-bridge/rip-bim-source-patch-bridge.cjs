@@ -54,6 +54,27 @@ function existingReceipt(profile,q,claim){
  return {x,sha:sha(b),entryDigest:hash(x)};
 }
 function recoverable(stage,profile,q){const g=ledger(profile),claim=orphanClaims(g,q);return claim?{g,claim,receipt:existingReceipt(profile,q,claim)}:null;}
+// Read-only inspection of the existing exact native review. No grant creation,
+// no commitReview or execution; uses the same fence and current selected scope.
+async function inspectCommitted({profile,stage,native,id,zip}){
+ let release=F.relocation();
+ try{
+  const q=match(stage,profile,id),g=ledger(profile),a=P.policyFor(id);
+  ok(a&&!orphanClaims(g,q),'Claim anterior sem terminal');
+  const related=g.r.events.filter(x=>x.event.proposalDigest===q.proposalDigest&&hash(x.event.scope)===hash(q.scope));
+  const terminals=related.filter(x=>['consumed','reconciled_consumed'].includes(x.event.state));
+  ok(terminals.length===1,'Terminal de revisão não comprovado');
+  const terminal=terminals[0],es=g.r.events.filter(x=>x.event.grantId===terminal.event.grantId);
+  const [orig,claim,term]=es.map(x=>x.event);
+  ok(es.length===3&&orig.state==='authorized'&&claim.state==='claimed'&&term===terminal.event&&es.every(x=>x.event.schema==='rip.source-patch-review-grant/1'&&reviewOnly(x.event)&&x.event.proposalDigest===q.proposalDigest&&hash(x.event.scope)===hash(q.scope)&&x.event.issuedAt===orig.issuedAt&&x.event.expiresAt===orig.expiresAt&&safeTime(x.event.at))&&safeTime(orig.issuedAt)&&safeTime(orig.expiresAt)&&orig.expiresAt-orig.issuedAt===TTL&&orig.issuedAt<=orig.at&&orig.at<=claim.at&&claim.at<=orig.expiresAt&&orig.receiptId===null&&claim.receiptId===null,'Cadeia de revisão inválida');
+  const found=existingReceipt(profile,q,{a:orig,c:claim});ok(found&&term.receiptId===found.x.receiptId&&term.at>=found.x.at,'Recibo/terminal divergente');
+  if(term.state==='consumed')ok(term.at<=orig.expiresAt,'Terminal expirado');
+  else ok(term.priorReceiptAt===found.x.at&&term.claimedEventDigest===es[1].digest&&term.receiptEntryDigest===found.entryDigest,'Prova de reconciliação inválida');
+  const s=await P.snapshot({profile,native,id,zip,exclusiveHeld:true,bridgeGrant:{grantId:orig.grantId,proposalDigest:q.proposalDigest}});
+  ok(s.prior?.receiptId===found.x.receiptId&&s.receiptId===found.x.receiptId&&hash(s.record)===hash(found.x.record)&&match(stage,profile,id).proposalDigest===q.proposalDigest&&ledger(profile).sha===g.sha&&existingReceipt(profile,q,{a:orig,c:claim})?.sha===found.sha,'Revisão/base alterada durante inspeção');
+  return {scope:q.scope,proposalDigest:q.proposalDigest,receiptId:s.receiptId,record:s.record,policy:a,reviewOnly:true,executionConfirmed:false,objectiveComplete:false,productionPromotion:false};
+ }finally{release()}
+}
 function makeBridge({profile,stage,native,win,dialog,perguntar,now=Date.now}){
  const grants=new Map();let ticking=false;const details=(g,state,receiptId=null)=>({schema:'rip.source-patch-review-grant/1',grantId:g.grantId,scope:g.scope,proposalDigest:g.proposalDigest,issuedAt:g.issuedAt,expiresAt:g.expiresAt,state,at:now(),receiptId,reviewOnly:true,executionConfirmed:false,objectiveComplete:false,productionPromotion:false});
  const terminal=(g,state,receiptId=null)=>{grants.delete(g.scope.projectId);append(profile,details(g,state,receiptId))};
@@ -139,4 +160,4 @@ function makeBridge({profile,stage,native,win,dialog,perguntar,now=Date.now}){
  }
  return {issue,revoke,tick,status};
 }
-module.exports={makeBridge,readProposals,match,TTL};
+module.exports={makeBridge,readProposals,match,inspectCommitted,TTL};

@@ -1,0 +1,68 @@
+name: RIP BIM staged review to typed fixture QA
+on:
+  push:
+    branches: ['candidate/rip-bim-progress-reconciliation-20270102']
+  pull_request:
+    paths: ['candidates/bim-rip-staged-qa-r1/**', 'candidates/bim-rip-source-patch-bridge/**', 'candidates/project-qa-player-r1/**', '.github/workflows/rip-bim-staged-qa-r1.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      BIM_BRIDGE_FILE: bim-peer/candidatos/bim-rip-source-patch-bridge/bim_source_patch_bridge.py
+      BIM_QA_INTENT_FILE: bim-peer/candidatos/bim-rip-source-patch-bridge/bim_fixture_qa_intent.py
+      PLAYER_QA_PEER: player-peer
+      ROBO_QA_PEER: robo-peer
+      BIM_QA_E2E: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            candidates
+            src/core
+            testes
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/BIM---o-Jarvis
+          ref: 1c72b347c448a73311810e33eaa4f49924207bbd
+          path: bim-peer
+          persist-credentials: false
+          sparse-checkout: candidatos/bim-rip-source-patch-bridge
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/PLAYER---criar-jogos
+          ref: 8079ac2e925fbc28cc08aa99ea8265165a82ff3f
+          path: player-peer
+          persist-credentials: false
+          sparse-checkout: |
+            PROGRAMA_V1/web/studio-runtime
+            PROGRAMA_V1/web/engines
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/ROBOFICINA
+          ref: 3434b645c72563f316aa6a8e2da556a449c7d3dc
+          path: robo-peer
+          persist-credentials: false
+          sparse-checkout: |
+            candidate/scanner-paired-flaps-r1
+            PROGRAMA/web/estudio/terceiros
+            PROGRAMA/nucleo/web/vendor/three
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Only immutable Git blobs in disposable CI peers, not runtime CLI.
+      - shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"),p=require("node:path"),c=require("node:child_process");for(const [q,root] of [[require("./candidates/project-qa-player-r1/player-qa-fixture.cjs"),"player-peer"],[require("./candidates/project-qa-player-r1/robo-qa-fixture.cjs"),"robo-peer"]])for(const n of Object.keys(q.PIN))fs.writeFileSync(p.join(root,n),c.execFileSync("git",["-C",root,"cat-file","blob",q.COMMIT+":"+n],{maxBuffer:2097152}));'
+      - run: python -B bim-peer/candidatos/bim-rip-source-patch-bridge/tests/test_bridge.py
+      - run: python -B bim-peer/candidatos/bim-rip-source-patch-bridge/tests/test_qa_intent.py
+      - run: node --test candidates/bim-rip-source-patch-bridge/tests/test-bridge.cjs candidates/project-qa-player-r1/test-player-qa.cjs candidates/project-qa-player-r1/test-robo-qa.cjs candidates/study-progress-evidence/test-study.cjs testes/rip-functional-acceptance-contract.test.cjs
