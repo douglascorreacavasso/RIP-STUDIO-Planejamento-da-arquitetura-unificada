@@ -35,4 +35,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Checkout actions may override HOME on Windows; materialize immutable Git
+      # blobs only in this disposable CI peer, not in the runtime QA provider.
+      - shell: bash
+        run: |
+          node -e 'const q=require("./candidates/project-qa-player-r1/player-qa-fixture.cjs"),fs=require("node:fs"),p=require("node:path"),c=require("node:child_process");for(const n of Object.keys(q.PIN))fs.writeFileSync(p.join("player-peer",n),c.execFileSync("git",["-C","player-peer","cat-file","blob",q.COMMIT+":"+n],{maxBuffer:2097152}));'
       - run: node --test candidates/project-qa-player-r1/test-player-qa.cjs
