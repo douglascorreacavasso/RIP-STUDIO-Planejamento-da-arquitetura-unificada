@@ -1,7 +1,7 @@
 name: RIP source patch review (synthetic)
 on:
   push:
-    branches: ['candidate/bim-rip-source-patch-bridge-20270101']
+    branches: ['candidate/bim-rip-source-patch-bridge-20270101', 'candidate/bim-rip-native-review-recovery-20270102']
     paths: ['candidates/bim-rip-source-patch-bridge/**', '.github/workflows/rip-source-patch-review.yml']
   pull_request:
     paths: ['candidates/bim-rip-source-patch-bridge/**', '.github/workflows/rip-source-patch-review.yml']
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: douglascorreacavasso/BIM---o-Jarvis
-          ref: b8665cf7617d13814b7eda7b4fbf62eb9ce4f9c1
+          ref: 030b467df749dbaf502ab82f0b020ea8d7f3d7e0
           path: bim-peer
           persist-credentials: false
           sparse-checkout: candidatos/bim-rip-source-patch-bridge
